@@ -6,7 +6,9 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 ## Current checkpoint — 12 November 2026
 
-Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. Focused Charging checks passed; the expanded twelve-step full runner has not been rerun to completion. Earlier component milestones below retain their original verification counts.
+Latest: [G5 cross-Python verification](reports/g5_cross_python_replay_20261112/README.md) **PASS**: the full 12-step workflow succeeded on Python 3.12.16 and 3.13.5 using the same five pinned archives, and all five normalized runtime streams have identical SHA-256. No new independent EV-component acceptance or single-vehicle integration is claimed.
+
+Earlier: [G5 Python 3.13 offline replay](reports/g5_full_replay_20261112/README.md) first established 12/12 PASS on the pinned research packages and generated the bounded [source-aware demo](docs/RESEARCH_DEMO.md). The independent Python 3.12 rerun has now passed as documented above. Historical [Charging integration evidence](reports/charging_runtime_20261112/README.md) remains unchanged.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
@@ -49,6 +51,10 @@ Gates: ROC-AUC ≥0.75, Recall ≥70%, FPR ≤10%, AP above anomaly prevalence *
 The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence. It does not establish live pack SOH or a failure date. DTI has no model scores; channel mapping, normalization and physical-vehicle independence remain unresolved.
 
 **Next:** the [selection audit and full-history comparison](plans/NEXT_RESEARCH_GATES.md) are complete; prioritize dated fault/service evidence with aligned telemetry and comparable controls. Obtain a compatible independent physical-EV cohort; final acceptance remains open.
+
+## Source-aware research demo (G5 engineering checkpoint)
+
+After a **successful full twelve-step offline run** with the original pinned packages, [build the source-aware research demo](docs/RESEARCH_DEMO.md). It summarizes five independent research-source streams, checks their result scope, and preserves unavailable states and provenance. This reporting layer does not represent one physical EV, establish EV-component acceptance, or complete G6 validation.
 
 ## Verify saved results
 
