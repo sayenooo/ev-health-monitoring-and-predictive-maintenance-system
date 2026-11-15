@@ -18,6 +18,17 @@ REPRODUCIBILITY_DISTRIBUTIONS = frozenset((
 ))
 MAX_SUMMARY_BYTES = 10 * 1024 * 1024
 
+# These five archive hashes were independently reattested from original
+# owner-Library ZIP bytes, 5/5 SHA256 and all 411 ZIP-member CRC checks on
+# 15 Nov 2026. Pin outside the mutable repo registry for receipt audit.
+INDEPENDENT_FIVE_ARCHIVE_SHA256 = {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+}
+
 
 class ComparisonError(ValueError):
     """Run is missing, failed, incomplete or altered since its own attestation."""
@@ -28,13 +39,29 @@ def require(condition, message):
         raise ComparisonError(message)
 
 
+def reject_duplicate_json_keys(pairs):
+    """Never let later duplicate receipt fields hide an earlier failed status."""
+    obj = {}
+    for key, value in pairs:
+        require(key not in obj, "duplicate JSON object key in research receipt")
+        obj[key] = value
+    return obj
+
+
+def reject_nonfinite_json_constant(value):
+    """Python's permissive NaN/Infinity are not valid JSON evidence."""
+    raise ComparisonError("invalid nonfinite JSON constant: " + value)
+
+
 def read_json_file(path):
     path = Path(path)
     require(path.is_file() and not path.is_symlink() and
             0 < path.stat().st_size <= MAX_SUMMARY_BYTES,
             "missing, unsafe or oversized run report: " + path.name)
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"),
+                          object_pairs_hook=reject_duplicate_json_keys,
+                          parse_constant=reject_nonfinite_json_constant)
     except (ValueError, UnicodeError, OSError) as exc:
         raise ComparisonError("invalid JSON report: " + path.name) from exc
     require(isinstance(data, dict), "invalid report object: " + path.name)
@@ -55,6 +82,13 @@ def file_binding(path):
             "empty or unframed stream: " + path.name)
     return {"file": path.name, "sha256": h.hexdigest(),
             "bytes": size, "records": count}
+
+
+def require_independent_source_archive_pins(observed):
+    """Reject a self-consistent but substituted original five-ZIP registry."""
+    require(isinstance(observed, dict) and
+            observed == INDEPENDENT_FIVE_ARCHIVE_SHA256,
+            "original five research package hashes differ from independent frozen evidence")
 
 
 def evidence(run_dir):
@@ -78,6 +112,11 @@ def evidence(run_dir):
     # statuses and the five versioned original-stream attestations.
     require(original_path.is_file() and not original_path.is_symlink(),
             "missing or unsafe original runner summary")
+    # The canonical runner validator uses plain json.loads() and can accept
+    # repeated keys or non-standard NaN/Infinity. Parse the exact saved runner
+    # bytes with our strict reader FIRST, then let the existing semantic
+    # 12-stage/source-stream verifier check the same path. No model is run.
+    read_json_file(original_path)
     try:
         original = validate_runner_summary(original_path, require_stream_binding=True)
     except (ValueError, TypeError, KeyError, OSError) as exc:
@@ -95,6 +134,7 @@ def evidence(run_dir):
 
     expected = sorted(RUNTIME_FILES)
     source_hashes = {name: original["packages"][name]["sha256"] for name in expected}
+    require_independent_source_archive_pins(source_hashes)
     require(top.get("source_package_sha256_verified") == source_hashes and
             inventory.get("source_package_sha256") == source_hashes,
             "source package provenance differs across run reports")
