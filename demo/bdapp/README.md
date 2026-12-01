@@ -9,3 +9,7 @@ Open [index.html](index.html) locally in a browser (download the raw HTML from G
 - Verification: 44/44 checks passed on exact saved GitHub JavaScript with a simulated DOM, including every component/module filter, focus restoration, malformed reports and stale file-read races. See [G6 dashboard verification](../../docs/BDAPP_G6_DASHBOARD_VERIFICATION_20261201.md). Developer reproduction: `node demo/bdapp/run_checks.mjs` (no npm dependencies). No real browser/device acceptance or saved stream reattestation claimed.
 
 The canonical saved G5 verifier and full acceptance remain separate. See [closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md).
+
+## Evidence explorer update
+
+The dashboard includes ten published baseline comparison pairs and fifteen original sparse saved outputs with separate source clocks, model versions and available/unavailable states. The expanded regression suite passed 57/57 simulated-DOM checks; see [evidence explorer report](../../docs/BDAPP_DASHBOARD_EVIDENCE_EXPLORER_20261201.md). The earlier 44-check report remains a historical checkpoint. No continuous telemetry or new predictions are claimed.
