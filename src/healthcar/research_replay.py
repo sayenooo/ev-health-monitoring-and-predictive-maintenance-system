@@ -62,7 +62,7 @@ def run(manifest_path, output_dir, *, warning_mode=None):
         for stream in streams:
             path = (manifest_path.parent / stream['path']).resolve()
             source_hash, output_hash = hashlib.sha256(), hashlib.sha256()
-            counts, tasks, previous, seen = Counter(), set(), {}, set()
+            counts, tasks, previous = Counter(), set(), {}
             partial = output_dir / (stream['id'] + '.jsonl.partial')
             examples = {}
             tracker = WarningTracker(warning_mode) if warning_mode is not None else None
@@ -82,9 +82,8 @@ def run(manifest_path, output_dir, *, warning_mode=None):
                         clock = datetime.fromisoformat(stamp) if isinstance(stamp, str) else stamp
                         key = (result['task'], result['prediction']['horizon'])
                         require(key not in previous or clock > previous[key], 'duplicate or out-of-order task time')
-                        fingerprint = digest(encoded(event))
-                        require(fingerprint not in seen, 'duplicate event')
-                        seen.add(fingerprint)
+                        # A duplicate necessarily repeats its task/horizon clock.
+                        # Strict ordering above avoids retaining every event hash.
                         previous[key] = clock
                         data = encoded(result)
                         if tracker is not None:
@@ -120,6 +119,9 @@ def run(manifest_path, output_dir, *, warning_mode=None):
     except (OSError, ValueError, TypeError, KeyError) as exc:
         summary['error'] = str(exc)
         report += ['## FAILED', '', str(exc), '', 'Do not consume this run as complete.']
-    (output_dir / 'summary.json').write_bytes(encoded(summary))
+    # Publish completion only after the human-readable report is written.
     (output_dir / 'report.md').write_text('\n'.join(report), encoding='utf-8')
+    summary_partial = output_dir / 'summary.json.partial'
+    summary_partial.write_bytes(encoded(summary))
+    summary_partial.rename(output_dir / 'summary.json')
     return summary
