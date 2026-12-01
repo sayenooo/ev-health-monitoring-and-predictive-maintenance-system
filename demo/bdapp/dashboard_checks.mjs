@@ -11,9 +11,9 @@ export async function runDashboardTests(html, ledger, original) {
     addEventListener(k,fn){this.handlers[k]=fn}
     focus(){focused=this}
   }
-  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status","comparisons","comparison-note","sample","sample-count","prev","next"].map(k=>[k,new Element(k)]));
+  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status","comparisons","comparison-note","sample","sample-count","prev","next","warning-demo","warning-step","warning-reset","warning-progress"].map(k=>[k,new Element(k)]));
   const document={createElement:t=>new Element(t),getElementById:k=>elements[k]};
-  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory,comparisons,examples,filteredExamples,sampleModules};")(document);
+  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory,comparisons,examples,filteredExamples,sampleModules,makeWarningTracker,syntheticWarningInput};")(document);
   const results=[];
   function test(name,fn){fn();results.push(name)}
   async function asyncTest(name,fn){await fn();results.push(name)}
@@ -60,5 +60,28 @@ export async function runDashboardTests(html, ledger, original) {
   test("Charging expectation belongs to Monitoring A",()=>{click("components","Charging");check(app.filteredExamples().some(e=>e.task==="charging_current_response_expectation")&&app.filteredExamples().every(e=>app.sampleModules[e.task]==="A"),"Charging mapping")});
   test("Battery prediction retains lab clock and origin observation",()=>{click("components","Battery");click("modules","Prediction");const e=app.filteredExamples()[0];check(e.asset_type==="laboratory_cell"&&e.time_basis==="recorded_discharge_cycle"&&e.observed===98.8782576985457,"Battery provenance")});
   test("All filters restore comparisons and samples",()=>{click("components","All");click("modules","All");check(elements.comparisons.children.length===10&&elements["sample-count"].textContent==="1 / 15","Reset comparisons")});
+  const tracker=()=>app.makeWarningTracker();
+  const w=(i,overrides={})=>({...app.syntheticWarningInput(i),...overrides});
+  const rejectWarning=(tr,event)=>{let rejected=false;try{tr.accept(event)}catch{rejected=true}check(rejected,"Invalid warning event accepted")};
+  test("Synthetic lifecycle matches eight declared transitions",()=>{const tr=tracker(),actual=Array.from({length:8},(_,i)=>tr.accept(w(i)).transition);check(JSON.stringify(actual)===JSON.stringify(["unavailable","review_opened","review_continues","suspended_unavailable","reassessing","review_continues","reassessing","review_closed"]),"Lifecycle")});
+  test("Original notification flags and advice preserved",()=>{const tr=tracker();for(let i=0;i<8;i++){const event=w(i),out=tr.accept(event);check(out.original_notification===event.notification&&out.original_review===event.review&&out.recommendation===event.recommendation&&out.physical_failure_probability===null,"Flag mutation")}});
+  test("One episode across repeated reviews",()=>{const tr=tracker();tr.accept(w(0));const first=tr.accept(w(1)),repeat=tr.accept(w(2));check(first.episode===1&&repeat.episode===1&&repeat.open,"Episode duplication")});
+  test("Review reopens with a fresh episode number after closure",()=>{const tr=tracker();for(let i=0;i<8;i++)tr.accept(w(i));const out=tr.accept(w(1,{as_of:90}));check(out.transition==="review_opened"&&out.episode===2,"Reopening")});
+  test("Missing input does not close an active episode",()=>{const tr=tracker();tr.accept(w(1));const out=tr.accept(w(3));check(out.open&&out.transition==="suspended_unavailable","Unsafe closure")});
+  test("Missing input resets consecutive clear count",()=>{const tr=tracker();tr.accept(w(1));tr.accept(w(4));tr.accept(w(3,{as_of:60}));const out=tr.accept(w(6));check(out.open&&out.quiet===1&&out.transition==="reassessing","Gap counted as clear")});
+  test("A recurring review cancels reassessment",()=>{const tr=tracker();tr.accept(w(1));tr.accept(w(4));const out=tr.accept(w(5));check(out.open&&out.quiet===0&&out.transition==="review_continues","Review reset")});
+  test("Separate asset IDs have independent episodes",()=>{const tr=tracker();tr.accept(w(1));const out=tr.accept(w(4,{asset_id:"SYNTHETIC_OTHER"}));check(tr.size()===2&&!out.open&&out.transition==="no_review","Asset leak")});
+  test("Separate source IDs and evidence domains are isolated",()=>{const tr=tracker();tr.accept(w(1));for(const patch of [{source_id:"other"},{evidence_domain:"other"}])check(!tr.accept(w(4,patch)).open,"Source/domain leak");check(tr.size()===3,"Stream count")});
+  test("Separate tasks and horizons are isolated",()=>{const tr=tracker();tr.accept(w(1));check(!tr.accept(w(4,{task:"another_test_task"})).open&&!tr.accept(w(4,{horizon:1})).open&&tr.size()===3,"Task/horizon leak")});
+  test("Duplicate event fails without changing state",()=>{const tr=tracker();tr.accept(w(1));rejectWarning(tr,w(1));const out=tr.accept(w(2));check(out.episode===1&&out.transition==="review_continues","Duplicate changed state")});
+  test("Out-of-order event fails without changing state",()=>{const tr=tracker();tr.accept(w(2));rejectWarning(tr,w(1));check(tr.accept(w(3)).transition==="suspended_unavailable","Order rejection")});
+  test("Unavailable alerts and notification without review rejected",()=>{const tr=tracker();rejectWarning(tr,w(0,{notification:true,review:true}));rejectWarning(tr,w(4,{notification:true}));check(tr.size()===0,"Invalid state created")});
+  test("Nonfinite and malformed estimates rejected",()=>{const tr=tracker();for(const estimate of [NaN,Infinity,{},undefined,""])rejectWarning(tr,w(1,{estimate}));check(tr.size()===0,"Invalid value")});
+  test("Unknown or invalid clocks rejected",()=>{const tr=tracker();for(const patch of [{as_of:null},{as_of:-1},{time_basis:"unknown"},{time_basis:"recorded_discharge_cycle",as_of:1.5}])rejectWarning(tr,w(1,patch));check(tr.size()===0,"Invalid clock")});
+  test("Local clocks retain fractional precision and reject offset timestamps",()=>{const tr=tracker(),basis="source_timestamp_timezone_unspecified";tr.accept(w(1,{time_basis:basis,as_of:"2022-11-10T18:43:00.000000001"}));check(tr.accept(w(2,{time_basis:basis,as_of:"2022-11-10T18:43:00.000000002"})).open,"Precision loss");rejectWarning(tr,w(3,{time_basis:basis,as_of:"2022-11-10T18:43:00Z"}));rejectWarning(tr,w(3,{time_basis:basis,as_of:"2022-02-30T18:43:00"}))});
+  test("Model version change fails closed, warmup may omit version",()=>{const tr=tracker();tr.accept(w(0));tr.accept(w(1));rejectWarning(tr,w(2,{model_version:"different"}));check(tr.accept(w(2)).transition==="review_continues","Version change mutated state")});
+  test("Invalid closure policy rejected",()=>{for(const n of [0,-1,1.5,101]){let failed=false;try{app.makeWarningTracker(n)}catch{failed=true}check(failed,"Invalid clear policy")}});
+  test("Real archived examples are not interpreted as a continuous episode",()=>check(elements["warning-demo"].children.length===0&&elements["warning-progress"].textContent==="0 / 8 synthetic steps","Unexpected episode inference"));
+  test("Step controls stop after eight and reset safely",()=>{for(let i=0;i<9;i++)elements["warning-step"].onclick();check(elements["warning-demo"].children.length===8&&elements["warning-step"].disabled===true&&elements["warning-demo"].children[7].children[1].textContent.includes("review closed"),"Lifecycle UI");elements["warning-reset"].onclick();check(elements["warning-demo"].children.length===0&&!elements["warning-step"].disabled,"Reset")});
   return results;
 }
