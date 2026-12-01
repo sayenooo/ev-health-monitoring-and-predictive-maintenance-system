@@ -1,4 +1,4 @@
-export async function runDashboardTests(html, ledger, original) {
+export async function runDashboardTests(html, ledger, original, verifiedReport) {
   const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
   const script=html.match(/<script>\n([\s\S]+)<\/script>/)[1];
   const expected=ledger.split("\n").filter(x=>/^\| (Battery|Motor|Inverter|Thermal|Charging) [AB] \|/.test(x)).map(x=>x.split("|").slice(1,-1).map(s=>s.trim()));
@@ -11,9 +11,9 @@ export async function runDashboardTests(html, ledger, original) {
     addEventListener(k,fn){this.handlers[k]=fn}
     focus(){focused=this}
   }
-  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status","comparisons","comparison-note","sample","sample-count","prev","next","warning-demo","warning-step","warning-reset","warning-progress"].map(k=>[k,new Element(k)]));
+  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status","comparisons","comparison-note","sample","sample-count","prev","next","warning-demo","warning-step","warning-reset","warning-progress","replay-report","replay-status","replay-file","replay-reset"].map(k=>[k,new Element(k)]));
   const document={createElement:t=>new Element(t),getElementById:k=>elements[k]};
-  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory,comparisons,examples,filteredExamples,sampleModules,makeWarningTracker,syntheticWarningInput};")(document);
+  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory,comparisons,examples,filteredExamples,sampleModules,makeWarningTracker,syntheticWarningInput,bundledReplay,validateReplayReport};")(document);
   const results=[];
   function test(name,fn){fn();results.push(name)}
   async function asyncTest(name,fn){await fn();results.push(name)}
@@ -83,5 +83,14 @@ export async function runDashboardTests(html, ledger, original) {
   test("Invalid closure policy rejected",()=>{for(const n of [0,-1,1.5,101]){let failed=false;try{app.makeWarningTracker(n)}catch{failed=true}check(failed,"Invalid clear policy")}});
   test("Real archived examples are not interpreted as a continuous episode",()=>check(elements["warning-demo"].children.length===0&&elements["warning-progress"].textContent==="0 / 8 synthetic steps","Unexpected episode inference"));
   test("Step controls stop after eight and reset safely",()=>{for(let i=0;i<9;i++)elements["warning-step"].onclick();check(elements["warning-demo"].children.length===8&&elements["warning-step"].disabled===true&&elements["warning-demo"].children[7].children[1].textContent.includes("review closed"),"Lifecycle UI");elements["warning-reset"].onclick();check(elements["warning-demo"].children.length===0&&!elements["warning-step"].disabled,"Reset")});
+  const replay=app.bundledReplay;
+  test("Bundled Python report exactly matches exported JSON",()=>check(JSON.stringify(replay)===JSON.stringify(verifiedReport),"Bundled drift"));
+  test("Bundled report displays exact totals and ten streams",()=>check(replay.totals.records===15&&replay.totals.available===11&&replay.totals.unavailable===4&&replay.totals.reviews===2&&elements["replay-report"].children[1].children[0].children[1].children.length===10,"Report render"));
+  const invalid=(d)=>{let rejected=false;try{app.validateReplayReport(d)}catch{rejected=true}check(rejected,"Accepted invalid replay report")};
+  for(const [name,patch] of [["Failed status",{status:"failed"}],["Scientific acceptance inflation",{independent_ev_acceptance:true}],["Full G5 acceptance inflation",{full_g5_acceptance:true}],["Inferred episode inflation",{inferred_episodes:1}],["Aggregate mismatch",{totals:{...replay.totals,reviews:10}}],["Duplicate stream",{streams:[...replay.streams,replay.streams[0]]}],["Wrong task domain",{streams:replay.streams.map((s,i)=>i?s:{...s,component:"motor"})}],["Incorrect warning hash",{streams:replay.streams.map((s,i)=>i?s:{...s,warning_sha256:"bad"})}],["Unavailable record flagged",{streams:replay.streams.map((s,i)=>i?s:{...s,reviews:2})}]])test("Replay rejects "+name,()=>invalid({...replay,...patch}));
+  const importReplay=(...files)=>elements["replay-file"].handlers.change({target:{files}});
+  await asyncTest("Local report explicitly structure-only",async()=>{await importReplay(file(JSON.stringify(replay)));check(elements["replay-status"].textContent.includes("structure checked only"),"Local provenance label")});
+  await asyncTest("Invalid report clears old counts",async()=>{await importReplay(file("{bad"));check(elements["replay-report"].children.length===0&&elements["replay-status"].textContent.startsWith("Unavailable:"),"Stale report")});
+  await asyncTest("Reset defeats stale asynchronous report import",async()=>{let resolve;const old=importReplay({size:10,text:()=>new Promise(r=>resolve=r)});elements["replay-reset"].onclick();resolve("{bad");await old;check(elements["replay-status"].textContent.startsWith("Bundled Python-verified"),"Stale local report")});
   return results;
 }
