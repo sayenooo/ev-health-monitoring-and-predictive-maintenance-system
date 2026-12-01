@@ -1,18 +1,27 @@
 # HealthCar
 
-> **BDAPP checkpoint — 1 December 2026:** [Master Plan G1–G6 evidence ledger and closure runbook](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md). The 14 November local transcript reports two matched original-source replays; saved run reattestation remains pending. Battery v11–v13 research updates are in separate draft PRs #37–39. No change to full G5/G6 or independent EV acceptance.
+**EV Health Monitoring and Predictive Maintenance · Big Data Analysis & Prediction Project**
 
-> **Development update — 13 November 2026:** New original-source G5
-> orchestration, source-aware verification, and Thermal full stateful
-> replay tooling are available. See
-> [G5/G6 integration status](docs/G5_G6_MAIN_INTEGRATION_STATUS_20261113.md).
-> **Full canonical G5 12/12, GitHub Actions CI and independent physical-EV
-> failure validation are still OPEN.** Merging code does not change these
-> acceptance gates.
+HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
-**EV Health Monitoring and Predictive Maintenance · research project**
+## Start here — RC1 · 1 December 2026
 
-HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
+| Deliverable | Link |
+|---|---|
+| Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
+| Academic research report | [Final research report draft (English)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Demonstration and defense | [Demo guide](demo/bdapp/README.md) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
+| Verification | [RC1 evidence ledger](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) · [Load and recovery](docs/BDAPP_LOAD_RECOVERY_20261201.md) |
+| Master Plan | [Original plan](plans/00_master_plan.pdf) · [G1–G6 closure ledger](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) |
+
+**Engineering status:** RC1 integrated into main through [PR #40](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/40) and [PR #41](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/41). The engineering source snapshot passed [Research Integrity](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084554) and [Chromium Acceptance](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084527) before merge. The earlier pinned run a3991a6 reported 868 pytest passes per Python version (3.11 and 3.12), 91 simulated-DOM checks, and five real headless Chromium acceptance groups. [Browser screenshot artifact](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46554497713/artifacts/15442232186). These checks are scoped to their tested code and do not certify later commits.
+
+**Scientific boundary:** All ten research branches have executed studies, including negative model comparisons. The offline demo contains 15 original sparse records in ten source-separated streams. The 50,000-record load benchmark is synthetic saved-result processing, not ML inference. Full original G5 persisted-run reattestation, independent physical EV validation, complete source-to-model integration and field-calibrated warning policy remain OPEN. Battery v11–v13 follow-up PRs #37–39 remain separate research evidence; no unreviewed model was promoted.
+
+## Historical research checkpoints
+
+The following sections retain historical milestones and counts from November. They are not current CI status.
 
 ## Current checkpoint — 12 November 2026
 
