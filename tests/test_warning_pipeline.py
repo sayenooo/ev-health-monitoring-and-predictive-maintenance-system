@@ -57,3 +57,23 @@ def test_invalid_mode_and_existing_output(tmp_path):
     with pytest.raises(ValueError):run(path,out,warning_mode='unknown')
     assert not out.exists();run(path,out)
     with pytest.raises(FileExistsError):run(path,out,warning_mode='sparse')
+
+
+def test_original_versioned_sparse_examples(tmp_path):
+    from pathlib import Path
+    from collections import Counter
+    path=Path(__file__).resolve().parents[1]/'examples/research_replay/scenario.json'
+    a=run(path,tmp_path/'a',warning_mode='sparse')
+    b=run(path,tmp_path/'b',warning_mode='sparse')
+    plain=run(path,tmp_path/'plain')
+    assert a==b and a['status']==plain['status']=='passed'
+    assert len(a['streams'])==10
+    counts=Counter()
+    for s in a['streams']:
+        name=s['id']+'.jsonl';w=s['warnings']['file']
+        assert (tmp_path/'a'/name).read_bytes()==(tmp_path/'plain'/name).read_bytes()
+        assert (tmp_path/'a'/w).read_bytes()==(tmp_path/'b'/w).read_bytes()
+        records=[json.loads(x) for x in (tmp_path/'a'/w).read_text(encoding='utf-8').splitlines()]
+        assert all(x['episode'] is None and x['open'] is None for x in records)
+        counts.update(s['warnings']['counts'])
+    assert counts=={'records':15,'unavailable':4,'original_notifications':0,'original_reviews':2,'no_review_observed':9,'review_observed':2}
