@@ -11,9 +11,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
+    parser.add_argument('--warning-mode', choices=('sparse', 'illustrative_contiguous'),
+                        help='Optional warning sidecars; use sparse for archived excerpts')
     args = parser.parse_args()
     try:
-        summary = run(args.manifest, args.output_dir)
+        summary = run(args.manifest, args.output_dir, warning_mode=args.warning_mode)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(str(exc), file=sys.stderr)
         return 1

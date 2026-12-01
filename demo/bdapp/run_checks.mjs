@@ -1,0 +1,12 @@
+import { readFileSync } from "node:fs";
+import { runDashboardTests } from "./dashboard_checks.mjs";
+const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
+const ledger=readFileSync(new URL("../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md",import.meta.url),"utf8");
+const root=new URL("../../examples/research_replay/",import.meta.url);
+const manifest=JSON.parse(readFileSync(new URL("scenario.json",root),"utf8"));
+const provenance=JSON.parse(readFileSync(new URL("provenance.json",root),"utf8"));
+const original=manifest.streams.flatMap(s=>readFileSync(new URL(s.path,root),"utf8").trim().split("\n").map((line,j)=>({stream:s.id,source:provenance.streams.find(p=>p.stream===s.id).original_rows[j],...JSON.parse(line)})));
+const verifiedReport=JSON.parse(readFileSync(new URL("./verified_sparse_replay.json",import.meta.url),"utf8"));
+const results=await runDashboardTests(html,ledger,original,verifiedReport);
+for(const name of results)console.log("PASS",name);
+console.log(results.length+" dashboard checks passed (simulated DOM, not a browser).");
