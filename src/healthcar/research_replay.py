@@ -1,11 +1,13 @@
 """Source-isolated playback of saved legacy results; never model inference."""
 from collections import Counter
+from contextlib import nullcontext
 from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
 
 from healthcar.component_results import adapt_result, ResultInputError
+from healthcar.warning_replay import WarningTracker, MODES
 
 SCHEMA = 'healthcar.saved_replay.v1'
 
@@ -23,8 +25,9 @@ def require(condition, message):
         raise ResultInputError(message)
 
 
-def run(manifest_path, output_dir):
+def run(manifest_path, output_dir, *, warning_mode=None):
     """Fail closed; partial outputs are diagnostic only. Never overwrite a run."""
+    require(warning_mode is None or warning_mode in MODES, 'invalid warning mode')
     manifest_path, output_dir = Path(manifest_path).resolve(), Path(output_dir)
     raw_manifest = manifest_path.read_bytes()
     manifest = json.loads(raw_manifest)
@@ -50,6 +53,11 @@ def run(manifest_path, output_dir):
                    status='failed', fully_integrated=False, ev_component_acceptance_changed=False, streams=[])
     report = ['# HealthCar research playback', '', 'Saved results only: no new model inference or EV validation.',
               'Sources have separate identities and clocks. Playback order is not a shared vehicle timeline.', '']
+    warning_partials = []
+    if warning_mode is not None:
+        summary['warning_mode'] = warning_mode
+        summary['warning_policy_validated_for_physical_ev'] = False
+        report += ['Warning sidecars: ' + warning_mode + '. Existing flags only; no new alerts or diagnosis.', '']
     try:
         for stream in streams:
             path = (manifest_path.parent / stream['path']).resolve()
@@ -57,7 +65,10 @@ def run(manifest_path, output_dir):
             counts, tasks, previous, seen = Counter(), set(), {}, set()
             partial = output_dir / (stream['id'] + '.jsonl.partial')
             examples = {}
-            with path.open('rb') as source, partial.open('wb') as target:
+            tracker = WarningTracker(warning_mode) if warning_mode is not None else None
+            warning_partial = output_dir / (stream['id'] + '.warning.jsonl.partial')
+            warning_hash = hashlib.sha256()
+            with path.open('rb') as source, partial.open('wb') as target, (warning_partial.open('wb') if tracker is not None else nullcontext()) as warning_target:
                 for line_number, raw in enumerate(source, 1):
                     source_hash.update(raw)
                     try:
@@ -76,6 +87,10 @@ def run(manifest_path, output_dir):
                         seen.add(fingerprint)
                         previous[key] = clock
                         data = encoded(result)
+                        if tracker is not None:
+                            warning_data = encoded(tracker.accept(result))
+                            warning_target.write(warning_data)
+                            warning_hash.update(warning_data)
                         target.write(data)
                         output_hash.update(data)
                         counts[result['status']] += 1
@@ -91,10 +106,16 @@ def run(manifest_path, output_dir):
             partial.rename(partial.with_suffix(''))
             summary['streams'].append(dict(id=stream['id'], identity=stream['identity'], time_basis=stream['time_basis'],
                 tasks=sorted(tasks), counts=dict(counts), source_sha256=source_hash.hexdigest(), output_sha256=output_hash.hexdigest()))
+            if tracker is not None:
+                warning_partials.append(warning_partial)
+                summary['streams'][-1]['warnings'] = dict(counts=dict(tracker.counts),
+                    file=warning_partial.with_suffix('').name, sha256=warning_hash.hexdigest())
             report += ['## ' + stream['id'], '', 'Identity: `' + json.dumps(stream['identity'], ensure_ascii=False) + '`',
                        '', 'Clock: ' + stream['time_basis'], '', 'Counts: `' + json.dumps(dict(counts)) + '`', '']
             for result in examples.values():
                 report += ['```json', json.dumps({k: result[k] for k in ('task', 'status', 'unavailable_reason', 'timing', 'observation', 'prediction', 'decision')}, indent=2, ensure_ascii=False), '```', '']
+        for warning_partial in warning_partials:
+            warning_partial.rename(warning_partial.with_suffix(''))
         summary['status'] = 'passed'
     except (OSError, ValueError, TypeError, KeyError) as exc:
         summary['error'] = str(exc)
