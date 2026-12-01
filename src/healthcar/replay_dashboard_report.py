@@ -13,12 +13,12 @@ def export_report(manifest, completed, destination):
         raise ValueError('invalid completed directory')
     if destination.resolve().is_relative_to(completed.resolve()):
         raise ValueError('destination must be outside completed replay')
-    def read(name):
+    def safe_file(name):
         path = completed / name
         if not path.is_file() or path.is_symlink():
             raise ValueError('missing or unsafe replay file: ' + name)
-        return path.read_bytes()
-    raw = read('summary.json')
+        return path
+    raw = safe_file('summary.json').read_bytes()
     summary = json.loads(raw)
     if summary.get('status') != 'passed' or summary.get('warning_mode') != 'sparse':
         raise ValueError('completed sparse warning replay required')
@@ -30,8 +30,13 @@ def export_report(manifest, completed, destination):
         rows = []
         for stream in expected['streams']:
             for name in (stream['id'] + '.jsonl', stream['warnings']['file']):
-                if read(name) != (fresh / name).read_bytes():
-                    raise ValueError('replay bytes differ: ' + name)
+                with safe_file(name).open('rb') as actual, (fresh / name).open('rb') as reference:
+                    while True:
+                        block = actual.read(1024 * 1024)
+                        if block != reference.read(1024 * 1024):
+                            raise ValueError('replay bytes differ: ' + name)
+                        if not block:
+                            break
             counts = stream['counts']
             warnings = stream['warnings']['counts']
             rows.append(dict(stream=stream['id'], component=stream['identity']['component'],
