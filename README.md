@@ -1,5 +1,7 @@
 # HealthCar
 
+> **BDAPP checkpoint — 1 December 2026:** [Master Plan G1–G6 evidence ledger and closure runbook](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md). The 14 November local transcript reports two matched original-source replays; saved run reattestation remains pending. Battery v11–v13 research updates are in separate draft PRs #37–39. No change to full G5/G6 or independent EV acceptance.
+
 > **Development update — 13 November 2026:** New original-source G5
 > orchestration, source-aware verification, and Thermal full stateful
 > replay tooling are available. See
