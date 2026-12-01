@@ -1,19 +1,29 @@
-# HealthCar BDAPP — evidence dashboard
+# HealthCar BDAPP — research evidence dashboard
 
-Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, backend, login, or internet connection is required for the dashboard itself. The dashboard is an evidence viewer, not a live model runner or a replacement for the canonical G5/G6 verifier.
+**Release candidate review:** [BDAPP RC1 checklist](../../docs/BDAPP_RELEASE_CANDIDATE_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or full G5/G6 acceptance.
 
-- All ten research branches from the December 1 closure ledger are included; filter by component or A/B module.
-- Battery v13 is reported as development evidence, not independent validation.
-- The optional local file chooser reads a previously generated runtime_report/summary.json inside the browser, without uploading it. The UI validates the declared inventory schema, research-only flags, five source-separated component rows, counts and stream-hash format. It **does not** verify the actual JSONL bytes, prove provenance, or certify the run. No inventory means runtime counts remain unavailable.
-- The interface does not fabricate signals, combine distinct physical assets, or report a vehicle-wide failure probability.
-- Verification: 44/44 checks passed on exact saved GitHub JavaScript with a simulated DOM, including every component/module filter, focus restoration, malformed reports and stale file-read races. See [G6 dashboard verification](../../docs/BDAPP_G6_DASHBOARD_VERIFICATION_20261201.md). Developer reproduction: `node demo/bdapp/run_checks.mjs` (no npm dependencies). No real browser/device acceptance or saved stream reattestation claimed.
+Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
-The canonical saved G5 verifier and full acceptance remain separate. See [closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md).
+## What to demonstrate
 
-## Evidence explorer update
+1. Filter the five components and ten A/B research branches.
+2. Compare selected model errors with their own baselines. Negative results are retained.
+3. Explore 15 original sparse model-output examples, including missing data, model versions, source clocks and recommendations.
+4. Show the eight-step **synthetic** warning lifecycle; do not claim it represents a real vehicle episode.
+5. View the bundled Python-recomputed sparse replay report (15 records, 11 available, 4 unavailable, 2 review flags, 0 notifications). A local report import checks structure only; it does not reattest the underlying streams.
+6. Explain that runtime inventory counts are unavailable until a compatible local summary is selected. An unavailable result is not a healthy result.
 
-The dashboard includes ten published baseline comparison pairs and fifteen original sparse saved outputs with separate source clocks, model versions and available/unavailable states. The expanded regression suite passed 57/57 simulated-DOM checks; see [evidence explorer report](../../docs/BDAPP_DASHBOARD_EVIDENCE_EXPLORER_20261201.md). The earlier 44-check report remains a historical checkpoint. No continuous telemetry or new predictions are claimed.
+## Verification ledger
 
-## Warning lifecycle update
+- [44 dashboard checks](../../docs/BDAPP_G6_DASHBOARD_VERIFICATION_20261201.md).
+- [57 checks: evidence explorer](../../docs/BDAPP_DASHBOARD_EVIDENCE_EXPLORER_20261201.md).
+- [77 checks: warning demonstration](../../docs/BDAPP_WARNING_LIFECYCLE_20261201.md).
+- [Python warning replay](../../docs/BDAPP_PYTHON_WARNING_REPLAY_20261201.md).
+- [91 dashboard checks and Python report integration](../../docs/BDAPP_REPORT_INTEGRATION_PERFORMANCE_20261201.md).
+- [36 targeted Python checks; 50,000 synthetic-record saved-result workload](../../docs/BDAPP_LOAD_RECOVERY_20261201.md).
 
-The dashboard adds an eight-step explicitly synthetic warning episode demonstration. It preserves original flags and advice, groups source-isolated episodes, suspends on missing data and illustrates a two-consecutive-clear-record closure policy. 77/77 simulated-DOM checks passed; see [warning lifecycle report](../../docs/BDAPP_WARNING_LIFECYCLE_20261201.md). Real sparse archived samples are not interpreted as actual episode histories. This is not an integrated calibrated Python warning policy.
+The 91 dashboard logic checks were rerun against the exact committed HTML, source excerpts and bundled export during RC review. Real Chromium acceptance is defined in [browser_acceptance.py](browser_acceptance.py) and the dedicated GitHub workflow, but a successful browser execution is not yet established.
+
+Developer checks: `node demo/bdapp/run_checks.mjs`; for Chromium, install pinned Playwright 1.57.0 and its Chromium browser, then run `python demo/bdapp/browser_acceptance.py --artifacts /tmp/bdapp-browser-artifacts`. The user does not need these commands to view the bundled report.
+
+No continuous telemetry, physical fault probability, new inference, full original archive reattestation or independent EV validation is claimed. The canonical G5 verifier and [Master Plan closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) remain separate.
