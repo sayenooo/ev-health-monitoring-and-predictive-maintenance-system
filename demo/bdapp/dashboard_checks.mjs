@@ -1,4 +1,4 @@
-export async function runDashboardTests(html, ledger) {
+export async function runDashboardTests(html, ledger, original) {
   const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
   const script=html.match(/<script>\n([\s\S]+)<\/script>/)[1];
   const expected=ledger.split("\n").filter(x=>/^\| (Battery|Motor|Inverter|Thermal|Charging) [AB] \|/.test(x)).map(x=>x.split("|").slice(1,-1).map(s=>s.trim()));
@@ -11,9 +11,9 @@ export async function runDashboardTests(html, ledger) {
     addEventListener(k,fn){this.handlers[k]=fn}
     focus(){focused=this}
   }
-  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status"].map(k=>[k,new Element(k)]));
+  const elements=Object.fromEntries(["components","modules","cards","file","inventory","status","comparisons","comparison-note","sample","sample-count","prev","next"].map(k=>[k,new Element(k)]));
   const document={createElement:t=>new Element(t),getElementById:k=>elements[k]};
-  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory};")(document);
+  const app=new Function("document",script+"\nreturn {rows,schema,validateInventory,comparisons,examples,filteredExamples,sampleModules};")(document);
   const results=[];
   function test(name,fn){fn();results.push(name)}
   async function asyncTest(name,fn){await fn();results.push(name)}
@@ -47,5 +47,18 @@ export async function runDashboardTests(html, ledger) {
   await asyncTest("Clear selection",async()=>{await select(file(JSON.stringify(good)));await select();check(elements.inventory.children.length===0&&elements.status.textContent.startsWith("No local"),"Clear")});
   await asyncTest("New selection wins over delayed valid file",async()=>{let release;const pending=select({size:100,text:()=>new Promise(resolve=>release=resolve)});await select(file("{bad"));release(JSON.stringify(good));await pending;check(elements.inventory.children.length===0&&elements.status.textContent.startsWith("Unavailable:"),"Stale success")});
   await asyncTest("New selection wins over delayed read failure",async()=>{let reject;const pending=select({size:100,text:()=>new Promise((_,r)=>reject=r)});await select(file(JSON.stringify(good)));reject(Error("old error"));await pending;check(elements.inventory.children.length===1&&elements.status.textContent.startsWith("Local counts loaded"),"Stale failure")});
+  test("Ten published baseline pairs",()=>check(app.comparisons.length===10&&elements.comparisons.children.length===10,"Comparison count"));
+  test("All comparisons have valid positive same-unit operands",()=>check(app.comparisons.every(x=>x[4]>0&&x[5]>0&&x[3]),"Invalid pair"));
+  test("Original saved events match exactly",()=>check(Array.isArray(original)&&JSON.stringify(app.examples.map(({blob,...e})=>e))===JSON.stringify(original),"Source excerpt drift"));
+  test("15 original samples, 4 unavailable and 11 tasks",()=>check(app.examples.length===15&&app.examples.filter(e=>e.estimate===null).length===4&&new Set(app.examples.map(e=>e.task)).size===11,"Sample coverage"));
+  test("Original flags are not invented",()=>check(app.examples.every(e=>e.notification===false)&&app.examples.filter(e=>e.review===true).length===2,"Warning drift"));
+  test("Source sample starts on unavailable BMW warmup",()=>check(elements["sample-count"].textContent==="1 / 15"&&elements.prev.disabled===true&&app.filteredExamples()[0].estimate===null,"Initial sample"));
+  test("Next sample uses actual BMW available record",()=>{elements.next.onclick();check(elements["sample-count"].textContent==="2 / 15"&&app.filteredExamples()[1].observed===391.2559,"Navigation")});
+  test("Previous sample returns to warmup",()=>{elements.prev.onclick();check(elements["sample-count"].textContent==="1 / 15","Previous")});
+  test("Thermal prediction has three horizon comparisons",()=>{click("components","Thermal");click("modules","Prediction");check(elements.comparisons.children.length===3&&app.filteredExamples().length===1&&app.filteredExamples()[0].horizon===30,"Thermal selection")});
+  test("Motor monitoring correctly lacks baseline pair",()=>{click("components","Motor");click("modules","Monitoring");check(elements.comparisons.children.length===0&&elements["comparison-note"].textContent.includes("No comparable")&&app.filteredExamples()[0].estimate==="damaged_state","Motor classification")});
+  test("Charging expectation belongs to Monitoring A",()=>{click("components","Charging");check(app.filteredExamples().some(e=>e.task==="charging_current_response_expectation")&&app.filteredExamples().every(e=>app.sampleModules[e.task]==="A"),"Charging mapping")});
+  test("Battery prediction retains lab clock and origin observation",()=>{click("components","Battery");click("modules","Prediction");const e=app.filteredExamples()[0];check(e.asset_type==="laboratory_cell"&&e.time_basis==="recorded_discharge_cycle"&&e.observed===98.8782576985457,"Battery provenance")});
+  test("All filters restore comparisons and samples",()=>{click("components","All");click("modules","All");check(elements.comparisons.children.length===10&&elements["sample-count"].textContent==="1 / 15","Reset comparisons")});
   return results;
 }
