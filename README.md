@@ -10,7 +10,8 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
 | Academic research report | [Final research report draft (English)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
-| Demonstration and defense | [Demo guide](demo/bdapp/README.md) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Final defense presentation | [Download PowerPoint (10 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
 | Verification | [RC1 evidence ledger](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) · [Load and recovery](docs/BDAPP_LOAD_RECOVERY_20261201.md) |
 | Master Plan | [Original plan](plans/00_master_plan.pdf) · [G1–G6 closure ledger](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) |
