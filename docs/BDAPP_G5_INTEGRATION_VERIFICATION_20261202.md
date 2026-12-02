@@ -69,3 +69,19 @@ The checkout, branches and PR sources, accessible workspace and attachment direc
 The PR #32 verifier returned exit 1 with `status=failed` and `do_not_consume=true` when pointed at the missing directory. This verifies the missing-input guard. For actual reattestation, use the intact original `two_run_summary.json` plus `original_run_1` and `original_run_2` trees on the owner’s machine or a read-only mount, following the [exact-revision commands in the closure ledger](BDAPP_MASTER_PLAN_CLOSURE_20261201.md#g5-evidence-recovery-first-action). Keep that evidence outside Git.
 
 Remaining work includes running both original-source replays on the proposed integration revision with the five SHA-pinned archives, confirming Windows text-I/O and Charging numerical parity, and recording the per-source missing-input, recovery, warning and offline workload results on the full scenario. The canonical scenario also leaves laboratory Battery SOH in its separate workflow. Full G5 acceptance, full G6 engineering acceptance and independent physical-EV validation remain open.
+
+## Charging correction following the Colab run
+
+The supplied Colab result for `f2076c1` reports five verified ZIP hashes and nine passing stages out of ten attempted. Charging Session Risk passed 36 checks on 155,841 test records. Charging Runtime then stopped at the exact SHA-256 check for `results/session_risk/healthcar_session_risk_results.jsonl`.
+
+The candidate now compares independently recomputed session events with the original SHA-pinned reference before and after comparison. The reference bytes remain intact. Only `estimate` and `fault_probability` allow absolute roundoff up to `1e-12`; the other fields and row counts must match. The archived runtime replay uses the exact calendar phase values from the SHA-verified training rows in both batch and single-session checks. The original ZIP and runtime hash requirements, model artifacts, decision thresholds and two-run byte comparison remain in force.
+
+From the candidate checkout in Colab, use the pinned Python 3.12 environment and put the output in a fresh directory outside both the checkout and the ZIP directory:
+
+```bash
+python scripts/run_g5_charging_focused.py \
+  --packages-dir /path/to/original-zips \
+  --output-dir /path/to/new-charging-check
+```
+
+A passing focused check covers both Charging stages and the unchanged reference hash. The full two-replay workflow and historical `_009` reattestation remain separate.

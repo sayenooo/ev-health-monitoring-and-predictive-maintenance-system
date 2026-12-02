@@ -55,7 +55,10 @@ def test_fixed_lf_writers_are_overlaid_before_original_model_runs():
                           .read_text(encoding="utf-8"))["packages"]
     required = {
         "thermal": ("scripts/verify_and_export.py",),
-        "charging": ("scripts/verify_monitoring.py",),
+        "charging": ("scripts/verify_monitoring.py",
+                     "scripts/verify_session_risk.py",
+                     "scripts/session_risk_reference_gate.py",
+                     "reference/runtime_sources.json"),
     }
     for component, writers in required.items():
         configured = packages[component]["overlay_paths"]
@@ -69,3 +72,22 @@ def test_fixed_lf_writers_are_overlaid_before_original_model_runs():
     overlay = "code_hashes.update(overlay_code(component, package, registry))"
     assert overlay in runner
     assert runner.index(overlay) < runner.index("    commands = [")
+
+
+def test_saved_session_risk_reference_not_rewritten():
+    """The original ZIP's SHA-pinned result must survive recomputation."""
+    source = (ROOT / "components/charging/scripts/verify_session_risk.py").read_text(
+        encoding="utf-8")
+    tree = ast.parse(source)
+    assert "verify_recomputation(" in source
+    assert "O/'healthcar_session_risk_results.jsonl'" in source
+    assert "R/'reference/runtime_sources.json'" in source
+    assert not any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr in {"open", "write_text", "write_bytes"}
+        and "healthcar_session_risk_results.jsonl" in ast.unparse(node.func.value)
+        for node in ast.walk(tree)
+    )
+    gate = (ROOT / "components/charging/scripts/session_risk_reference_gate.py")
+    assert gate.is_file()
