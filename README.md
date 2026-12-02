@@ -14,7 +14,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 | Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
 | Verification | [RC1 evidence ledger](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) · [Load and recovery](docs/BDAPP_LOAD_RECOVERY_20261201.md) |
-| Master Plan | [Original plan](plans/00_master_plan.pdf) · [G1–G6 closure ledger](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) |
+| Master Plan | [Original plan](plans/00_master_plan.pdf) · [G1–G6 closure ledger](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) · [Plan audit and acceptance criteria (RU)](docs/BDAPP_PLAN_AUDIT_20261202_RU.md) |
 
 **Engineering status:** RC1 integrated into main through [PR #40](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/40) and [PR #41](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/41). The engineering source snapshot passed [Research Integrity](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084554) and [Chromium Acceptance](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084527) before merge. The earlier pinned run a3991a6 reported 868 pytest passes per Python version (3.11 and 3.12), 91 simulated-DOM checks, and five real headless Chromium acceptance groups. [Browser screenshot artifact](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46554497713/artifacts/15442232186). These checks are scoped to their tested code and do not certify later commits.
 
