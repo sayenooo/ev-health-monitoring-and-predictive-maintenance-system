@@ -43,7 +43,7 @@ def replay(package, emit):
     if len(quality) != len(quality_frame):
         raise ValueError('Duplicate input quality references')
     bundles = {i:joblib.load(package / f'results/monitoring/models/fold{i}.joblib') for i in range(4)}
-    with (package / 'results/monitoring/healthcar_charging_results.jsonl').open() as stream:
+    with (package / 'results/monitoring/healthcar_charging_results.jsonl').open(encoding='utf-8') as stream:
         groups = iter(groupby((json.loads(line) for line in stream), lambda e:e['asset_id'].removeprefix('OSF94gkc_trial_')))
         for trial, rows in grid.groupby('trial_id', sort=True):
             ref_trial, events = next(groups)
@@ -98,7 +98,7 @@ def replay(package, emit):
     raw = raw[raw.start.notna() & raw.end.notna() & raw.end.gt(raw.start)]
     features = pd.read_parquet(package / 'results/session_risk/session_features.parquet')
     references = {}
-    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open() as stream:
+    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open(encoding='utf-8') as stream:
         for line in stream:
             event = json.loads(line)
             key = int(event['source_id'].split('row_')[1])
