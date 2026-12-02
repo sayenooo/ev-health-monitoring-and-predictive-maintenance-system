@@ -21,7 +21,9 @@ from run_component_checks import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'components/charging/scripts')]
-from charging_runtime import ChargingCurrentRuntime, ChargingSessionRiskRuntime, SOURCES, NUM, CAT, FLAGS
+from charging_runtime import (ChargingCurrentRuntime, ChargingSessionRiskRuntime,
+                              SOURCES, NUM, CAT, FLAGS,
+                              frozen_training_month_encoding)
 from healthcar.component_results import adapt_result
 
 
@@ -43,7 +45,7 @@ def replay(package, emit):
     if len(quality) != len(quality_frame):
         raise ValueError('Duplicate input quality references')
     bundles = {i:joblib.load(package / f'results/monitoring/models/fold{i}.joblib') for i in range(4)}
-    with (package / 'results/monitoring/healthcar_charging_results.jsonl').open() as stream:
+    with (package / 'results/monitoring/healthcar_charging_results.jsonl').open(encoding='utf-8') as stream:
         groups = iter(groupby((json.loads(line) for line in stream), lambda e:e['asset_id'].removeprefix('OSF94gkc_trial_')))
         for trial, rows in grid.groupby('trial_id', sort=True):
             ref_trial, events = next(groups)
@@ -97,8 +99,10 @@ def replay(package, emit):
         raw[c] = raw[c].astype(str).str.replace('\\t','',regex=False).str.strip()
     raw = raw[raw.start.notna() & raw.end.notna() & raw.end.gt(raw.start)]
     features = pd.read_parquet(package / 'results/session_risk/session_features.parquet')
+    # This encoder reads ONLY SHA-pinned TRAIN calendar values, never test rows/labels.
+    month_encoding = frozen_training_month_encoding(features)
     references = {}
-    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open() as stream:
+    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open(encoding='utf-8') as stream:
         for line in stream:
             event = json.loads(line)
             key = int(event['source_id'].split('row_')[1])
@@ -107,7 +111,8 @@ def replay(package, emit):
             references[key] = adapt_result(event)
     bundle = joblib.load(package / 'results/session_risk/session_risk_model.joblib')
     for post, rows in raw.groupby(CAT[0], sort=True):
-        runtime = ChargingSessionRiskRuntime(post, bundle)
+        runtime = ChargingSessionRiskRuntime(post, bundle,
+                                             training_month_encoding=month_encoding)
         for row in rows.to_dict('records'):
             row.update(source_id='Figshare28182251v3:row_'+str(row['row_id']), reported_at=row['end'])
             runtime.record_completion(row)
@@ -129,7 +134,8 @@ def replay(package, emit):
             counts['session_risk_'+actual['status']] += 1
             counts['session_risk_notifications'] += actual['decision']['notification']
             emit(actual)
-        single = ChargingSessionRiskRuntime(post, bundle)
+        single = ChargingSessionRiskRuntime(post, bundle,
+                                            training_month_encoding=month_encoding)
         single._completed = runtime._completed.copy()
         single.confirm_history_through(SOURCES['session_source']['end'])
         for row, expected in zip(starts[:3], results[:3]):
