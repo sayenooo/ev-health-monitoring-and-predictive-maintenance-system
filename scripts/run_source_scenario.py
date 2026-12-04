@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADAPTERS = {
     "battery": ("run_bmw_new_input.py", "--original-battery-zip"),
     "motor": ("run_motor_new_input.py", "--original-motor-zip"),
+    "motor_persistence": ("run_pronostia_new_input.py", "--original-motor-zip"),
     "motor_prediction": ("run_pronostia_new_input.py", "--original-motor-zip"),
     "inverter": ("run_inverter_new_input.py", "--original-inverter-zip"),
     "thermal": ("run_thermal_new_input.py", "--original-thermal-zip"),
@@ -75,6 +76,8 @@ def run(manifest, output, timeout=1800):
                        "--input", str(paths["input"]),
                        archive_flag, str(paths["archive"]),
                        "--output-dir", str(target)]
+            if adapter == "motor_persistence":
+                command.append("--persistence")
             with (output / (identifier + ".log")).open("wb") as log:
                 result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
                                         timeout=timeout, check=False)
