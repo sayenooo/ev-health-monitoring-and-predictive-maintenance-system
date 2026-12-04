@@ -1,0 +1,329 @@
+{
+  "scope": "BMW research baseline rebuilt from original windows using archived roles",
+  "archive_sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+  "folds": [
+    {
+      "heldout_trip": "TripA01",
+      "refit_trips": [
+        "TripA03",
+        "TripA04",
+        "TripA13",
+        "TripA14",
+        "TripA17",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 99,
+      "mae_v": 0.331862569188844,
+      "rmse_v": 0.41013690934572206,
+      "coverage": 1.0,
+      "mean_interval_width_v": 4.079701481156339,
+      "thresholds_v": {
+        "global": 4.590197203106974,
+        "stationary": 4.590197203106974,
+        "urban": 1.7210574327620687,
+        "fast": 4.674819630995924
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.5905667860950627,
+        2.9857686575795617
+      ],
+      "intercept": 384.4561598484849,
+      "feature_means": [
+        -21.919230555555554,
+        78.51297373737374
+      ],
+      "feature_scales": [
+        34.01831257883634,
+        5.380988063869144
+      ]
+    },
+    {
+      "heldout_trip": "TripA03",
+      "refit_trips": [
+        "TripA01",
+        "TripA04",
+        "TripA13",
+        "TripA14",
+        "TripA17",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 66,
+      "mae_v": 1.2242392386949443,
+      "rmse_v": 1.4036266388773215,
+      "coverage": 0.9242424242424242,
+      "mean_interval_width_v": 7.045893066879238,
+      "thresholds_v": {
+        "global": 4.4218246391820974,
+        "stationary": 4.4218246391820974,
+        "urban": 1.8998029127845935,
+        "fast": 4.517326900231687
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.2095105946550593,
+        3.0870831322144423
+      ],
+      "intercept": 385.3821599067599,
+      "feature_means": [
+        -18.65760163170163,
+        79.86549883449885
+      ],
+      "feature_scales": [
+        29.901735190865363,
+        5.621079737722176
+      ]
+    },
+    {
+      "heldout_trip": "TripA04",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA13",
+        "TripA14",
+        "TripA17",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 40,
+      "mae_v": 1.6902192605590998,
+      "rmse_v": 2.2421445283738826,
+      "coverage": 0.85,
+      "mean_interval_width_v": 8.455352065174441,
+      "thresholds_v": {
+        "global": 4.504582632950843,
+        "stationary": 4.504582632950843,
+        "urban": 2.02323026178127,
+        "fast": 4.544900749353962
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.031787523462072,
+        2.595139745204362
+      ],
+      "intercept": 385.94037296703294,
+      "feature_means": [
+        -17.606593626373627,
+        80.53596131868132
+      ],
+      "feature_scales": [
+        26.72329816739995,
+        4.649308412977921
+      ]
+    },
+    {
+      "heldout_trip": "TripA13",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA04",
+        "TripA14",
+        "TripA17",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 70,
+      "mae_v": 0.7686515671651055,
+      "rmse_v": 0.8263054709914929,
+      "coverage": 1.0,
+      "mean_interval_width_v": 4.0000517870210714,
+      "thresholds_v": {
+        "global": 4.512950448661367,
+        "stationary": 4.512950448661367,
+        "urban": 1.7208120540493321,
+        "fast": 4.579365137108134
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.4566154261272874,
+        2.8585870902793324
+      ],
+      "intercept": 384.5352091764705,
+      "feature_means": [
+        -21.730870352941174,
+        78.86380423529413
+      ],
+      "feature_scales": [
+        33.16473085845002,
+        5.393023156519777
+      ]
+    },
+    {
+      "heldout_trip": "TripA14",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA04",
+        "TripA13",
+        "TripA17",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 68,
+      "mae_v": 0.7830472970403188,
+      "rmse_v": 0.8332868191276783,
+      "coverage": 1.0,
+      "mean_interval_width_v": 4.037678848556101,
+      "thresholds_v": {
+        "global": 4.490840800246359,
+        "stationary": 4.490840800246359,
+        "urban": 1.7796134846682146,
+        "fast": 4.551925750650064
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.4385738137941706,
+        3.118421215672554
+      ],
+      "intercept": 384.8510348946136,
+      "feature_means": [
+        -21.60194613583138,
+        79.43519110070258
+      ],
+      "feature_scales": [
+        33.01966943310849,
+        5.752521412883391
+      ]
+    },
+    {
+      "heldout_trip": "TripA17",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA04",
+        "TripA13",
+        "TripA14",
+        "TripA18"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 65,
+      "mae_v": 1.93027075944596,
+      "rmse_v": 2.3423969218184224,
+      "coverage": 0.9384615384615385,
+      "mean_interval_width_v": 7.264193579221805,
+      "thresholds_v": {
+        "global": 5.015847145686883,
+        "stationary": 5.015847145686883,
+        "urban": 1.4442644731372978,
+        "fast": 5.09262020730137
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        2.9705095008067226,
+        3.1637421276714184
+      ],
+      "intercept": 385.4935455813953,
+      "feature_means": [
+        -18.330444186046513,
+        79.37951162790698
+      ],
+      "feature_scales": [
+        30.078260969060107,
+        5.587504995729906
+      ]
+    },
+    {
+      "heldout_trip": "TripA18",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA04",
+        "TripA13",
+        "TripA14",
+        "TripA17"
+      ],
+      "calibration_trip": "TripA24",
+      "test_rows": 87,
+      "mae_v": 1.209587900379402,
+      "rmse_v": 1.7043340339016075,
+      "coverage": 1.0,
+      "mean_interval_width_v": 7.10985080628775,
+      "thresholds_v": {
+        "global": 4.841848687064288,
+        "stationary": 4.841848687064288,
+        "urban": 1.4130340371090366,
+        "fast": 4.87680626787157
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.2175881843532133,
+        2.5351785667346776
+      ],
+      "intercept": 386.0894362745098,
+      "feature_means": [
+        -19.980648039215687,
+        81.02577598039217
+      ],
+      "feature_scales": [
+        31.880528203746078,
+        4.798066480294434
+      ]
+    },
+    {
+      "heldout_trip": "TripA24",
+      "refit_trips": [
+        "TripA01",
+        "TripA03",
+        "TripA04",
+        "TripA13",
+        "TripA14",
+        "TripA17"
+      ],
+      "calibration_trip": "TripA18",
+      "test_rows": 52,
+      "mae_v": 2.0392086075785802,
+      "rmse_v": 2.555903536827161,
+      "coverage": 0.9038461538461539,
+      "mean_interval_width_v": 6.998908729841151,
+      "thresholds_v": {
+        "global": 3.996693079259714,
+        "stationary": 0.8942124813882458,
+        "urban": 1.2780007190070022,
+        "fast": 4.327984345983965
+      },
+      "features": [
+        "current_a",
+        "soc_pct"
+      ],
+      "coefficients": [
+        3.2175881843532133,
+        2.5351785667346776
+      ],
+      "intercept": 386.0894362745098,
+      "feature_means": [
+        -19.980648039215687,
+        81.02577598039217
+      ],
+      "feature_scales": [
+        31.880528203746078,
+        4.798066480294434
+      ]
+    }
+  ],
+  "scored_windows": 547,
+  "weighted_mae_v": 1.1426990397025711,
+  "runtime_switched": false
+}
