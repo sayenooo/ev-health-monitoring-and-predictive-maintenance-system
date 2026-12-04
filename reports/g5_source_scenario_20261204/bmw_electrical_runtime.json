@@ -1,0 +1,12 @@
+{
+  "tested_code_commit": "f9a74edeefe36d8b1eb901132222274750fb2a3f",
+  "scope": "TripA01 original raw windows through six-adapter research scenario",
+  "status": "passed",
+  "scored_windows": 99,
+  "mae_v": 0.33186256918884455,
+  "other_matching_streams": 5,
+  "raw_window_provenance_verified": true,
+  "targeted_tests_passed": 23,
+  "battery_stream_sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07",
+  "g5_full_acceptance": false
+}
