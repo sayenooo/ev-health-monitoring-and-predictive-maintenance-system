@@ -78,8 +78,10 @@ def run(manifest, output, timeout=1800):
             with (output / (identifier + ".log")).open("wb") as log:
                 result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
                                         timeout=timeout, check=False)
+            if result.returncode != 0:
+                raise ValueError("source adapter failed: " + identifier + "; see " + identifier + ".log")
             receipt = json.loads((target / "summary.json").read_text(encoding="utf-8"))
-            if result.returncode != 0 or receipt.get("status") != "passed":
+            if receipt.get("status") != "passed":
                 raise ValueError("source adapter did not complete: " + identifier)
             if provenance != {key: digest(path) for key, path in paths.items()}:
                 raise ValueError("source files changed during execution")
