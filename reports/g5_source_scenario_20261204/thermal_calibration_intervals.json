@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "scope": "Original Thermal frozen calibration replay and archived holdout interval recomputation",
+  "archive_sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+  "alert_budget_per_hour": 2,
+  "nominal_coverage": 0.9,
+  "calibration": [
+    {
+      "heldout_asset": "CUP2",
+      "calibration_asset": "CUP3",
+      "rows": 1784,
+      "episodes": 7,
+      "episodes_per_hour": 1.412556053811659
+    },
+    {
+      "heldout_asset": "CUP3",
+      "calibration_asset": "CUP4",
+      "rows": 10725,
+      "episodes": 24,
+      "episodes_per_hour": 0.8055944055944055
+    },
+    {
+      "heldout_asset": "CUP4",
+      "calibration_asset": "CUP5",
+      "rows": 7588,
+      "episodes": 30,
+      "episodes_per_hour": 1.423299947285187
+    },
+    {
+      "heldout_asset": "CUP5",
+      "calibration_asset": "CUP2",
+      "rows": 7133,
+      "episodes": 25,
+      "episodes_per_hour": 1.2617412028599466
+    }
+  ],
+  "heldout_intervals": [
+    {
+      "horizon_s": 10,
+      "rows": 51709,
+      "coverage": 0.8929006555918699,
+      "mean_width_c": 1.2776422734830761
+    },
+    {
+      "horizon_s": 30,
+      "rows": 46704,
+      "coverage": 0.8911656389174375,
+      "mean_width_c": 1.5294934908000422
+    },
+    {
+      "horizon_s": 60,
+      "rows": 40227,
+      "coverage": 0.8933800681134562,
+      "mean_width_c": 1.914923465985845
+    },
+    {
+      "horizon_s": 120,
+      "rows": 30568,
+      "coverage": 0.9187712640669982,
+      "mean_width_c": 2.810392377814809
+    }
+  ],
+  "full_g6_acceptance": false
+}
