@@ -1,0 +1,122 @@
+{
+  "verified_code_commit": "46b6f39ca61038bb1c42acaa97992ac021926cb2",
+  "python": "3.12.16",
+  "original_archives": 5,
+  "matched_runs": 2,
+  "total_records_per_run": 320,
+  "preparation_selectors": {
+    "battery": "TripA01",
+    "motor": "K001 first 20",
+    "motor_prediction": "Bearing1_1 first 20",
+    "inverter": "Device2 / Device2  1 first 20",
+    "thermal": "CUP2 / CUP2_00305 first 20",
+    "charging": "cf63023d81cb5eab first 30"
+  },
+  "first_attempt": "Five adapters passed. Charging fold2 exceeded the 12,000,000-byte limit. The verified archive model is 23,665,841 bytes. After increasing the bound to 24,000,000 bytes both runs matched.",
+  "separate_nasa_soh": "Existing iteration16 command ran successfully on committed held-out predictions. Recomputed online adaptation only.",
+  "scenario": {
+    "schema_version": "healthcar.source_scenario_result.v1",
+    "status": "passed",
+    "do_not_consume": false,
+    "scenario_sha256": "747638952004e788c41136e3c948bbb4538e34cf52396fb5597864507c868335",
+    "sources": [
+      {
+        "id": "battery",
+        "adapter": "battery",
+        "input_sha256": {
+          "manifest": "7aa89961c4610ad913bbcc266cc1d9ac573b095ee17d89b70da6b8f27ddab1bd",
+          "input": "ddfd4b4105d6d8bf755f2562496fc108239706d5c8efea2a00de9a4966a14e45",
+          "archive": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6"
+        },
+        "adapter_code_sha256": "0b587a949a1e5a629d5ddb4819933f1182994c580f51f23c91011c27bbb4f563",
+        "receipt_sha256": "f8332fc04982148a5872432a1d78bf2352390a448a1b8680721450be63939bf2",
+        "streams": {
+          "battery_new_input_results.jsonl": "3f40895fa5cd048f3bc4b728e59b3d4c74cb1c9826189c3e8e795b0419ca1088"
+        },
+        "records": 100
+      },
+      {
+        "id": "motor",
+        "adapter": "motor",
+        "input_sha256": {
+          "manifest": "45e9b4129b4ac46a60db9920e2c7ca9cae8a35afa7f8d9724357e4bd4cb200d0",
+          "input": "aa0f6a59ef4914926435cedafd7bd2c2bf73f8acca96501a3b7caee90efac92d",
+          "archive": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472"
+        },
+        "adapter_code_sha256": "d57e6a45deacbdc1eacfc2b5d4dda487d223b9f574070c65f002ead6a6c515b4",
+        "receipt_sha256": "d391378a4c1800ac88ffdd595e6c59519033a565f0cbff5a6624c88c4410f1a4",
+        "streams": {
+          "motor_new_input_results.jsonl": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448"
+        },
+        "records": 20
+      },
+      {
+        "id": "motor_prediction",
+        "adapter": "motor_prediction",
+        "input_sha256": {
+          "manifest": "f6265d740cd861058b7384ce23cdcc7cb2eb9cfdce26595972836eb2e1dd34e8",
+          "input": "11ce6005bd3b420586ed3e5eaa8f939f6ee51b835cf21cc623216ba05c6e6b74",
+          "archive": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472"
+        },
+        "adapter_code_sha256": "6719c563934e8615b8bbc4ba889ca3f3830c5f8ef0c0d91ac62328136ac5dc2b",
+        "receipt_sha256": "2adb6dc13cd696636ada995c664f2fa934276e723f2673cc9b0103c4184cba6d",
+        "streams": {
+          "pronostia_new_input_results.jsonl": "abfde8f09600b2edcda589462f54fc8d244d79caf70889a09102c097579fd071"
+        },
+        "records": 20
+      },
+      {
+        "id": "inverter",
+        "adapter": "inverter",
+        "input_sha256": {
+          "manifest": "7faa468a011d858b14a7e6b4a18d5edb5bb300caa8c7a6eddf5ad3f33d12e287",
+          "input": "0cf13d148cd047c6ce8434874568b7622672f6b769503f02dee10184a8bf6eb0",
+          "archive": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
+        },
+        "adapter_code_sha256": "86bf59e97bbe1064864178f98fe646db42f81e1de3e6882b2770694f291ec575",
+        "receipt_sha256": "9441ad1fc7ca991d99b4efb941cbfdf2e49d552ffc94823731effd21d86e7e02",
+        "streams": {
+          "inverter_new_input_results.jsonl": "b7444ff3634a1df838f2d6f54353ee51c93b35e73411e29c9ca4974911e0852a"
+        },
+        "records": 40
+      },
+      {
+        "id": "thermal",
+        "adapter": "thermal",
+        "input_sha256": {
+          "manifest": "ec6483d42d148810ea91b00a6f46645505e2ecb7505e1c4a0ef61fe772af8ef6",
+          "input": "f6f2882b1b377826f8ed2e545770bb53feccef0177e4155243acd0ce8220cf17",
+          "archive": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+        },
+        "adapter_code_sha256": "e0b15914a18cbb948338ced788046ddada9525c1002ceccf7d0f1c05386a320e",
+        "receipt_sha256": "fdb041582bc7859f7eb7136ff16b6ff68c511d96f0ebcca503fe6cb62bf65f2f",
+        "streams": {
+          "thermal_new_input_results.jsonl": "0f3d45360d97b2ca9d45b49a864378877f5ba9b20d4ed72691a077f31cdefe39"
+        },
+        "records": 80
+      },
+      {
+        "id": "charging",
+        "adapter": "charging",
+        "input_sha256": {
+          "manifest": "88a4cc60ac572353385e65a78b550cbc3de8a04cb026e70e3c91bbee5c1ee219",
+          "input": "6a398396fc75a9091e4ce5bc27cffb395eefcb6db639aa9246b7577662a27a22",
+          "archive": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+        },
+        "adapter_code_sha256": "62f6bacb3e0e0f4c52c5db417ab4992cee6b7d4e6533d64d58b387cb08e20fa2",
+        "receipt_sha256": "3bde80a81499cfabefe8c3bb17391ec38682d6f6bbe802347bd7edb2ff60c161",
+        "streams": {
+          "charging_current_results.jsonl": "4ba2a6d50e87126ec6f0b3b5184986d436a8c515d90c26f098de38f993ae7886"
+        },
+        "records": 60
+      }
+    ],
+    "g5_full_acceptance": false,
+    "independent_ev_validation": false,
+    "unsupported_paths": [
+      "battery_lab_soh",
+      "nc2023",
+      "charging_session_risk"
+    ]
+  }
+}
