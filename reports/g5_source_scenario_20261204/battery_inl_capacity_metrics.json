@@ -1,0 +1,21 @@
+{
+  "status": "passed_scoped_metrics",
+  "scope": "Recomputed archived INL C/3 reference-capacity evaluation. Four retrospective held-out VINs with one query each.",
+  "input_sha256": "9e1fd876d866368e75bb88128aa6f904e6c7a5cf300094eea7de581c3ae15d38",
+  "protocol_sha256": "810ab2531eee39a614806158042eaaa3307a7bcb39fa8e52461a10df7affbd36",
+  "test_vins": 4,
+  "queries": 4,
+  "metrics": {
+    "mae_ah": 2.3037271601994913,
+    "persistence_mae_ah": 4.1999999999999975,
+    "macro_mae_pp": 2.73957255513934,
+    "persistence_macro_mae_pp": 5.715136476426795,
+    "coverage": 1,
+    "max_full_width_pp": 15.263978978780418,
+    "improvement_fraction": 0.4514935332858351,
+    "macro_improvement_fraction": 0.5206461706663968
+  },
+  "original_eight_vin_plan_complete": false,
+  "production_enabled": false,
+  "full_g6_acceptance": false
+}
