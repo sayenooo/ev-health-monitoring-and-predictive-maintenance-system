@@ -1,0 +1,15 @@
+{
+  "scope": "18-source archive-backed research replay",
+  "scenario_sha256": "9f96fcf81f9840ece447ceb76d841812364bbdfe9a8c928d57be1e2c281f338e",
+  "source_runner_sha256": "32166900ee30ae53f6f49edfe1d61db84347d53716b8cf07937b1ce49df19647",
+  "fault": "Swap the last two original Charging records and bind the modified CSV hash; verifies chronology rather than byte integrity",
+  "completed_before_rejection": 17,
+  "success_report_published_on_failure": false,
+  "failed_run_do_not_consume": true,
+  "recovery_summary_matches": true,
+  "recovery_output_streams_verified": 18,
+  "recovery_events": 10957,
+  "preceding_streams_unchanged": 17,
+  "full_g6_acceptance": false,
+  "tested_code_commit": "f4d24008712afae6a9708631016370aa69af290d"
+}
