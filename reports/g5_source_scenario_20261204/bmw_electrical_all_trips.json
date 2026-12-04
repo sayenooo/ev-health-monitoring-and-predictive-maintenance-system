@@ -1,0 +1,78 @@
+{
+  "tested_code_commit": "f9a74edeefe36d8b1eb901132222274750fb2a3f",
+  "status": "passed",
+  "matching_runs": 2,
+  "source_entries": 13,
+  "raw_window_provenance_verified": true,
+  "other_matching_streams": 5,
+  "bmw_events": 555,
+  "scored_windows": 547,
+  "weighted_mae_v": 1.1426990397025711,
+  "folds": [
+    {
+      "trip": "TripA01",
+      "events": 100,
+      "scored_windows": 99,
+      "absolute_error_sum_v": 32.85439434969561,
+      "mae_v": 0.33186256918884455,
+      "stream_sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07"
+    },
+    {
+      "trip": "TripA03",
+      "events": 67,
+      "scored_windows": 66,
+      "absolute_error_sum_v": 80.79978975386632,
+      "mae_v": 1.2242392386949443,
+      "stream_sha256": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f"
+    },
+    {
+      "trip": "TripA04",
+      "events": 41,
+      "scored_windows": 40,
+      "absolute_error_sum_v": 67.60877042236399,
+      "mae_v": 1.6902192605590998,
+      "stream_sha256": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37"
+    },
+    {
+      "trip": "TripA13",
+      "events": 71,
+      "scored_windows": 70,
+      "absolute_error_sum_v": 53.80560970155733,
+      "mae_v": 0.7686515671651047,
+      "stream_sha256": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a"
+    },
+    {
+      "trip": "TripA14",
+      "events": 69,
+      "scored_windows": 68,
+      "absolute_error_sum_v": 53.24721619874168,
+      "mae_v": 0.7830472970403188,
+      "stream_sha256": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36"
+    },
+    {
+      "trip": "TripA17",
+      "events": 66,
+      "scored_windows": 65,
+      "absolute_error_sum_v": 125.4675993639874,
+      "mae_v": 1.93027075944596,
+      "stream_sha256": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02"
+    },
+    {
+      "trip": "TripA18",
+      "events": 88,
+      "scored_windows": 87,
+      "absolute_error_sum_v": 105.23414733300797,
+      "mae_v": 1.209587900379402,
+      "stream_sha256": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a"
+    },
+    {
+      "trip": "TripA24",
+      "events": 53,
+      "scored_windows": 52,
+      "absolute_error_sum_v": 106.03884759408618,
+      "mae_v": 2.0392086075785802,
+      "stream_sha256": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20"
+    }
+  ],
+  "g5_full_acceptance": false
+}
