@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "scope": "single local archive-backed run with prepared laboratory and road source records",
+  "instrumentation": "monotonic wall clock, subprocess calls include process startup, I/O and hash verification",
+  "python": "3.12.16",
+  "os": "Linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus_available": 9,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  },
+  "entrypoint_sha256": "f092755ea2e395e4e354db630ee0662191c25e993f82f80873544c32128c67cd",
+  "sources": 18,
+  "elapsed_seconds": 73.668802207,
+  "preparation_subprocess_seconds": 29.208911699999703,
+  "adapter_subprocess_seconds": 41.623049561000016,
+  "subprocesses": [
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 2.0098606679999875
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.4509392989999697
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.4573751199999379
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.567547406000017
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.596133479999935
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.7310373629999276
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.672692536999989
+    },
+    {
+      "script": "prepare_bmw_verified_input.py",
+      "seconds": 1.5683037710000463
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.9135707539999203
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.5486181779999697
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.8096870089999584
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.7453432890000613
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.6992871639999976
+    },
+    {
+      "script": "prepare_pronostia_verified_input.py",
+      "seconds": 1.8489727529999982
+    },
+    {
+      "script": "prepare_motor_verified_input.py",
+      "seconds": 1.82008552100001
+    },
+    {
+      "script": "prepare_inverter_verified_input.py",
+      "seconds": 1.5059286340000426
+    },
+    {
+      "script": "prepare_thermal_verified_input.py",
+      "seconds": 1.5966257110000015
+    },
+    {
+      "script": "prepare_charging_current_verified_input.py",
+      "seconds": 0.6669030429999339
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.7187045449999232
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.7207128610000382
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.6186677110000574
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.8220156749999887
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.6688082770000392
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.7192626240000664
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.8740935140000374
+    },
+    {
+      "script": "run_bmw_new_input.py",
+      "seconds": 1.7696752949999563
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 3.981921998999951
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 2.5779651000000285
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 2.321352668999907
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 2.4218587880000086
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 2.177232783000022
+    },
+    {
+      "script": "run_pronostia_new_input.py",
+      "seconds": 2.6761190429999715
+    },
+    {
+      "script": "run_motor_new_input.py",
+      "seconds": 1.8726937210000187
+    },
+    {
+      "script": "run_inverter_new_input.py",
+      "seconds": 1.6205722529999775
+    },
+    {
+      "script": "run_thermal_new_input.py",
+      "seconds": 4.077021743000046
+    },
+    {
+      "script": "run_charging_current_new_input.py",
+      "seconds": 3.9843709599999784
+    }
+  ],
+  "matching_streams": 18,
+  "full_g6_acceptance": false,
+  "tested_code_commit": "f4d24008712afae6a9708631016370aa69af290d",
+  "output_events": 10957
+}
