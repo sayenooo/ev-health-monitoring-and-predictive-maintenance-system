@@ -1,0 +1,185 @@
+{
+  "schema_version": "healthcar.g5_workflow_report.v1",
+  "source_scenario": {
+    "receipt_sha256": "050c72e1f3eb127bfa0ea8f67cefdbe2e3e7a8871a542da4d10a91b659a759d7",
+    "sources": [
+      {
+        "id": "battery",
+        "adapter": "battery",
+        "streams": {
+          "battery_new_input_results.jsonl": "3f40895fa5cd048f3bc4b728e59b3d4c74cb1c9826189c3e8e795b0419ca1088"
+        }
+      },
+      {
+        "id": "motor",
+        "adapter": "motor",
+        "streams": {
+          "motor_new_input_results.jsonl": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448"
+        }
+      },
+      {
+        "id": "motor_prediction",
+        "adapter": "motor_prediction",
+        "streams": {
+          "pronostia_new_input_results.jsonl": "abfde8f09600b2edcda589462f54fc8d244d79caf70889a09102c097579fd071"
+        }
+      },
+      {
+        "id": "inverter",
+        "adapter": "inverter",
+        "streams": {
+          "inverter_new_input_results.jsonl": "b7444ff3634a1df838f2d6f54353ee51c93b35e73411e29c9ca4974911e0852a"
+        }
+      },
+      {
+        "id": "thermal",
+        "adapter": "thermal",
+        "streams": {
+          "thermal_new_input_results.jsonl": "0f3d45360d97b2ca9d45b49a864378877f5ba9b20d4ed72691a077f31cdefe39"
+        }
+      },
+      {
+        "id": "charging",
+        "adapter": "charging",
+        "streams": {
+          "charging_current_results.jsonl": "4ba2a6d50e87126ec6f0b3b5184986d436a8c515d90c26f098de38f993ae7886"
+        }
+      }
+    ]
+  },
+  "charging_session_risk": {
+    "scope": "Frozen historical technical termination replay",
+    "receipt_sha256": "98087dc49cc707303090cfe8b76ec5acf4a9973c32450e8a2cbd44dd713b2965",
+    "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+    "reference_gate": {
+      "reference_sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+      "reference_untouched": true,
+      "reference_rows": 155841,
+      "strict_nonprobability_fields": true,
+      "recomputed_roundoff_rows": 0,
+      "numeric_abs_tolerance": 1e-12,
+      "max_numeric_abs_difference": 0.0,
+      "notifications": 14785,
+      "scope": "original_source_bound_independent_recomputation_not_EV_fault_validation"
+    }
+  },
+  "battery_lab_soh": {
+    "scope": "Delayed-feedback laboratory SOH using saved held-out forecasts",
+    "input_sha256": "81b59584c16b37a68738fe13ebe4e084d222118f3872ab4bdfecdbf09c2a050a",
+    "policy_summary_sha256": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+    "forecast_rows": 1784,
+    "evaluation_rows": 7136,
+    "policy_summary": [
+      {
+        "horizon": "1",
+        "policy": "bias_and_radius",
+        "n": "612",
+        "coverage": "0.9281045751633987",
+        "mae_pp": "0.44750999080715315",
+        "interval_width_pp": "2.883855075608678",
+        "adapted_n": "532"
+      },
+      {
+        "horizon": "1",
+        "policy": "expanding_radius",
+        "n": "612",
+        "coverage": "0.9297385620915033",
+        "mae_pp": "0.46869483973519555",
+        "interval_width_pp": "2.887837563667002",
+        "adapted_n": "532"
+      },
+      {
+        "horizon": "1",
+        "policy": "online_bias",
+        "n": "612",
+        "coverage": "0.8839869281045751",
+        "mae_pp": "0.44750999080715315",
+        "interval_width_pp": "2.023278590096579",
+        "adapted_n": "532"
+      },
+      {
+        "horizon": "1",
+        "policy": "source_fixed",
+        "n": "612",
+        "coverage": "0.8774509803921569",
+        "mae_pp": "0.46869483973519555",
+        "interval_width_pp": "2.023278590096579",
+        "adapted_n": "0"
+      },
+      {
+        "horizon": "5",
+        "policy": "bias_and_radius",
+        "n": "596",
+        "coverage": "0.9278523489932886",
+        "mae_pp": "1.0229574994430488",
+        "interval_width_pp": "6.346174393924858",
+        "adapted_n": "500"
+      },
+      {
+        "horizon": "5",
+        "policy": "expanding_radius",
+        "n": "596",
+        "coverage": "0.9177852348993288",
+        "mae_pp": "1.2591575680568048",
+        "interval_width_pp": "6.284437939057958",
+        "adapted_n": "500"
+      },
+      {
+        "horizon": "5",
+        "policy": "online_bias",
+        "n": "596",
+        "coverage": "0.8942953020134228",
+        "mae_pp": "1.0229574994430488",
+        "interval_width_pp": "5.177567247677124",
+        "adapted_n": "500"
+      },
+      {
+        "horizon": "5",
+        "policy": "source_fixed",
+        "n": "596",
+        "coverage": "0.802013422818792",
+        "mae_pp": "1.2591575680568048",
+        "interval_width_pp": "5.177567247677124",
+        "adapted_n": "0"
+      },
+      {
+        "horizon": "10",
+        "policy": "bias_and_radius",
+        "n": "576",
+        "coverage": "0.9236111111111112",
+        "mae_pp": "1.4544721278508441",
+        "interval_width_pp": "7.919783100646701",
+        "adapted_n": "460"
+      },
+      {
+        "horizon": "10",
+        "policy": "expanding_radius",
+        "n": "576",
+        "coverage": "0.9079861111111112",
+        "mae_pp": "1.6464475144868393",
+        "interval_width_pp": "7.9446742249807745",
+        "adapted_n": "460"
+      },
+      {
+        "horizon": "10",
+        "policy": "online_bias",
+        "n": "576",
+        "coverage": "0.859375",
+        "mae_pp": "1.4544721278508441",
+        "interval_width_pp": "6.692800601772124",
+        "adapted_n": "460"
+      },
+      {
+        "horizon": "10",
+        "policy": "source_fixed",
+        "n": "576",
+        "coverage": "0.8020833333333334",
+        "mae_pp": "1.6464475144868393",
+        "interval_width_pp": "6.692800601772124",
+        "adapted_n": "0"
+      }
+    ]
+  },
+  "full_g5_acceptance": false,
+  "independent_ev_validation": false
+}
