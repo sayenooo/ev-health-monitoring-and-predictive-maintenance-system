@@ -9,6 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ADAPTERS = {
+    "battery_electrical": ("run_bmw_new_input.py", "--original-battery-zip"),
     "battery": ("run_bmw_new_input.py", "--original-battery-zip"),
     "motor": ("run_motor_new_input.py", "--original-motor-zip"),
     "motor_persistence": ("run_pronostia_new_input.py", "--original-motor-zip"),
@@ -76,6 +77,8 @@ def run(manifest, output, timeout=1800):
                        "--input", str(paths["input"]),
                        archive_flag, str(paths["archive"]),
                        "--output-dir", str(target)]
+            if adapter == "battery_electrical":
+                command.extend(["--electrical-baseline", "--verify-original-raw-windows"])
             if adapter == "motor_persistence":
                 command.append("--persistence")
             with (output / (identifier + ".log")).open("wb") as log:
