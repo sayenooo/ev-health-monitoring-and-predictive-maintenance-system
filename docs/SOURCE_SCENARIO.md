@@ -23,8 +23,8 @@ The manifest uses paths relative to its own directory.
 }
 ```
 
-Supported adapter keys are battery, motor, motor_prediction, inverter, thermal
-and charging. Each invokes the existing component command with its own input
+Supported adapter keys are `battery`, `battery_electrical`, `motor`,
+`motor_prediction`, `motor_persistence`, `inverter`, `thermal` and `charging`. Each invokes the existing component command with its own input
 manifest and original archive. Those commands retain their source restrictions,
 model verification and causal runtime behavior. Add one entry per source asset
 using the component input contracts documented in G5_*_NEW_INPUT.md.
@@ -36,13 +36,29 @@ a later failure. A failed scenario must be retried into a fresh directory.
 The final summary is atomically published and blocks consumption after errors.
 The report links each source receipt, where its availability and scope are recorded.
 
-Battery laboratory SOH, NC2023 and Charging session risk are explicitly unsupported
-by this initial common input command. Their existing independent workflows retain
-their own status. Full G5 and independent EV acceptance remain open.
+## Reproduce the archived research workflows
 
-Validation on December 4 used five orchestration tests covering source isolation,
-partial failure, timeout, recovery, changed inputs, duplicate identity and absent
-archives, plus 36 existing warning/replay/recovery tests. All 41 passed.
-The orchestration tests replace subprocess inference with fixtures. End-to-end
-execution with original component archives and valid input manifests remains
-required before accepting this milestone.
+Use Python 3.12 and install `requirements-integration.txt`. Put the five
+original ZIPs in a single directory. The command verifies their hashes and
+prepares the documented source records automatically. Choose a new output
+directory whose parent already exists.
+
+```bash
+python scripts/replay_g5_research_workflows.py \
+  --packages-dir /path/to/original-archives \
+  --output-dir /path/to/new-output
+```
+
+This executes the 18-source scenario, NASA laboratory SOH evaluation on
+saved held-out forecasts, and Charging session-risk verification. A
+successful run writes `workflows.json` after all three complete. Each stage
+writes its own log. To run only the 18-source scenario, use
+`scripts/replay_verified_source_sessions.py` with the same arguments.
+NC2023 remains a separate research workflow.
+
+The [combined replay evidence](../reports/g5_source_scenario_20261204/combined_workflows_replay.json)
+records the reproduced source streams, NASA metrics and Charging output.
+The [acceptance ledger](../reports/g5_source_scenario_20261204/acceptance_status.md)
+describes the coverage and open criteria. On revision `cdd4c88`, 917 Python
+tests and 91 simulated DOM checks passed. The Python run emitted five
+existing escape-sequence warnings from `runtime_inventory.py`.
