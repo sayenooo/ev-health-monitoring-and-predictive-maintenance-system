@@ -14,3 +14,7 @@ Status on 5 December 2026. Full G5 and G6 remain open. This ledger applies secti
 Evidence: [baseline audit](baseline_audit.md), [Battery A](bmw_electrical_all_trips.json), [Motor B](motor_persistence_all_bearings.json), [workflow report](workflows.json), [robustness](robustness.json), [timeout and recovery](timeout_recovery.json), [three complete sessions](full_inverter_thermal_charging_sessions.json) and [full-session recovery](full_session_recovery.json).
 
 Acceptance for each function remains bounded by its source domain and held-out evaluation. The research prototype does not acquire validation on new physical EVs from archive replay.
+
+## Expanded scenario checks
+
+The 18-source archive run now has [a clean checkout replay](clean_checkout_replay.json), [a wall-clock measurement](archive_workload_timing.json), [a final-source integrity failure](expanded_scenario_recovery.json), [delayed Charging input rejection](expanded_scenario_delayed_observation.json) and [a final-source process timeout](expanded_scenario_timeout.json). Each recovery reproduced all 18 streams. The injected failures exercise the covered paths and original research inputs. Full G6 remains open.
