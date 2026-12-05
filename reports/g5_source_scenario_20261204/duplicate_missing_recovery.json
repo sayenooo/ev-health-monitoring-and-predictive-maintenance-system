@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "Prepared original archive scenario and isolated fault copies",
+  "scenario_sha256": "9f96fcf81f9840ece447ceb76d841812364bbdfe9a8c928d57be1e2c281f338e",
+  "runner_sha256": "32166900ee30ae53f6f49edfe1d61db84347d53716b8cf07937b1ce49df19647",
+  "missing_input_rejected_before_output_creation": true,
+  "duplicate_input_hash_rebound": true,
+  "completed_sources_before_duplicate_rejection": 17,
+  "failure_report_not_published": true,
+  "failure_do_not_consume": true,
+  "recovery_streams_match": 18,
+  "prior_source_outputs_preserved": true,
+  "full_g6_acceptance": false,
+  "audit_script_commit": "e22c4172cacbe16cb4ed7b8a5103c476308bc1e2",
+  "targeted_tests_passed": 33
+}
