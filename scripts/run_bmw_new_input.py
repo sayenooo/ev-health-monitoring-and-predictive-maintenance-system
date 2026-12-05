@@ -163,6 +163,32 @@ def decode_measurements(source, manifest):
     return result
 
 
+class ElectricalRidge:
+    """Evaluate the archived StandardScaler and Ridge coefficients."""
+
+    def __init__(self, fold):
+        self.fold = fold
+
+    def predict(self, frame):
+        fold = self.fold
+        standardized = (frame[fold["features"]].to_numpy() - fold["feature_means"]) / fold["feature_scales"]
+        return standardized @ fold["coefficients"] + fold["intercept"]
+
+
+def load_electrical_baseline(archive, trip, expected_archive_sha):
+    report_path = ROOT / "reports/g5_source_scenario_20261204/bmw_electrical_baseline.json"
+    report_hash = sha256_file(report_path)
+    require(report_hash == "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+            "BMW electrical baseline evidence SHA-256 mismatch")
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    require(sha256_file(archive) == expected_archive_sha == report["archive_sha256"],
+            "BMW electrical baseline requires the pinned original archive")
+    fold, = [item for item in report["folds"] if item["heldout_trip"] == trip]
+    artifact = {"bundle": {"name": "electrical_ridge", "model": ElectricalRidge(fold)},
+                "thresholds": fold["thresholds_v"]}
+    return artifact, report_hash
+
+
 def run_batch(manifest_path, input_path, model_zip, output_dir, *,
               loader=load_trusted_model, verify_raw_windows=False,
               raw_verifier=audit_original_bmw_zip):
@@ -267,10 +293,12 @@ def main(argv=None):
     parser.add_argument("--verify-original-raw-windows", action="store_true",
                         help="Reconstruct original BMW source 0.1s windows and"
                              " verify each submitted mean before inference")
+    parser.add_argument("--electrical-baseline", action="store_true")
     args = parser.parse_args(argv)
     try:
         report = run_batch(args.manifest, args.input, args.original_battery_zip,
                            args.output_dir,
+                           loader=load_electrical_baseline if args.electrical_baseline else load_trusted_model,
                            verify_raw_windows=args.verify_original_raw_windows)
     except (InputRouterError, OSError, ValueError, TypeError) as exc:
         print("G5 BMW NEW INPUT BLOCKED: " + str(exc), file=sys.stderr)

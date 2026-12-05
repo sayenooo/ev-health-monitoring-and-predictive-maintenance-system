@@ -1,0 +1,23 @@
+{
+  "verified_code_commit": "46b6f39ca61038bb1c42acaa97992ac021926cb2",
+  "scope": "six real source adapters on prepared original-archive fragments",
+  "timeout": {
+    "injection": "Actual Charging subprocess launched with a 1 ms timeout after five real adapters completed",
+    "status": "failed",
+    "completed_sources": 5,
+    "success_report_exists": false,
+    "existing_output_reuse_rejected": true
+  },
+  "fresh_recovery": {
+    "status": "passed",
+    "matching_source_receipts_and_output_hashes": 6,
+    "matches_baseline_summary": true
+  },
+  "full_g6_acceptance": false,
+  "registry_check": {
+    "entries": 10,
+    "evidence_paths_exist": 10,
+    "recorded_gaps": 10,
+    "scope": "structural registry check"
+  }
+}

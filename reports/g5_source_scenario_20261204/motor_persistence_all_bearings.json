@@ -1,0 +1,79 @@
+{
+  "tested_code_commit": "f9a74edeefe36d8b1eb901132222274750fb2a3f",
+  "status": "passed",
+  "matching_runs": 2,
+  "source_entries": 18,
+  "other_matching_streams": 12,
+  "scored": 7315,
+  "mean_bearing_mae": 0.04068954686242723,
+  "mean_bearing_coverage": 0.8409958105220188,
+  "folds": [
+    {
+      "fold": 1,
+      "bearing": "Bearing1_1",
+      "events": 2801,
+      "scored": 2759,
+      "mae_log": 0.0387411929767098,
+      "rmse_log": 0.0778747718706825,
+      "coverage": 0.8064516129032258,
+      "radius_log": 0.054738020823429795,
+      "stream_sha256": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e"
+    },
+    {
+      "fold": 2,
+      "bearing": "Bearing1_2",
+      "events": 871,
+      "scored": 836,
+      "mae_log": 0.048009331301349004,
+      "rmse_log": 0.10142726329229018,
+      "coverage": 0.777511961722488,
+      "radius_log": 0.054738020823429795,
+      "stream_sha256": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2"
+    },
+    {
+      "fold": 3,
+      "bearing": "Bearing2_1",
+      "events": 911,
+      "scored": 876,
+      "mae_log": 0.045429466944049056,
+      "rmse_log": 0.08643737836858188,
+      "coverage": 0.7773972602739726,
+      "radius_log": 0.054738020823429795,
+      "stream_sha256": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45"
+    },
+    {
+      "fold": 4,
+      "bearing": "Bearing2_2",
+      "events": 797,
+      "scored": 762,
+      "mae_log": 0.03643952576423802,
+      "rmse_log": 0.06192970364857873,
+      "coverage": 0.8412073490813649,
+      "radius_log": 0.054738020823429795,
+      "stream_sha256": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe"
+    },
+    {
+      "fold": 5,
+      "bearing": "Bearing3_1",
+      "events": 515,
+      "scored": 480,
+      "mae_log": 0.043679855514809955,
+      "rmse_log": 0.10099119740372402,
+      "coverage": 0.9020833333333333,
+      "radius_log": 0.06974329374974486,
+      "stream_sha256": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966"
+    },
+    {
+      "fold": 6,
+      "bearing": "Bearing3_2",
+      "events": 1637,
+      "scored": 1602,
+      "mae_log": 0.0318379086734075,
+      "rmse_log": 0.07208361526089993,
+      "coverage": 0.9413233458177278,
+      "radius_log": 0.06974329374974486,
+      "stream_sha256": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f"
+    }
+  ],
+  "g5_full_acceptance": false
+}

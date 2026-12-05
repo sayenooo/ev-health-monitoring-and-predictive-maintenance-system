@@ -1,0 +1,115 @@
+{
+  "status": "archive_metrics_reproduced",
+  "archive_sha256": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+  "scope": "Paderborn laboratory bearing held-out classification; metrics recomputed from frozen predictions",
+  "verified_regime_rows": 15,
+  "absolute_f1_usefulness_threshold": 0.05,
+  "branches": [
+    {
+      "branch": "currents",
+      "bearings": 12,
+      "pooled": {
+        "n": 952,
+        "macro_f1": 0.6309721692982311,
+        "damage_recall": 0.7785601265822768,
+        "notifications": 141
+      },
+      "mean_fold_ml_gain": -0.06865498277521054,
+      "ml_gain_meets_threshold": false,
+      "folds": [
+        {
+          "fold": 1,
+          "selected_model": "logistic",
+          "selected_f1": 0.7333333333333314,
+          "baseline_f1": 0.7333333333333314,
+          "ml_f1": 0.5118772063161141
+        },
+        {
+          "fold": 2,
+          "selected_model": "logistic",
+          "selected_f1": 0.5440339487235526,
+          "baseline_f1": 0.5440339487235526,
+          "ml_f1": 0.5758499846827871
+        },
+        {
+          "fold": 3,
+          "selected_model": "logistic",
+          "selected_f1": 0.551158375368387,
+          "baseline_f1": 0.551158375368387,
+          "ml_f1": 0.5348335181007381
+        }
+      ]
+    },
+    {
+      "branch": "fusion",
+      "bearings": 12,
+      "pooled": {
+        "n": 952,
+        "macro_f1": 0.6190383788164904,
+        "damage_recall": 0.5165854978354948,
+        "notifications": 80
+      },
+      "mean_fold_ml_gain": 0.06571891467782487,
+      "ml_gain_meets_threshold": true,
+      "folds": [
+        {
+          "fold": 1,
+          "selected_model": "logistic",
+          "selected_f1": 0.6096741203217266,
+          "baseline_f1": 0.6096741203217266,
+          "ml_f1": 0.3333333333333318
+        },
+        {
+          "fold": 2,
+          "selected_model": "majority",
+          "selected_f1": 0.333333333333332,
+          "baseline_f1": 0.333333333333332,
+          "ml_f1": 0.774421906492319
+        },
+        {
+          "fold": 3,
+          "selected_model": "logistic",
+          "selected_f1": 0.7082135091533969,
+          "baseline_f1": 0.7082135091533969,
+          "ml_f1": 0.7406224670162791
+        }
+      ]
+    },
+    {
+      "branch": "vibration",
+      "bearings": 12,
+      "pooled": {
+        "n": 952,
+        "macro_f1": 0.7478788592506588,
+        "damage_recall": 0.7937499999999981,
+        "notifications": 102
+      },
+      "mean_fold_ml_gain": 0.07764622014890898,
+      "ml_gain_meets_threshold": true,
+      "folds": [
+        {
+          "fold": 1,
+          "selected_model": "logistic",
+          "selected_f1": 0.625563164607347,
+          "baseline_f1": 0.625563164607347,
+          "ml_f1": 0.3491182483545494
+        },
+        {
+          "fold": 2,
+          "selected_model": "random_forest",
+          "selected_f1": 0.8762874334598869,
+          "baseline_f1": 0.333333333333332,
+          "ml_f1": 0.8762874334598869
+        },
+        {
+          "fold": 3,
+          "selected_model": "logistic",
+          "selected_f1": 0.6983029541169068,
+          "baseline_f1": 0.6983029541169068,
+          "ml_f1": 0.664732430689876
+        }
+      ]
+    }
+  ],
+  "full_g6_acceptance": false
+}

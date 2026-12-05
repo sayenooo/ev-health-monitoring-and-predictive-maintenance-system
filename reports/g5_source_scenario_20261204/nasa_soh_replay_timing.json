@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_rows": 1784,
+  "policy_rows": 7136,
+  "cell_horizon_groups": 12,
+  "adapted_rows": 4476,
+  "prefix_checks": [
+    {
+      "cutoff_cycle": 58,
+      "changed_source_labels": 1212,
+      "unchanged_prefix_rows": 2544,
+      "later_changed_forecasts": 2182
+    },
+    {
+      "cutoff_cycle": 102,
+      "changed_source_labels": 684,
+      "unchanged_prefix_rows": 4656,
+      "later_changed_forecasts": 1234
+    },
+    {
+      "cutoff_cycle": 133,
+      "changed_source_labels": 315,
+      "unchanged_prefix_rows": 6068,
+      "later_changed_forecasts": 534
+    }
+  ],
+  "scope": "Retrospective NASA laboratory SOH adaptation from frozen Iteration 15 forecasts; does not audit training or prospective performance.",
+  "audit_script_commit": "e8f85c9549c3c4dfd164ef42a14a00a957901044"
+}

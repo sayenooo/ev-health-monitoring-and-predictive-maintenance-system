@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "tested_code_commit": "c0f25dc697145d41935dc7205eb6edc2b9121fa7",
+  "test_commit": "ed8528f54317689ea25b817742e02a40e2691b44",
+  "scope": "Orchestration regression tests with controlled real subprocess fixtures",
+  "tests_passed": 14,
+  "platform": "Linux",
+  "stages": [
+    "source",
+    "nasa_soh",
+    "charging",
+    "report"
+  ],
+  "checks": [
+    "Nonzero stage exit prevents later stages and final report publication",
+    "Stage timeout prevents later stages and final report publication",
+    "Failed directory and logs survive attempted reuse",
+    "Fresh recovery and repeat produce matching fixture reports",
+    "Invalid timeout rejected before allocation",
+    "POSIX timeout terminates nested adapter before delayed file write"
+  ],
+  "timeout_default_seconds": 1800,
+  "limitations": [
+    "Original model workloads were not rerun for these fault injections",
+    "Windows taskkill process-tree cleanup awaits Windows execution"
+  ],
+  "full_g6_acceptance": false
+}

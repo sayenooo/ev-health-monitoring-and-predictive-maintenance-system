@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "scope": "Full original-archive execution with corrupt NASA input, followed by full clean recovery; no stages omitted",
+  "sources_completed_before_nasa_failure": 18,
+  "charging_not_started_after_failure": true,
+  "final_report_absent_after_failure": true,
+  "recovery_seconds": 430.11978599300005,
+  "recovery_report_matches_prior_excluding_run_receipt_hashes": true,
+  "original_nasa_input_restored": true,
+  "full_g6_acceptance": false,
+  "charging_fault": {
+    "status": "passed",
+    "scope": "Actual source and NASA execution; only Charging archive path replaced with a missing directory at process launch",
+    "sources_completed": 18,
+    "nasa_policy_rows": 7136,
+    "report_not_started": true,
+    "final_report_absent": true
+  },
+  "runner_sha256": "fcd09eed91c9bfdffb19bcdcd502366a5e6cc1523b6d25a491aa326f15e31aae",
+  "runner_commit": "c0f25dc697145d41935dc7205eb6edc2b9121fa7",
+  "rechecked_output_sha256": {
+    "charging/charging_runtime_results.jsonl": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+    "nasa_soh/prequential_predictions.csv": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b"
+  },
+  "regression_tests": {
+    "passed": 931,
+    "warnings": 5,
+    "note": "Observed prior run; transient log expired after environment restart."
+  },
+  "dashboard_logic_checks_passed": 91
+}

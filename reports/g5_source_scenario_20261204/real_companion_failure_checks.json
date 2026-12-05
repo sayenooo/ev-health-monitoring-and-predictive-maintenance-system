@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "Real companion subprocess failures with prior stages explicitly omitted; report receives absent prerequisite receipts",
+  "cases": [
+    {
+      "stage": "nasa_soh",
+      "invoked_stages": [
+        "source",
+        "nasa_soh"
+      ],
+      "final_report_absent": true,
+      "error_log_tail": "Traceback (most recent call last):\n  File \"/workspace/scratch/7d263161a1c5/g6-combined-bench-code/scripts/run_iteration16_online_soh.py\", line 13, in <module>\n    r=evaluate_replay(args.input,args.out)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/7d263161a1c5/g6-combined-bench-code/src/healthcar/online_soh_adaptation.py\", line 128, in evaluate_replay\n    raise FileNotFoundError(\"Run scripts/run_iteration15_cross_cell.py first\")\nFileNotFoundError: Run scripts/run_iteration15_cross_cell.py first\n"
+    },
+    {
+      "stage": "charging",
+      "invoked_stages": [
+        "source",
+        "nasa_soh",
+        "charging"
+      ],
+      "final_report_absent": true,
+      "error_log_tail": "Charging focused run BLOCKED: Unsafe, existing output, missing original ZIPs or invalid timeout\n"
+    },
+    {
+      "stage": "report",
+      "invoked_stages": [
+        "source",
+        "nasa_soh",
+        "charging",
+        "report"
+      ],
+      "final_report_absent": true,
+      "error_log_tail": "h-code/scripts/report_g5_workflows.py\", line 14, in report\n    scenario, session, protocol = (\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/7d263161a1c5/g6-combined-bench-code/scripts/report_g5_workflows.py\", line 15, in <genexpr>\n    json.loads(path.read_text(encoding=\"utf-8\"))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/7d263161a1c5/g6-real-companion-faults/report/source/replay/summary.json'\n"
+    }
+  ],
+  "full_g6_acceptance": false,
+  "saved_receipt_report_recovery": {
+    "failed_charging_receipt_rejected": true,
+    "restored_report_matches_prior": true
+  }
+}

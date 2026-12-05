@@ -1,0 +1,99 @@
+{
+  "scope": "Retrospective persistence recalibration on original precomputed PRONOSTIA features; no runtime rollout",
+  "horizon_seconds": 300,
+  "nominal_coverage": 0.9,
+  "folds": [
+    {
+      "fold": 1,
+      "calibration": [
+        "Bearing3_2"
+      ],
+      "test": [
+        "Bearing1_1"
+      ],
+      "radius_log": 0.054738020823429795,
+      "mae": 0.03874119297670979,
+      "rmse": 0.0778747718706825,
+      "coverage": 0.8064516129032258,
+      "calibration_rows": 1602,
+      "test_rows": 2759
+    },
+    {
+      "fold": 2,
+      "calibration": [
+        "Bearing3_2"
+      ],
+      "test": [
+        "Bearing1_2"
+      ],
+      "radius_log": 0.054738020823429795,
+      "mae": 0.048009331301349004,
+      "rmse": 0.10142726329229018,
+      "coverage": 0.777511961722488,
+      "calibration_rows": 1602,
+      "test_rows": 836
+    },
+    {
+      "fold": 3,
+      "calibration": [
+        "Bearing3_2"
+      ],
+      "test": [
+        "Bearing2_1"
+      ],
+      "radius_log": 0.054738020823429795,
+      "mae": 0.04542946694404906,
+      "rmse": 0.08643737836858188,
+      "coverage": 0.7773972602739726,
+      "calibration_rows": 1602,
+      "test_rows": 876
+    },
+    {
+      "fold": 4,
+      "calibration": [
+        "Bearing3_2"
+      ],
+      "test": [
+        "Bearing2_2"
+      ],
+      "radius_log": 0.054738020823429795,
+      "mae": 0.03643952576423802,
+      "rmse": 0.061929703648578735,
+      "coverage": 0.8412073490813649,
+      "calibration_rows": 1602,
+      "test_rows": 762
+    },
+    {
+      "fold": 5,
+      "calibration": [
+        "Bearing2_2"
+      ],
+      "test": [
+        "Bearing3_1"
+      ],
+      "radius_log": 0.06974329374974486,
+      "mae": 0.043679855514809955,
+      "rmse": 0.10099119740372402,
+      "coverage": 0.9020833333333333,
+      "calibration_rows": 762,
+      "test_rows": 480
+    },
+    {
+      "fold": 6,
+      "calibration": [
+        "Bearing2_2"
+      ],
+      "test": [
+        "Bearing3_2"
+      ],
+      "radius_log": 0.06974329374974486,
+      "mae": 0.03183790867340751,
+      "rmse": 0.07208361526089993,
+      "coverage": 0.9413233458177278,
+      "calibration_rows": 762,
+      "test_rows": 1602
+    }
+  ],
+  "mean_fold_mae": 0.04068954686242723,
+  "mean_fold_coverage": 0.8409958105220188
+}

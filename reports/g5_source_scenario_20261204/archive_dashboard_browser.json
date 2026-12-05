@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "tested_commit": "c2275933f184294c973a99e8396a906a071f5bd0",
+  "workflow_run_id": 47529046746,
+  "job_id": 145701923725,
+  "run_url": "https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/47529046746",
+  "checks": [
+    "91 dashboard logic checks",
+    "Offline desktop initialization",
+    "Component and module filters, keyboard focus, sample navigation",
+    "Synthetic warning demonstration and reset",
+    "File import, invalid report rejection and restore",
+    "Python runtime inventory import and unbound rejection",
+    "18-source archive counts and provenance disclosure",
+    "Mobile widths 390 and 320; no page errors or external requests"
+  ],
+  "screenshots_artifact_id": 15936591607,
+  "screenshots_sha256": "4bf0320d611fb04ab5cea8bdb240944684c6256317b810e6a5716d2facb277d8",
+  "physical_phone_tested": false
+}

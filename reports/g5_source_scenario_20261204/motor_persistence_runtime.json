@@ -1,0 +1,15 @@
+{
+  "tested_code_commit": "b802d24fbd65e26c1d34a34c1015ea63e49a6ae4",
+  "status": "passed",
+  "six_real_adapters": true,
+  "held_out_bearing": "Bearing1_2",
+  "policy": "persistence",
+  "available_predictions_verified": 15,
+  "total_motor_events": 20,
+  "other_streams_match": 5,
+  "targeted_tests_passed": 24,
+  "motor_streams": {
+    "pronostia_new_input_results.jsonl": "93344f23acd528ff1e9d4262bf325be94ed85973c6815874f8f8f2fbc73ea07b"
+  },
+  "g5_full_acceptance": false
+}

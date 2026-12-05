@@ -1,0 +1,52 @@
+{
+  "scope": "One complete original-archive session per adapter",
+  "tested_code_commit": "0f90a068dda75a35db4ed1ae11a45faca51de743",
+  "status": "passed",
+  "matching_runs": 2,
+  "sources": [
+    {
+      "component": "inverter",
+      "input_rows": 98,
+      "output_rows": 196,
+      "available": 192,
+      "streams": {
+        "inverter_new_input_results.jsonl": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024"
+      },
+      "input_sha256": {
+        "manifest": "fbff516fd6835ae4f6d54ef52ee5a26fce87a602ac73f928f3f5431dbb5eff33",
+        "input": "a34acc626fe59e10714463f1b282dc0120fd7349f17a8fa1842068deaaa4ff06",
+        "archive": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
+      }
+    },
+    {
+      "component": "thermal",
+      "input_rows": 406,
+      "output_rows": 1624,
+      "available": 1454,
+      "streams": {
+        "thermal_new_input_results.jsonl": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179"
+      },
+      "input_sha256": {
+        "manifest": "cbeeb5b470aa85c0c05cc19c6ce8227b44c3fc9cfa0b27f9c14c0456ca5aef95",
+        "input": "647998c2b9ed3f41b9e04b2467a95aa6f1fcda09cb1e20631cb0a29e295a8e6d",
+        "archive": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+      }
+    },
+    {
+      "component": "charging",
+      "input_rows": 515,
+      "output_rows": 1030,
+      "available": 1019,
+      "streams": {
+        "charging_current_results.jsonl": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1"
+      },
+      "input_sha256": {
+        "manifest": "6281b4463cde6d4d0d53b425dc55eacf927bf0f0bdedc9b5a3057e413952d83b",
+        "input": "b3cb11da0e8e9af26839f44851fac67619571d62753d53daf1a47d1ce00bbd53",
+        "archive": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+      }
+    }
+  ],
+  "g5_full_acceptance": false,
+  "previous_prefixes_byte_identical": 3
+}

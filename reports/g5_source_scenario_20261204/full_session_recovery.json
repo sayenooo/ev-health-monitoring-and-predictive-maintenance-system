@@ -1,0 +1,15 @@
+{
+  "tested_code_commit": "0f90a068dda75a35db4ed1ae11a45faca51de743",
+  "scope": "Three complete original archive sessions",
+  "fault": "Charging CSV bytes differ from declared SHA",
+  "completed_before_rejection": [
+    "inverter",
+    "thermal"
+  ],
+  "do_not_consume": true,
+  "success_report_published_on_failure": false,
+  "recovery_status": "passed",
+  "recovery_summary_matches": true,
+  "verified_recovery_streams": 3,
+  "full_g6_acceptance": false
+}

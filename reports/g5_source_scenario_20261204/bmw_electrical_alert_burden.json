@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "scope": "Observed voltage screening burden over the eight original held-out trips, no fault labels. Episodes are consecutive reviewed scored windows at ten-second cadence.",
+  "evidence_base": "22d1ec711e306de0c4d58a93321fa0e9ad93be8a",
+  "trips": [
+    {
+      "trip": "TripA01",
+      "scored_windows": 99,
+      "review_windows": 0,
+      "review_episodes": 0,
+      "notifications": 0,
+      "covered_windows": 99,
+      "total_interval_width_v": 403.89044663447476,
+      "stream_sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07"
+    },
+    {
+      "trip": "TripA03",
+      "scored_windows": 66,
+      "review_windows": 5,
+      "review_episodes": 3,
+      "notifications": 1,
+      "covered_windows": 61,
+      "total_interval_width_v": 465.0289424140302,
+      "stream_sha256": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f"
+    },
+    {
+      "trip": "TripA04",
+      "scored_windows": 40,
+      "review_windows": 6,
+      "review_episodes": 3,
+      "notifications": 1,
+      "covered_windows": 34,
+      "total_interval_width_v": 338.21408260697945,
+      "stream_sha256": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37"
+    },
+    {
+      "trip": "TripA13",
+      "scored_windows": 70,
+      "review_windows": 0,
+      "review_episodes": 0,
+      "notifications": 0,
+      "covered_windows": 70,
+      "total_interval_width_v": 280.0036250914711,
+      "stream_sha256": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a"
+    },
+    {
+      "trip": "TripA14",
+      "scored_windows": 68,
+      "review_windows": 0,
+      "review_episodes": 0,
+      "notifications": 0,
+      "covered_windows": 68,
+      "total_interval_width_v": 274.5621617018171,
+      "stream_sha256": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36"
+    },
+    {
+      "trip": "TripA17",
+      "scored_windows": 65,
+      "review_windows": 4,
+      "review_episodes": 3,
+      "notifications": 1,
+      "covered_windows": 61,
+      "total_interval_width_v": 472.1725826494177,
+      "stream_sha256": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02"
+    },
+    {
+      "trip": "TripA18",
+      "scored_windows": 87,
+      "review_windows": 0,
+      "review_episodes": 0,
+      "notifications": 0,
+      "covered_windows": 87,
+      "total_interval_width_v": 618.5570201470337,
+      "stream_sha256": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a"
+    },
+    {
+      "trip": "TripA24",
+      "scored_windows": 52,
+      "review_windows": 5,
+      "review_episodes": 4,
+      "notifications": 1,
+      "covered_windows": 47,
+      "total_interval_width_v": 363.9432539517404,
+      "stream_sha256": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20"
+    }
+  ],
+  "totals": {
+    "scored_windows": 547,
+    "review_windows": 20,
+    "review_episodes": 13,
+    "notifications": 4,
+    "covered_windows": 527,
+    "total_interval_width_v": 3216.3721151969644,
+    "scored_hours": 1.5194444444444444,
+    "coverage": 0.9634369287020109,
+    "mean_interval_width_v": 5.88002214844052,
+    "notifications_per_scored_hour": 2.6325411334552102
+  },
+  "original_selected_procedure": {
+    "review_windows": 36,
+    "review_episodes": 23,
+    "notifications": 6,
+    "scored_hours": 1.5194444444444444,
+    "notifications_per_scored_hour": 3.9488117001828154
+  },
+  "full_g6_acceptance": false
+}

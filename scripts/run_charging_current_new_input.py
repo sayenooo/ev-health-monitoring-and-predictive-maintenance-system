@@ -26,7 +26,7 @@ def original_model(archive,fold):
     require(type(fold) is int and fold in (0,1,2,3),
             'unsupported original Charging heldout model fold')
     member=f'results/monitoring/models/fold{fold}.joblib'
-    content=original_member(archive,member,12_000_000)
+    content=original_member(archive,member,24_000_000)
     try:artifact=joblib.load(BytesIO(content))
     except Exception as exc:
         raise ChargingSourceError('original SHA-verified Charging model could not load') from exc

@@ -1,0 +1,46 @@
+{
+  "status": "archive_metrics_reproduced",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "scope": "Controlled charging current response, frozen models and archived predictions",
+  "calibration_budget_per_evaluated_minute": 1,
+  "calibration": [
+    {
+      "fold": 0,
+      "rows": 53246,
+      "episodes": 72,
+      "episodes_per_evaluated_minute": 0.811328550501446
+    },
+    {
+      "fold": 1,
+      "rows": 44241,
+      "episodes": 59,
+      "episodes_per_evaluated_minute": 0.8001627449650777
+    },
+    {
+      "fold": 2,
+      "rows": 49426,
+      "episodes": 14,
+      "episodes_per_evaluated_minute": 0.16995103791526725
+    },
+    {
+      "fold": 3,
+      "rows": 53814,
+      "episodes": 72,
+      "episodes_per_evaluated_minute": 0.8027650797190321
+    }
+  ],
+  "heldout_metrics": {
+    "n": 200727,
+    "trials": 238,
+    "macro_trial_mae_a": 0.10832630635714177,
+    "persistence_macro_trial_mae_a": 0.11001625487848489,
+    "relative_improvement": 0.015360898470955009,
+    "pooled_mae_a": 0.09538727734907985,
+    "coverage": 0.9530855340836061,
+    "mean_interval_width_a": 0.3792474479756405
+  },
+  "regime_rows_verified": 13,
+  "usefulness_threshold": 0.05,
+  "usefulness_gate_passed": false,
+  "full_g6_acceptance": false
+}

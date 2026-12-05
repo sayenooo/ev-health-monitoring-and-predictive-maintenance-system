@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "scope": "All normalized JSONL source events in the verified 18-source archival workflow, excluding companion report-only workflows",
+  "verified_sources": 18,
+  "round_trip_contract_checked": 10957,
+  "totals": {
+    "available": 10729,
+    "unavailable": 228,
+    "review": 80,
+    "notification": 4
+  },
+  "by_task_and_horizon": [
+    {
+      "component": "battery",
+      "task": "voltage_monitoring",
+      "horizon": 0,
+      "available": 547,
+      "unavailable": 8,
+      "review": 20,
+      "notification": 4,
+      "unavailable_reasons": {
+        "warmup": 8
+      }
+    },
+    {
+      "component": "charging",
+      "task": "charging_current_response_expectation",
+      "horizon": 0.1,
+      "available": 510,
+      "unavailable": 5,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 5
+      }
+    },
+    {
+      "component": "charging",
+      "task": "charging_current_response_monitoring",
+      "horizon": 0,
+      "available": 509,
+      "unavailable": 6,
+      "review": 8,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 6
+      }
+    },
+    {
+      "component": "inverter",
+      "task": "conditional_vce_monitoring",
+      "horizon": 0,
+      "available": 98,
+      "unavailable": 0,
+      "review": 7,
+      "notification": 0,
+      "unavailable_reasons": {}
+    },
+    {
+      "component": "inverter",
+      "task": "future_vce_indicator",
+      "horizon": 60,
+      "available": 94,
+      "unavailable": 4,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "insufficient_valid_history": 4
+      }
+    },
+    {
+      "component": "motor",
+      "task": "bearing_condition_monitoring",
+      "horizon": 0,
+      "available": 20,
+      "unavailable": 0,
+      "review": 1,
+      "notification": 0,
+      "unavailable_reasons": {}
+    },
+    {
+      "component": "motor",
+      "task": "future_vibration_indicator",
+      "horizon": 300,
+      "available": 7497,
+      "unavailable": 35,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "insufficient_valid_history": 35
+      }
+    },
+    {
+      "component": "thermal",
+      "task": "coolant_inlet_temperature_forecast",
+      "horizon": 30,
+      "available": 366,
+      "unavailable": 40,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 30,
+        "insufficient_data": 10
+      }
+    },
+    {
+      "component": "thermal",
+      "task": "coolant_inlet_temperature_forecast",
+      "horizon": 60,
+      "available": 366,
+      "unavailable": 40,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 30,
+        "insufficient_data": 10
+      }
+    },
+    {
+      "component": "thermal",
+      "task": "coolant_inlet_temperature_forecast",
+      "horizon": 120,
+      "available": 366,
+      "unavailable": 40,
+      "review": 0,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 30,
+        "insufficient_data": 10
+      }
+    },
+    {
+      "component": "thermal",
+      "task": "coolant_inlet_temperature_monitoring",
+      "horizon": 0,
+      "available": 356,
+      "unavailable": 50,
+      "review": 44,
+      "notification": 0,
+      "unavailable_reasons": {
+        "warmup": 41,
+        "insufficient_data": 9
+      }
+    }
+  ],
+  "examples": {
+    "notification": {
+      "source_entry": "TripA03",
+      "component": "battery",
+      "task": "voltage_monitoring",
+      "issue_time": 640.0,
+      "horizon": 0,
+      "unavailable_reason": null,
+      "decision": {
+        "notification": true,
+        "recommendation": "Observed voltage differs persistently from the calibrated expectation. Review the operating context and repeat measurements; this result does not diagnose a fault.",
+        "review": true
+      }
+    },
+    "unavailable": {
+      "source_entry": "TripA01",
+      "component": "battery",
+      "task": "voltage_monitoring",
+      "issue_time": 10.0,
+      "horizon": 0,
+      "unavailable_reason": "warmup",
+      "decision": {
+        "notification": false,
+        "recommendation": "Wait for sufficient valid measurements.",
+        "review": false
+      }
+    },
+    "available_forecast": {
+      "source_entry": "Bearing1_1",
+      "component": "motor",
+      "task": "future_vibration_indicator",
+      "issue_time": 50.0,
+      "horizon": 300,
+      "unavailable_reason": null,
+      "decision": {
+        "notification": false,
+        "recommendation": "Forecast of a future laboratory vibration indicator; compare with later measurements. This is not a remaining-life or EV failure prediction.",
+        "review": false
+      }
+    }
+  },
+  "full_g6_acceptance": false
+}
