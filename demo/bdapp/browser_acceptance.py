@@ -107,11 +107,26 @@ def run(artifacts, executable=None, runtime_inventory=None):
             expect(rows).to_have_count(0)
             print("PASS: Python runtime inventory import, five component counts, unbound rejection")
 
+        archive = page.locator("#verified-source-summary")
+        expect(archive.locator("tbody tr")).to_have_count(18)
+        expect(archive.locator(".stat strong")).to_have_text(
+            ["10,957", "10,729", "228", "80", "4"]
+        )
+        archive.locator("summary").click()
+        expect(archive.locator("details")).to_have_attribute("open", "")
+        print("PASS: full archive source counts and expandable provenance")
+
         for width in (390, 320):
             page.set_viewport_size({"width": width, "height": 844})
             page.reload(wait_until="load")
             expect(page.locator("#cards article")).to_have_count(10)
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), f"Horizontal overflow at {width}px"
+            archive = page.locator("#verified-source-summary")
+            expect(archive.locator("tbody tr")).to_have_count(18)
+            archive.scroll_into_view_if_needed()
+            table_scroll = archive.locator(".scroll")
+            table_scroll.evaluate("(node) => node.scrollLeft = node.scrollWidth")
+            assert table_scroll.evaluate("(node) => node.scrollLeft > 0")
             page.screenshot(path=str(artifacts / f"mobile-{width}.png"))
         assert not errors, errors
         assert not remote, remote
