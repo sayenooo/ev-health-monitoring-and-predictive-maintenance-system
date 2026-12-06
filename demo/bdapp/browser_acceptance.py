@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DASH = ROOT / "demo/bdapp"
 
 
-def run(artifacts, executable=None):
+def run(artifacts, executable=None, runtime_inventory=None):
     artifacts.mkdir(parents=True, exist_ok=True)
     report = (DASH / "verified_sparse_replay.json").read_bytes()
     assert json.loads(report)["totals"] == dict(records=15, available=11, unavailable=4, reviews=2, notifications=0)
@@ -81,6 +81,32 @@ def run(artifacts, executable=None):
         expect(page.locator("#replay-report tbody tr")).to_have_count(10)
         print("PASS: real file picker import, invalid report rejection, restore")
 
+        if runtime_inventory is not None:
+            inventory = runtime_inventory.read_bytes()
+            summary = json.loads(inventory)
+            local = page.locator("#file")
+            local.set_input_files({
+                "name": "runtime-inventory.json", "mimeType": "application/json", "buffer": inventory,
+            })
+            expect(page.locator("#status")).to_contain_text("Local counts loaded")
+            rows = page.locator("#inventory tbody tr")
+            expected = [
+                " ".join(str(item[key]) for key in (
+                    "component", "records", "available", "unavailable", "notifications",
+                ))
+                for item in summary["files"]
+            ]
+            assert len(expected) == 5
+            expect(rows).to_have_text(expected, use_inner_text=True)
+            unbound = dict(summary, runtime_streams_bound_to_original_runner=False)
+            local.set_input_files({
+                "name": "unbound-inventory.json", "mimeType": "application/json",
+                "buffer": json.dumps(unbound).encode("utf-8"),
+            })
+            expect(page.locator("#status")).to_contain_text("Unavailable:")
+            expect(rows).to_have_count(0)
+            print("PASS: Python runtime inventory import, five component counts, unbound rejection")
+
         for width in (390, 320):
             page.set_viewport_size({"width": width, "height": 844})
             page.reload(wait_until="load")
@@ -98,5 +124,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--executable", default=None)
+    parser.add_argument("--runtime-inventory", type=Path, help="Python-produced bound summary.json to test locally")
     args = parser.parse_args()
-    run(args.artifacts, args.executable)
+    run(args.artifacts, args.executable, args.runtime_inventory)
