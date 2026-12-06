@@ -17,8 +17,8 @@ The hosted runs above checked commit c2275933f184294c973a99e8396a906a071f5bd0. S
 
 ## Release state and limits
 
-PR #44 remains an open draft based on PR #43's branch. The implementation and evidence are available on the feature branch. Review and integration of the stacked changes into the delivery branch remain pending.
+PR #43 and PR #44 were merged into main on 6 December 2026. Main commit fa0160a5c91d6ba697cd31583c826eb803580b61 passed the post-merge research workflow, including Python 3.11/3.12 and the battery checkpoint. [Post-merge CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/47629148353).
 
 The evidence supports the listed research scenarios. Broader sessions, independent physical-EV fault validation, Windows process-tree cleanup and physical-phone testing retain their recorded limitations. The plan does not make Windows or physical-phone testing independent conditions for the declared Linux research scenario.
 
-This review consolidates engineering evidence. Global acceptance flags remain unchanged pending the release review, including the base branch and final delivery contents.
+Engineering acceptance for the declared Linux archive research scenario is complete under the G5/G6 prototype checklist. The completed scope covers the 18-source scenario, companion workflows, reproducible reports and the tested offline dashboard. Existing global full-acceptance and scientific-validation flags retain their broader meanings and remain false. This decision does not close independent physical-EV validation or the entire academic project plan.
