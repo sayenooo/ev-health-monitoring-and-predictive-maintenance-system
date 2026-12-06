@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "Normalized output contract of full archival Charging replay",
+  "runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+  "validated_events": 560329,
+  "reported_charging_posts": 92,
+  "counts": {
+    "charging_current_response_monitoring": {
+      "unavailable": 1517,
+      "notifications": 235,
+      "available": 200727
+    },
+    "charging_current_response_expectation": {
+      "unavailable": 1278,
+      "notifications": 0,
+      "available": 200966
+    },
+    "session_technical_termination_risk": {
+      "available": 155841,
+      "notifications": 14785
+    }
+  },
+  "full_g6_acceptance": false
+}

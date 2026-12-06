@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "scope": "One offline combined replay, from archive preparation through consolidated report publication.",
+  "timing_method": "Filesystem wall-clock timestamps reconstructed after completion: each stage is measured from creation of its log to creation of the next stage log or publication of workflows.json. Includes interstage overhead. The original timing wrapper discarded its timing print when the strict report comparison encountered per-run receipt hashes.",
+  "tested_code_commit": "cdd4c882f6c415f580252700c0bd224d64d536c5",
+  "command": "python scripts/replay_g5_research_workflows.py --packages-dir <original-archives> --output-dir <fresh-directory>",
+  "python": "3.12.16",
+  "os": "Linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus_available": 9,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+  },
+  "elapsed_seconds": 433.474596,
+  "stage_wall_seconds": {
+    "source": 72.083023,
+    "nasa_soh": 0.671998,
+    "charging": 360.682867,
+    "report": 0.036708
+  },
+  "source_streams_matched": 18,
+  "charging_runtime_rows": 560329,
+  "nasa_policy_rows": 7136,
+  "verified_stream_sha256": {
+    "charging/charging_runtime_results.jsonl": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+    "nasa_soh/prequential_predictions.csv": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b"
+  },
+  "comparison": "All consolidated report fields match the previous run except the two per-run receipt hashes. The source receipt includes the scenario manifest hash. The Charging receipt includes paths and elapsed durations.",
+  "workflow_report_sha256": "f47f6cf7afdc6910699f3cd58c2b93ccb377dd8295af2faf86b89ceaeada40a4",
+  "run_receipt_sha256": {
+    "source_scenario": "5326a133340ad03776ab7b36f9b346631fbc3ce25dd20066a5df477e5c1cbaee",
+    "charging_session_risk": "ebb28b606b8351dbd98d93cad3685fdc02496082d60193d377e424850ef7e450"
+  },
+  "full_g6_acceptance": false
+}
+

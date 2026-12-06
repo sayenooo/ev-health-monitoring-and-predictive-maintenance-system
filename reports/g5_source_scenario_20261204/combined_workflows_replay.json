@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "workflow_report_sha256": "2fc67b42e91f805fc9d30f52b5238b76d6a0bed647da8789bddcc8727e2bfdc0",
+  "tested_code_commit": "684e9d3ad6b3ae751823be6bd2f1210613de1a0f",
+  "source_streams_identical": 18,
+  "charging_reference_rows": 155841,
+  "charging_runtime_rows": 560329,
+  "charging_runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+  "nasa_evaluation_rows": 7136,
+  "nasa_policy_summary_sha256": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+  "expected_failure_checks": [
+    "missing original archives block publication",
+    "existing output is rejected and logs preserved"
+  ],
+  "focused_tests_passed": 30,
+  "full_g5_acceptance": false
+}

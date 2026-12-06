@@ -1,0 +1,152 @@
+{
+  "scope": "Archive table reconciliation; no model refitting or post-hoc artifact selection",
+  "battery_a": {
+    "folds": [
+      {
+        "trip": "TripA01",
+        "test_n": 99,
+        "selected": "context_ridge",
+        "selected_test_mae": 1.5832379719358398,
+        "selected_test_rmse": 1.650621883403043,
+        "electrical_ridge_test_mae": 0.331862569188844,
+        "interval_coverage": 0.9292929292929293,
+        "interval_width_v": 4.182835637731022
+      },
+      {
+        "trip": "TripA03",
+        "test_n": 66,
+        "selected": "context_ridge",
+        "selected_test_mae": 0.764865056285821,
+        "selected_test_rmse": 0.9327643840476739,
+        "electrical_ridge_test_mae": 1.2242392386949443,
+        "interval_coverage": 1.0,
+        "interval_width_v": 4.295824225404288
+      },
+      {
+        "trip": "TripA04",
+        "test_n": 40,
+        "selected": "context_ridge",
+        "selected_test_mae": 1.0864259929496782,
+        "selected_test_rmse": 1.311040893881247,
+        "electrical_ridge_test_mae": 1.6902192605590998,
+        "interval_coverage": 0.875,
+        "interval_width_v": 4.099873065305758
+      },
+      {
+        "trip": "TripA13",
+        "test_n": 70,
+        "selected": "context_ridge",
+        "selected_test_mae": 0.38002859723081556,
+        "selected_test_rmse": 0.46396661513230963,
+        "electrical_ridge_test_mae": 0.7686515671651055,
+        "interval_coverage": 1.0,
+        "interval_width_v": 4.390600184690859
+      },
+      {
+        "trip": "TripA14",
+        "test_n": 68,
+        "selected": "context_ridge",
+        "selected_test_mae": 0.30197388697765815,
+        "selected_test_rmse": 0.35803541136537637,
+        "electrical_ridge_test_mae": 0.7830472970403188,
+        "interval_coverage": 1.0,
+        "interval_width_v": 4.383384966900176
+      },
+      {
+        "trip": "TripA17",
+        "test_n": 65,
+        "selected": "electrical_ridge",
+        "selected_test_mae": 1.93027075944596,
+        "selected_test_rmse": 2.3423969218184224,
+        "electrical_ridge_test_mae": 1.93027075944596,
+        "interval_coverage": 0.9384615384615385,
+        "interval_width_v": 7.264193579221805
+      },
+      {
+        "trip": "TripA18",
+        "test_n": 87,
+        "selected": "random_forest",
+        "selected_test_mae": 2.8876850656087236,
+        "selected_test_rmse": 3.1730692345590716,
+        "electrical_ridge_test_mae": 1.209587900379402,
+        "interval_coverage": 0.7701149425287356,
+        "interval_width_v": 7.8085872581843665
+      },
+      {
+        "trip": "TripA24",
+        "test_n": 52,
+        "selected": "random_forest",
+        "selected_test_mae": 1.9612838307789684,
+        "selected_test_rmse": 2.2573007983656406,
+        "electrical_ridge_test_mae": 2.0392086075785802,
+        "interval_coverage": 1.0,
+        "interval_width_v": 10.57514291315115
+      }
+    ],
+    "table_sha256": [
+      "730285d6f0b0c4060c2201848ec9f0b218f27b3a4855da60756dd99190098cbe",
+      "01021cab9bc414ca8cf8197b48e89c9521dca1cb24926e05d2bb178a3c69a9da"
+    ],
+    "scored_windows": 547,
+    "selected_weighted_mae": 1.4195573638895613,
+    "electrical_weighted_mae": 1.1426990397025711
+  },
+  "motor_b": {
+    "folds": [
+      {
+        "fold": 1,
+        "heldout": "Bearing1_1",
+        "selected": "persistence",
+        "baseline": "persistence",
+        "selected_test_mae": 0.03874119297670979,
+        "baseline_test_mae": 0.03874119297670979
+      },
+      {
+        "fold": 2,
+        "heldout": "Bearing1_2",
+        "selected": "ridge",
+        "baseline": "persistence",
+        "selected_test_mae": 0.06433319891125931,
+        "baseline_test_mae": 0.048009331301349004
+      },
+      {
+        "fold": 3,
+        "heldout": "Bearing2_1",
+        "selected": "persistence",
+        "baseline": "persistence",
+        "selected_test_mae": 0.045429466944049056,
+        "baseline_test_mae": 0.045429466944049056
+      },
+      {
+        "fold": 4,
+        "heldout": "Bearing2_2",
+        "selected": "random_forest",
+        "baseline": "persistence",
+        "selected_test_mae": 0.055209279961921306,
+        "baseline_test_mae": 0.03643952576423803
+      },
+      {
+        "fold": 5,
+        "heldout": "Bearing3_1",
+        "selected": "persistence",
+        "baseline": "persistence",
+        "selected_test_mae": 0.04367985551480995,
+        "baseline_test_mae": 0.04367985551480995
+      },
+      {
+        "fold": 6,
+        "heldout": "Bearing3_2",
+        "selected": "random_forest",
+        "baseline": "persistence",
+        "selected_test_mae": 0.03655462994892502,
+        "baseline_test_mae": 0.031837908673407495
+      }
+    ],
+    "table_sha256": [
+      "dbc5d20c7c89e942a36be90bde1f847e821b9b0b20e7596d8758a5f8ec7d10c8",
+      "06de34b23c22b36acfad6657550d00d86479f46924eb907e0ab71c6de2eaf677"
+    ],
+    "selected_mean_bearing_mae": 0.04732460404294574,
+    "persistence_mean_bearing_mae": 0.04068954686242722
+  }
+}

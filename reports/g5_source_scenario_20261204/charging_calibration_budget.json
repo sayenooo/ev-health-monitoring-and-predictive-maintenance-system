@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "Frozen Charging B technical-termination scoring on original calibration features",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "protocol_sha256": "978bf2968f2b8ca5641f61ada85bff5bc4d0f722b7eb0e06f58d4799650fbf79",
+  "calibration_rows": 57535,
+  "calibration_alerts": 5063,
+  "calibration_alert_fraction": 0.08799860954201791,
+  "calibration_budget": 0.1,
+  "threshold": 0.2949972191784895,
+  "archived_fraction_reproduced": true,
+  "test_alert_fraction": 0.09487233783150775,
+  "test_alerts": 14785,
+  "test_rows": 155841,
+  "full_g6_acceptance": false
+}

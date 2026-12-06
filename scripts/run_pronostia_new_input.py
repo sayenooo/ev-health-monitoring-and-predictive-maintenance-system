@@ -183,7 +183,13 @@ def load_input(manifest_path,input_path,archive):
     return declaration,rows
 
 
-def run(manifest,input_csv,archive,output_dir,*,model_loader=original_model):
+# Calibrated on the disjoint bearing roles from the original pinned archive.
+# See reports/g5_source_scenario_20261204/motor_persistence_calibration.json.
+PERSISTENCE_RADII = (0.054738020823429795,) * 4 + (0.06974329374974486,) * 2
+
+
+def run(manifest,input_csv,archive,output_dir,*,model_loader=original_model,
+        persistence=False):
     output=Path(output_dir).resolve()
     require(not output.exists() and output.parent.is_dir(),
             'PRONOSTIA output must be a fresh directory')
@@ -191,6 +197,10 @@ def run(manifest,input_csv,archive,output_dir,*,model_loader=original_model):
     artifact,modelhash=model_loader(archive,declaration['heldout_model_fold'])
     require(modelhash==declaration['frozen_model_member_sha256'],
             'loaded frozen Motor-B model SHA-256 differs')
+    if persistence:
+        fold = declaration['heldout_model_fold']
+        artifact = dict(artifact, selected_model='persistence', model=None,
+                        radius_log=PERSISTENCE_RADII[fold - 1])
     try:
         runtime=PronostiaForecastRuntime(
             bearing_id=declaration['bearing_id'],artifact=artifact)
@@ -225,6 +235,10 @@ def run(manifest,input_csv,archive,output_dir,*,model_loader=original_model):
         'g5_full_acceptance':False,
         'g6_independent_ev_acceptance':False,
     }
+    if persistence:
+        report['forecast_policy'] = 'persistence'
+        report['persistence_radius_log'] = artifact['radius_log']
+        report['calibration_bearings'] = artifact['roles']['calibration']
     output.mkdir(parents=False,exist_ok=False)
     try:
         with (output/'pronostia_new_input_results.jsonl').open('xb') as f:
@@ -243,9 +257,11 @@ def main(argv=None):
     p.add_argument('--input',type=Path,required=True)
     p.add_argument('--original-motor-zip',type=Path,required=True)
     p.add_argument('--output-dir',type=Path,required=True)
+    p.add_argument('--persistence',action='store_true')
     a=p.parse_args(argv)
     try:
-        answer=run(a.manifest,a.input,a.original_motor_zip,a.output_dir)
+        answer=run(a.manifest,a.input,a.original_motor_zip,a.output_dir,
+                   persistence=a.persistence)
     except (MotorNewInputError,OSError,ValueError,TypeError) as exc:
         print('PRONOSTIA NEW INPUT BLOCKED: '+str(exc),file=sys.stderr)
         return 2

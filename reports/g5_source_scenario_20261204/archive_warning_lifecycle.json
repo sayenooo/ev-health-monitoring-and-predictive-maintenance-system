@@ -1,0 +1,104 @@
+{
+  "full_g6_acceptance": false,
+  "results": {
+    "illustrative_contiguous": {
+      "counts": {
+        "no_review": 10527,
+        "original_notifications": 4,
+        "original_reviews": 80,
+        "reassessing": 67,
+        "records": 10957,
+        "review_closed": 55,
+        "review_continues": 22,
+        "review_opened": 58,
+        "suspended_unavailable": 25,
+        "unavailable": 203
+      },
+      "transitions_by_component": {
+        "battery": {
+          "no_review": 503,
+          "reassessing": 13,
+          "review_closed": 11,
+          "review_continues": 8,
+          "review_opened": 12,
+          "unavailable": 8
+        },
+        "charging": {
+          "no_review": 997,
+          "reassessing": 7,
+          "review_closed": 7,
+          "review_continues": 1,
+          "review_opened": 7,
+          "unavailable": 11
+        },
+        "inverter": {
+          "no_review": 173,
+          "reassessing": 6,
+          "review_closed": 6,
+          "review_opened": 7,
+          "unavailable": 4
+        },
+        "motor": {
+          "no_review": 7516,
+          "review_opened": 1,
+          "unavailable": 35
+        },
+        "thermal": {
+          "no_review": 1338,
+          "reassessing": 41,
+          "review_closed": 31,
+          "review_continues": 13,
+          "review_opened": 31,
+          "suspended_unavailable": 25,
+          "unavailable": 145
+        }
+      }
+    },
+    "sparse": {
+      "counts": {
+        "no_review_observed": 10649,
+        "original_notifications": 4,
+        "original_reviews": 80,
+        "records": 10957,
+        "review_observed": 80,
+        "unavailable": 228
+      },
+      "transitions_by_component": {
+        "battery": {
+          "no_review_observed": 527,
+          "review_observed": 20,
+          "unavailable": 8
+        },
+        "charging": {
+          "no_review_observed": 1011,
+          "review_observed": 8,
+          "unavailable": 11
+        },
+        "inverter": {
+          "no_review_observed": 185,
+          "review_observed": 7,
+          "unavailable": 4
+        },
+        "motor": {
+          "no_review_observed": 7516,
+          "review_observed": 1,
+          "unavailable": 35
+        },
+        "thermal": {
+          "no_review_observed": 1410,
+          "review_observed": 44,
+          "unavailable": 170
+        }
+      }
+    }
+  },
+  "reverse_source_order_matches": true,
+  "scope": "Archive-backed model outputs; grouping and closing are illustrative engineering rules.",
+  "source_receipt_sha256": "5326a133340ad03776ab7b36f9b346631fbc3ce25dd20066a5df477e5c1cbaee",
+  "status": "passed",
+  "streams_hash_verified": 18,
+  "warning_tests_passed": 25,
+  "audit_script_commit": "e3a2dd97ef30304122c632d4be6370141e0d9edc",
+  "replay_code_commit": "cdd4c882f6c415f580252700c0bd224d64d536c5",
+  "command": "PYTHONPATH=src python scripts/audit_archive_warning_lifecycle.py <combined-output>/source/replay"
+}

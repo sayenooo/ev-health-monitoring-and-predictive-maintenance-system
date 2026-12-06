@@ -1,0 +1,78 @@
+{
+  "verified_code_commit": "46b6f39ca61038bb1c42acaa97992ac021926cb2",
+  "scenario_recovery": {
+    "data_scope": "prepared original-source fragments, six adapters",
+    "modified_input": {
+      "status": "rejected",
+      "completed_adapters_before_rejection": 5,
+      "failed_adapter": "charging",
+      "aggregate_success_report_published": false
+    },
+    "recovery": {
+      "status": "passed",
+      "matching_adapter_receipts_and_stream_hashes": 6
+    }
+  },
+  "bmw_fault_cases": {
+    "missing_voltage": [
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "unavailable",
+        "reason": "missing_or_invalid_input"
+      },
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "available",
+        "reason": null
+      }
+    ],
+    "duplicate_window": [
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "available",
+        "reason": null
+      },
+      {
+        "status": "unavailable",
+        "reason": "non_increasing_time"
+      },
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "available",
+        "reason": null
+      }
+    ],
+    "out_of_order": [
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      },
+      {
+        "status": "unavailable",
+        "reason": "non_increasing_time"
+      },
+      {
+        "status": "unavailable",
+        "reason": "warmup"
+      }
+    ]
+  },
+  "bmw_test_scope": "TripA01 first four completed windows from the original archive, with individual fault injections and recalculated input hashes",
+  "full_g6_acceptance": false
+}

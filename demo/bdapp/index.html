@@ -5,7 +5,34 @@
 .warning-row{display:grid;gap:4px;border-bottom:1px solid var(--line);padding:12px 0}.warning-row:last-child{border:0}
 </style></head><body><main><header><div class="eyebrow">Big Data Analysis &amp; Prediction Project / Research prototype</div><h1>HealthCar<span style="color:var(--accent)">.</span></h1><p>EV health monitoring and predictive maintenance</p><p class="muted">Master Plan v2.0 · Evidence snapshot, 1 December 2026 · Not live vehicle diagnosis</p></header>
 <div class="stats"><div class="stat"><strong>5</strong>Component domains</div><div class="stat"><strong>10</strong>A/B research branches</div><div class="stat"><strong>12/12</strong>Historical component checks</div><div class="stat"><strong>899</strong>Local tests passed, 22 skipped</div></div>
-<div class="notice">Separate research assets and clocks. No unified vehicle health score, physical failure probability or independent EV acceptance is claimed. The two-run match is recorded in the 14 November transcript; persisted byte reattestation remains pending.</div>
+<div class="notice">Separate research assets and clocks. No unified vehicle health score, physical failure probability or independent EV acceptance is claimed. The verified archive replay below includes source stream hash checks and full companion failure-recovery evidence.</div>
+<!-- verified-source-summary:start -->
+<section id="verified-source-summary"><h2>Verified archive replay</h2>
+<p>Saved source-to-model results across 18 source streams. NASA SOH and Charging session-risk companion results have separate reports.</p>
+<div class="stats"><div class="stat"><strong>10,957</strong>Result records</div><div class="stat"><strong>10,729</strong>Available</div><div class="stat"><strong>228</strong>Unavailable</div><div class="stat"><strong>80</strong>Review flags</div><div class="stat"><strong>4</strong>Original notifications</div></div>
+<div class="scroll"><table><caption>Results by source and task</caption><thead><tr><th>Source</th><th>Records</th><th>Available</th><th>Unavailable</th><th>Reviews</th><th>Notifications</th><th>Tasks</th><th>Unavailable reasons</th></tr></thead><tbody>
+<tr><th scope='row'>TripA01</th><td>100</td><td>99</td><td>1</td><td>0</td><td>0</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA03</th><td>67</td><td>66</td><td>1</td><td>5</td><td>1</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA04</th><td>41</td><td>40</td><td>1</td><td>6</td><td>1</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA13</th><td>71</td><td>70</td><td>1</td><td>0</td><td>0</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA14</th><td>69</td><td>68</td><td>1</td><td>0</td><td>0</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA17</th><td>66</td><td>65</td><td>1</td><td>4</td><td>1</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA18</th><td>88</td><td>87</td><td>1</td><td>0</td><td>0</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>TripA24</th><td>53</td><td>52</td><td>1</td><td>5</td><td>1</td><td>voltage_monitoring</td><td>warmup (1)</td></tr>
+<tr><th scope='row'>Bearing1_1</th><td>2801</td><td>2791</td><td>10</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (10)</td></tr>
+<tr><th scope='row'>Bearing1_2</th><td>871</td><td>866</td><td>5</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (5)</td></tr>
+<tr><th scope='row'>Bearing2_1</th><td>911</td><td>906</td><td>5</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (5)</td></tr>
+<tr><th scope='row'>Bearing2_2</th><td>797</td><td>792</td><td>5</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (5)</td></tr>
+<tr><th scope='row'>Bearing3_1</th><td>515</td><td>510</td><td>5</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (5)</td></tr>
+<tr><th scope='row'>Bearing3_2</th><td>1637</td><td>1632</td><td>5</td><td>0</td><td>0</td><td>future_vibration_indicator</td><td>insufficient_valid_history (5)</td></tr>
+<tr><th scope='row'>motor</th><td>20</td><td>20</td><td>0</td><td>1</td><td>0</td><td>bearing_condition_monitoring</td><td>None observed</td></tr>
+<tr><th scope='row'>inverter</th><td>196</td><td>192</td><td>4</td><td>7</td><td>0</td><td>conditional_vce_monitoring, future_vce_indicator</td><td>insufficient_valid_history (4)</td></tr>
+<tr><th scope='row'>thermal</th><td>1624</td><td>1454</td><td>170</td><td>44</td><td>0</td><td>coolant_inlet_temperature_forecast, coolant_inlet_temperature_monitoring</td><td>insufficient_data (39); warmup (131)</td></tr>
+<tr><th scope='row'>charging</th><td>1030</td><td>1019</td><td>11</td><td>8</td><td>0</td><td>charging_current_response_expectation, charging_current_response_monitoring</td><td>warmup (11)</td></tr>
+</tbody></table></div>
+<p><a href="../../reports/g5_source_scenario_20261204/source_results.md">Models, clocks, horizons and original recommendations</a></p>
+<details><summary>Verification provenance</summary><p class="source-link">Receipt SHA-256 6d89bf9381e22b9d997c257847a2a51109aac7249b09f8d2f75646ad2245a586</p><p>Stream hashes checked when this snapshot was generated. This offline page displays the saved summary.</p></details></section>
+<!-- verified-source-summary:end -->
 <h2>Explore research evidence</h2><div class="filters" id="components" aria-label="Component filter"></div><div class="filters" id="modules" aria-label="Module filter"></div><div class="cards" id="cards"></div>
 <section><h2>Published model comparisons</h2><p class="muted">Lower is better within each task. Each pair has its own scale and units. Percent changes are computed from rounded reported values; they are not new evaluation results. Current component/module filters apply.</p><div class="cards" id="comparisons"></div><p class="muted" id="comparison-note"></p></section>
 <section><h2>Saved model output explorer</h2><div class="panel"><p>15 original representative events, 11 available and 4 unavailable, from 10 separate archived streams. Sparse examples, not continuous monitoring or new model inference. No notification-positive example is included. Source clock and target are preserved.</p><div class="sample-actions"><button id="prev" type="button">Previous result</button><button id="next" type="button">Next result</button><span id="sample-count" role="status"></span></div><div id="sample" class="sample-details"></div></div></section>

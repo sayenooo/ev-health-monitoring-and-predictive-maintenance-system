@@ -1,0 +1,14 @@
+{
+  "scope": "18-source archive replay",
+  "tested_code_commit": "f4d24008712afae6a9708631016370aa69af290d",
+  "runner_sha256": "32166900ee30ae53f6f49edfe1d61db84347d53716b8cf07937b1ce49df19647",
+  "injection": "Only the final Charging Current child process received a 1 ms timeout. The original subprocess call launched and enforced it.",
+  "status": "passed",
+  "preceding_identical_receipts": 17,
+  "timeout_error": "TimeoutExpired",
+  "aggregate_report_published_on_failure": false,
+  "recovery_streams_verified": 18,
+  "recovery_events": 10957,
+  "recovery_summary_matches": true,
+  "full_g6_acceptance": false
+}

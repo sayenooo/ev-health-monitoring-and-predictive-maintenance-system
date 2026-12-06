@@ -1,0 +1,53 @@
+{
+  "status": "archive_metrics_reproduced",
+  "archive_sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+  "scope": "External CALCE laboratory cells; archived NASA-frozen and delayed-feedback policies",
+  "laboratory_cells": 6,
+  "policy_rows_checked": 67200,
+  "causal_maturity_check_passed": true,
+  "horizons": [
+    {
+      "horizon": 1,
+      "n": 5626,
+      "source": {
+        "mae_pp": 1.1748618013386345,
+        "coverage": 0.910771418414504,
+        "width_pp": 2.516261989282271
+      },
+      "online": {
+        "mae_pp": 1.166833857130892,
+        "coverage": 0.931389975115535,
+        "width_pp": 8.162324145196576
+      }
+    },
+    {
+      "horizon": 5,
+      "n": 5602,
+      "source": {
+        "mae_pp": 1.6552089613221592,
+        "coverage": 0.9189575151731525,
+        "width_pp": 6.352890411756764
+      },
+      "online": {
+        "mae_pp": 1.6666947309175568,
+        "coverage": 0.9334166369153873,
+        "width_pp": 11.681050945712258
+      }
+    },
+    {
+      "horizon": 10,
+      "n": 5572,
+      "source": {
+        "mae_pp": 1.9754552201017,
+        "coverage": 0.9179827709978464,
+        "width_pp": 8.610103861868684
+      },
+      "online": {
+        "mae_pp": 2.0031295816158337,
+        "coverage": 0.9325197415649676,
+        "width_pp": 13.283232952342004
+      }
+    }
+  ],
+  "full_g6_acceptance": false
+}

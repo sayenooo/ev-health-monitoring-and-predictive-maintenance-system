@@ -1,0 +1,171 @@
+{
+  "status": "archive_metrics_reproduced",
+  "scope": "Frozen Inverter laboratory device holdouts. Recomputed from archived predictions and notification counts",
+  "archive_sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+  "nominal_interval_coverage": 0.9,
+  "folds": [
+    {
+      "task": "A",
+      "device": "Device2",
+      "model": "ridge",
+      "n": 159,
+      "test_mae": 0.096371081206807,
+      "test_rmse": 0.1391069116265038,
+      "coverage": 0.8238993710691824,
+      "interval_width": 0.3530153064755357
+    },
+    {
+      "task": "B",
+      "device": "Device2",
+      "model": "persistence",
+      "n": 139,
+      "test_mae": 0.13669244143424453,
+      "test_rmse": 0.2526704288182655,
+      "coverage": 0.935251798561151,
+      "interval_width": 0.9999998976000004
+    },
+    {
+      "task": "A",
+      "device": "Device3",
+      "model": "ridge",
+      "n": 133,
+      "test_mae": 0.10591060022437279,
+      "test_rmse": 0.158375512274209,
+      "coverage": 0.7744360902255639,
+      "interval_width": 0.2946178145421765
+    },
+    {
+      "task": "B",
+      "device": "Device3",
+      "model": "persistence",
+      "n": 109,
+      "test_mae": 0.14191283434862384,
+      "test_rmse": 0.25375723177111825,
+      "coverage": 0.7981651376146789,
+      "interval_width": 0.624999936
+    },
+    {
+      "task": "A",
+      "device": "Device4",
+      "model": "random_forest",
+      "n": 235,
+      "test_mae": 0.07611369068247595,
+      "test_rmse": 0.11934073032608716,
+      "coverage": 0.9744680851063829,
+      "interval_width": 0.6088113132587126
+    },
+    {
+      "task": "B",
+      "device": "Device4",
+      "model": "persistence",
+      "n": 198,
+      "test_mae": 0.07702397802020201,
+      "test_rmse": 0.17981624065447993,
+      "coverage": 0.9292929292929293,
+      "interval_width": 0.9374999040000003
+    },
+    {
+      "task": "A",
+      "device": "Device5",
+      "model": "ridge",
+      "n": 95,
+      "test_mae": 0.21766969862776533,
+      "test_rmse": 0.27724795384012274,
+      "coverage": 0.6631578947368421,
+      "interval_width": 0.614811645364739
+    },
+    {
+      "task": "B",
+      "device": "Device5",
+      "model": "persistence",
+      "n": 80,
+      "test_mae": 0.13789061088000004,
+      "test_rmse": 0.22742291180474877,
+      "coverage": 0.925,
+      "interval_width": 0.9374999039999998
+    }
+  ],
+  "aggregates": {
+    "A": {
+      "mean_device_selected_mae": 0.12401626768535527,
+      "mean_device_coverage": 0.8089903602844928,
+      "mean_device_interval_width": 0.4678140199102909,
+      "n_test_total": 622
+    },
+    "B": {
+      "mean_device_selected_mae": 0.1233799661707676,
+      "mean_device_coverage": 0.8969274663671898,
+      "mean_device_interval_width": 0.8749999104000001,
+      "n_test_total": 526
+    }
+  },
+  "tuning_alert_budget_per_hour": 6,
+  "tuning_chosen": [
+    {
+      "fold": "1",
+      "chosen": "True",
+      "policy": "two_of_three",
+      "tuning_notifications": "4",
+      "tuning_notices_per_hour": "2.496532593619972",
+      "tuning_threshold": "0.10886467504474862",
+      "budget_met": "True"
+    },
+    {
+      "fold": "2",
+      "chosen": "True",
+      "policy": "two_of_three",
+      "tuning_notifications": "2",
+      "tuning_notices_per_hour": "3.119584055459272",
+      "tuning_threshold": "0.13198638069537538",
+      "budget_met": "True"
+    },
+    {
+      "fold": "3",
+      "chosen": "True",
+      "policy": "single",
+      "tuning_notifications": "4",
+      "tuning_notices_per_hour": "3.6594663278271917",
+      "tuning_threshold": "0.3487670758202932",
+      "budget_met": "True"
+    },
+    {
+      "fold": "4",
+      "chosen": "True",
+      "policy": "two_of_three",
+      "tuning_notifications": "2",
+      "tuning_notices_per_hour": "2.0875616120614673",
+      "tuning_threshold": "0.18681431030874918",
+      "budget_met": "True"
+    }
+  ],
+  "heldout_alert_burden": [
+    {
+      "device_id": "Device2",
+      "notifications": "3",
+      "observed_session_hours": "1.0930555555555554",
+      "notifications_per_hour": "2.7445997458703943"
+    },
+    {
+      "device_id": "Device3",
+      "notifications": "5",
+      "observed_session_hours": "0.9580555555555555",
+      "notifications_per_hour": "5.218904030153667"
+    },
+    {
+      "device_id": "Device4",
+      "notifications": "3",
+      "observed_session_hours": "1.6022222222222222",
+      "notifications_per_hour": "1.8723994452149793"
+    },
+    {
+      "device_id": "Device5",
+      "notifications": "5",
+      "observed_session_hours": "0.6411111111111111",
+      "notifications_per_hour": "7.798960138648181"
+    }
+  ],
+  "heldout_devices_exceeding_budget": [
+    "Device5"
+  ],
+  "full_g6_acceptance": false
+}
