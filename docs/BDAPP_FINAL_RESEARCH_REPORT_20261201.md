@@ -1,5 +1,5 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — research report draft, 1 December 2026**
+**Big Data Analysis & Prediction Project — research report draft, updated 6 December 2026**
 
 ## Abstract
 
@@ -63,7 +63,7 @@ The BDAPP prototype implements an offline processing path:
 
 Saved source result streams → task-aware adapter → source-separated sequential Python replay → optional warning sidecar → independently recomputed report export → HTML research dashboard.
 
-The upstream component runtimes and large-package execution are separate from this saved-result path. Each source stream has its own physical identity and clock. The adapter explicitly rejects incompatible tasks, unknown identities and invalid results. Unavailable inputs never become zero risk or proof of health.
+The integrated archive entry point additionally executes frozen source adapters on 18 declared inputs, followed by NASA SOH and Charging session-risk companion workflows. It publishes a consolidated report. A task report generator checks stream hashes and the dashboard embeds the source summary. Each source stream has its own physical identity and clock. The adapter explicitly rejects incompatible tasks, unknown identities and invalid results. Unavailable inputs never become zero risk or proof of health.
 
 The replay supports a sparse mode that preserves original flags without inferring episodes. An illustrative contiguous mode groups reviews, suspends episodes when observations are unavailable and closes after two consecutive available non-review records. This chosen demonstration parameter is not a calibrated physical hysteresis or duration threshold. It is not used to derive episodes from sparse archived records.
 
@@ -92,15 +92,27 @@ On pinned engineering commit a3991a6b6e8253f196050c34a330df00c9608c6d, research 
 
 The browser workflow ran 91 logic checks plus five real headless Chromium acceptance groups: offline desktop startup/report, every component and module filter with keyboard focus and sample navigation, synthetic warning reset, actual file import/rejection/restore, and mobile viewport widths 390 and 320 px without page errors or external requests. Screenshots were generated in CI. The workflow does not constitute physical phone or Safari testing. CI is tied to the pinned source snapshot and does not automatically attest later commits.
 
+### 6.4 Integrated archive verification completed in December
+
+The declared Linux scenario produced 10,957 normalized records across 18 sources, including 10,729 available results, 228 unavailable results, 80 review flags and four original notifications. The companion workflows evaluated 7,136 NASA policy rows from 1,784 frozen forecasts and reproduced 560,329 Charging runtime records. These counts retain their distinct processing units and source domains.
+
+Complete clean recovery took 430.12 seconds. Corrupt NASA input stopped the workflow after all 18 source executions. A separate missing Charging archive test stopped publication after successful source and NASA execution. Recovery matched the prior consolidated results after excluding run-specific receipt hashes. NASA and Charging stream hashes were rechecked.
+
+The illustrative warning grouping opened 58 episodes, closed 55 and suspended open episodes on 25 unavailable observations. NASA future-label perturbations preserved earlier forecasts at the three tested cutoffs.
+
+PR #43/#44 are merged into main. Post-merge research checks passed on fa0160a5c91d6ba697cd31583c826eb803580b61. Hosted Chromium acceptance verified the archive summary, controls, imports and mobile widths 390/320 without page errors or external requests. G5/G6 engineering acceptance is complete for the declared Linux scenario.
+
+The [acceptance review](../reports/g5_source_scenario_20261204/acceptance_review.md) links the full recovery, timing, warning, causal-availability and browser evidence. [Source results](../reports/g5_source_scenario_20261204/source_results.md) document models, horizons, clocks, unavailable reasons and original recommendations.
+
 ## 7. Discussion and limitations
 
 The positive results support further task-specific investigation of EV telemetry and maintenance indicators, while the negative comparisons establish where candidate modeling does not improve a baseline. Neither outcome proves a general physical fault predictor. Source-separated evidence prevents an artificial single-vehicle history and protects interpretation of event probabilities and uncertainty.
 
-Master Plan G1–G4 have ten executed research branches, but data completeness and independent scientific acceptance are not closed. G5 and G6 have a bounded working saved-result prototype. The November 14 Windows transcript reports two matching original-source runs and 899 passed tests, 22 skipped, 5 warnings; the original persisted run trees remain unavailable for current independent reattestation. This historical transcript is distinct from the new 15-record verified replay. Full original-source integration, complete reattestation, independent compatible EV validation, field-calibrated warning policy, broader workload and physical deployment are still open. The source of data gaps and the outstanding acceptance requirements remain documented in the Master Plan closure ledger. No physical failure date, whole-vehicle health score or deployment-ready safety claim is justified.
+Master Plan G1–G4 include ten executed research branches. Data completeness and independent scientific acceptance remain open. G5/G6 engineering acceptance covers the declared Linux archive scenario documented in Section 6.4. Broader source coverage, compatible independent EV fault outcomes, field-calibrated warning policy, Windows process-tree cleanup and physical deployment retain their recorded limitations. The November transcript remains historical evidence; the December runs have their own preserved summaries and hashes.
 
 ## 8. Conclusion
 
-HealthCar establishes a five-domain research workflow and a reproducible offline evidence prototype for health monitoring and predictive maintenance. Its principal contributions are a transparent record of model-versus-baseline outcomes, source-separated validation, a task-aware common output representation, deterministic playback and auditable warning reports, and an offline interactive research dashboard with automated browser checks. The next scientific step is independent evaluation using compatible physical EV evidence with confirmed fault outcomes; the next engineering gate is reattesting the full original-source runs and validating the integrated source-to-model path. These remaining requirements must not be replaced by synthetic engineering test counts.
+HealthCar establishes a five-domain research workflow and a reproducible offline evidence prototype for health monitoring and predictive maintenance. Its principal contributions are a transparent record of model-versus-baseline outcomes, source-separated validation, a task-aware common output representation, deterministic playback and auditable warning reports, and an offline interactive research dashboard with automated browser checks. The next scientific step is independent evaluation using compatible physical EV evidence with confirmed fault outcomes; the integrated source-to-model path now has scoped engineering acceptance, reproducibility and fault-recovery evidence. These remaining requirements must not be replaced by synthetic engineering test counts.
 
 ## 9. Reproducibility and primary project evidence
 
