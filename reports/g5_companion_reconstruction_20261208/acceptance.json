@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "scope": "independent companion recomputations, not combined workflow",
+  "nasa": {
+    "input_git_blob": "f81e5cec140a292f8deb8a801433d2066d11f782",
+    "original_predictions": 1784,
+    "policy_rows": 7136,
+    "policy_summary_sha256": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+    "prequential_predictions_sha256": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b",
+    "both_match_prior": true
+  },
+  "charging": {
+    "raw_rows": 441077,
+    "valid_rows": 441072,
+    "test_rows": 155841,
+    "model": "hist_gradient_boosting",
+    "brier": 0.08010043940764394,
+    "average_precision": 0.45572695580017597,
+    "roc_auc": 0.8040864429241592,
+    "notifications": 14785,
+    "reference_sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+    "strict_nonprobability_fields": true,
+    "reference_untouched": true,
+    "roundoff_rows": 0,
+    "max_numeric_abs_difference": 0,
+    "altered_prediction_rejected": true,
+    "seconds": 13.104813359001128
+  },
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
