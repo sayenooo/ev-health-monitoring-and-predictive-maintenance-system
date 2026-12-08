@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "scope": "full retained Thermal export playback, not inference",
+  "source_streams": 1683,
+  "collision_streams": 127,
+  "legacy_collisions": 133,
+  "totals": {
+    "records": 205393,
+    "reviews": 5538,
+    "notifications": 206,
+    "unavailable": 36185,
+    "available": 169208
+  },
+  "event_roles": {
+    "input_quality": 36185,
+    "result": 117499,
+    "monitoring_assessment": 51709
+  },
+  "sparse_counts": {
+    "unavailable": 36185,
+    "records": 205393,
+    "original_notifications": 206,
+    "original_reviews": 5538,
+    "no_review_observed": 163670,
+    "review_observed": 5538
+  },
+  "contiguous_collision_stream_counts": {
+    "unavailable": 1444,
+    "records": 31040,
+    "original_notifications": 30,
+    "original_reviews": 912,
+    "no_review": 27150,
+    "review_opened": 581,
+    "reassessing": 694,
+    "review_closed": 570,
+    "review_continues": 331,
+    "suspended_unavailable": 270
+  },
+  "legacy_duplicate_rejected": true,
+  "dashboard_recomputed": true,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false
+}
