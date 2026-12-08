@@ -170,7 +170,7 @@ The [acceptance review](../reports/g5_source_scenario_20261204/acceptance_review
 | G5 | Source-separated archive-to-report integration | PASS_SCOPED, Linux scenario |
 | G6 | Reproducibility, error recovery, timing and tested browser | PASS_SCOPED, Linux scenario |
 
-The November Windows _009 console transcript reports two matching source-separated runs; original persisted output files have not been independently reattested. It is not the same evidence as the December 18-stream Linux scenario. M06's new receipt consistency checker is under review, and its initial CI failed on legacy receipt schemas; this report relies on the original verified December evidence, not that new check.
+The November Windows _009 console transcript reports two matching source-separated runs; original persisted output files have not been independently reattested. It is not the same evidence as the December 18-stream Linux scenario. M06's receipt consistency checker initially failed CI on two older receipt schemas without a status field. The parser was corrected to check explicit failure and recovery flags, and the revised research CI passed (run 47967631442); PR #50 was merged. This check concerns retained receipt consistency, not independent reattestation of original output bytes. See [M06 acceptance review](BDAPP_FINAL_SYSTEM_ACCEPTANCE_M06_20261208.md).
 
 ## 7. Discussion and limitations
 
