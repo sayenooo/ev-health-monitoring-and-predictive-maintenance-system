@@ -1,5 +1,7 @@
 # HealthCar — research milestones and validation gates
 
+> Historical review. For the later 8 December research-scope closure, completed follow-up experiments and remaining field/engineering gates, see [current closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). No global acceptance flags are changed.
+
 **Status reviewed 13 November 2026. Next engineering milestone: source-aware research prototype; independent Battery EV validation remains open.**
 
 [v11 feature augmentation](../components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md), its selection/error audit and the brand2 full-history comparison are complete. Primary v11 selection passes brand1 only. The [complete offline verification](../reports/full_component_check_20261113/README.md) passed all twelve steps; the recorded root suite passed 500 tests and the shared adapter checked 776,301 saved records.
