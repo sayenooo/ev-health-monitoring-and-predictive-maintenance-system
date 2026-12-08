@@ -1,4 +1,6 @@
 # HealthCar BDAPP — M01 Master Plan status audit
+
+> Historical review. For the later 8 December research-scope closure, completed follow-up experiments and remaining field/engineering gates, see [current closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). No global acceptance flags are changed.
 Date: 8 December 2026. Reviewed main: `9b25cf1d0551179f06269a3ebf72ba7893570355` (6 December). Scope: documentation reconciliation, not new model execution, threshold selection, or scientific acceptance.
 
 ## Decision
