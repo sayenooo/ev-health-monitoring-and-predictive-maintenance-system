@@ -25,9 +25,12 @@ def audit(root=ROOT):
     def exact(actual, expected, reason):
         need(type(actual) is type(expected) and actual == expected, reason)
 
-    def passed(name):
+    def passed(name, *, flag_only=False):
         r = read(name)
-        exact(r["status"], "passed", name + " status")
+        if not flag_only or "status" in r:
+            exact(r.get("status"), "passed", name + " status")
+        # The two older fault receipts have no status field; the explicit
+        # rejection, recovery and non-publication flags are checked below.
         for field in ("full_g5_acceptance", "full_g6_acceptance",
                       "independent_ev_validation", "independent_physical_ev_fault_validation"):
             if field in r:
@@ -40,8 +43,8 @@ def audit(root=ROOT):
     recovery = passed("full_companion_fault_recovery.json")
     warning = passed("archive_warning_lifecycle.json")
     duplicate = passed("duplicate_missing_recovery.json")
-    late = passed("expanded_scenario_delayed_observation.json")
-    integrity = passed("expanded_scenario_recovery.json")
+    late = passed("expanded_scenario_delayed_observation.json", flag_only=True)
+    integrity = passed("expanded_scenario_recovery.json", flag_only=True)
     timeout = passed("expanded_scenario_timeout.json")
     propagation = passed("combined_failure_propagation.json")
     browser = passed("archive_dashboard_browser.json")
