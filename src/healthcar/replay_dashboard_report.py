@@ -45,6 +45,8 @@ def export_report(manifest, completed, destination):
                              reviews=warnings.get('original_reviews', 0), notifications=warnings.get('original_notifications', 0),
                              source_sha256=stream['source_sha256'], result_sha256=stream['output_sha256'],
                              warning_sha256=stream['warnings']['sha256']))
+            if 'event_roles' in stream:
+                rows[-1]['event_roles'] = stream['event_roles']
     fields = ('records', 'available', 'unavailable', 'reviews', 'notifications')
     report = dict(schema_version='healthcar.bdapp_dashboard_replay.v1',
                   scope='saved_sparse_replay_not_inference', status='passed',

@@ -1,5 +1,5 @@
 """Source-isolated grouping of already validated research result flags."""
-from datetime import datetime
+from healthcar.event_identity import ordered_clock, RESULT_V2
 from collections import Counter
 
 
@@ -29,7 +29,7 @@ class WarningTracker:
         stamp = timing["as_of"]
         if stamp is None:
             raise ValueError("unknown assessment time")
-        clock = datetime.fromisoformat(stamp) if isinstance(stamp, str) else stamp
+        clock = ordered_clock(result)
         prior = self._states.get(key)
         if prior is not None and clock <= prior[0]:
             raise ValueError("duplicate or reversed warning clock")
@@ -70,7 +70,7 @@ class WarningTracker:
         self.counts["records"] += 1
         self.counts["original_notifications"] += int(notification)
         self.counts["original_reviews"] += int(review)
-        return {"schema_version": "healthcar.warning_replay.v1", "mode": self.mode,
+        out = {"schema_version": "healthcar.warning_replay.v1", "mode": self.mode,
                 "identity": dict(ident), "task": result["task"], "target": pred["target"],
                 "horizon": pred["horizon"], "horizon_unit": pred["horizon_unit"],
                 "as_of": stamp, "time_basis": timing["time_basis"], "model_version": version,
@@ -79,3 +79,7 @@ class WarningTracker:
                 "unavailable_reason": result["unavailable_reason"],
                 "original_review": review, "original_notification": notification,
                 "recommendation": decision["recommendation"], "physical_failure_probability": None}
+        # Role-aware playback is opt-in; preserve original v1 warning bytes.
+        if result.get('schema_version') == RESULT_V2:
+            out.update(schema_version='healthcar.warning_replay.v2', event_role=result['event_role'])
+        return out
