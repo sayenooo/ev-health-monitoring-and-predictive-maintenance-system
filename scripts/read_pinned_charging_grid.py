@@ -76,8 +76,8 @@ def _varint(stream, position):
     raise ValueError("RLE varint overflow")
 
 
-def _hybrid(encoded, bitwidth, required):
-    if not (0 <= bitwidth <= 20 and 0 <= required <= ROWS):
+def _hybrid(encoded, bitwidth, required, limit=ROWS):
+    if not (0 <= bitwidth <= 20 and 0 <= required <= limit):
         raise ValueError("source RLE width/count outside fixed schema")
     results = []
     cursor = 0
@@ -88,7 +88,7 @@ def _hybrid(encoded, bitwidth, required):
             if count == 0:
                 raise ValueError("empty packed RLE group")
             size = (count * bitwidth + 7) // 8
-            if count > ROWS+16 or cursor+size > len(encoded):
+            if count > limit+16 or cursor+size > len(encoded):
                 raise ValueError("truncated source bitpack")
             if bitwidth:
                 bits = np.unpackbits(
@@ -106,12 +106,12 @@ def _hybrid(encoded, bitwidth, required):
             if count == 0:
                 raise ValueError("empty RLE group")
             size = (bitwidth+7)//8
-            if count > ROWS+16 or cursor+size > len(encoded):
+            if count > limit+16 or cursor+size > len(encoded):
                 raise ValueError("truncated source RLE run")
             value = int.from_bytes(encoded[cursor:cursor+size],"little") if size else 0
             results.extend([value]*count)
             cursor += size
-        if len(results) > ROWS+16:
+        if len(results) > limit+16:
             raise ValueError("original source RLE overrun")
     return np.asarray(results[:required],dtype=np.int64)
 
@@ -139,9 +139,9 @@ def _plain_dictionary(data, physical_type, number):
     raise ValueError("unsupported original source physical type")
 
 
-def _read_column(source, metadata, snappy):
+def _read_column(source, metadata, snappy, rows=ROWS):
     name = metadata[3][0].decode("utf-8")
-    if metadata[4]!=1 or metadata[2]!=[0,3,8] or metadata[5]!=ROWS:
+    if metadata[4]!=1 or metadata[2]!=[0,3,8] or metadata[5]!=rows:
         raise ValueError("unexpected original column compressor/encoding")
     cursor = metadata.get(11,metadata[9])
     end = cursor + metadata[7]
@@ -181,28 +181,28 @@ def _read_column(source, metadata, snappy):
             level_length = int.from_bytes(decompressed[:4],"little")
             if level_length > len(decompressed)-4:
                 raise ValueError("truncated original definition levels")
-            defined = _hybrid(decompressed[4:4+level_length],1,n)
+            defined = _hybrid(decompressed[4:4+level_length],1,n,rows)
             if not np.isin(defined,[0,1]).all():
                 raise ValueError("invalid source definition levels")
             values_raw = decompressed[4+level_length:]
             if fields[2] == 8:
                 if not values_raw:
                     raise ValueError("missing source index stream")
-                idx = _hybrid(values_raw[1:],values_raw[0],int(defined.sum()))
+                idx = _hybrid(values_raw[1:],values_raw[0],int(defined.sum()),rows)
                 if len(idx) and (int(idx.max())>=len(dictionary) or int(idx.min())<0):
                     raise ValueError("original source dictionary index out of range")
                 values = iter(dictionary[int(i)] for i in idx)
-            elif fields[2] == 0 and metadata[1] == 5:
+            elif fields[2] == 0 and metadata[1] in (2,5):
                 if len(values_raw) != int(defined.sum())*8:
                     raise ValueError("malformed original double-precision value page")
-                values = iter(np.frombuffer(values_raw,dtype="<f8"))
+                values = iter(np.frombuffer(values_raw,dtype="<i8" if metadata[1]==2 else "<f8"))
             else:
                 raise ValueError("unsupported original non-dictionary source page")
             data.extend(next(values) if flag else None for flag in defined)
         else:
             raise ValueError("unsupported original source Parquet page kind")
         cursor = after
-    if cursor != end or len(data) != ROWS:
+    if cursor != end or len(data) != rows:
         raise ValueError("incomplete original source column "+name)
     return name,data
 
