@@ -1,8 +1,21 @@
 # HealthCar BDAPP — research evidence dashboard
 
-**Release candidate review:** [BDAPP RC1 checklist](../../docs/BDAPP_RELEASE_CANDIDATE_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or full G5/G6 acceptance.
+**Defense demo · M08, 8 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
+
+## Suggested 90-second defense walkthrough
+
+| Time | Action | Message |
+|---|---|---|
+| 0–15 s | Overview and key findings | Five domains, ten completed research tasks, separate metrics and source populations. |
+| 15–30 s | Archive evidence and companion workflows | 18 source streams; 10,957 records; 228 unavailable. NASA and Charging companions are separate. |
+| 30–50 s | Components → Thermal → Prediction | Show +30/+60/+120 s errors versus persistence; up to 34.1% improvement. |
+| 50–65 s | All filters → Model outputs → first two BMW examples | Warmup is unavailable; next actual output has a measurement and estimate. |
+| 65–80 s | Warnings | Step through explicitly synthetic lifecycle; do not imply a physical fault. |
+| 80–90 s | Limitations | PASS_SCOPED for Linux; independent physical-EV validation and global acceptance remain open. |
+
+The walkthrough is a suggested presentation duration, not measured video length. All data and original example logic are unchanged; M08 updates visual hierarchy, navigation and acceptance wording. New browser checks are required for the revised HTML. Historical verification below remains revision-specific.
 
 ## What to demonstrate
 
