@@ -1,5 +1,8 @@
 # BDAPP — Master Plan v2.0 closure checkpoint (2026-12-01)
 
+> Historical 1 December checkpoint. Current scoped G5/G6 engineering acceptance and remaining gates are recorded in [M01 status, 8 December](BDAPP_MASTER_PLAN_STATUS_20261208.md). The legacy _009 receipt and independent scientific acceptance remain open.
+
+
 Scope: this is the BDAPP research repository, not HealthCar-IOT. This checkpoint consolidates existing evidence; it does not change models, thresholds, raw data, or acceptance flags. Master Plan v2.0 (2026-10-19) separates research execution, engineering readiness and independent EV validation.
 
 ## G1–G6 evidence ledger
