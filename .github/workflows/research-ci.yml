@@ -29,6 +29,7 @@ jobs:
             scripts/prepare_bmw_verified_input.py
             scripts/run_bmw_new_input.py
             scripts/verify_bmw_new_input_end_to_end.py
+            reports/g5_source_scenario_20261204/bmw_electrical_baseline.json
             src/healthcar/*.py
             components/battery/scripts/*.py
             components/research_packages.json
