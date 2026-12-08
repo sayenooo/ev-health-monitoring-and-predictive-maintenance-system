@@ -4,7 +4,7 @@
 
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
-## Start here — RC1 · 1 December 2026
+## Start here — research prototype · reviewed 8 December 2026
 
 | Deliverable | Link |
 |---|---|
@@ -13,18 +13,20 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 | Final defense presentation | [Download PowerPoint (10 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
-| Verification | [RC1 evidence ledger](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) · [Load and recovery](docs/BDAPP_LOAD_RECOVERY_20261201.md) |
-| Master Plan | [Original plan](plans/00_master_plan.pdf) · [G1–G6 closure ledger](docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) · [Plan audit and acceptance criteria (RU)](docs/BDAPP_PLAN_AUDIT_20261202_RU.md) |
+| Verification | [Accepted Linux scenario](reports/g5_source_scenario_20261204/acceptance_review.md) · [Source results](reports/g5_source_scenario_20261204/source_results.md) · [Historical RC1](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) |
+| Master Plan | [Original plan](plans/00_master_plan.pdf) · [Current G1–G6 status (M01)](docs/BDAPP_MASTER_PLAN_STATUS_20261208.md) · [Historical plan audit (RU)](docs/BDAPP_PLAN_AUDIT_20261202_RU.md) |
 
-**Engineering status:** RC1 integrated into main through [PR #40](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/40) and [PR #41](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/41). The engineering source snapshot passed [Research Integrity](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084554) and [Chromium Acceptance](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46555084527) before merge. The earlier pinned run a3991a6 reported 868 pytest passes per Python version (3.11 and 3.12), 91 simulated-DOM checks, and five real headless Chromium acceptance groups. [Browser screenshot artifact](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46554497713/artifacts/15442232186). These checks are scoped to their tested code and do not certify later commits.
+**Engineering status (6 December):** PR [#43](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/43) and [#44](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/44) merged into main. G5/G6 engineering acceptance is complete for the declared Linux archive research scenario: 18 source streams, 10,957 verified source results, plus separate NASA SOH (7,136 policy rows) and Charging session-risk (560,329 runtime rows) companion workflows. [Acceptance review](reports/g5_source_scenario_20261204/acceptance_review.md) · [Timing](reports/g5_source_scenario_20261204/combined_workflow_timing.json) · [Recovery](reports/g5_source_scenario_20261204/full_companion_fault_recovery.json) · [Post-merge research CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/47629148353). CI evidence applies to the tested revision, not all later commits.
 
-**Scientific boundary:** All ten research branches have executed studies, including negative model comparisons. The offline demo contains 15 original sparse records in ten source-separated streams. The 50,000-record load benchmark is synthetic saved-result processing, not ML inference. Full original G5 persisted-run reattestation, independent physical EV validation, complete source-to-model integration and field-calibrated warning policy remain OPEN. Battery v11–v13 follow-up PRs #37–39 remain separate research evidence; no unreviewed model was promoted.
+**Scientific boundary:** All ten A/B research studies were executed, including negative comparisons. Global full G5/G6 acceptance, legacy _009 persisted-run reattestation, independent physical-EV fault validation, broader source coverage and field-calibrated warnings remain open. Battery v11–v13 draft PRs are separate development evidence; no model promotion. The historical 50,000-record synthetic benchmark measures saved-result processing, not ML inference or live latency.
+
+**Delivery status:** The research report and defense outline were updated on 6 December. The existing PowerPoint requires synchronization; confirm the course rubric and presentation duration. See the [current Master Plan audit](docs/BDAPP_MASTER_PLAN_STATUS_20261208.md).
 
 ## Historical research checkpoints
 
-The following sections retain historical milestones and counts from November. They are not current CI status.
+The following sections retain historical milestones and counts from November. They are not current CI or acceptance status; later research and engineering decisions are recorded above.
 
-## Current checkpoint — 12 November 2026
+## Historical checkpoint — 12 November 2026
 
 Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. The [complete twelve-step offline verification](reports/full_component_check_20261113/README.md) passed on 13 November. Earlier component milestones below retain their original verification counts.
 
@@ -50,7 +52,7 @@ Initial selected A/B research has been executed for all five components. Each re
 
 Use [component milestones](docs/COMPONENT_MILESTONES.md), the [10-task registry](plans/capability_registry.csv), and [next gates](plans/NEXT_RESEARCH_GATES.md).
 
-### Latest battery development
+### Historical battery development — 4–5 November
 
 **5 November:** [feature augmentation v11 completed](components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md). Six candidates, all 347 EVs, 719 verification checks. Primary inner-selected Recall/FPR: brand1 **70.00%/7.74%**, brand2 **56.25%/6.06%**, brand3 **66.67%/7.69%**. Only brand1 meets all primary development gates. The separate combined-feature comparison meets numeric gates for brand1/brand3 but fails brand2; no posthoc substitution or full acceptance.
 
