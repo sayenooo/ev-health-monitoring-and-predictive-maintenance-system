@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "scope": "canonical v2 adapter and sparse warning processing of retained exports; no new inference",
+  "archives_verified": 5,
+  "component_order_reversed_matches": true,
+  "first_seconds": 50.29154688400013,
+  "second_seconds": 49.54003716199986,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "exports": {
+    "HealthCar_Battery/results/healthcar_battery_events.jsonl": {
+      "component": "battery",
+      "source_sha256": "156fa85f494a4208fc4c729429b54e22c66d8e084d886e604cb8465cf41c2a1d",
+      "normalized_sha256": "449e8611629a09c62361eb83997118129bb57cdf72ebfaf46abfb147eaf7cfd5",
+      "warning_sha256": "cad397eee00dbefb921a896f8241a303a111f7b56c83a8bb482b0f2acf1dbc1e",
+      "counts": {
+        "records": 2403,
+        "available": 2395,
+        "unavailable": 8,
+        "reviews": 97,
+        "notifications": 6
+      },
+      "roles": {
+        "result": 2403
+      }
+    },
+    "HealthCar_Motor/results/models/motor_events.jsonl": {
+      "component": "motor",
+      "source_sha256": "dbbf7a1ef8ed4900aeafbc1e3df2255a8819d3bd62bd71252041d7d006a9bb25",
+      "normalized_sha256": "e5ae1143a093e35a443b672eda7fe7701e8659510f2325c97bcca7d7c75da23c",
+      "warning_sha256": "4b9defb27ddbc947b318afdf43efe924867043d299101aaa34498dde29a10ea2",
+      "counts": {
+        "records": 8449,
+        "available": 8449,
+        "unavailable": 0,
+        "reviews": 371,
+        "notifications": 80
+      },
+      "roles": {
+        "result": 8449
+      }
+    },
+    "HealthCar_Inverter/results/models/inverter_events.jsonl": {
+      "component": "inverter",
+      "source_sha256": "6b395a07d2b12e44fad2139a447a6ff7c07d297b2f1a1be67ac39b8e0fb33fa1",
+      "normalized_sha256": "1ae9548b0ab3c810ded492dd45abcac1771fcddf47d15267c396232826519954",
+      "warning_sha256": "7d5d5214d5310b08316d527ba5e14fff9ebd8ce3e9063d1c596ec55dd50313d3",
+      "counts": {
+        "records": 1244,
+        "available": 1196,
+        "unavailable": 48,
+        "reviews": 96,
+        "notifications": 16
+      },
+      "roles": {
+        "result": 1244
+      }
+    },
+    "HealthCar_Thermal/results/healthcar_common_results.jsonl": {
+      "component": "thermal",
+      "source_sha256": "ee108549a37e64b6ca341def83eb3e34a12527ff1cdbf18b9c33cf925da2d622",
+      "normalized_sha256": "cb46c39f09e1c7402354e91f6701b37b103d8807a44c2a5f0f9977e4c7a9dedd",
+      "warning_sha256": "abe010ffe154c4ed6c6a75518e862c3a3b364a12f13c4d16bd53ac3e4ed2cf6c",
+      "counts": {
+        "records": 205393,
+        "available": 169208,
+        "unavailable": 36185,
+        "reviews": 5538,
+        "notifications": 206
+      },
+      "roles": {
+        "input_quality": 36185,
+        "result": 117499,
+        "monitoring_assessment": 51709
+      }
+    },
+    "HealthCar_Charging/results/monitoring/healthcar_charging_results.jsonl": {
+      "component": "charging",
+      "source_sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632",
+      "normalized_sha256": "10ed70a1385ebe8b7d38497d80252cec845f124eb1aaa75c524d2e7ff77c0983",
+      "warning_sha256": "489b8179bd20a82becbe31ffe74bf367961801cd0208ad8eaedc57b9d4914e5a",
+      "counts": {
+        "records": 402971,
+        "available": 401693,
+        "unavailable": 1278,
+        "reviews": 2008,
+        "notifications": 235
+      },
+      "roles": {
+        "result": 402971
+      }
+    },
+    "HealthCar_Charging/results/session_risk/healthcar_session_risk_results.jsonl": {
+      "component": "charging",
+      "source_sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+      "normalized_sha256": "c2480ce05957bab26fb127011560f39d029f9f171625c462b5bf1d928fff924f",
+      "warning_sha256": "1776eaa2bb00221e0f96038059f7c57b398ff4ad489ad87e3f2e1fe5c952c055",
+      "counts": {
+        "records": 155841,
+        "available": 155841,
+        "unavailable": 0,
+        "reviews": 14785,
+        "notifications": 14785
+      },
+      "roles": {
+        "result": 155841
+      }
+    }
+  },
+  "totals": {
+    "records": 776301,
+    "available": 738782,
+    "unavailable": 37519,
+    "reviews": 22895,
+    "notifications": 15328
+  },
+  "warning_counts": {
+    "unavailable": 37519,
+    "records": 776301,
+    "original_notifications": 15328,
+    "original_reviews": 22895,
+    "no_review_observed": 715887,
+    "review_observed": 22895
+  }
+}
