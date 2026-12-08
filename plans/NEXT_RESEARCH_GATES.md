@@ -1,5 +1,8 @@
 # Next research gates
 
+> Historical November research checkpoint. For current gates (including executed v12/v13 and the accepted 6 December Linux scenario), see [M01 status](../docs/BDAPP_MASTER_PLAN_STATUS_20261208.md). Independent scientific acceptance remains open.
+
+
 **13 November 2026 — next: G5/G6 research prototype; Battery external validation remains a separate open workstream.**
 
 The [brand2 full-history comparison](../components/battery/ev_validation/reports/experiments/20261105_brand2_full_history/REPORT.md) is complete. The fixed ExtraTrees model detected 11/16 anomalies with the cleaned reservoir and 9/16 with all clean fragments, at 2/33 false alerts in both arms. All five shared misses persisted. Close this sampling experiment and prioritize dated fault/service evidence with aligned telemetry and comparable controls. Full battery acceptance remains open.
