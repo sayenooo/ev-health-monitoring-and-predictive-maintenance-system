@@ -28,7 +28,20 @@ def run(artifacts, executable=None, runtime_inventory=None):
         expect(page.locator("#sample")).to_contain_text("Unavailable — warmup")
         expect(page.locator("#replay-report tbody tr")).to_have_count(10)
         expect(page.locator("#replay-status")).to_contain_text("Bundled Python-verified")
+        expect(page.locator("header .scope-label")).to_have_text("Linux archive scenario: engineering acceptance complete")
+        expect(page.locator("#key-findings .defense-highlight strong")).to_have_text(["34.1%", "45.1%", "11.94%"])
+        expect(page.locator("#companion-evidence .companion-stats strong")).to_have_text(["7,136", "560,329"])
+        expect(page.locator("#acceptance")).to_contain_text("Global full G5/G6 acceptance remains false")
+        nav = page.get_by_role("navigation", name="Defense walkthrough")
+        expect(nav.get_by_role("link")).to_have_count(6)
+        for fragment in ("overview", "verified-source-summary", "research-evidence", "output-explorer", "warning-evidence", "acceptance"):
+            expect(nav.locator(f'a[href="#{fragment}"]')).to_have_count(1)
+            expect(page.locator(f"#{fragment}")).to_have_count(1)
+        nav.get_by_role("link", name="03 Components").click()
+        assert page.evaluate("location.hash") == "#research-evidence"
+        page.locator("#overview").scroll_into_view_if_needed()
         page.screenshot(path=str(artifacts / "desktop-overview.png"))
+        print("PASS: defense navigation, key findings, companion counts and scoped acceptance")
         print("PASS: offline desktop initialization and verified report")
 
         def choose(group, label):
