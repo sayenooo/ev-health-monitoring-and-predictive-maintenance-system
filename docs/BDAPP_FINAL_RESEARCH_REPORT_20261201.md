@@ -1,9 +1,9 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — research report draft, updated 6 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 8 December 2026**
 
 ## Abstract
 
-Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The current release candidate passes hosted research checks and headless Chromium acceptance. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
+Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
 
 ## 1. Introduction and research objectives
 
@@ -24,6 +24,20 @@ The five domains each have an A/B research branch. Charging A has two technical 
 Evaluation units and splits are source-specific: whole-trip, held-out physical group/device, or chronological test sessions as applicable. Model selection and baseline comparison are interpreted within the original protocol, not through a single combined accuracy. The released NC2023 profiles are development data; later experiments on the same vehicles do not constitute a new external test set. No missing measurements or synthetic fault labels are presented as observed field evidence. Data provenance and original preprocessing details are retained in each component's report. The five original data/model packages are external to this repository.
 
 ## 3. Methodology
+
+### 3.1 Research protocol
+
+The ten tasks are defined independently before combining their outputs. Baseline families include persistence, mean drift, median, electrical Ridge and historical charging-station risk. Candidate families include linear/logistic regression, Random Forest, ExtraTrees, support-vector classification and histogram gradient boosting, depending on the source and protocol. No claim is made that every family was used in each task.
+
+For group-based evaluation, the held-out physical unit is excluded from fitting and tuning according to the original source protocol. For Charging B, chronological train, selection, calibration and test partitions are used; past completed-session history is available only strictly after its recorded end, under an explicit reporting-latency assumption. NC2023 uses nested development selection and normal-only calibration, retaining all previously exposed vehicles as development evidence. A selected model is not replaced by a convenient test-set winner. The runtime may use a simpler baseline as a separately documented engineering choice.
+
+### 3.2 Metrics and evaluation units
+
+For measured target y and estimate ŷ, MAE = mean(|y − ŷ|) and RMSE = sqrt(mean((y − ŷ)²)). Relative error reduction = 100 × (baseline error − selected error) / baseline error. Negative reduction is a deterioration. The Brier score = mean((p − y)²) for binary event probabilities p. Precision = TP/(TP+FP), recall = TP/(TP+FN), FPR = FP/(FP+TN). Undefined quantities are not replaced with zero. Average precision and ROC-AUC summarize ranking, not a fixed warning threshold.
+
+Interval coverage is the observed proportion of targets between interval limits; interval width is upper minus lower. A nominal 90% band is not guaranteed to achieve 90% coverage on new physical assets. Group-balanced and pooled estimates are distinguished throughout: averaging per-object RMSE is not pooled RMSE, and bearing-balanced confusion masses are not counts of independent vehicles. For the v13 development counts we use descriptive 95% Wilson intervals without correction for repeated development exposure.
+
+### 3.3 Common result and decision contract
 
 Each task has an explicit source identity, physical asset, clock basis, target, horizon, unit, data-quality state and prediction semantics. The task-aware adapter validates these properties and preserves the original estimate, measured value, interval, model version and review/notification flags. A future indicator is distinguished from a present measurement or an event probability. A probability of a reported technical charging-session termination is not interpreted as physical component failure.
 
@@ -56,6 +70,43 @@ The v11 profile-specific models were fitted and replayed on 347 known developmen
 | Brand 3 | 77.78% | 6.59% | 0.9505 | 0.5163 |
 
 The brand2 recall target of 70% remains unmet by the preregistered primary selection. Brand3 meets its numerical development gates. Brand1 was not evaluated in v13. A post-hoc standalone brand2 transient-logistic result is not promoted on the basis of outer evaluation outcomes. These experiments are documented in separate draft PRs #37–39; they are not a replacement model integrated into RC1.
+
+### 4.2 Extended uncertainty and error analysis
+
+The original BMW selected procedure has pooled RMSE 1.8722 V, coverage 93.42% and width 5.7924 V over 547 scored windows; its six notices in 1.51944 scored hours are not a physical-fault FPR. The separate integrated electrical Ridge baseline reproduced 1.142699 V MAE across all eight trips. The two procedures' uncertainty metrics must not be interchanged.
+
+| Laboratory NASA horizon | Pooled selected MAE (pp) | Persistence MAE (pp) | Drift MAE (pp) | Pooled coverage | Mean cell interval width (pp) |
+|---|---:|---:|---:|---:|---:|
+| +1 cycle | 0.468695 | 0.565964 | 0.468695 | 87.75% | 1.99685 |
+| +5 cycles | 1.259158 | 1.561513 | 1.143590 | 80.20% | 5.11973 |
+| +10 cycles | 1.646448 | 2.287225 | 1.566252 | 80.21% | 6.62179 |
+
+All NASA coverages fall below nominal 90%. The source-fixed CALCE external laboratory policy reaches 91.08%, 91.90% and 91.80% on the three horizons, with respective widths 2.516, 6.353 and 8.610 pp. Adaptive bias-and-radius bands achieve 93.14%, 93.34% and 93.25% with wider intervals (8.162, 11.681, 13.283 pp). These comparisons are laboratory evidence, not pack SOH validation. INL four-VIN reference-capacity intervals covered 4/4 observed outcomes, mean width 13.357 pp and maximum 15.264 pp; one of four VINs worsened relative to persistence. The small test group cannot establish population coverage.
+
+![Figure 1. NASA laboratory SOH mean absolute error by cycle horizon](figures/bdapp_nasa_mae.svg)
+
+Motor A bearing-balanced damage recall is 77.86% (currents), 79.38% (vibration) and 51.66% (fusion); the corresponding macro F1 values are 0.631, 0.748 and 0.619. Motor B mean per-bearing RMSE is 0.0903003 versus baseline 0.0834573; the selected procedure's coverage is 81.82% and mean width 0.160761 log1p RMS. The separate retrospective persistence calibration reports 84.10% coverage, still below nominal. Runtime uses persistence.
+
+Inverter A/B equal-device coverage is 80.90%/89.69%, and mean interval width 0.4678/0.8750 V. Device5 monitoring exceeded the six-notice-per-hour tuning budget (7.80/h). The archived per-device RMSE table is available in [inverter held-out metrics](../reports/g5_source_scenario_20261204/inverter_heldout_metrics.json).
+
+| Thermal horizon | Selected MAE (°C) | Persistence MAE (°C) | Coverage | Mean interval width (°C) |
+|---|---:|---:|---:|---:|
+| 10 s (A) | 0.286 | 0.292 | 89.29% | 1.2776 |
+| 30 s (B) | 0.366 | 0.442 | 89.12% | 1.5295 |
+| 60 s (B) | 0.454 | 0.614 | 89.34% | 1.9149 |
+| 120 s (B) | 0.602 | 0.914 | 91.88% | 2.8104 |
+
+![Figure 2. Thermal temperature forecast MAE by horizon](figures/bdapp_thermal_mae.svg)
+
+Thermal calibration episode rates are below the two-per-hour calibration budget in the four held-out-asset folds; this does not establish test or field false-alarm rates. Charging A has 200,727 scored rows across 238 trials, pooled coverage 95.31%, mean interval width 0.37925 A and trial-macro improvement 1.54%, below the 5% gate. All four calibration episode rates are under one per evaluated minute. These findings come from previously reproduced [Thermal intervals](../reports/g5_source_scenario_20261204/thermal_calibration_intervals.json) and [Charging current metrics](../reports/g5_source_scenario_20261204/charging_current_heldout_metrics.json), not a new run for this report.
+
+Charging B additionally achieves AP 0.456, AUC 0.804 and ECE10 0.0079. On 155,841 future sessions it yields TP 7,548, FP 7,237, FN 10,306 and TN 130,750; 14,785 warnings (9.49%) and median 1.5-minute lead time before recorded termination among true positives. A 30-minute delayed-history sensitivity reduces recall to 22.0%. The target is a technical termination code, not independently dated physical failure onset.
+
+### 4.3 Battery external validation and scientific gates
+
+The v13 primary Brand2 recall is 10/16 = 62.50% (descriptive Wilson 95% interval 38.64–81.52%), versus Brand3 7/9 = 77.78% (45.26–93.68%). Brand2 remains below the fixed 70% recall gate; the post-hoc 12/16 candidate is a hypothesis, not a promoted result. Per-profile AUC ≥0.75, FPR ≤10% and AP above prevalence remain unchanged.
+
+The external cohort admission gate checks declared provenance, physical EV and pack identity, source clocks, overlap, measurement mapping, license, and independently evidenced outcomes. It cannot certify an external test automatically. Prior review found 49 matching EVBattery/NC2023 Brand2 identities; Cao lacks a verified compatible eight-channel/clock contract, Changan public sample contains one EV, and Xie is a different swappable-pack domain. Additional metadata candidates have not been admitted. No independent new EV was scored in the M04–M07 increments.
 
 ## 5. System implementation
 
@@ -102,7 +153,24 @@ The illustrative warning grouping opened 58 episodes, closed 55 and suspended op
 
 PR #43/#44 are merged into main. Post-merge research checks passed on fa0160a5c91d6ba697cd31583c826eb803580b61. Hosted Chromium acceptance verified the archive summary, controls, imports and mobile widths 390/320 without page errors or external requests. G5/G6 engineering acceptance is complete for the declared Linux scenario.
 
+One offline combined workload took 433.474596 seconds on Linux/Python 3.12.16 with nine logical CPUs on AMD EPYC 9V74 and two numerical-library threads. Reconstructed stage wall times were 72.083023 s source processing, 0.671998 s NASA, 360.682867 s Charging and 0.036708 s report generation. The reported output hashes match recovery receipts; per-run receipt hashes differ because they include run-specific metadata. These are offline workload timings, not live vehicle inference latency.
+
+![Figure 3. Combined workflow wall-clock time](figures/bdapp_workflow_timing.svg)
+
 The [acceptance review](../reports/g5_source_scenario_20261204/acceptance_review.md) links the full recovery, timing, warning, causal-availability and browser evidence. [Source results](../reports/g5_source_scenario_20261204/source_results.md) document models, horizons, clocks, unavailable reasons and original recommendations.
+
+### 6.5 Traceability to the Master Plan
+
+| Gate | Research deliverable | Status |
+|---|---|---|
+| G1 | Ten A/B task definitions | Defined |
+| G2 | Source passports, quality and provenance audits | Documented; independent field sources open |
+| G3 | Task-aware adapters and result contract | Implemented within declared scope |
+| G4 | Ten executed experiments and retained baseline comparisons | Executed; scientific quality gates task-specific |
+| G5 | Source-separated archive-to-report integration | PASS_SCOPED, Linux scenario |
+| G6 | Reproducibility, error recovery, timing and tested browser | PASS_SCOPED, Linux scenario |
+
+The November Windows _009 console transcript reports two matching source-separated runs; original persisted output files have not been independently reattested. It is not the same evidence as the December 18-stream Linux scenario. M06's receipt consistency checker initially failed CI on two older receipt schemas without a status field. The parser was corrected to check explicit failure and recovery flags, and the revised research CI passed (run 47967631442); PR #50 was merged. This check concerns retained receipt consistency, not independent reattestation of original output bytes. See [M06 acceptance review](BDAPP_FINAL_SYSTEM_ACCEPTANCE_M06_20261208.md).
 
 ## 7. Discussion and limitations
 
@@ -116,6 +184,13 @@ HealthCar establishes a five-domain research workflow and a reproducible offline
 
 ## 9. Reproducibility and primary project evidence
 
+Reproduce the table audit with `python scripts/audit_component_metric_tables.py`. The separate `scripts/preflight_external_ev_cohort.py` tool validates manual admission claims only. For the full declared Linux archive workflow, obtain the original SHA-pinned packages listed in `components/research_packages.json` and run `python scripts/replay_g5_research_workflows.py --packages-dir <original-archives> --output-dir <fresh-directory>` in the documented environment. The original third-party archives are not bundled. Do not run against unknown or altered source archives. All report tables and figures above are derived from retained evidence; the current report does not claim new raw-source execution.
+
+### Project evidence index
+
+- [M01 Master Plan](BDAPP_MASTER_PLAN_STATUS_20261208.md), [M03 metrics](BDAPP_RESEARCH_METRICS_AUDIT_20261208.md), [M04 battery](BDAPP_BATTERY_VALIDATION_M04_20261208.md), [M05 scientific evidence](BDAPP_COMPONENT_SCIENTIFIC_CLOSURE_M05_20261208.md).
+- [Archived Inverter metrics](../reports/g5_source_scenario_20261204/inverter_heldout_metrics.json), [Thermal intervals](../reports/g5_source_scenario_20261204/thermal_calibration_intervals.json), [Charging A](../reports/g5_source_scenario_20261204/charging_current_heldout_metrics.json), [combined timing](../reports/g5_source_scenario_20261204/combined_workflow_timing.json).
+
 - [Master Plan v2.0 closure ledger](BDAPP_MASTER_PLAN_CLOSURE_20261201.md)
 - [Component milestones](COMPONENT_MILESTONES.md) and [task contract](COMPONENT_RESULT_API.md)
 - [Battery](../components/battery/README.md), [Motor](../components/motor/README.md), [Inverter](../components/inverter/README.md), [Thermal](../components/thermal/README.md), [Charging](../components/charging/README.md)
@@ -124,4 +199,14 @@ HealthCar establishes a five-domain research workflow and a reproducible offline
 - [RC1 verification ledger](BDAPP_RELEASE_CANDIDATE_20261201.md), [Research CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46554497883), [Browser CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/46554497713)
 - [Offline dashboard](../demo/bdapp/index.html), [demo guide](../demo/bdapp/README.md)
 
-**Submission note:** This is an English academic report draft grounded in the project evidence above, not a submitted or instructor-approved final report. Course rubric, citation format, authorship/title-page details and primary dataset publication citations should be checked before submission. No new model training or independent scientific claims were introduced in writing this report.
+### Primary dataset references (as recorded in project source passports and component reports)
+
+1. Saha, B. and Goebel, K. (2007). NASA battery data set, NASA Prognostics Center of Excellence. [NASA PCoE data](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/). CALCE battery research data: [University of Maryland CALCE](https://calce.umd.edu/battery-data).
+2. Zhang et al. Realistic fault detection of Li-ion battery via dynamical deep learning approach. NC2023 data DOI [10.6084/m9.figshare.23659323.v1](https://doi.org/10.6084/m9.figshare.23659323.v1).
+3. Lessmeier, Kimotho, Zimmer and Sextro (2016). Condition monitoring of bearing damage in electromechanical drive systems using motor current signals. [Paderborn Bearing DataCenter](https://mb.uni-paderborn.de/kat/forschung/bearing-datacenter). Nectoux et al. (2012), PRONOSTIA / IEEE PHM 2012 Challenge; exact mirror commit retained in Motor report.
+4. NASA IGBT Accelerated Aging. [NASA dataset](https://data.nasa.gov/dataset/insulated-gate-bipolar-transistor-igbt-accelerated-aging); original protocol and archive SHA in Inverter report.
+5. TUMFTM electric vehicle UDS dataset. [Source repository](https://github.com/TUMFTM/electric-vehicle-uds-dataset); original commit 6bac2936e280b2d7f45607e5cb624a18b41b3faa.
+6. Li et al. (2026), controlled charging response, [OSF 94gkc](https://osf.io/94gkc/). Zhang et al. (2025), A high-resolution electric vehicle charging transaction dataset with multidimensional features in China. DOI [10.1038/s41597-025-04982-1](https://doi.org/10.1038/s41597-025-04982-1), data DOI [10.6084/m9.figshare.28182251.v3](https://doi.org/10.6084/m9.figshare.28182251.v3).
+7. BMW i3 source mirror and INL vehicle capacity reports: original retrieval provenance and exact report identities are retained in Battery source manifests and the INL evidence report. Do not invent bibliographic details where the project source does not supply them.
+
+**Submission note:** This is the English final academic report candidate, grounded in versioned project evidence, not an instructor-approved submission. Course rubric, authorship/title-page details and citation-style formatting remain to be confirmed. The cited source records do not establish new training or independent physical-EV acceptance.

@@ -9,7 +9,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 | Deliverable | Link |
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
-| Academic research report | [Final research report draft (English)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Academic research report | [Final academic report candidate (English · 8 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
 | Final defense presentation | [Download PowerPoint (10 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
@@ -20,7 +20,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 **Scientific boundary:** All ten A/B research studies were executed, including negative comparisons. Global full G5/G6 acceptance, legacy _009 persisted-run reattestation, independent physical-EV fault validation, broader source coverage and field-calibrated warnings remain open. Battery v11–v13 draft PRs are separate development evidence; no model promotion. The historical 50,000-record synthetic benchmark measures saved-result processing, not ML inference or live latency.
 
-**Delivery status:** The research report and defense outline were updated on 6 December. The existing PowerPoint requires synchronization; confirm the course rubric and presentation duration. See the [current Master Plan audit](docs/BDAPP_MASTER_PLAN_STATUS_20261208.md).
+**Delivery status:** The academic report was revised on 8 December, including methodology, expanded metrics, source references and figures. The defense outline and existing PowerPoint require synchronization; confirm the course rubric and presentation duration. See the [current Master Plan audit](docs/BDAPP_MASTER_PLAN_STATUS_20261208.md).
 
 ## Historical research checkpoints
 
