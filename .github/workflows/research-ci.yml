@@ -92,6 +92,8 @@ jobs:
           if-no-files-found: error
           path: |
             scripts/read_pinned_charging_grid.py
+            scripts/read_pinned_charging_sessions.py
+            scripts/verify_pinned_session_runtime.py
             scripts/charging_current_source.py
             scripts/prepare_charging_current_verified_input.py
             scripts/run_charging_current_new_input.py
