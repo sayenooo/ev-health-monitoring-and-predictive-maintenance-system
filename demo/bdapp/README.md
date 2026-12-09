@@ -1,6 +1,6 @@
 # HealthCar BDAPP — research evidence dashboard
 
-**Defense demo · M08, 8 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
+**Defense demo · final evidence update, 9 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
@@ -9,13 +9,13 @@ Open [index.html](index.html) locally in a browser (download the raw HTML from G
 | Time | Action | Message |
 |---|---|---|
 | 0–15 s | Overview and key findings | Five domains, ten completed research tasks, separate metrics and source populations. |
-| 15–30 s | Archive evidence and companion workflows | 18 source streams; 10,957 records; 228 unavailable. NASA and Charging companions are separate. |
+| 15–30 s | Archive evidence and companion workflows | 18 source streams; 10,957 records; 228 unavailable. Show the 96.83 s uninterrupted run and separate NASA and full Charging A/B companion counts. |
 | 30–50 s | Components → Thermal → Prediction | Show +30/+60/+120 s errors versus persistence; up to 34.1% improvement. |
 | 50–65 s | All filters → Model outputs → first two BMW examples | Warmup is unavailable; next actual output has a measurement and estimate. |
 | 65–80 s | Warnings | Step through explicitly synthetic lifecycle; do not imply a physical fault. |
 | 80–90 s | Limitations | PASS_SCOPED for Linux; independent physical-EV validation and global acceptance remain open. |
 
-The walkthrough is a suggested presentation duration, not measured video length. All data and original example logic are unchanged; M08 updates visual hierarchy, navigation and acceptance wording. New browser checks are required for the revised HTML. Historical verification below remains revision-specific.
+The walkthrough is a suggested presentation duration, not measured video length. The 9 December update adds a separate final-run evidence panel backed by [the actual uninterrupted run](../../reports/g5_uninterrupted_pinned_runtime_20261209/README.md). It distinguishes 404,488 Charging A outputs and 155,841 Charging B outputs from 7,136 NASA policy rows and 10,957 source results. The previous 433.47 s timing belongs to a different execution path; do not claim a controlled speedup or live latency. Original embedded data, source snapshot and interactive JavaScript are unchanged. New Chromium checks were added and hosted verification is pending at authoring. Historical browser evidence below remains revision-specific.
 
 ## What to demonstrate
 
@@ -39,4 +39,4 @@ The 91 dashboard logic checks were rerun against the exact committed HTML, sourc
 
 Developer checks: `node demo/bdapp/run_checks.mjs`; for Chromium, install pinned Playwright 1.57.0 and its Chromium browser, then run `python demo/bdapp/browser_acceptance.py --artifacts /tmp/bdapp-browser-artifacts`. The user does not need these commands to view the bundled report.
 
-No continuous telemetry, physical fault probability, new inference, full original archive reattestation or independent EV validation is claimed. The canonical G5 verifier and [Master Plan closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) remain separate.
+The viewer does not execute inference; the 9 December panel reports a separately executed archive workflow. No continuous telemetry, physical fault probability, independent EV validation or new full stage-failure recovery is claimed. The canonical G5 verifier and [Master Plan closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) remain separate.
