@@ -1,9 +1,9 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — final academic report candidate, revised 8 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 9 December 2026**
 
 ## Abstract
 
-Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
+Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. A subsequent uninterrupted archive replay reproduced all 18 source hashes, both NASA adaptation tables and 560,329 Charging runtime outputs in 96.83 seconds. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
 
 ## 1. Introduction and research objectives
 
@@ -19,7 +19,7 @@ The five domains each have an A/B research branch. Charging A has two technical 
 | Motor | Paderborn 12 held-out laboratory bearings, 952 examples; PRONOSTIA six bearings | Laboratory bearings are not validated EV traction motors |
 | Inverter | Four accelerated-stress laboratory IGBT devices | Device-level evidence is not whole EV inverter validation |
 | Thermal | Four CUPRA Born vehicles, TUM temperature data | Verified cooling-fault labels and pump/fan inputs unavailable |
-| Charging | Controlled current-response measurements; 155,841 temporally held-out sessions from 92 previously seen stations | No independently held-out stations or physical EV identity in the session evaluation |
+| Charging | Controlled current-response measurements; 155,841 temporally held-out sessions from 92 previously seen stations | Original test uses known posts; retrospective 19-post holdout is separate; no independent network or physical EV identity |
 
 Evaluation units and splits are source-specific: whole-trip, held-out physical group/device, or chronological test sessions as applicable. Model selection and baseline comparison are interpreted within the original protocol, not through a single combined accuracy. The released NC2023 profiles are development data; later experiments on the same vehicles do not constitute a new external test set. No missing measurements or synthetic fault labels are presented as observed field evidence. Data provenance and original preprocessing details are retained in each component's report. The five original data/model packages are external to this repository.
 
@@ -108,6 +108,23 @@ The v13 primary Brand2 recall is 10/16 = 62.50% (descriptive Wilson 95% interval
 
 The external cohort admission gate checks declared provenance, physical EV and pack identity, source clocks, overlap, measurement mapping, license, and independently evidenced outcomes. It cannot certify an external test automatically. Prior review found 49 matching EVBattery/NC2023 Brand2 identities; Cao lacks a verified compatible eight-channel/clock contract, Changan public sample contains one EV, and Xie is a different swappable-pack domain. Additional metadata candidates have not been admitted. No independent new EV was scored in the M04–M07 increments.
 
+### 4.4 Retrospective robustness and transfer studies (8 December)
+
+The following extensions used the pinned original research packages and previously exposed source cohorts. No newly trained candidate was promoted to the existing runtime. The outcomes are diagnostic comparisons, not prospective independent validation.
+
+| Study | Observed result | Decision |
+|---|---|---|
+| [NASA drift calibration](../reports/battery_drift_calibration_20261208/README.md) | Fixed-to-rolling coverage at +1/+5/+10 cycles: 87.75→90.36%, 86.91→88.93%, 86.63→87.33%; 24 causal perturbation checks | Nominal coverage met only at +1 pooled; retain original runtime |
+| [CALCE transfer](../reports/battery_calce_transfer_20261208/README.md) | 16,800 forecasts; rolling coverage 90.05/88.34/86.27%, below fixed 91.08/91.90/91.80%; wider intervals on every horizon | Negative transfer; retain source-fixed policy |
+| [Motor regime holdout](../reports/motor_all_regime_warning_burden_20261208/README.md) | 952 laboratory recordings; joint bearing/regime F1 for vibration/current/fusion 0.647/0.565/0.558; healthy-label notification burden increased | Operating-context generalization gap remains |
+| [Motor causal smoothing](../reports/motor_causal_smoothing_20261208/README.md) | 7,315 scored origins; tuning-selected MAE 0.03962 vs persistence 0.04069 (2.64% improvement); worse RMSE and coverage | Below 5% gate; retain persistence |
+| [Inverter contextual intervals](../reports/inverter_context_calibration_20261208/README.md) | A coverage 80.90→80.55%; B width 0.8750→0.8076 V at unchanged 89.69% mean coverage; Device3 B coverage 79.82% | No promotion; monitoring notification budget still exceeded on some devices |
+| [Thermal rolling intervals](../reports/thermal_retained_calibration_20261208/README.md) | 168,958 matched records, 250 unmatched forecasts excluded; 930 causal perturbation checks; pooled coverage worsens at +60/+120 s | Fixed intervals retained; no validated overheating threshold |
+| [Charging category holdout](../reports/charging_category_holdout_20261208/README.md) | 200,727 windows from 238 released CSVs, persistence selected in all 39 partitions; coverage 97.17% | Negative candidate comparison; no field defect inference |
+| [Charging post holdout](../reports/charging_station_transfer_20261208/README.md) | 35,372 sessions on 19 excluded model post IDs; logistic Brier 0.07425 vs history 0.08003 (7.22% improvement), recall 23.35%; hypothetical 30-min outcome delay reduces recall to 15.17% | Warm-history retrospective transfer only; retain original HGB |
+
+The new Motor classification metrics are bearing-balanced, the smoothing errors are mean per-bearing metrics, and the Thermal comparison uses pooled matched rows rather than the full archived forecast inventory. The NASA drift-specific intervals differ from the original tuning-selected forecast intervals in Section 4.2. The Charging post-ID holdout excludes these identifiers from fitting, selection and calibration, but uses their past completed-session history and the previously studied release. It is not cold-start validation or an untouched charging network. The RF candidate was not retrained in the additional Charging A experiment; HGB was not retrained in the post holdout.
+
 ## 5. System implementation
 
 The BDAPP prototype implements an offline processing path:
@@ -116,7 +133,7 @@ Saved source result streams → task-aware adapter → source-separated sequenti
 
 The integrated archive entry point additionally executes frozen source adapters on 18 declared inputs, followed by NASA SOH and Charging session-risk companion workflows. It publishes a consolidated report. A task report generator checks stream hashes and the dashboard embeds the source summary. Each source stream has its own physical identity and clock. The adapter explicitly rejects incompatible tasks, unknown identities and invalid results. Unavailable inputs never become zero risk or proof of health.
 
-The replay supports a sparse mode that preserves original flags without inferring episodes. An illustrative contiguous mode groups reviews, suspends episodes when observations are unavailable and closes after two consecutive available non-review records. This chosen demonstration parameter is not a calibrated physical hysteresis or duration threshold. It is not used to derive episodes from sparse archived records.
+The opt-in v2 saved-result contract separates Thermal monitoring assessments of a previous forecast from current input-quality events at the same source timestamp. It preserves v1 compatibility, rejects true duplicate or reversed role/time pairs, and carries the role through warning and report processing. The replay supports a sparse mode that preserves original flags without inferring episodes. An illustrative contiguous mode groups reviews, suspends episodes when observations are unavailable and closes after two consecutive available non-review records. This chosen demonstration parameter is not a calibrated physical hysteresis or duration threshold. It is not used to derive episodes from sparse archived records.
 
 The Python exporter recomputes a completed sparse replay and compares the summary and normalized/warning files before publishing a report. The browser displays the bundled report without requiring a backend or network. Optional local imports receive structural checks only. The dashboard offers component/module filters, baseline comparisons, original evidence examples, the explicitly synthetic warning demonstration and the verified report.
 
@@ -172,11 +189,31 @@ The [acceptance review](../reports/g5_source_scenario_20261204/acceptance_review
 
 The November Windows _009 console transcript reports two matching source-separated runs; original persisted output files have not been independently reattested. It is not the same evidence as the December 18-stream Linux scenario. M06's receipt consistency checker initially failed CI on two older receipt schemas without a status field. The parser was corrected to check explicit failure and recovery flags, and the revised research CI passed (run 47967631442); PR #50 was merged. This check concerns retained receipt consistency, not independent reattestation of original output bytes. See [M06 acceptance review](BDAPP_FINAL_SYSTEM_ACCEPTANCE_M06_20261208.md).
 
+### 6.6 Final archive replay and acceptance update (9 December)
+
+Two independent engineering paths were executed: the v2 adapter and sparse warning digest audit on 776,301 retained events, and actual inference from prepared source measurements/features with separate companion workflows. The former processed all five original archives twice in opposite component order; all six normalized and warning digests matched. The latter executed all 18 source streams and the frozen NASA and Charging workflows in a single invocation on 9 December.
+
+| Stage | Outputs and checks | Wall time |
+|---|---|---:|
+| Source adapters | 18/18 historical hashes; 10,957 records, including 228 unavailable and four notifications | 33.8353 s |
+| NASA SOH | 1,784 frozen forecasts, 7,136 adaptation rows; both historical CSV hashes | 0.2348 s |
+| Charging A | 238 trials, 202,244 supported input snapshots, 404,488 normalized results; 401,693 available reference matches | 28.7893 s |
+| Charging B | 92 posts, 441,072 history rows checked; 155,841 normalized results; 276 single-vs-batch comparisons in the full runtime verifier | 30.1173 s |
+| Whole invocation | Five original ZIP hashes unchanged; 560,329 Charging outputs match historical concatenated SHA-256 | 96.8257 s |
+
+The complete Charging digest is `0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b`. The full Charging run preserves 15,020 original notifications. The v2 Thermal replay separately preserved all 205,393 records and 206 original notifications, distinguishing 133 legitimate same-time pairs. Sparse processing preserves original flags rather than inferring fault episodes.
+
+The uninterrupted invocation uses Python 3.13.5 on Linux, up to three source processes and four Charging workers, one numerical-library thread per child. Exact pinned Parquet table decoders use Thrift/Snappy because PyArrow was unavailable. Charging A's offline checked batch forest adapter validates each feature vector in order while the actual runtime updates state sequentially. The test does not re-extract all raw oscillograms, refit NASA, or repeat every candidate metric in the original focused verifier. The 96.83-second and historical 433.47-second times are different execution paths/environments and are not a controlled speedup comparison or vehicle latency measurement.
+
+Missing/corrupt ZIPs, wrong reference inventory and an existing output directory were rejected without a success receipt. The earlier interrupted December attempt and separate checkpoint recovery remain documented; no second uninterrupted current-revision run or new full stage-failure recovery is claimed. The historical 6 December complete stage-failure recovery remains separate evidence. PR #72 research CI run 48254658625 and post-merge run 48257200286 succeeded at their respective revisions.
+
+Evidence: [role-aware replay](../reports/g5_role_aware_replay_20261208/README.md), [all retained exports](../reports/g5_all_role_exports_20261208/README.md), [full Charging runtime](../reports/charging_full_runtime_20261209/README.md), [uninterrupted replay](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md), [research-scope closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). This closes the current bounded continuous replay engineering gate; global G5/G6 and independent physical-EV flags remain false.
+
 ## 7. Discussion and limitations
 
 The positive results support further task-specific investigation of EV telemetry and maintenance indicators, while the negative comparisons establish where candidate modeling does not improve a baseline. Neither outcome proves a general physical fault predictor. Source-separated evidence prevents an artificial single-vehicle history and protects interpretation of event probabilities and uncertainty.
 
-Master Plan G1–G4 include ten executed research branches. Data completeness and independent scientific acceptance remain open. G5/G6 engineering acceptance covers the declared Linux archive scenario documented in Section 6.4. Broader source coverage, compatible independent EV fault outcomes, field-calibrated warning policy, Windows process-tree cleanup and physical deployment retain their recorded limitations. The November transcript remains historical evidence; the December runs have their own preserved summaries and hashes.
+Master Plan G1–G4 include ten executed research branches. Data completeness and independent scientific acceptance remain open. G5/G6 engineering acceptance covers the declared Linux archive scenario documented in Sections 6.4 and 6.6; all ten studies and component C1–C6 deliverables are reconciled within research scope. Broader source coverage, compatible independent EV fault outcomes, field-calibrated warning policy, Windows process-tree cleanup and physical deployment retain their recorded limitations. The November transcript remains historical evidence; the December runs have their own preserved summaries and hashes.
 
 ## 8. Conclusion
 
@@ -184,7 +221,7 @@ HealthCar establishes a five-domain research workflow and a reproducible offline
 
 ## 9. Reproducibility and primary project evidence
 
-Reproduce the table audit with `python scripts/audit_component_metric_tables.py`. The separate `scripts/preflight_external_ev_cohort.py` tool validates manual admission claims only. For the full declared Linux archive workflow, obtain the original SHA-pinned packages listed in `components/research_packages.json` and run `python scripts/replay_g5_research_workflows.py --packages-dir <original-archives> --output-dir <fresh-directory>` in the documented environment. The original third-party archives are not bundled. Do not run against unknown or altered source archives. All report tables and figures above are derived from retained evidence; the current report does not claim new raw-source execution.
+Reproduce the table audit with `python scripts/audit_component_metric_tables.py`. The separate `scripts/preflight_external_ev_cohort.py` tool validates manual admission claims only. For the full declared Linux archive workflow, obtain the original SHA-pinned packages listed in `components/research_packages.json` and run `python scripts/replay_g5_research_workflows.py --packages-dir <original-archives> --output-dir <fresh-directory>` in the documented environment. The original third-party archives are not bundled. Do not run against unknown or altered source archives. The alternative verified uninterrupted replay is `python scripts/verify_combined_pinned_runtime.py --packages-dir <original-archives> --output-dir <fresh-directory> --reference reports/g5_source_scenario_20261204/clean_checkout_replay.json --workers 4` on the documented Linux Thrift/Snappy environment. Tables and figures are derived from versioned experimental reports; revising this academic report does not itself execute models. Section 6.6 records the new executed replay separately from historical evidence.
 
 ### Project evidence index
 
