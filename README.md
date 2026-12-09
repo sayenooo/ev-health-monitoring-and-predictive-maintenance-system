@@ -4,25 +4,26 @@
 
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
-## Start here — research prototype · reviewed 8 December 2026
+## Start here — research prototype · reviewed 9 December 2026
 
 | Deliverable | Link |
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
-| Academic research report | [Final academic report candidate (English · 8 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Academic research report | [Final academic report candidate (English · 9 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
 | Final defense presentation | [Download PowerPoint (10 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
 | Verification | [Accepted Linux scenario](reports/g5_source_scenario_20261204/acceptance_review.md) · [Source results](reports/g5_source_scenario_20261204/source_results.md) · [Historical RC1](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) |
+| Final release audit | [9 December release audit](docs/BDAPP_FINAL_RELEASE_AUDIT_20261209.md) · [Uninterrupted archive replay](reports/g5_uninterrupted_pinned_runtime_20261209/README.md) |
 | Master Plan | [Original plan](plans/00_master_plan.pdf) · [Research-scope closure (8 December)](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md) · [Earlier G1–G6 audit (M01)](docs/BDAPP_MASTER_PLAN_STATUS_20261208.md) · [Historical plan audit (RU)](docs/BDAPP_PLAN_AUDIT_20261202_RU.md) |
 
 **Engineering status (6 December):** PR [#43](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/43) and [#44](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/44) merged into main. G5/G6 engineering acceptance is complete for the declared Linux archive research scenario: 18 source streams, 10,957 verified source results, plus separate NASA SOH (7,136 policy rows) and Charging session-risk (560,329 runtime rows) companion workflows. [Acceptance review](reports/g5_source_scenario_20261204/acceptance_review.md) · [Timing](reports/g5_source_scenario_20261204/combined_workflow_timing.json) · [Recovery](reports/g5_source_scenario_20261204/full_companion_fault_recovery.json) · [Post-merge research CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/47629148353). CI evidence applies to the tested revision, not all later commits.
 
 **Scientific boundary:** All ten A/B research studies were executed, including negative comparisons. Global full G5/G6 acceptance, legacy _009 persisted-run reattestation, independent physical-EV fault validation, broader source coverage and field-calibrated warnings remain open. Battery v11–v13 draft PRs are separate development evidence; no model promotion. The historical 50,000-record synthetic benchmark measures saved-result processing, not ML inference or live latency.
 
-**Research follow-up (8 December):** All ten selected studies and scoped C1–C6 deliverables have been reconciled against the original six plans. New evidence includes additional component holdouts/calibration, role-aware saved replay v2, two-pass verification of 776,301 retained records, 18/18 source-inference hash matches and separate NASA/Charging companion recomputation. The latest combined attempt was interrupted; checkpoint recovery passed, but uninterrupted current-revision execution and full focused Charging runtime remain open. See the [closure and remaining gates](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). No global acceptance flags or model selections changed.
+**Research follow-up (8 December):** All ten selected studies and scoped C1–C6 deliverables have been reconciled against the original six plans. New evidence includes additional component holdouts/calibration, role-aware saved replay v2, two-pass verification of 776,301 retained records, 18/18 source-inference hash matches and separate NASA/Charging companion recomputation. The 9 December uninterrupted pinned replay completed in 96.83 s: all 18 source hashes, both NASA CSV hashes and the combined 560,329 Charging runtime digest matched. The original focused verifier's additional candidate metrics and a new full stage-failure recovery remain separate limitations. PR #72 and its post-merge research CI passed. See the [closure and remaining gates](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). No global acceptance flags or model selections changed.
 
-**Delivery status:** The academic report was revised on 8 December, including methodology, expanded metrics, source references and figures. The defense outline and existing PowerPoint require synchronization; confirm the course rubric and presentation duration. See the [research-scope closure](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md).
+**Delivery status:** The academic report was revised on 9 December, including the eight follow-up studies, role-aware replay, full Charging and uninterrupted combined execution. The defense outline and existing PowerPoint require synchronization; confirm the course rubric and presentation duration. See the [research-scope closure](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md).
 
 ## Historical research checkpoints
 
