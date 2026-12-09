@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "separate full Charging A and B actual runtime replay, concatenated in original trial/post order; not uninterrupted multi-component workflow",
+  "current_records": 404488,
+  "session_records": 155841,
+  "total_records": 560329,
+  "current_runtime_sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba",
+  "session_runtime_sha256": "171c77190ea82b93a5d2e49e28190b39a8d99ea5da132c7de9b520b271f9fcc1",
+  "combined_runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+  "historical_expected_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+  "historical_digest_matches": true,
+  "notifications": 15020,
+  "current_seconds": 26.077377082999988,
+  "session_seconds": 27.381526349000012,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
