@@ -7,8 +7,10 @@ import os
 import re
 import statistics
 from replay import load_replay, ReplayUnavailable
+from live import live_request
 from capacity_ml import model_report, predict, ModelUnavailable
 from pathlib import Path
+from workspace import render_workspace
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 2_000_000
@@ -143,39 +145,48 @@ def cloud_config():
 def application(environ,start_response):
     path = environ.get("PATH_INFO","/")
     method = environ.get("REQUEST_METHOD","GET")
+    if path.startswith("/api/live/"):
+        status,data=live_request(environ,CHANNELS)
+        return json_response(start_response,status,data)
     if method == "GET":
         if path == "/":
-            return response(start_response,"200 OK",(ROOT/"index.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"index.html","/"),"text/html; charset=utf-8")
+        if path == "/workspace.css":
+            return response(start_response,"200 OK",(ROOT/"workspace.css").read_bytes(),"text/css; charset=utf-8")
+        if path == "/workspace.js":
+            return response(start_response,"200 OK",(ROOT/"workspace.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/live":
+            return response(start_response,"200 OK",render_workspace(ROOT/"live.html","/live"),"text/html; charset=utf-8")
         if path == "/vehicle":
-            return response(start_response,"200 OK",(ROOT/"vehicle.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"vehicle.html","/vehicle"),"text/html; charset=utf-8")
         if path == "/vehicle.js":
             return response(start_response,"200 OK",(ROOT/"vehicle.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/maintenance":
-            return response(start_response,"200 OK",(ROOT/"maintenance.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"maintenance.html","/maintenance"),"text/html; charset=utf-8")
         if path == "/ml":
-            return response(start_response,"200 OK",(ROOT/"ml.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"ml.html","/ml"),"text/html; charset=utf-8")
         if path == "/api/ml/model":
             try:
                 return json_response(start_response,"200 OK",model_report())
             except ModelUnavailable:
                 return json_response(start_response,"503 Service Unavailable",{"error":"Model unavailable"})
         if path == "/replay":
-            return response(start_response,"200 OK",(ROOT/"replay.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"replay.html","/replay"),"text/html; charset=utf-8")
         if path == "/api/replay":
             try:
                 return json_response(start_response,"200 OK",load_replay())
             except ReplayUnavailable:
                 return json_response(start_response,"503 Service Unavailable",{"error":"Archived evidence unavailable or integrity check failed."})
         if path == "/account":
-            return response(start_response,"200 OK",(ROOT/"cloud/account.html").read_bytes(),"text/html; charset=utf-8")
+            return response(start_response,"200 OK",render_workspace(ROOT/"cloud/account.html","/account"),"text/html; charset=utf-8")
         if path == "/cloud-client.js":
             return response(start_response,"200 OK",(ROOT/"cloud/client.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.7.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.9.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/ml/predict":
