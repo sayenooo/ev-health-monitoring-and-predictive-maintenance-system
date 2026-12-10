@@ -29,7 +29,12 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 - Thermal +120 s temperature prediction has 34.1% lower MAE among evaluable outcomes; only 56.20% of potential complete-origin pairs at this horizon are evaluable.
 - Charging B predicts technical termination code at session start, not physical failure or an in-session forecast.
 - NC2023 all 347 development EVs previously exposed; v14 artifact verified, recall 63.33/62.50/66.67%; all fail 70% gate; FPR 7.74/6.06/8.79%.
-- The 96.83 s replay belongs to the documented 9 December environment; 10 December PR CI is separate. 10 December source-backed local harness verified 22/22 histories and rollback across 10,957 outputs. The committed full CLI was not executed end-to-end.
+- The 96.83 s replay belongs to the documented 9 December environment; 10 December PR CI is separate. 10 December source-backed local harness verified 22/22 histories and rollback across 10,957 outputs. The committed full CLI subsequently passed end-to-end in approximately 110 seconds; full field validation remains open.
 - PRISMA and mid-term questions remain evidence-dependent. Do not invent search counts or professor feedback.
 
 [Final report](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [F06 acceptance](BDAPP_F06_FINAL_ACCEPTANCE_20261210.md) · [9 December replay](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) · [10 December actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md).
+
+
+## 10 December — continuous F07 execution update
+
+The committed final runner completed in one uninterrupted invocation on all five SHA-verified original archives (exit 0). All 18 source stream hashes, both NASA policy CSV hashes, 560,329 Charging A/B outputs and 22 SQLite histories passed. All 22 rollback checks passed. The archived computational workflow took 105.83 s; approximately 109.93 s from output directory creation to the final receipt, including the bridge and journal audit. [Continuous F07 evidence](../reports/f07_continuous_final_run_20261210/README.md). This supersedes earlier statements that continuous execution or the positive source bridge run remains open; full G5/G6 scientific acceptance, independent EV validation and whole-runner injected interruption/recovery remain open. Earlier separate-run evidence is historical.

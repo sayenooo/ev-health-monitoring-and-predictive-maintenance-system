@@ -240,7 +240,7 @@ A separate single-stream, gap-aware episode journal preserves original review an
 | Charging A | 1030 | 11 | 8 | 0 | 2 |
 | Total | 10957 | 228 | 80 | 4 | 22 |
 
-Fourteen regular-grid histories produced 50 review openings and 49 review closures under the uncalibrated grouping policy; eight sparse histories do not infer episodes. Local journal processing took 3.5902 seconds, excluding inference. The new full runner, its receipt bridge, and NASA/Charging companion stages were not executed together on 10 December. The historical 96.83-second combined replay is separate. [Actual local evidence](../reports/f07_local_original_source_evidence_20261210/README.md) · [Unified audit](../reports/f05_unified_journal_20261210/README.md) · [Reproduction guide](BDAPP_FINAL_RUN_GUIDE_20261210.md).
+Fourteen regular-grid histories produced 50 review openings and 49 review closures under the uncalibrated grouping policy; eight sparse histories do not infer episodes. Local journal processing took 3.5902 seconds, excluding inference. The initial local checks were separate; a subsequent continuous F07 invocation on 10 December completed all archive, companion, bridge and journal stages. The historical 96.83-second combined replay is separate. [Actual local evidence](../reports/f07_local_original_source_evidence_20261210/README.md) · [Unified audit](../reports/f05_unified_journal_20261210/README.md) · [Reproduction guide](BDAPP_FINAL_RUN_GUIDE_20261210.md).
 
 ## 7. Discussion and limitations
 
@@ -280,3 +280,8 @@ Reproduce the table audit with `python scripts/audit_component_metric_tables.py`
 7. BMW i3 source mirror and INL vehicle capacity reports: original retrieval provenance and exact report identities are retained in Battery source manifests and the INL evidence report. Do not invent bibliographic details where the project source does not supply them.
 
 **Submission note:** This is the English final academic report candidate, grounded in versioned project evidence, not an instructor-approved submission. Course rubric, authorship/title-page details and citation-style formatting remain to be confirmed. The cited source records do not establish new training or independent physical-EV acceptance.
+
+
+## 10 December — continuous F07 execution update
+
+The committed final runner completed in one uninterrupted invocation on all five SHA-verified original archives (exit 0). All 18 source stream hashes, both NASA policy CSV hashes, 560,329 Charging A/B outputs and 22 SQLite histories passed. All 22 rollback checks passed. The archived computational workflow took 105.83 s; approximately 109.93 s from output directory creation to the final receipt, including the bridge and journal audit. [Continuous F07 evidence](../reports/f07_continuous_final_run_20261210/README.md). This supersedes earlier statements that continuous execution or the positive source bridge run remains open; full G5/G6 scientific acceptance, independent EV validation and whole-runner injected interruption/recovery remain open. Earlier separate-run evidence is historical.
