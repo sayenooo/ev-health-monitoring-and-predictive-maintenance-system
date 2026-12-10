@@ -1,5 +1,5 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — final academic report candidate, revised 9 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 10 December 2026**
 
 ## Abstract
 
@@ -125,6 +125,16 @@ The following extensions used the pinned original research packages and previous
 
 The new Motor classification metrics are bearing-balanced, the smoothing errors are mean per-bearing metrics, and the Thermal comparison uses pooled matched rows rather than the full archived forecast inventory. The NASA drift-specific intervals differ from the original tuning-selected forecast intervals in Section 4.2. The Charging post-ID holdout excludes these identifiers from fitting, selection and calibration, but uses their past completed-session history and the previously studied release. It is not cold-start validation or an untouched charging network. The RF candidate was not retrained in the additional Charging A experiment; HGB was not retrained in the post holdout.
 
+### 4.5 Strict acceptance and robustness update (10 December)
+
+The NASA issuance-boundary purge removed 104 inner tuning rows across the +5/+10-cycle source-cell partitions and 39 CALCE-source tuning rows; all 12 NASA fold model choices, three CALCE choices and corresponding outer metrics were unchanged. Thermal primary-source reconstruction matched the 90,579 grid rows and 169,208 evaluable origin/horizon keys across four vehicles, not all numerical target labels. Of 217,576 complete-origin/horizon pairs, 48,368 were not evaluable; at +120 seconds only 56.20% had the required future outcome. The temperature forecast metrics are conditional on observed outcomes, not a guarantee for missing cases.
+
+The historical selection audit reproduced 67/67 choices from tuning/validation tables, without choosing on test results. The new NC2023 v14 protocol separates final normal-only calibration from inner selection. Hosted execution succeeded; exact v14 count and score transcription remains pending direct inspection of its aggregate artifact in this audit. All 347 original vehicles are exposed development data, not an independent validation cohort; no model was promoted.
+
+The F04 group sensitivity analysis uses equal-group MAE rather than pooled row MAE. NASA selected procedures beat persistence on all four cells at each horizon, but tie drift at +1 and have higher cell-balanced mean error at +5 and +10. INL improved three of four VINs; Motor B selected procedure improved none of six bearings (three ties). NASA +10-cycle coverage ranges from 43.79% to 99.35% across the four cells. Leave-one-group-out ranges are descriptive sensitivity, not confidence intervals or evidence of population significance.
+
+Sources: [F01/F02](BDAPP_F01_F02_ML_ACCEPTANCE_20261210.md), [Thermal and NC2023 audit](../reports/f02_thermal_nc2023_20261210/README.md), [selection audit](../reports/f03_selection_calibration_20261210/README.md), [F04](../reports/f04_group_robustness_20261210/README.md).
+
 ## 5. System implementation
 
 The BDAPP prototype implements an offline processing path:
@@ -208,6 +218,10 @@ The uninterrupted invocation uses Python 3.13.5 on Linux, up to three source pro
 Missing/corrupt ZIPs, wrong reference inventory and an existing output directory were rejected without a success receipt. The earlier interrupted December attempt and separate checkpoint recovery remain documented; no second uninterrupted current-revision run or new full stage-failure recovery is claimed. The historical 6 December complete stage-failure recovery remains separate evidence. PR #72 research CI run 48254658625 and post-merge run 48257200286 succeeded at their respective revisions.
 
 Evidence: [role-aware replay](../reports/g5_role_aware_replay_20261208/README.md), [all retained exports](../reports/g5_all_role_exports_20261208/README.md), [full Charging runtime](../reports/charging_full_runtime_20261209/README.md), [uninterrupted replay](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md), [research-scope closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). This closes the current bounded continuous replay engineering gate; global G5/G6 and independent physical-EV flags remain false.
+
+### 6.7 Opt-in episode journal (10 December)
+
+A separate single-stream, gap-aware episode journal preserves original review and notification flags, rejects conflicting or out-of-order records and model-version changes, treats unavailable observations as unresolved, and supports deterministic reconstruction from retained canonical inputs. It does not replace the historical warning playback or dispatch notifications. New tests and existing research CI passed on the PR revision (Python 3.11 and 3.12; Battery checkpoint also passed). Per-source cadence validation, archive-backed execution, transactional durable storage and field-calibrated episode performance remain open. See [F05](../reports/f05_episode_journal_20261210/README.md) and [PR #83 CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48536064173).
 
 ## 7. Discussion and limitations
 
