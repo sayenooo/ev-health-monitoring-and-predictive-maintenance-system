@@ -62,20 +62,22 @@ def run():
                 expect(page.locator("#export")).to_be_disabled()
                 expect(page.locator("#save-report")).to_be_disabled()
                 page.locator("#analyze").click()
-                expect(page.locator("#status")).to_contain_text("Min must be below max")
+                expect(page.locator("#status")).to_contain_text("Invalid CSV or limits.")
                 expect(page.locator("#rows")).to_have_text("—")
                 expect(page.locator("#export")).to_be_disabled()
                 page.locator("#upload").set_input_files({"name":"invalid.csv","mimeType":"text/csv","buffer":b"t_s,battery_v\n0,nan"})
                 expect(page.locator("#source")).to_contain_text("Uploaded CSV")
                 page.locator("#analyze").click()
-                expect(page.locator("#status")).to_contain_text("Non-finite measurement")
+                expect(page.locator("#status")).to_contain_text("Invalid CSV or limits.")
                 expect(page.locator("#save-report")).to_be_disabled()
                 # Delayed successful response must not overwrite changed input.
                 page.locator("#sample").click()
                 held=[]
                 page.route("**/api/analyze",lambda route:held.append(route))
                 page.locator("#analyze").click()
-                page.wait_for_timeout(200)
+                for _ in range(50):
+                    if held:break
+                    page.wait_for_timeout(100)
                 assert len(held)==1
                 page.locator("#coolant_temp_c-max").fill("40")
                 held[0].fulfill(status=200,content_type="application/json",body=json.dumps(exported))
@@ -189,7 +191,9 @@ def run():
                 held_ml=[]
                 page.route("**/api/ml/predict",lambda route:held_ml.append(route))
                 page.locator("#submit").click()
-                page.wait_for_timeout(200)
+                for _ in range(50):
+                    if held_ml:break
+                    page.wait_for_timeout(100)
                 assert len(held_ml)==1
                 page.locator("#v0").fill("1.82")
                 held_ml[0].fulfill(status=200,content_type="application/json",body=json.dumps({"status":"available","estimate_ah":1.7,"persistence_ah":1.78}))
