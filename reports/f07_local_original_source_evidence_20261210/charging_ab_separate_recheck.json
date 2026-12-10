@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "scope": "Separate original-source Charging A and B replays on 10 December; not continuous F07",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0",
+    "workers": 4,
+    "thread_limit": 1
+  },
+  "verifier_git_blobs": {
+    "charging_a": "e28d619a02859dd79f1b9620ac36d7b8e27ff84a",
+    "charging_b": "4b7dc50a3f3313710efbbef686db91d918a70321"
+  },
+  "charging_a": {
+    "trials": 238,
+    "source_artifacts_verified": 19,
+    "input_snapshots": 202244,
+    "runtime_records": 404488,
+    "available_reference_matches": 401693,
+    "monitoring_available": 200727,
+    "monitoring_unavailable": 1517,
+    "expectation_available": 200966,
+    "expectation_unavailable": 1278,
+    "notifications": 235,
+    "batch_predictions": 53303,
+    "max_prediction_delta": 0,
+    "seconds": 28.451701013000047,
+    "sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba"
+  },
+  "charging_b": {
+    "posts": 92,
+    "source_artifacts_verified": 19,
+    "history_rows": 441072,
+    "records": 155841,
+    "notifications": 14785,
+    "single_matches": 276,
+    "max_probability_delta": 0,
+    "seconds": 28.535119482000027,
+    "sha256": "171c77190ea82b93a5d2e49e28190b39a8d99ea5da132c7de9b520b271f9fcc1"
+  },
+  "combined": {
+    "records": 560329,
+    "notifications": 15020,
+    "sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+    "historical_digest_matches": true,
+    "per_stream_hashes_verified": 330
+  },
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
