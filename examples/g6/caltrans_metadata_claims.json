@@ -1,0 +1,18 @@
+{
+  "source": "caltrans_30_30",
+  "release_sha256": null,
+  "checks": {
+    "research_use_authorized": false,
+    "raw_release_digest_verified": false,
+    "network_and_post_identity_verified": false,
+    "no_development_overlap_verified": false,
+    "session_start_end_clock_verified": false,
+    "outcome_report_clock_verified": false,
+    "complete_normal_and_failed_sessions_verified": false,
+    "technical_end_code_mapping_reviewed": false,
+    "censoring_and_coverage_reviewed": false,
+    "original_feature_contract_compatible": false,
+    "frozen_model_and_threshold_verified": false,
+    "holdout_outcomes_sealed_before_freeze": false
+  }
+}
