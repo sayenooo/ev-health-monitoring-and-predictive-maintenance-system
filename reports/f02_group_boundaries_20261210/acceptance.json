@@ -1,0 +1,38 @@
+{
+  "Motor": {
+    "a_folds": 3,
+    "a_source_records": 952,
+    "a_heldout_branch_records": 2856,
+    "b_folds": 6,
+    "b_retained_records": 7532,
+    "b_rebuilt_origins": 7315,
+    "b_feature_target_columns": 21,
+    "scope": "retained feature tables and source hashes; not raw waveform extraction"
+  },
+  "Inverter": {
+    "folds": 4,
+    "waveform_feature_rows": 694,
+    "retained_captures": 622,
+    "latest_context_checks": 622,
+    "causal_prefixes": 574,
+    "target_pairs": 526,
+    "heldout_rows": 1148,
+    "scope": "retained waveform summaries and controller settings; not raw MAT extraction"
+  },
+  "Thermal": {
+    "fold_horizons": 16,
+    "test_rows_by_horizon": {
+      "10": 51709,
+      "30": 46704,
+      "60": 40227,
+      "120": 30568
+    },
+    "scope": "role and metric manifest only; raw timestamp/TTL and samples not reverified"
+  },
+  "Charging": {
+    "trials": 238,
+    "condition_groups": 82,
+    "folds": 4,
+    "scope": "trial/group and retained fingerprint manifest; no physical EV/EVSE identity or raw interpolation assurance"
+  }
+}
