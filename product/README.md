@@ -13,3 +13,7 @@ Users can add up to 12 vehicle aliases, select a vehicle, explicitly save up to 
 ## v0.4 — Research replay
 
 /replay and GET /api/replay expose the existing 10 sparse source streams / 15 archived representative results from examples/research_replay. Each stream's bytes are checked against scenario.json before results are returned; source identity, clock, task and row provenance are preserved. This is not original archive reattestation, continuous telemetry, fresh inference or physical diagnosis. Missing estimates remain unavailable. A hash mismatch produces HTTP 503. Playback order is per stream only, with a presentation cadence unrelated to real clocks. Cloud account remains disabled without verified dedicated configuration.
+
+## v0.5 — laboratory ML
+
+New experimental Ridge regression (alpha 1), fit on the existing NASA secondary CSV, predicting five-cycle capacity change from latest capacity and five-cycle change. Fixed cell-separated train B0005/B0006/B0007 and held-out B0018; standardization uses training rows only. /api/ml/model reports actual computed held-out MAE and persistence MAE, /api/ml/predict accepts six consecutive compatible lab-cell capacities and abstains outside the training feature envelope. No EV pack transfer, interval, RUL or field diagnosis. Overlapping test windows are not independent observations. This is a new product research model, not promotion of the original research models. No claim of beating baseline until metrics are inspected.
