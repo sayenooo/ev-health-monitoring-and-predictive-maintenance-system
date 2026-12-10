@@ -33,3 +33,7 @@ New experimental Ridge regression (alpha 1), fit on the existing NASA secondary 
 ## v0.9 — Unified workspace
 
 Shared server-rendered navigation, styling and local garage context on all seven module routes. Overview uses the selected vehicle's latest saved report only, with explicit source label and missing measurements; no inferred health score. Counts of open and in-progress tasks are local workflow counts, not diagnoses. Research, lab, temporary streams and cloud accounts remain separate data contexts. Existing import/analysis, garage, replay, lab inference, maintenance and EV explorer preserved. Four state tests and three HTTP tests. No cloud or physical vehicle integration implied.
+
+## v1.0 RC1 — hardening and browser acceptance
+
+Global creation budget of six accepted sessions per minute (shared, not per-user or DDoS protection); cross-site browser requests and duplicate JSON keys rejected; stale latest measurements suppressed after 10 seconds, hidden when polling stops; framing denied. Browser acceptance exercises the real local HTTP application in Chromium with illustrative input, local garage and task lifecycle, vehicle selection, lab prediction, archived replay, temporary stream and disabled cloud. Three viewport widths. Screenshots are CI artifacts. No physical EV connection or production security certification. RC is not final until CI and deployment verification pass.

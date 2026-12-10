@@ -11,8 +11,8 @@ class LiveTests(unittest.TestCase):
         env={"PATH_INFO":path,"REQUEST_METHOD":method,"CONTENT_TYPE":"application/json","CONTENT_LENGTH":str(len(raw)),"wsgi.input":io.BytesIO(raw)}
         if key:env["HTTP_AUTHORIZATION"]="Bearer "+key
         return live_request(env,CHANNELS,self.db,now)
-    def create(self):
-        code,s=self.call("/api/live/sessions","POST",{"kind":"illustrative"});self.assertEqual(code,"201 Created");return s
+    def create(self,now=1000):
+        code,s=self.call("/api/live/sessions","POST",{"kind":"illustrative"},now=now);self.assertEqual(code,"201 Created");return s
     def test_isolation(self):
         a,b=self.create(),self.create();path="/api/live/sessions/"+a["session_id"]+"/samples";p={"t_s":0,"values":{"battery_v":370,"coolant_temp_c":None}}
         self.assertEqual(self.call(path,"POST",p,a["read_key"])[0],"403 Forbidden")
@@ -34,8 +34,23 @@ class LiveTests(unittest.TestCase):
         s=self.create();path="/api/live/sessions/"+s["session_id"]+"/samples"
         for v in ({"vin":"x"},{"battery_v":True},{"battery_v":99999},{}):self.assertEqual(self.call(path,"POST",{"t_s":0,"values":v},s["write_key"])[0],"400 Bad Request")
     def test_cap(self):
-        for _ in range(30):self.create()
+        for i in range(30):self.create(now=1000+61*(i//6))
+        self.assertEqual(self.call("/api/live/sessions","POST",{"kind":"illustrative"},now=1400)[0],"429 Too Many Requests")
+    def test_creation_budget(self):
+        for _ in range(6):self.create()
         self.assertEqual(self.call("/api/live/sessions","POST",{"kind":"illustrative"})[0],"429 Too Many Requests")
+        self.create(now=1061)
+    def test_cross_site_and_duplicate_json(self):
+        raw=b'{"kind":"illustrative","kind":"external_unverified"}'
+        env={"PATH_INFO":"/api/live/sessions","REQUEST_METHOD":"POST","CONTENT_TYPE":"application/json","CONTENT_LENGTH":str(len(raw)),"wsgi.input":io.BytesIO(raw)}
+        self.assertEqual(live_request(env,CHANNELS,self.db,1000)[0],"400 Bad Request")
+        env["HTTP_SEC_FETCH_SITE"]="cross-site"
+        self.assertEqual(live_request(env,CHANNELS,self.db,1000)[0],"403 Forbidden")
+    def test_freshness(self):
+        s=self.create();path="/api/live/sessions/"+s["session_id"]+"/samples"
+        self.assertIsNone(self.call(path,key=s["read_key"])[1]["last_received_age_s"])
+        self.call(path,"POST",{"t_s":0,"values":{"battery_v":370}},s["write_key"])
+        self.assertEqual(self.call(path,key=s["read_key"],now=1012)[1]["last_received_age_s"],12)
     def test_hashed_keys(self):
         s=self.create()
         with sqlite3.connect(self.db) as c:r,w=c.execute("SELECT reader,writer FROM sessions").fetchone()
