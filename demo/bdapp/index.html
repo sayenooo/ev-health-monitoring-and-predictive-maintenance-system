@@ -109,8 +109,12 @@ function initEvCutaway(){
  function box(x,y,z,dx,dy,dz){const v=[[x-dx/2,y-dy/2,z],[x+dx/2,y-dy/2,z],[x+dx/2,y+dy/2,z],[x-dx/2,y+dy/2,z],[x-dx/2,y-dy/2,z+dz],[x+dx/2,y-dy/2,z+dz],[x+dx/2,y+dy/2,z+dz],[x-dx/2,y+dy/2,z+dz]];return {v,f:[[0,3,2,1],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]]}}
  function wheel(x,y){const v=[],f=[],n=16;for(const side of [-1,1])for(let i=0;i<n;i++){const t=2*Math.PI*i/n;v.push([x+.34*Math.cos(t),y+side*.13,.36+.34*Math.sin(t)])}f.push([...Array(n).keys()].reverse(),[...Array(n).keys()].map(i=>i+n));for(let i=0;i<n;i++){let j=(i+1)%n;f.push([i,j,j+n,i+n])}return {v,f}}
  function paint(){
-  const a=Number(angle.value)*Math.PI/180,e=Number(tilt.value)*Math.PI/180,scale=88;
-  const project=([x,y,z])=>{const u=x*Math.sin(a)+y*Math.cos(a);return [270+scale*(x*Math.cos(a)-y*Math.sin(a)),180+scale*(u*Math.sin(e)-z*Math.cos(e)),u*Math.cos(e)+z*Math.sin(e)]};
+  const a=Number(angle.value)*Math.PI/180,e=Number(tilt.value)*Math.PI/180;
+  const raw=([x,y,z])=>{const u=x*Math.sin(a)+y*Math.cos(a);return [x*Math.cos(a)-y*Math.sin(a),u*Math.sin(e)-z*Math.cos(e),u*Math.cos(e)+z*Math.sin(e)]};
+  const bounds=[];for(const x of [-2.5,2.5])for(const y of [-1.26,1.26])for(const z of [0,1.4])bounds.push(raw([x,y,z]));
+  const x0=Math.min(...bounds.map(p=>p[0])),x1=Math.max(...bounds.map(p=>p[0])),y0=Math.min(...bounds.map(p=>p[1])),y1=Math.max(...bounds.map(p=>p[1]));
+  const scale=Math.min(95,488/(x1-x0),274/(y1-y0));
+  const project=v=>{const [x,y,d]=raw(v);return [270+scale*(x-(x0+x1)/2),160+scale*(y-(y0+y1)/2),d]};
   const points=vs=>vs.map(v=>project(v).slice(0,2).map(x=>x.toFixed(2)).join(",")).join(" ");
   const depth=vs=>vs.reduce((sum,v)=>sum+project(v)[2],0)/vs.length;
   const center=mesh=>mesh.v;
