@@ -119,3 +119,8 @@ jobs:
       - run: python scripts/verify_conditional_v10.py reports/experiments/20261104_conditional_v10
       - run: python scripts/verify_feature_augmentation_v11.py reports/experiments/20261105_feature_augmentation_v11
       - run: python scripts/audit_feature_augmentation_v11.py --check
+      - name: F03 reserved-calibration development experiment
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python scripts/f03_reserved_calibration.py --output /tmp/f03_reserved_calibration.json
