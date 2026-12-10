@@ -20,4 +20,4 @@ For defense without archives, open the offline [dashboard](../demo/bdapp/index.h
 
 ## Verification limits
 
-The 96.83-second historical run does not include the new journal stage. The new tests exercise missing/failed receipts, orchestration ordering and stage failure using synthetic/mocked evidence; the actual five-archive run and bridge have not been executed on this revision. Full G5/G6 and independent physical EV acceptance remain false. No raw archive is uploaded to CI.
+The 96.83-second historical run does not include the new journal stage. The new tests exercise missing/failed receipts, orchestration ordering and stage failure using synthetic/mocked evidence. The [10 December local source-backed audit](../reports/f07_local_original_source_evidence_20261210/README.md) independently reverified all 18 source hashes and 22 durable histories on the original inputs. It did not execute the full committed CLI or bridge and did not rerun the companions together. The actual five-archive continuous final runner remains open. Full G5/G6 and independent physical EV acceptance remain false. No raw archive is uploaded to CI.
