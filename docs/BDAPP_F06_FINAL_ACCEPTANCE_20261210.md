@@ -51,7 +51,7 @@ PRs #85–#91 merged. All five original ZIP hashes, 18/18 regenerated source str
 
 - Academic report updated with directly inspected v14 metrics and 22/22 real-source journal checks. See [actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md).
 - Presentation: user-supplied requirement is 10 minutes, including background, objectives, PRISMA survey, methods/architecture, implementation, results, conclusion/future work, individual contribution and mid-term questions. An updated outline is provided; no PowerPoint export is claimed.
-- No dedicated PRISMA/literature/survey file was found by name in the reviewed tree. This is not a claim no review exists elsewhere. Need actual search log, databases, dates, query strings, deduplication, screening counts, inclusion criteria, exclusions and final sources before drawing a PRISMA flow. Do not invent counts.
+- Subsequent F08 retrospective PRISMA-style rapid evidence map now records exact search queries, date, 40 captured URLs, 15 consolidated manifestations, 25 unique screened records, eight scope exclusions and 17 retained evidence records. [Full ledger and synthesis](../reports/f08_prisma_literature_20261210/README.md). Full-text eligibility, exhaustive database coverage and independent second screening are not established; no claim of a completed systematic review.
 - Obtain actual mid-term feedback before asserting that all questions were answered. Instructor acceptance, final authorship and submission requirements are not established.
 
 ## Release decision
