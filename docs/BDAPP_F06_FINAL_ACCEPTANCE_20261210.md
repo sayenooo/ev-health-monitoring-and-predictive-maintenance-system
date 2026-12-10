@@ -10,7 +10,7 @@ Updated after merging PR #91 at main 3fd19acb651ec12e538e39b597e8e2e3e32ae44b. T
 | G2 Data | COMPLETE_RESEARCH (audit and gaps) | PARTIAL | Pinned sources, passports, Thermal reconstruction; primary extraction/lineage, additional channels and independent outcomes missing. |
 | G3 Common foundation | PASS_SCOPED | Scoped only | Canonical source-specific contract and retained export verification; no cross-source fictitious vehicle. |
 | G4 Experiments | 10/10 EXECUTED | PARTIAL | Baselines and negative results retained; 67/67 historical selections; usefulness and generalization gates not uniformly passed. |
-| G5 Integration | PASS_SCOPED | Scoped only | 96.8257 s uninterrupted Linux replay on the documented 9 December revision; 18/18 stream hashes, two NASA tables, 560329 Charging results. 10 December separately regenerated all 18 source hashes; full combined CLI rerun remains open. |
+| G5 Integration | PASS_SCOPED | Scoped only | 96.8257 s uninterrupted Linux replay on the documented 9 December revision; 18/18 stream hashes, two NASA tables, 560329 Charging results. 10 December separately regenerated all 18 source hashes; subsequent continuous F07 rerun passed. |
 | G6 System verification | PASS_SCOPED for historical accepted scenario | PARTIAL | Historical recovery/browser acceptance; current replay preflight and matching outputs; 22/22 source-backed journal module and rollback checks passed in local harness; full current-revision CLI stage recovery, field calibration and wider source coverage remain open. |
 
 All five C1–C6 component research packages were reconciled in the earlier six-plan crosswalk. Full target acceptance flags remain false. No percentage of full completion is inferred.
@@ -38,14 +38,14 @@ All five C1–C6 component research packages were reconciled in the earlier six-
 | F02 | NASA correction and [Thermal/NC2023](../reports/f02_thermal_nc2023_20261210/README.md) | Partial provenance; new primary sources needed. |
 | F03 | [67 selection decisions and v14 protocol](../reports/f03_selection_calibration_20261210/README.md) | Execution confirmed by [CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48498270802); direct artifact inspected, see [actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md). All three development recall gates fail. |
 | F04 | [Group robustness](../reports/f04_group_robustness_20261210/README.md); [PR #82](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/82) | Merged; scoped calculations complete, per-group missing inputs and external validation open. |
-| F05 | [Episode journal](../reports/f05_episode_journal_20261210/README.md); [PR #83](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/83) | Merged; all 22 histories and rollback verified by source-backed local harness; committed unified CLI not yet run end-to-end. |
+| F05 | [Episode journal](../reports/f05_episode_journal_20261210/README.md); [PR #83](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/83) | Merged; all 22 histories and rollback verified by source-backed local harness; subsequent committed F07 CLI passed end-to-end. |
 | F06 | This reconciliation | COMPLETE_RESEARCH review; full plan PARTIAL. |
 
 PR #82 push CI 48535576179 and PR #83 push CI 48536064173 completed successfully. Post-merge main CI 48536473692 was in progress at inspection. Original hashes, models and acceptance flags unchanged by these additions.
 
 ## Subsequent F07 verification
 
-PRs #85–#91 merged. All five original ZIP hashes, 18/18 regenerated source stream hashes, 22/22 SQLite histories, 22/22 rollback checks, and browser CI for PR #89 are confirmed in their declared scopes. The actual journal check was an independent harness using the exact committed modules. The committed F07 CLI and its bridge are not yet attested by a full combined run. Historical 9 December companion evidence is not relabeled as a 10 December run. No full acceptance flag changes.
+PRs #85–#91 merged. All five original ZIP hashes, 18/18 regenerated source stream hashes, 22/22 SQLite histories, 22/22 rollback checks, and browser CI for PR #89 are confirmed in their declared scopes. The actual journal check was an independent harness using the exact committed modules. A subsequent full combined F07 run attests the CLI and bridge. Historical 9 December companion evidence is not relabeled as a 10 December run. No full acceptance flag changes.
 
 ## Delivery to BDAPP
 
@@ -57,3 +57,8 @@ PRs #85–#91 merged. All five original ZIP hashes, 18/18 regenerated source str
 ## Release decision
 
 The declared offline research prototype is suitable for preparation of the BDAPP defense, with its boundaries explicitly stated. Full scientific validation and production deployment are not accepted. Prioritize missing source-based validation and submission materials; do not manufacture positive comparisons. No new raw archive execution, model training, or independent field evaluation was performed for this reconciliation.
+
+
+## 10 December — continuous F07 execution update
+
+The committed final runner completed in one uninterrupted invocation on all five SHA-verified original archives (exit 0). All 18 source stream hashes, both NASA policy CSV hashes, 560,329 Charging A/B outputs and 22 SQLite histories passed. All 22 rollback checks passed. The archived computational workflow took 105.83 s; approximately 109.93 s from output directory creation to the final receipt, including the bridge and journal audit. [Continuous F07 evidence](../reports/f07_continuous_final_run_20261210/README.md). This supersedes earlier statements that continuous execution or the positive source bridge run remains open; full G5/G6 scientific acceptance, independent EV validation and whole-runner injected interruption/recovery remain open. Earlier separate-run evidence is historical.
