@@ -1,0 +1,19 @@
+{
+  "rows": 441072,
+  "roles": {
+    "train": 185874,
+    "test": 155841,
+    "calibration": 57535,
+    "selection": 41787,
+    "excluded": 35
+  },
+  "excluded_by_boundary_or_followup": {
+    "train": 13,
+    "selection": 10,
+    "calibration": 6,
+    "test": 6
+  },
+  "history_clock_checks": 441072,
+  "label_maturity_checks": 441072,
+  "scope": "retained pinned session features; reported end availability assumed, no in-session prefix or real ingestion latency verification"
+}
