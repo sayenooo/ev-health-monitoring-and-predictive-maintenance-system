@@ -7,6 +7,7 @@ import os
 import re
 import statistics
 from replay import load_replay, ReplayUnavailable
+from capacity_ml import model_report, predict, ModelUnavailable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -147,6 +148,13 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"index.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/ml":
+            return response(start_response,"200 OK",(ROOT/"ml.html").read_bytes(),"text/html; charset=utf-8")
+        if path == "/api/ml/model":
+            try:
+                return json_response(start_response,"200 OK",model_report())
+            except ModelUnavailable:
+                return json_response(start_response,"503 Service Unavailable",{"error":"Model unavailable"})
         if path == "/replay":
             return response(start_response,"200 OK",(ROOT/"replay.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/api/replay":
@@ -161,9 +169,20 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.4.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.5.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
+    if method == "POST" and path == "/api/ml/predict":
+        try:
+            n = int(environ.get("CONTENT_LENGTH","0"))
+            if not 0 < n <= 4096:
+                return json_response(start_response,"413 Payload Too Large",{"error":"Request size limit"})
+            require(environ.get("CONTENT_TYPE","").split(";")[0]=="application/json","Expected JSON")
+            return json_response(start_response,"200 OK",predict(json.loads(environ["wsgi.input"].read(n))))
+        except ModelUnavailable:
+            return json_response(start_response,"503 Service Unavailable",{"error":"Model unavailable"})
+        except (ValueError,TypeError,OverflowError):
+            return json_response(start_response,"400 Bad Request",{"error":"Invalid laboratory capacity history or unsupported measurement context"})
     if method == "POST" and path == "/api/analyze":
         try:
             n = int(environ.get("CONTENT_LENGTH","0"))
