@@ -1,0 +1,24 @@
+name: HealthCar 2.0 public release verification
+on:
+  push:
+    branches: ['verify/healthcar-v20-public']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify deployed release (bounded retries)
+        run: |
+          for attempt in 1 2 3 4; do
+            if python product/public_smoke.py --version 2.0.0; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then sleep 15; fi
+          done
+          exit 1
