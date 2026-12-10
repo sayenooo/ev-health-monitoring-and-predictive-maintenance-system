@@ -1,5 +1,5 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — final academic report candidate, revised 9 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 10 December 2026**
 
 ## Abstract
 
@@ -208,6 +208,20 @@ The uninterrupted invocation uses Python 3.13.5 on Linux, up to three source pro
 Missing/corrupt ZIPs, wrong reference inventory and an existing output directory were rejected without a success receipt. The earlier interrupted December attempt and separate checkpoint recovery remain documented; no second uninterrupted current-revision run or new full stage-failure recovery is claimed. The historical 6 December complete stage-failure recovery remains separate evidence. PR #72 research CI run 48254658625 and post-merge run 48257200286 succeeded at their respective revisions.
 
 Evidence: [role-aware replay](../reports/g5_role_aware_replay_20261208/README.md), [all retained exports](../reports/g5_all_role_exports_20261208/README.md), [full Charging runtime](../reports/charging_full_runtime_20261209/README.md), [uninterrupted replay](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md), [research-scope closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). This closes the current bounded continuous replay engineering gate; global G5/G6 and independent physical-EV flags remain false.
+
+### 6.7 Scientific integrity audit and calibration isolation (10 December)
+
+The [F01/F02 acceptance audit](BDAPP_F01_F02_ML_ACCEPTANCE_20261210.md) identified a temporal boundary problem in NASA inner tuning. Applying an issuance-time purge removed 104 NASA and 39 CALCE-source tuning rows. Outer held-out groups remained unchanged. All NASA and CALCE model choices and reported pooled metrics remained unchanged in the rerun. Separate audits reconstructed retained Motor and IGBT causal features and Charging B label timing, and rebuilt the [Thermal 10-second evaluation grid](../reports/f02_thermal_nc2023_20261210/README.md) from all four pinned primary sources. Charging B predicts a technical termination code at session start. A within-session prefix forecast requires timestamped in-session inputs linked to outcomes.
+
+The [F03 selection audit](../reports/f03_selection_calibration_20261210/README.md) reproduced 67 of 67 historical tuning or validation decisions from the five pinned archives. The study used recorded candidate scores and did not refit the historical models. A separate v14 retrospective run reserved the final normal-only calibration groups before inner model selection. It evaluated two fixed candidates using existing processed features for all 347 previously studied NC2023 EVs. The [CI receipt](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48498270802/artifacts/16378890800) records 15 outer folds, 120 inner fits, 15 final fits and zero final-calibration/model-selection overlap.
+
+| NC2023 profile | EVs | ROC-AUC | AP | Recall | FPR |
+|---|---:|---:|---:|---:|---:|
+| Brand 1 | 198 | 0.8353 | 0.6198 | 63.33% | 7.74% |
+| Brand 2 | 49 | 0.7737 | 0.6881 | 62.50% | 6.06% |
+| Brand 3 | 100 | 0.9451 | 0.4992 | 66.67% | 8.79% |
+
+Each profile stayed within the 10% FPR budget and fell short of the 70% recall gate. The cohort was previously exposed and the run remains development-only. Independent EV acceptance and model promotion remain open.
 
 ## 7. Discussion and limitations
 

@@ -1,40 +1,30 @@
-# HealthCar BDAPP — proposed defense presentation (English)
+# HealthCar BDAPP defense
 
-Research prototype, updated 6 December 2026 after PR #43/#44 were merged into main. The existing 10-slide structure is retained as a proposed outline. Course presentation duration and rubric remain unconfirmed.
+The 10-slide deck is synchronized with the 10 December evidence cutoff. Rehearsal includes a 90-second offline demo. The course rubric and total speaking time are unconfirmed.
 
-| Slide | Core message | Evidence / visual |
+| Slide | Speaking cue |
+|---|---|
+| 1 · HealthCar | We built a research prototype to monitor and forecast component-specific quantities across five EV domains. |
+| 2 · Research problem | Introduce monitoring A and prediction B. Give an example of each before showing the ten branches. |
+| 3 · Data and evaluation | Explain why battery cells, bearings, IGBTs, road vehicles and charging stations retain separate identities, clocks and holdouts. |
+| 4 · Implementation | Follow the pinned archives through source adapters, 18 inference streams, separate NASA and Charging companions, the verified report and the browser dashboard. |
+| 5 · Monitoring | BMW electrical Ridge beats the candidate on voltage error. For Motor A, distinguish the fixed fusion input contract from the vibration view's higher laboratory F1. Three other branches fell below their improvement gates. |
+| 6 · Prediction | Lead with Thermal MAE reductions of 17.2%, 25.9% and 34.1%. INL covered four VINs. Charging B predicted a technical end code at session start. Motor B retained persistence. |
+| 7 · Battery v14 | Final calibration was isolated from model selection. Recall was 63.33%, 62.50% and 66.67% at FPR below 10% on previously studied EVs. All missed the 70% recall gate. |
+| 8 · Demo | Open the downloaded dashboard and follow the rehearsal script below. |
+| 9 · Verification | The 9 December Linux replay took 96.83 seconds and matched 18 source hashes, two NASA tables and 560,329 Charging outputs. The 10 December audit independently reproduced 67 historical tuning decisions. The replay time is an offline workload measurement. |
+| 10 · Conclusion | Ten research branches were executed. Engineering acceptance covers the declared Linux archive scenario. Independent EV validation, field warning calibration and full global acceptance remain open. |
+
+## 90-second offline demo
+
+Before presenting, download [the standalone dashboard](../demo/bdapp/index.html), open it locally in a browser and leave it at the top of the page. Keep slide 8 as the fallback if switching windows fails.
+
+| Time | Action | Suggested narration |
 |---|---|---|
-| 1. HealthCar | EV health monitoring and predictive maintenance | Five domains; BDAPP project |
-| 2. Research problem | Different components, sensors and clocks require task-specific validation | Five domains × A/B |
-| 3. Data and evaluation | Source-separated physical groups; no fictitious single vehicle | Dataset/domain table |
-| 4. System architecture | Source-to-model archive execution and evidence dashboard | Original archives → source adapters → 18 isolated streams → companion workflows → consolidated report; hash-checked source summary → dashboard |
-| 5. Monitoring results | Retain both useful and negative outcomes | BMW MAE 1.420 vs 1.143 V; Paderborn macro F1 0.748/0.631/0.619; inverter/thermal/charging A below 5% improvement |
-| 6. Predictive results | Forecast specific measurable targets | Thermal MAE reductions 17.2/25.9/34.1%; INL 2.304 vs 4.200 Ah; Charging Brier 0.08010 vs 0.09096; Motor negative |
-| 7. Battery development | Model selection cannot use final test as a tuning set | v13 brand2 recall 62.50%, brand3 77.78%; known development EVs only |
-| 8. Demonstration | Inspect verified archive totals, unavailable states and original recommendations | 18 source streams; 10,957 records; 10,729 available; 228 unavailable; 80 review flags; 4 notifications |
-| 9. System verification | Full recovery reproduces the declared source and companion results | NASA/Charging fault tests; 430.12 s clean recovery; 931 local pytest passes; successful post-merge Python 3.11/3.12 CI; Chromium archive summary and mobile 390/320 checks |
-| 10. Conclusion | G5/G6 engineering complete for the declared Linux research scenario | Independent compatible EV fault validation, broader coverage and field warning calibration remain open |
+| 0–20 s | Scroll to **Verified archive replay**. | “The verified archive contains 10,957 results from 18 streams. There are 228 unavailable results with explicit reasons, 80 review flags and four notifications.” |
+| 20–43 s | Filter **Thermal → Prediction** in the component section. | “On four CUPRA Born vehicles, the 120-second coolant temperature forecast reduced MAE by 34.1% versus persistence. This target is coolant temperature.” |
+| 43–65 s | Reset filters and show the first two BMW voltage examples under model outputs. | “Here the first window is unavailable during warm-up. The next output shows the estimate, source clock and model version.” |
+| 65–80 s | Open the warnings section and advance through the first steps. | “This synthetic sequence illustrates the interface’s warning transitions. The archive counts above come from the recorded results.” |
+| 80–90 s | Return to the slide deck. | “The Linux replay matched the archived hashes. Independent field validation remains open.” |
 
-## Proposed three-minute demonstration
-
-The duration below is a rehearsal allocation. Confirm the course limit before final slide export.
-
-1. Open the [offline dashboard](../demo/bdapp/index.html). Spend about 40 seconds on the verified archive section. Point out the 18 separate source streams, 10,957 records and 228 unavailable results.
-2. Spend about 40 seconds on the task table. Explain one unavailable reason and follow the source report link to its model, clock, horizon and original recommendation.
-3. Spend about 40 seconds comparing the BMW baseline result and Thermal forecasts using the component filters. Keep their units and evaluation domains explicit.
-4. Spend about 40 seconds on the warning demonstration. Explain that its contiguous grouping rule is illustrative. Distinguish the four original archive notifications from demonstrated episode transitions.
-5. Use the final 20 seconds to show the full recovery and browser evidence links.
-
-## Speaker notes for updated engineering slides
-
-**Slide 4.** “The system runs the declared archive inputs through component-specific adapters. Every source retains its own identity and clock. NASA battery-cell forecasting and charging-session risk are evaluated through their own companion workflows. The consolidated report records the results, and the dashboard displays a verified summary.”
-
-**Slide 8.** “This section summarizes 10,957 results from 18 source streams. There are 228 unavailable results, with their reasons shown explicitly. The 80 review flags and four notifications are the original recorded decisions. The table lets us inspect the individual sources and tasks.”
-
-**Slide 9.** “We tested failures at different stages, including corrupt NASA input and a missing Charging archive. The failed runs stopped before publishing a final report. A complete clean recovery took about seven minutes and ten seconds and reproduced the earlier results. Hosted tests passed on both Python versions, and Chromium checks covered desktop and mobile viewport layouts.”
-
-**Slide 10.** “We completed the engineering checklist for the declared Linux research scenario. The scientific results remain task-specific. Independent evaluation on compatible EV fault data and calibration of field warnings are the next research steps.”
-
-Evidence is available in the [updated research report](BDAPP_FINAL_RESEARCH_REPORT_20261201.md), [G5/G6 acceptance review](../reports/g5_source_scenario_20261204/acceptance_review.md), [full recovery](../reports/g5_source_scenario_20261204/full_companion_fault_recovery.json) and [browser acceptance](../reports/g5_source_scenario_20261204/archive_dashboard_browser.json).
-
-The existing PowerPoint deck requires synchronization with this outline before submission. Course rubric, final presentation duration and authorship/title-page details remain to be confirmed.
+[Academic report](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [Replay receipt](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) · [v14 CI receipt](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48498270802/artifacts/16378890800)

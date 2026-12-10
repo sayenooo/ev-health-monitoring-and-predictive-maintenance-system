@@ -1,21 +1,12 @@
 # HealthCar BDAPP — research evidence dashboard
 
-**Defense demo · M08, 8 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
+**Defense demo · 10 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
-## Suggested 90-second defense walkthrough
+## 90-second defense walkthrough
 
-| Time | Action | Message |
-|---|---|---|
-| 0–15 s | Overview and key findings | Five domains, ten completed research tasks, separate metrics and source populations. |
-| 15–30 s | Archive evidence and companion workflows | 18 source streams; 10,957 records; 228 unavailable. NASA and Charging companions are separate. |
-| 30–50 s | Components → Thermal → Prediction | Show +30/+60/+120 s errors versus persistence; up to 34.1% improvement. |
-| 50–65 s | All filters → Model outputs → first two BMW examples | Warmup is unavailable; next actual output has a measurement and estimate. |
-| 65–80 s | Warnings | Step through explicitly synthetic lifecycle; do not imply a physical fault. |
-| 80–90 s | Limitations | PASS_SCOPED for Linux; independent physical-EV validation and global acceptance remain open. |
-
-The walkthrough is a suggested presentation duration, not measured video length. All data and original example logic are unchanged; M08 updates visual hierarchy, navigation and acceptance wording. New browser checks are required for the revised HTML. Historical verification below remains revision-specific.
+Use the [timed script and speaker cues](../../docs/BDAPP_DEFENSE_OUTLINE_20261201.md#90-second-offline-demo). Start at **Verified archive replay** and distinguish its 10,957 records from the 15 example outputs shown farther down the page. See the [9 December replay receipt](../../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) for the 96.83-second run and its companion results.
 
 ## What to demonstrate
 
