@@ -102,6 +102,24 @@ jobs:
             components/charging/monitoring_protocol.json
             components/charging/session_risk_protocol.json
             src/healthcar/*.py
+      - name: Export source-only final orchestration kit
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: f07-final-source-only
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            scripts/run_healthcar_final.py
+            scripts/verify_combined_pinned_runtime.py
+            scripts/verify_pinned_current_runtime.py
+            scripts/audit_bmw_episode_journal.py
+            scripts/audit_regular_grid_episode_journal.py
+            scripts/audit_sparse_episode_history.py
+            scripts/audit_unified_episode_journals.py
+            reports/g5_source_scenario_20261204/clean_checkout_replay.json
+            src/healthcar/*.py
+            components/research_packages.json
   battery-checkpoint:
     runs-on: ubuntu-latest
     defaults:
