@@ -54,13 +54,13 @@ def fit(candidate, d:pd.DataFrame):
 
 
 def partition_fitting_cells(d:pd.DataFrame, ratio=.75):
-    """Strictly split by *target cycle* separately for both fit cells."""
+    """Split by target cycle, then purge tuning origins before the last fitting label."""
     train=[]; tune=[]
     for ident,g in d.groupby('battery_id'):
         lim=int(np.floor(g['target_cycle'].max()*ratio))
         tr=g[g['target_cycle']<=lim].copy()
-        tu=g[g['target_cycle']>lim].copy()
-        if len(tr)<20 or len(tu)<10 or tr['target_cycle'].max()>=tu['target_cycle'].min():
+        tu=g[(g['target_cycle']>lim)&(g['discharge_index']>=tr['target_cycle'].max())].copy()
+        if len(tr)<20 or len(tu)<10 or tr['target_cycle'].max()>=tu['target_cycle'].min() or tr['target_cycle'].max()>tu['discharge_index'].min():
             raise ValueError(f'Insufficient chronological split: {ident}')
         train.append(tr);tune.append(tu)
     return pd.concat(train,ignore_index=True),pd.concat(tune,ignore_index=True)
@@ -129,6 +129,7 @@ def evaluate_unseen_cells(path, out_dir, horizons=HORIZONS, alpha=.10):
             train_provenance.append({'horizon':horizon,'heldout_cell':heldout_id,
                   'fit_ids':fit_ids,'calibration_cell':cal_id,
                   'fit_target_cycle_last_by_cell':{i:int(fit_source.loc[fit_source.battery_id==i,'target_cycle'].max()) for i in fit_ids},
+                  'tune_origin_cycle_first_by_cell':{i:int(tu.loc[tu.battery_id==i,'discharge_index'].min()) for i in fit_ids},
                   'tune_target_cycle_first_by_cell':{i:int(tu.loc[tu.battery_id==i,'target_cycle'].min()) for i in fit_ids},
                   'train_target_cycle_last_by_cell':{i:int(tr.loc[tr.battery_id==i,'target_cycle'].max()) for i in fit_ids},
                   'source_disjoint':bool(set(fit_ids).isdisjoint([cal_id,heldout_id]) and cal_id!=heldout_id),
