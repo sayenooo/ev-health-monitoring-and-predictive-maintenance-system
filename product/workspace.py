@@ -1,11 +1,11 @@
 """Shared server-rendered application shell, preserving module-specific forms/scripts."""
 from html import escape
 NAV = (
-    ("Workspace", (("/", "Overview", "01"), ("/#garage", "My garage", "02"), ("/#ingestion", "Import telemetry", "03"), ("/vehicle", "EV explorer", "04"), ("/live", "Live telemetry", "05"), ("/maintenance", "Maintenance", "06"))),
-    ("Research", (("/models", "Model center", "07"), ("/ml", "Research inference", "08"), ("/replay", "Research replay", "09"), ("/#research", "Evidence", "10"))),
-    ("Settings", (("/account", "Cloud account", "11"), ("/guide", "Quick start", "12"))),
+    ("Workspace", (("/", "Overview", "01"), ("/#garage", "My garage", "02"), ("/#ingestion", "Import telemetry", "03"), ("/vehicle", "EV explorer", "04"), ("/live", "Live telemetry", "05"), ("/maintenance", "Maintenance", "06"), ("/reports", "Reports center", "07"))),
+    ("Research", (("/models", "Model center", "08"), ("/ml", "Research inference", "09"), ("/replay", "Research replay", "10"), ("/#research", "Evidence", "11"))),
+    ("Settings", (("/account", "Cloud account", "12"), ("/guide", "Quick start", "13"))),
 )
-SCOPES = {"/":"Local garage · saved report overview","/vehicle":"Local saved report · conceptual geometry","/maintenance":"Local review workflow","/live":"Separate temporary stream · unverified","/models":"Model registry · source-separated research readiness","/ml":"Separate research sources · not live vehicle diagnosis","/replay":"Archived research assets · not vehicle data","/account":"Optional cloud account · separate storage","/guide":"Quick start · research demonstration"}
+SCOPES = {"/":"Local garage · saved report overview","/vehicle":"Local saved report · conceptual geometry","/maintenance":"Local review workflow","/live":"Separate temporary stream · unverified","/reports":"Local saved measurement report · no diagnosis","/models":"Model registry · source-separated research readiness","/ml":"Separate research sources · not live vehicle diagnosis","/replay":"Archived research assets · not vehicle data","/account":"Optional cloud account · separate storage","/guide":"Quick start · research demonstration"}
 def render_workspace(path,route):
     page=path.read_text(encoding="utf-8")
     groups=[]
@@ -15,7 +15,7 @@ def render_workspace(path,route):
             current=' aria-current="page"' if href==route else ''
             links.append(f'<a href="{escape(href)}"{current}><span class="hc-nav-num">{num}</span>{escape(label)}</a>')
         groups.append(f'<div class="hc-nav-group"><span>{escape(group)}</span>{"".join(links)}</div>')
-    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">HealthCar<span>.</span></a><div class="hc-brand-sub">VEHICLE INTELLIGENCE</div><nav aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v1.6<br>Not safety-certified</div></aside>'
+    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">HealthCar<span>.</span></a><div class="hc-brand-sub">VEHICLE INTELLIGENCE</div><nav aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v1.7<br>Not safety-certified</div></aside>'
     header='<header class="hc-context"><div><span class="hc-kicker">HealthCar / '+escape(SCOPES[route])+'</span></div><div class="hc-context-right"><span id="hc-active-context" aria-live="polite">Local garage: checking…</span><a href="/#garage">Switch vehicle</a></div></header>'
     if "<main>" not in page or "</main>" not in page: raise ValueError("Invalid page template")
     page=page.replace("</head>",'<link rel="stylesheet" href="/workspace.css"></head>',1)

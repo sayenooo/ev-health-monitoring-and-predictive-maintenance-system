@@ -76,6 +76,16 @@ def run():
                 page.reload()
                 expect(page.locator("#tasks textarea")).to_have_value("Synthetic acceptance note")
                 snap("03-maintenance")
+                go("/reports")
+                expect(page.locator("#report-name")).to_have_text("Synthetic acceptance EV")
+                expect(page.locator("#report-source")).to_contain_text("Illustrative")
+                expect(page.locator("#report-channels tr")).to_have_count(5)
+                expect(page.locator("#report-tasks")).to_contain_text("in progress")
+                expect(page.locator("#report-tasks")).not_to_contain_text("Synthetic acceptance note")
+                with page.expect_download() as report_download:
+                    page.locator("#export-report").click()
+                assert report_download.value.suggested_filename=="healthcar-measurement-report.json"
+                snap("09-reports-center")
                 go("/")
                 expect(page.locator("#hc-tasks")).to_have_text("1")
                 page.locator("#garage-name").fill("Second synthetic EV")
@@ -84,6 +94,9 @@ def run():
                 expect(page.locator("#hc-breaches")).to_have_text("—")
                 go("/maintenance")
                 expect(page.locator("#tasks article")).to_have_count(0)
+                go("/reports")
+                expect(page.locator("#report-content")).to_be_hidden()
+                expect(page.locator("#export-report")).to_be_disabled()
                 go("/models")
                 expect(page.locator("#registry article")).to_have_count(5)
                 expect(page.locator("#active")).to_have_text("2")
@@ -145,7 +158,7 @@ def run():
                 # Responsive navigation on all module routes. No horizontal body overflow.
                 for width in (390,768,1440):
                     page.set_viewport_size({"width":width,"height":900})
-                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide","/models"):
+                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide","/models","/reports"):
                         go(route)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
                     if width==390:
@@ -158,7 +171,7 @@ def run():
                 assert not errors,errors
                 ctx.close()
                 browser.close()
-                print("PRODUCT BROWSER ACCEPTANCE PASS: nine routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
+                print("PRODUCT BROWSER ACCEPTANCE PASS: ten routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
         finally:
             server.shutdown()
             server.server_close()
