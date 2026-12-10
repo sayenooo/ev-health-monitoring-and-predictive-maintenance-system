@@ -119,3 +119,12 @@ jobs:
       - run: python scripts/verify_conditional_v10.py reports/experiments/20261104_conditional_v10
       - run: python scripts/verify_feature_augmentation_v11.py reports/experiments/20261105_feature_augmentation_v11
       - run: python scripts/audit_feature_augmentation_v11.py --check
+      - name: Execute strict calibration retrospective study
+        run: python scripts/strict_calibration_v14.py --output "$RUNNER_TEMP/strict-calibration-v14.json"
+      - name: Retain aggregate-only strict calibration receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: strict-calibration-v14-research-summary
+          path: ${{ runner.temp }}/strict-calibration-v14.json
+          if-no-files-found: error
+          retention-days: 1
