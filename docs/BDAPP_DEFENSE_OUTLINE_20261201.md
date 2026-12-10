@@ -7,7 +7,7 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 | 1. HealthCar | 25 | Title, presenter, five EV domains, bounded research prototype |
 | 2. Background and motivation | 45 | Heterogeneous sensors and targets; maintenance decisions require component-specific evidence |
 | 3. Objectives and individual contribution | 45 | Ten A/B studies, baseline comparisons, common contract, reproducible pipeline; identify only the student's confirmed individual work |
-| 4. Literature survey (PRISMA) | 45 | Actual search and screening process, selection criteria and gap; counts pending documented review, no invented flow |
+| 4. Literature survey (PRISMA) | 45 | PRISMA-style rapid evidence map: 40 captured URLs → 25 unique records → 17 retained, 8 scope exclusions; five-domain evidence and bounded gap |
 | 5. Methodology and architecture | 75 | Source-specific splits, models and baselines, clock-aware adapter, isolated streams, NASA/Charging companions, verified evidence dashboard |
 | 6. Implementation and experimental setup | 60 | Five datasets/domains; physical-group or time splits; tuning, calibration and test; 67/67 historical selection choices |
 | 7. Monitoring results | 60 | BMW 1.420 vs 1.143 V; Paderborn vibration F1 0.748, regime holdout 0.647; Inverter/Thermal/Charging A below 5% |
@@ -30,7 +30,7 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 - Charging B predicts technical termination code at session start, not physical failure or an in-session forecast.
 - NC2023 all 347 development EVs previously exposed; v14 artifact verified, recall 63.33/62.50/66.67%; all fail 70% gate; FPR 7.74/6.06/8.79%.
 - The 96.83 s replay belongs to the documented 9 December environment; 10 December PR CI is separate. 10 December source-backed local harness verified 22/22 histories and rollback across 10,957 outputs. The committed full CLI subsequently passed end-to-end in approximately 110 seconds; full field validation remains open.
-- PRISMA and mid-term questions remain evidence-dependent. Do not invent search counts or professor feedback.
+- PRISMA-style rapid evidence map documented: 40 captured web records, 15 consolidated, 25 screened, 8 excluded, 17 retained for descriptive mapping. Do not present as a complete systematic review or full-text inclusion count. Actual mid-term questions remain evidence-dependent. [Search log and speaker wording](../reports/f08_prisma_literature_20261210/README.md).
 
 [Final report](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [F06 acceptance](BDAPP_F06_FINAL_ACCEPTANCE_20261210.md) · [9 December replay](../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) · [10 December actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md).
 
