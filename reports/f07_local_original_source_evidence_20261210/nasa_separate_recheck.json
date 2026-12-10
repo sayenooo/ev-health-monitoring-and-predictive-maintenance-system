@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "source_blob": "f81e5cec140a292f8deb8a801433d2066d11f782",
+  "forecast_rows": 1784,
+  "policy_rows": 7136,
+  "hashes": {
+    "policy_summary.csv": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+    "prequential_predictions.csv": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b"
+  },
+  "seconds": 0.2691153480000139,
+  "scope": "separate NASA frozen forecast policy replay, not new model fit or full combined runner"
+}

@@ -3,7 +3,7 @@
 
 ## Abstract
 
-Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. A subsequent uninterrupted archive replay reproduced all 18 source hashes, both NASA adaptation tables and 560,329 Charging runtime outputs in 96.83 seconds. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
+Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. A subsequent uninterrupted archive replay reproduced all 18 source hashes, both NASA adaptation tables and 560,329 Charging runtime outputs in 96.83 seconds. On 10 December, all 18 source streams were regenerated in separate invocations, and a local harness using the committed journal modules verified 22 durable SQLite histories against the resulting 10,957 records. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
 
 ## 1. Introduction and research objectives
 
@@ -129,7 +129,15 @@ The new Motor classification metrics are bearing-balanced, the smoothing errors 
 
 The NASA issuance-boundary purge removed 104 inner tuning rows across the +5/+10-cycle source-cell partitions and 39 CALCE-source tuning rows; all 12 NASA fold model choices, three CALCE choices and corresponding outer metrics were unchanged. Thermal primary-source reconstruction matched the 90,579 grid rows and 169,208 evaluable origin/horizon keys across four vehicles, not all numerical target labels. Of 217,576 complete-origin/horizon pairs, 48,368 were not evaluable; at +120 seconds only 56.20% had the required future outcome. The temperature forecast metrics are conditional on observed outcomes, not a guarantee for missing cases.
 
-The historical selection audit reproduced 67/67 choices from tuning/validation tables, without choosing on test results. The new NC2023 v14 protocol separates final normal-only calibration from inner selection. Hosted execution succeeded; exact v14 count and score transcription remains pending direct inspection of its aggregate artifact in this audit. All 347 original vehicles are exposed development data, not an independent validation cohort; no model was promoted.
+The historical selection audit reproduced 67/67 choices from tuning/validation tables, without choosing on test results. The new NC2023 v14 protocol separates final normal-only calibration from inner selection. Direct inspection of hosted artifact 16402373862 confirms zero final-calibration/selection overlap, 15 outer folds, 120 inner fits and 15 final fits for two original-feature candidates. All 347 original vehicles are exposed development data, not an independent validation cohort; no model was promoted.
+
+| NC2023 profile | EVs | TP / FN | FP / TN | Recall | FPR | ROC-AUC | AP |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Brand 1 | 198 | 19 / 11 | 13 / 155 | 63.33% | 7.74% | 0.8353 | 0.6198 |
+| Brand 2 | 49 | 10 / 6 | 2 / 31 | 62.50% | 6.06% | 0.7737 | 0.6881 |
+| Brand 3 | 100 | 6 / 3 | 8 / 83 | 66.67% | 8.79% | 0.9451 | 0.4992 |
+
+All three fail the prespecified 70% recall criterion, despite meeting the AUC and FPR point-estimate criteria. Artifact recall intervals are wide (43.86–80.07%, 35.43–84.80%, 29.93–92.51%). See [actual source and v14 evidence](../reports/f07_local_original_source_evidence_20261210/README.md).
 
 The F04 group sensitivity analysis uses equal-group MAE rather than pooled row MAE. NASA selected procedures beat persistence on all four cells at each horizon, but tie drift at +1 and have higher cell-balanced mean error at +5 and +10. INL improved three of four VINs; Motor B selected procedure improved none of six bearings (three ties). NASA +10-cycle coverage ranges from 43.79% to 99.35% across the four cells. Leave-one-group-out ranges are descriptive sensitivity, not confidence intervals or evidence of population significance.
 
@@ -221,7 +229,18 @@ Evidence: [role-aware replay](../reports/g5_role_aware_replay_20261208/README.md
 
 ### 6.7 Opt-in episode journal (10 December)
 
-A separate single-stream, gap-aware episode journal preserves original review and notification flags, rejects conflicting or out-of-order records and model-version changes, treats unavailable observations as unresolved, and supports deterministic reconstruction from retained canonical inputs. It does not replace the historical warning playback or dispatch notifications. New tests and existing research CI passed on the PR revision (Python 3.11 and 3.12; Battery checkpoint also passed). Per-source cadence validation, archive-backed execution, transactional durable storage and field-calibrated episode performance remain open. See [F05](../reports/f05_episode_journal_20261210/README.md) and [PR #83 CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48536064173).
+A separate single-stream, gap-aware episode journal preserves original review and notification flags, rejects conflicting or out-of-order records and model-version changes, treats unavailable observations as unresolved, and supports deterministic reconstruction from retained canonical inputs. It does not replace the historical warning playback or dispatch notifications. New tests and existing research CI passed on the PR revision (Python 3.11 and 3.12; Battery checkpoint also passed). Subsequent merged PRs #85–#88 implement transactional SQLite storage and unified audit for 22 expected histories; #89 adds the local browser receipt viewer. The 10 December original-source local harness reverified all five original ZIP hashes and regenerated 18/18 pinned stream hashes over two invocations. It used the exact four committed journal modules to verify 22/22 histories and rollback checks, with no altered original flags. This is direct source-backed module evidence, not execution of the committed full unified CLI. Field-calibrated episode performance and end-to-end current-revision runner recovery remain open.
+
+| Component | Records | Unavailable | Review flags | Original notifications | SQLite histories |
+|---|---:|---:|---:|---:|---:|
+| Battery | 555 | 8 | 20 | 4 | 8 |
+| Motor | 7552 | 35 | 1 | 0 | 7 |
+| Inverter | 196 | 4 | 7 | 0 | 1 |
+| Thermal | 1624 | 170 | 44 | 0 | 4 |
+| Charging A | 1030 | 11 | 8 | 0 | 2 |
+| Total | 10957 | 228 | 80 | 4 | 22 |
+
+Fourteen regular-grid histories produced 50 review openings and 49 review closures under the uncalibrated grouping policy; eight sparse histories do not infer episodes. Local journal processing took 3.5902 seconds, excluding inference. The new full runner, its receipt bridge, and NASA/Charging companion stages were not executed together on 10 December. The historical 96.83-second combined replay is separate. [Actual local evidence](../reports/f07_local_original_source_evidence_20261210/README.md) · [Unified audit](../reports/f05_unified_journal_20261210/README.md) · [Reproduction guide](BDAPP_FINAL_RUN_GUIDE_20261210.md).
 
 ## 7. Discussion and limitations
 
