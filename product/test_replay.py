@@ -28,6 +28,11 @@ class ReplayTests(unittest.TestCase):
             for r in s["rows"]:
                 self.assertEqual(r["event"]["asset_id"],s["identity"]["asset_id"])
                 self.assertGreater(r["origin"]["line_number"],0)
+    def test_session_probability_not_physical_fault(self):
+        d=load_replay()
+        e=next(s for s in d["streams"] if s["id"]=="charging_05")["rows"][0]["event"]
+        self.assertAlmostEqual(e["fault_probability"],0.12686798673165436)
+        self.assertIn("not physical component failure",e["probability_definition"])
     def test_api(self):
         status=[]
         data=b"".join(application({"REQUEST_METHOD":"GET","PATH_INFO":"/api/replay"},lambda s,h:status.append(s)))

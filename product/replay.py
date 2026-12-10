@@ -36,7 +36,12 @@ def load_replay(root=ROOT):
                 check(all(event.get(k)==v for k,v in s["identity"].items()))
                 check(event["time_basis"]==s["time_basis"] and event["task"] in s["tasks"])
                 check(type(event["review"]) is bool and type(event["notification"]) is bool)
-                check(event.get("fault_probability") is None)
+                probability=event.get("fault_probability")
+                if probability is not None:
+                    check(event["task"]=="session_technical_termination_risk"
+                          and event.get("probability_definition")=="reported technical session termination within 30 min, not physical component failure"
+                          and type(probability) in (int,float) and 0<=probability<=1
+                          and probability==event.get("estimate"))
                 check(type(origin["line_number"]) is int and origin["line_number"]>0)
                 check(re.fullmatch(r"[A-Za-z0-9_.-]+\.jsonl",origin["source_file"]) is not None)
                 rows.append({"event":event,"origin":origin})
