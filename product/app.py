@@ -12,6 +12,7 @@ from capacity_ml import model_report, predict, ModelUnavailable
 from original_soh import metadata as original_metadata, issue as original_issue, OriginalUnavailable
 from original_motor import metadata as motor_metadata, issue as motor_issue, MotorUnavailable
 from original_inverter import metadata as inverter_metadata, issue as inverter_issue, InverterUnavailable
+from original_thermal import metadata as thermal_metadata, ThermalUnavailable
 from pathlib import Path
 from workspace import render_workspace
 
@@ -172,6 +173,9 @@ def application(environ,start_response):
             return response(start_response,"200 OK",render_workspace(ROOT/"maintenance.html","/maintenance"),"text/html; charset=utf-8")
         if path == "/ml":
             return response(start_response,"200 OK",render_workspace(ROOT/"ml.html","/ml"),"text/html; charset=utf-8")
+        if path == "/api/ml/thermal":
+            try:return json_response(start_response,"200 OK",thermal_metadata())
+            except ThermalUnavailable:return json_response(start_response,"503 Service Unavailable",{"error":"Thermal archived evidence unavailable"})
         if path == "/api/ml/inverter":
             try:return json_response(start_response,"200 OK",inverter_metadata())
             except InverterUnavailable:return json_response(start_response,"503 Service Unavailable",{"error":"Inverter evidence unavailable"})
@@ -202,9 +206,11 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.3.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.4.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
+    if method == "POST" and path == "/api/ml/thermal":
+        return json_response(start_response,"503 Service Unavailable",{"error":"Original Thermal models not provisioned; private local research execution only"})
     if method == "POST" and path == "/api/ml/inverter":
         try:
             n=int(environ.get("CONTENT_LENGTH","0"))
