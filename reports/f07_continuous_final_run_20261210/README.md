@@ -34,4 +34,9 @@ The journal receipt is suitable for local dashboard import. A local evidence ZIP
 
 ## Remaining scope
 
-The previous open *continuous F07 execution* item is satisfied for this pinned Linux offline research scenario. It does not establish independent physical EV validation, calibrated field warning performance, live operation, a new full stage-failure interruption/recovery test of the entire F07 CLI, or the remaining original scientific plan gates. Full G5/G6 and independent validation flags remain false. Historical 9 December 96.83-second run excluded journal stages; these timings are not a controlled performance comparison.
+The previous open *continuous F07 execution* item is satisfied for this pinned Linux offline research scenario. It does not establish independent physical EV validation, calibrated field warning performance, live operation, exhaustive stage-by-stage interruption recovery or in-place resume, or the remaining original scientific plan gates. Full G5/G6 and independent validation flags remain false. Historical 9 December 96.83-second run excluded journal stages; these timings are not a controlled performance comparison.
+
+
+## 10 December — controlled interruption and recovery
+
+The actual F07 process group was interrupted with SIGKILL during source replay after the first verified stream (exit -9). No final or workflow receipt was published, no non-zombie process in the group remained, and reusing the incomplete directory was rejected (exit 1). A fresh invocation of the unchanged CLI on the original five ZIPs completed in 105.18 seconds (exit 0), with identical source/companion evidence and 22/22 matching per-journal digests. [Recovery evidence](../f07_interruption_recovery_20261210/README.md). PASS_SCOPED for this early-interruption and fresh-restart scenario; not an in-place resume, exhaustive stage-failure test, or power-loss test. Full scientific G5/G6 and independent field EV validation remain false.
