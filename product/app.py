@@ -7,6 +7,7 @@ import os
 import re
 import statistics
 from replay import load_replay, ReplayUnavailable
+from live import live_request
 from capacity_ml import model_report, predict, ModelUnavailable
 from pathlib import Path
 
@@ -143,11 +144,16 @@ def cloud_config():
 def application(environ,start_response):
     path = environ.get("PATH_INFO","/")
     method = environ.get("REQUEST_METHOD","GET")
+    if path.startswith("/api/live/"):
+        status,data=live_request(environ,CHANNELS)
+        return json_response(start_response,status,data)
     if method == "GET":
         if path == "/":
             return response(start_response,"200 OK",(ROOT/"index.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/live":
+            return response(start_response,"200 OK",(ROOT/"live.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/vehicle":
             return response(start_response,"200 OK",(ROOT/"vehicle.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/vehicle.js":
@@ -175,7 +181,7 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.7.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.8.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/ml/predict":

@@ -25,3 +25,7 @@ New experimental Ridge regression (alpha 1), fit on the existing NASA secondary 
 ## v0.7 — Interactive EV explorer
 
 /vehicle is a dependency-free orthographic 3D mesh projected into SVG, with rotation, tilt, zoom, body outline, component selection and keyboard-accessible controls. Reads one selected saved local vehicle report, not a live vehicle. Missing data remain unavailable, illustrative provenance remains labeled. All geometry and component placement are generic and not manufacturer-specific; this is not a calibrated digital twin. No new model inference, diagnosis or safety certification. Six JS state/geometry tests and two HTTP page tests. No external CDN.
+
+## v0.8 — Temporary live telemetry
+
+/live supports browser-generated illustrative streaming or external unverified HTTP producers. POST /api/live/sessions creates a 30-minute session; POST and GET /api/live/sessions/{id}/samples require separate write/read bearer keys respectively; DELETE /api/live/sessions/{id} requires write key. Temporary SQLite shares state across workers on a single instance, not durable or multi-instance storage. Hashed keys; 600 samples per session, 30 concurrent sessions and five writes/s per session. Expired sessions reject access; cleanup on subsequent successful transactions, not guaranteed host-level secure erase. Anonymous session creation can exhaust capacity; production abuse protection is not implemented. No OBD/MQTT adapter, vehicle identity verification, trained inference, fault diagnosis or cloud sync. Use non-sensitive data only.
