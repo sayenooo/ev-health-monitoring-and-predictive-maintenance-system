@@ -126,7 +126,7 @@ def analyze(payload):
 def response(start,status,body,content_type):
     start(status,[("Content-Type",content_type),("Content-Length",str(len(body))),
                   ("Cache-Control","no-store"),("X-Content-Type-Options","nosniff"),
-                  ("Referrer-Policy","no-referrer")])
+                  ("Referrer-Policy","no-referrer"),("X-Frame-Options","DENY"),("Content-Security-Policy","frame-ancestors 'none'; base-uri 'none'; object-src 'none'")])
     return [body]
 
 def json_response(start,status,obj):
@@ -186,7 +186,7 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.9.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.0.0-rc1"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/ml/predict":
