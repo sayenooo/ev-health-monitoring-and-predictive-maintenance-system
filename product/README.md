@@ -37,3 +37,7 @@ Shared server-rendered navigation, styling and local garage context on all seven
 ## v1.0 RC1 — hardening and browser acceptance
 
 Global creation budget of six accepted sessions per minute (shared, not per-user or DDoS protection); cross-site browser requests and duplicate JSON keys rejected; stale latest measurements suppressed after 10 seconds, hidden when polling stops; framing denied. Browser acceptance exercises the real local HTTP application in Chromium with illustrative input, local garage and task lifecycle, vehicle selection, lab prediction, archived replay, temporary stream and disabled cloud. Three viewport widths. Screenshots are CI artifacts. No physical EV connection or production security certification. RC is not final until CI and deployment verification pass.
+
+## v1.0 — research release candidate for publication
+
+Quick start at /guide, eight-route browser acceptance, 100-second defense script in DEFENSE_DEMO.md, and manual public smoke workflow. Public smoke verifies the exact deployed version, routes, analysis, laboratory inference and archived replay; optional live check uses one illustrative temporary session and deletes it. Version identifier does not imply production certification or new scientific acceptance. Cloud and physical vehicle integration remain unavailable.

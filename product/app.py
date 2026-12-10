@@ -157,6 +157,8 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"workspace.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/guide":
+            return response(start_response,"200 OK",render_workspace(ROOT/"guide.html","/guide"),"text/html; charset=utf-8")
         if path == "/live":
             return response(start_response,"200 OK",render_workspace(ROOT/"live.html","/live"),"text/html; charset=utf-8")
         if path == "/vehicle":
@@ -186,7 +188,7 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.0.0-rc1"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.0.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/ml/predict":
