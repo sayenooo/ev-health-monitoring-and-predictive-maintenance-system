@@ -3,6 +3,8 @@ import csv
 import io
 import json
 import math
+import os
+import re
 import statistics
 from pathlib import Path
 
@@ -126,6 +128,16 @@ def response(start,status,body,content_type):
 def json_response(start,status,obj):
     return response(start,status,json.dumps(obj,allow_nan=False).encode(),"application/json; charset=utf-8")
 
+def cloud_config():
+    # Explicit activation only after dedicated project and isolation checks.
+    url = os.getenv("HEALTHCAR_SUPABASE_URL", "")
+    key = os.getenv("HEALTHCAR_SUPABASE_PUBLISHABLE_KEY", "")
+    if (os.getenv("HEALTHCAR_CLOUD_ENABLED") == "true"
+            and re.fullmatch(r"https://[a-z0-9]{20}\.supabase\.co", url)
+            and re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]{10,200}", key)):
+        return {"enabled": True, "url": url, "publishable_key": key}
+    return {"enabled": False}
+
 def application(environ,start_response):
     path = environ.get("PATH_INFO","/")
     method = environ.get("REQUEST_METHOD","GET")
@@ -134,6 +146,12 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"index.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/account":
+            return response(start_response,"200 OK",(ROOT/"cloud/account.html").read_bytes(),"text/html; charset=utf-8")
+        if path == "/cloud-client.js":
+            return response(start_response,"200 OK",(ROOT/"cloud/client.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/api/cloud-config":
+            return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
             return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.2.0"})
         if path == "/api/evidence":
