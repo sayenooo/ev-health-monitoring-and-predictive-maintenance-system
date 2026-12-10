@@ -10,6 +10,7 @@ from replay import load_replay, ReplayUnavailable
 from live import live_request
 from capacity_ml import model_report, predict, ModelUnavailable
 from original_soh import metadata as original_metadata, issue as original_issue, OriginalUnavailable
+from original_motor import metadata as motor_metadata, issue as motor_issue, MotorUnavailable
 from pathlib import Path
 from workspace import render_workspace
 
@@ -170,6 +171,9 @@ def application(environ,start_response):
             return response(start_response,"200 OK",render_workspace(ROOT/"maintenance.html","/maintenance"),"text/html; charset=utf-8")
         if path == "/ml":
             return response(start_response,"200 OK",render_workspace(ROOT/"ml.html","/ml"),"text/html; charset=utf-8")
+        if path == "/api/ml/motor":
+            try:return json_response(start_response,"200 OK",motor_metadata())
+            except MotorUnavailable:return json_response(start_response,"503 Service Unavailable",{"error":"Original motor fold unavailable"})
         if path == "/api/ml/original":
             try:
                 return json_response(start_response,"200 OK",original_metadata())
@@ -194,9 +198,17 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.1.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.2.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
+    if method == "POST" and path == "/api/ml/motor":
+        try:
+            n=int(environ.get("CONTENT_LENGTH","0"))
+            if not 0<n<=4096:return json_response(start_response,"413 Payload Too Large",{"error":"Request size limit"})
+            require(environ.get("CONTENT_TYPE","").split(";")[0]=="application/json","Expected JSON")
+            return json_response(start_response,"200 OK",motor_issue(json.loads(environ["wsgi.input"].read(n))))
+        except MotorUnavailable:return json_response(start_response,"503 Service Unavailable",{"error":"Original motor fold unavailable"})
+        except (ValueError,TypeError,OverflowError):return json_response(start_response,"400 Bad Request",{"error":"Invalid historical origin"})
     if method == "POST" and path == "/api/ml/original":
         try:
             n=int(environ.get("CONTENT_LENGTH","0"))
