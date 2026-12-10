@@ -7,7 +7,7 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(status,["200 OK"])
         return body
     def test_shared_shell_all_modules(self):
-        for p in ["/","/vehicle","/live","/maintenance","/ml","/replay","/account","/guide"]:
+        for p in ["/","/vehicle","/live","/maintenance","/ml","/replay","/account","/guide","/models"]:
             with self.subTest(p=p):
                 body=self.get(p)
                 self.assertIn(b'class="hc-shell"',body)
