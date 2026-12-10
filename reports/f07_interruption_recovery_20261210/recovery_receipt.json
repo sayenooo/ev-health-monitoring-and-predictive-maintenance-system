@@ -1,0 +1,56 @@
+{
+  "archive_hashes": {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+  },
+  "fresh": {
+    "all_22_journal_digests_match_prior_success": true,
+    "charging_records": 560329,
+    "elapsed_seconds": 105.17559570200001,
+    "exit_code": 0,
+    "journals": 22,
+    "nasa_policy_rows": 7136,
+    "source_nasa_charging_match_prior_success": true,
+    "source_streams": 18,
+    "summary": {
+      "bridge_sha256": "0ae0294cf222f5a8e1699d7d2f10204bcbf5b04e975b862512b3eb96f34991ef",
+      "do_not_consume": false,
+      "full_g5_acceptance": false,
+      "full_g6_acceptance": false,
+      "independent_ev_validation": false,
+      "journal_receipt": "journals/summary.json",
+      "journal_sha256": "99f41e1491bc77dba391e2f249882144040ed22448c82e1fd260a33cbe4e2e6e",
+      "journals": 22,
+      "schema_version": "healthcar.final_research_run.v1",
+      "source_streams": 18,
+      "status": "passed",
+      "workflow_sha256": "cab37a573760b2a885b0069833167a847d455dc4cc98568149e0ebbb696abeb6"
+    },
+    "summary_sha256": "8f491d81420b6831676d606fa955a7f27038b0ff41f893576542d81a02003777",
+    "totals": {
+      "original_notifications": 4,
+      "original_reviews": 80,
+      "records": 10957,
+      "unavailable": 228
+    },
+    "workflow_seconds": 100.24879999200039
+  },
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "interrupted": {
+    "elapsed_seconds": 6.035908916000153,
+    "exit_code": -9,
+    "final_receipt_present": false,
+    "live_processes_after_kill": [],
+    "partial_final_receipt_present": false,
+    "reuse_exit_code": 1,
+    "verified_sources": 1,
+    "workflow_receipt_present": false
+  },
+  "scope": "external process-group SIGKILL during source replay; reject old output and restart in fresh directory; not in-place resume or power-loss test",
+  "status": "passed"
+}
