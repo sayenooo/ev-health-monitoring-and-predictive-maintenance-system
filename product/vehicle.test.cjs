@@ -1,0 +1,9 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{components,reading,mesh,project,scene}=require('./vehicle.js');
+const source='Uploaded CSV — user-provided measurements';
+const report={source,rows:3,field_validated:false,trained_model_inference:false,channels:{battery_v:{state:'review',latest:390,available:2,missing:1,breach_count:1,series:[[0,380],[10,null],[20,390]],trend:null}}};
+test('five components and isolated data',()=>{assert.equal(Object.keys(components).length,5);assert.equal(reading(report,'battery_v').value,390);assert.equal(reading(report,'charging_kw').value,null);assert.equal(reading(report,'charging_kw').status,'unavailable')});
+test('missing and unknown provenance fail closed',()=>{assert.equal(reading(null,'battery_v').value,null);assert.equal(reading({...report,source:'unknown'},'battery_v').value,null);assert.equal(reading({...report,field_validated:true},'battery_v').value,null)});
+test('preserve gap and source',()=>{const r=reading(report,'battery_v');assert.deepEqual(r.series,[[0,380],[10,null],[20,390]]);assert.equal(r.source,source);assert.equal(r.breaches,1)});
+test('null latest never healthy',()=>{const r=reading({...report,channels:{battery_v:{...report.channels.battery_v,state:'within_user_limits',latest:null}}},'battery_v');assert.equal(r.status,'unavailable');assert.equal(r.value,null)});
+test('mesh covers exactly five selectable groups',()=>{assert.deepEqual([...new Set(mesh().map(f=>f.key).filter(Boolean))].sort(),Object.keys(components).sort());assert.ok(mesh(true).length>mesh(false).length)});
+test('camera rotation zoom and depth ordering',()=>{const p=[1,2,3];assert.notDeepEqual(project(p,0,28,1),project(p,90,28,1));assert.notDeepEqual(project(p,35,28,1),project(p,35,28,1.5));const s=scene(35,28,1);assert.ok(s.every((f,i)=>i===0||f.depth>=s[i-1].depth));assert.ok(s.every(f=>f.points.flat().every(Number.isFinite)));assert.throws(()=>scene(0,0,1))});
