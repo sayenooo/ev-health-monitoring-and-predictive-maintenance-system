@@ -73,3 +73,7 @@ GET /api/ml/charging exposes original separate A controlled-current and B report
 ## v1.8 candidate — Local Alert Center
 
 /alerts derives one review group per valid saved report/channel with at least one recorded user-limit breach. Distinguishes latest breach, earlier breach and missing latest measurement; latest always refers to that saved report, not live state. Filter component/state/task, create tasks via existing garage duplicate prevention and stale-tab write guard, export complete local queue without notes, raw CSV or internal report IDs. Invalid report groups are excluded with count; deleted reports leave existing orphan tasks in Maintenance. No unique-incident counts, no push/background notifications or diagnosis, no cross-source research/live merging. Five state tests, eleventh browser route including create/filter/export/vehicle isolation. Await CI.
+
+## v1.9 candidate — Fleet Management
+
+/fleet shows the browser-local inventory of up to 12 vehicles, validates each newest saved report without fallback, keeps per-vehicle sources/times/units and review workload separate, and offers search/status/task filters, channel comparison, vehicle selection and navigation to existing reports and tasks. No ranking, unique-fault aggregation, cross-vehicle ML, technician assignment or shared accounts. Export excludes task notes, raw CSV and internal vehicle IDs. Five unit tests and twelfth browser route, including two-vehicle isolation, filters, export and navigation. Await CI.
