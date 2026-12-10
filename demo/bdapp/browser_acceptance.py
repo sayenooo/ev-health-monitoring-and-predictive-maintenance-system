@@ -141,6 +141,48 @@ def run(artifacts, executable=None, runtime_inventory=None):
             table_scroll.evaluate("(node) => node.scrollLeft = node.scrollWidth")
             assert table_scroll.evaluate("(node) => node.scrollLeft > 0")
             page.screenshot(path=str(artifacts / f"mobile-{width}.png"))
+
+        # New standalone viewer: a structural fixture deliberately uses
+        # fabricated journal hashes, not a claim of source-backed execution.
+        page.goto((DASH / "journal.html").as_uri(), wait_until="load")
+        expect(page.locator("#status")).to_contain_text("No local receipt loaded")
+        expect(page.locator("#result")).to_be_hidden()
+        fixture = page.evaluate("""() => {
+          const fake = "a".repeat(64);
+          return {schema_version:"healthcar.unified_journal_audit.v1", status:"passed",
+            do_not_consume:false, full_g6_acceptance:false, independent_ev_validation:false,
+            source_streams:18,journals:22,source_receipt_sha256:fake,reference_sha256:fake,
+            source_hashes:design.refs,totals:globalExpected,components:design.comp,
+            stages:{battery:{journals:8,records:555,receipt_sha256:fake},
+              regular_grid:{journals:6,records:2654,receipt_sha256:fake},
+              sparse:{journals:8,records:7748,receipt_sha256:fake}},
+            journal_inventory:design.expected.map(e=>({...e,records:design.counts[e.source]/
+              (e.source==="thermal"?4:e.source==="charging"?2:1),journal_sha256:fake}))};
+        }""")
+        picker = page.locator("#journal-file")
+        def upload(value):
+            picker.set_input_files({"name":"synthetic-structure-test.json","mimeType":"application/json",
+                                    "buffer":json.dumps(value).encode("utf-8")})
+        upload(fixture)
+        expect(page.locator("#status")).to_contain_text("checked only")
+        expect(page.locator("#result")).to_be_visible()
+        expect(page.locator("#component-rows tr")).to_have_count(5)
+        expect(page.locator("#journal-rows tr")).to_have_count(22)
+        expect(page.locator("#totals strong")).to_have_text(["10,957","228","80","4"])
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+        page.screenshot(path=str(artifacts / "journal-structural-fixture-mobile.png"))
+        invalid = dict(fixture, journal_inventory=fixture["journal_inventory"][:-1])
+        upload(invalid)
+        expect(page.locator("#status")).to_contain_text("Unavailable:")
+        expect(page.locator("#result")).to_be_hidden()
+        expect(page.locator("#journal-rows tr")).to_have_count(0)
+        upload(fixture)
+        expect(page.locator("#result")).to_be_visible()
+        page.locator("#journal-reset").click()
+        expect(page.locator("#result")).to_be_hidden()
+        expect(page.locator("#status")).to_contain_text("No local receipt loaded")
+        print("PASS: unified journal viewer, local structural fixture, invalid inventory, reset and mobile overflow")
+
         assert not errors, errors
         assert not remote, remote
         print("PASS: mobile widths 390/320, no page errors or external requests")
