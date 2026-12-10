@@ -36,6 +36,10 @@ def run():
                     expect(page.locator(".hc-shell")).to_be_visible()
                 def snap(name):
                     page.screenshot(path=str(artifacts/(name+".png")),full_page=True)
+                go("/guide")
+                expect(page.get_by_role("heading",name="Start with a sample")).to_be_visible()
+                page.get_by_role("link",name="Open garage",exact=True).click()
+                expect(page.locator("#garage-name")).to_be_visible()
                 go("/")
                 expect(page.locator("#connection")).to_have_text("API online")
                 page.locator("#garage-name").fill("Synthetic acceptance EV")
@@ -109,7 +113,7 @@ def run():
                 # Responsive navigation on all module routes. No horizontal body overflow.
                 for width in (390,768,1440):
                     page.set_viewport_size({"width":width,"height":900})
-                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account"):
+                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide"):
                         go(route)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
                     if width==390:
@@ -122,7 +126,7 @@ def run():
                 assert not errors,errors
                 ctx.close()
                 browser.close()
-                print("PRODUCT BROWSER ACCEPTANCE PASS: seven routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
+                print("PRODUCT BROWSER ACCEPTANCE PASS: eight routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
         finally:
             server.shutdown()
             server.server_close()

@@ -1,0 +1,49 @@
+"""Bounded public release smoke: no persistent user data, no credential output."""
+import argparse,json,math,time
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+BASE="https://healthcar-telemetry.onrender.com"
+def request(path,method="GET",payload=None,key=None,expected=200):
+    headers={"Accept":"application/json","User-Agent":"HealthCar-release-smoke/1.0"}
+    if payload is not None:headers["Content-Type"]="application/json"
+    if key:headers["Authorization"]="Bearer "+key
+    data=None if payload is None else json.dumps(payload).encode()
+    req=Request(BASE+path,data=data,headers=headers,method=method)
+    try:
+        with urlopen(req,timeout=90) as res:
+            assert res.geturl()==BASE+path,"Unexpected redirect"
+            assert res.status==expected,(path,res.status)
+            raw=res.read(2_000_001)
+            assert len(raw)<=2_000_000,"Response too large"
+            return json.loads(raw) if "application/json" in res.headers.get("Content-Type","") else raw
+    except HTTPError as exc:
+        if exc.code==expected:return None
+        raise RuntimeError(f"Unexpected HTTP status {exc.code} for {method}") from None
+def run(version,live=False):
+    h=request("/api/health");assert h["status"]=="ok" and h["version"]==version,h
+    routes=["/","/vehicle","/maintenance","/ml","/replay","/live","/account"]
+    if version=="1.0.0":routes.append("/guide")
+    for p in routes:assert b'class="hc-shell"' in request(p),p
+    a=request("/api/analyze","POST",{"csv":"t_s,battery_v,coolant_temp_c\n0,370,30\n10,380,\n20,390,35","thresholds":{"battery_v":{"max":375}}})
+    assert a["rows"]==3 and a["channels"]["battery_v"]["breach_count"]==2
+    assert a["channels"]["coolant_temp_c"]["missing"]==1 and a["field_validated"] is False
+    request("/api/analyze","POST",{"csv":"t_s,battery_v\n0,nan"},expected=400)
+    m=request("/api/ml/model");assert m["test_windows"]==122 and m["training_windows"]==474
+    pred=request("/api/ml/predict","POST",{"context":"nasa_lab_18650_cell","capacity_ah":[1.81,1.8,1.8,1.79,1.79,1.78]})
+    assert pred["trained_model_inference"] is True and abs(pred["estimate_ah"]-1.76104613617)<1e-6
+    replay=request("/api/replay");assert replay["summary"]["records"]==15 and replay["new_inference"] is False
+    assert request("/api/cloud-config")=={"enabled":False}
+    if live:
+        s=request("/api/live/sessions","POST",{"kind":"illustrative"},expected=201)
+        path="/api/live/sessions/"+s["session_id"]
+        try:
+            request(path+"/samples","POST",{"t_s":0,"values":{"battery_v":370}},s["read_key"],403)
+            request(path+"/samples","POST",{"t_s":0,"values":{"battery_v":370}},s["write_key"],201)
+            v=request(path+"/samples",key=s["read_key"])
+            assert v["samples"][0]["values"]=={"battery_v":370}
+        finally:
+            request(path,"DELETE",key=s["write_key"])
+        request(path+"/samples",key=s["read_key"],expected=404)
+    print(json.dumps({"version":version,"routes":len(routes),"analysis":"PASS","model":"PASS","replay":"PASS","cloud_disabled":True,"live":"PASS" if live else "NOT_RUN"}))
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--version",choices=["1.0.0-rc1","1.0.0"],required=True);p.add_argument("--live",action="store_true");args=p.parse_args();run(args.version,args.live)

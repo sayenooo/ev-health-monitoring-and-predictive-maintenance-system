@@ -1,0 +1,29 @@
+name: HealthCar public smoke
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Expected deployed release
+        required: true
+        default: '1.0.0'
+        type: choice
+        options: ['1.0.0', '1.0.0-rc1']
+      live:
+        description: Create and delete one illustrative session
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python product/public_smoke.py --version "$EXPECTED_VERSION" $LIVE_FLAG
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          LIVE_FLAG: ${{ inputs.live && '--live' || '' }}
