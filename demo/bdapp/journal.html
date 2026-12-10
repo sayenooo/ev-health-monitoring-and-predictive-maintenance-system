@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthCar | Durable journal audit</title>
+<style>
+:root{color-scheme:light;--ink:#142435;--muted:#526579;--line:#d9e0e7;--accent:#205d82;--paper:#fff;--bg:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 24px 64px}a{color:var(--accent)}h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.045em;margin:20px 0 10px}h2{font-size:23px;margin:24px 0 10px}p{margin:8px 0}.muted{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--accent)}.panel{padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.stats strong{display:block;font-size:28px;color:var(--accent)}.stats div{min-width:0}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}td,th{padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}code{overflow-wrap:anywhere}input,button{font:inherit;max-width:100%}button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}label{display:block;font-weight:600}#status{font-weight:600;color:var(--accent)}[hidden]{display:none!important}.digest{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;max-width:260px}@media(max-width:640px){main{padding:20px 16px 42px}.stats{grid-template-columns:1fr 1fr}.panel{padding:12px}}
+</style></head><body><main>
+<a href="index.html">← HealthCar research dashboard</a>
+<p class="eyebrow">F05 · Evidence viewer</p><h1>Durable journal audit</h1>
+<p>Inspect the output of the unified journal audit. This page never runs a model, opens a database or rehashes the original JSONL streams.</p>
+<section aria-labelledby="design-title"><h2 id="design-title">Implemented scope, not execution evidence</h2><div class="panel stats"><div><strong>18</strong>Expected archive streams</div><div><strong>22</strong>Expected SQLite histories</div><div><strong>14</strong>Regular-grid journals</div><div><strong>8</strong>Sparse histories</div></div>
+<p class="muted">Battery, Thermal and Charging A use engineering grouping rules. Motor and Inverter preserve sparse observations without inferred continuous episodes. NASA SOH and Charging B companions are excluded. Original source-backed unified execution remains unverified in the bundled page.</p></section>
+<section aria-labelledby="local-title"><h2 id="local-title">Inspect local audit receipt</h2><div class="panel">
+<label for="journal-file">Select unified journal summary.json</label><input id="journal-file" type="file" accept=".json,application/json"><p><button id="journal-reset" type="button">Clear local receipt</button></p>
+<p id="status" role="status">No local receipt loaded. Journal execution counts are unavailable.</p><p class="muted">Local file only. The viewer checks the receipt structure, expected archive hash declarations, counts and journal inventory. It does not authenticate the receipt or independently verify the referenced bytes. Synthetic test receipts are not source-backed evidence.</p>
+<div id="result" hidden><div class="stats" id="totals"></div><h3>Counts by component</h3><div class="scroll"><table><thead><tr><th scope="col">Component</th><th scope="col">Records</th><th scope="col">Unavailable</th><th scope="col">Review flags</th><th scope="col">Original notifications</th></tr></thead><tbody id="component-rows"></tbody></table></div>
+<h3>Journal inventory</h3><div class="scroll"><table><thead><tr><th scope="col">Journal path</th><th scope="col">Source</th><th scope="col">Records</th><th scope="col">Declared output SHA-256</th></tr></thead><tbody id="journal-rows"></tbody></table></div>
+<p class="muted">Full G6 and independent EV validation remain false. No inference of physical recovery or delivery of notifications.</p></div>
+</div></section>
+<p><a href="../../reports/f05_unified_journal_20261210/README.md">Unified audit instructions and limitations</a> · <a href="../../docs/BDAPP_F06_FINAL_ACCEPTANCE_20261210.md">Acceptance ledger</a></p>
+</main><script>
+"use strict";
+const design={"refs":{"TripA01":"185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07","TripA03":"c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f","TripA04":"69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37","TripA13":"4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a","TripA14":"49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36","TripA17":"5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02","TripA18":"e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a","TripA24":"8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20","Bearing1_1":"dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e","Bearing1_2":"06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2","Bearing2_1":"58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45","Bearing2_2":"e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe","Bearing3_1":"928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966","Bearing3_2":"ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f","inverter":"5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024","thermal":"1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179","charging":"8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1","motor":"aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448"},"expected":[{"path":"battery/TripA01.sqlite","source":"TripA01","component":"battery"},{"path":"battery/TripA03.sqlite","source":"TripA03","component":"battery"},{"path":"battery/TripA04.sqlite","source":"TripA04","component":"battery"},{"path":"battery/TripA13.sqlite","source":"TripA13","component":"battery"},{"path":"battery/TripA14.sqlite","source":"TripA14","component":"battery"},{"path":"battery/TripA17.sqlite","source":"TripA17","component":"battery"},{"path":"battery/TripA18.sqlite","source":"TripA18","component":"battery"},{"path":"battery/TripA24.sqlite","source":"TripA24","component":"battery"},{"path":"sparse/Bearing1_1.sqlite","source":"Bearing1_1","component":"motor"},{"path":"sparse/Bearing1_2.sqlite","source":"Bearing1_2","component":"motor"},{"path":"sparse/Bearing2_1.sqlite","source":"Bearing2_1","component":"motor"},{"path":"sparse/Bearing2_2.sqlite","source":"Bearing2_2","component":"motor"},{"path":"sparse/Bearing3_1.sqlite","source":"Bearing3_1","component":"motor"},{"path":"sparse/Bearing3_2.sqlite","source":"Bearing3_2","component":"motor"},{"path":"sparse/motor.sqlite","source":"motor","component":"motor"},{"path":"sparse/inverter.sqlite","source":"inverter","component":"inverter"},{"path":"regular_grid/thermal-coolant_inlet_temperature_monitoring-0.sqlite","source":"thermal","component":"thermal"},{"path":"regular_grid/thermal-coolant_inlet_temperature_forecast-30.sqlite","source":"thermal","component":"thermal"},{"path":"regular_grid/thermal-coolant_inlet_temperature_forecast-60.sqlite","source":"thermal","component":"thermal"},{"path":"regular_grid/thermal-coolant_inlet_temperature_forecast-120.sqlite","source":"thermal","component":"thermal"},{"path":"regular_grid/charging-charging_current_response_monitoring-0.sqlite","source":"charging","component":"charging"},{"path":"regular_grid/charging-charging_current_response_expectation-0.1.sqlite","source":"charging","component":"charging"}],"counts":{"TripA01":100,"TripA03":67,"TripA04":41,"TripA13":71,"TripA14":69,"TripA17":66,"TripA18":88,"TripA24":53,"Bearing1_1":2801,"Bearing1_2":871,"Bearing2_1":911,"Bearing2_2":797,"Bearing3_1":515,"Bearing3_2":1637,"motor":20,"inverter":196,"thermal":1624,"charging":1030},"comp":{"battery":{"records":555,"unavailable":8,"original_reviews":20,"original_notifications":4},"motor":{"records":7552,"unavailable":35,"original_reviews":1,"original_notifications":0},"inverter":{"records":196,"unavailable":4,"original_reviews":7,"original_notifications":0},"thermal":{"records":1624,"unavailable":170,"original_reviews":44,"original_notifications":0},"charging":{"records":1030,"unavailable":11,"original_reviews":8,"original_notifications":0}}};
+const fields=["records","unavailable","original_reviews","original_notifications"];
+const globalExpected={records:10957,unavailable:228,original_reviews:80,original_notifications:4};
+const sha=v=>typeof v==="string"&&/^[0-9a-f]{64}$/.test(v);
+const exactKeys=(a,b)=>a&&typeof a==="object"&&!Array.isArray(a)&&Object.keys(a).sort().join("|")===Object.keys(b).sort().join("|");
+const sameCounts=(a,b)=>exactKeys(a,b)&&fields.every(k=>Number.isSafeInteger(a[k])&&a[k]===b[k]);
+function validate(r){
+ if(!r||r.schema_version!=="healthcar.unified_journal_audit.v1"||r.status!=="passed"||r.do_not_consume!==false||r.full_g6_acceptance!==false||r.independent_ev_validation!==false||r.source_streams!==18||r.journals!==22)throw Error("incompatible or incomplete audit receipt");
+ if(!sha(r.source_receipt_sha256)||!sha(r.reference_sha256)||!exactKeys(r.source_hashes,design.refs)||Object.keys(design.refs).some(k=>r.source_hashes[k]!==design.refs[k]))throw Error("archive hash declarations do not match pinned streams");
+ if(!sameCounts(r.totals,globalExpected)||!exactKeys(r.components,design.comp)||Object.keys(design.comp).some(k=>!sameCounts(r.components[k],design.comp[k])))throw Error("archive totals do not match expected historical counts");
+ const stages={battery:[8,555],regular_grid:[6,2654],sparse:[8,7748]};
+ if(!exactKeys(r.stages,stages)||Object.entries(stages).some(([k,[n,c]])=>!r.stages[k]||r.stages[k].journals!==n||r.stages[k].records!==c||!sha(r.stages[k].receipt_sha256)))throw Error("stage counts or receipt declarations differ");
+ if(!Array.isArray(r.journal_inventory)||r.journal_inventory.length!==22)throw Error("journal inventory incomplete");
+ const seen=new Set();
+ for(const row of r.journal_inventory){
+  const e=design.expected.find(x=>x.path===row?.path);
+  if(!e||seen.has(row.path)||e.source!==row.source||e.component!==row.component||!sha(row.journal_sha256))throw Error("invalid or duplicate journal");
+  const n=design.counts[e.source]/(e.source==="thermal"?4:e.source==="charging"?2:1);
+  if(!Number.isSafeInteger(row.records)||row.records!==n)throw Error("journal record count differs");
+  seen.add(row.path);
+ }
+ return r;
+}
+const byId=id=>document.getElementById(id);
+const status=byId("status"),result=byId("result"),file=byId("journal-file");
+let generation=0;
+function clear(message){result.hidden=true;for(const id of ["totals","component-rows","journal-rows"])byId(id).replaceChildren();status.textContent=message;}
+function cell(tr,value){const td=document.createElement("td");td.textContent=String(value);tr.append(td);}
+function draw(r){
+ clear("Local receipt loaded — structure and pinned declarations checked only; underlying files not independently verified.");
+ for(const [k,label] of [["records","Records"],["unavailable","Unavailable"],["original_reviews","Review flags"],["original_notifications","Original notifications"]]){
+  const d=document.createElement("div"),s=document.createElement("strong");s.textContent=r.totals[k].toLocaleString("en-US");d.append(s,document.createTextNode(label));byId("totals").append(d);
+ }
+ for(const [name,v] of Object.entries(r.components)){const tr=document.createElement("tr");cell(tr,name);for(const k of fields)cell(tr,v[k]);byId("component-rows").append(tr);}
+ for(const row of r.journal_inventory){const tr=document.createElement("tr");for(const k of ["path","source","records","journal_sha256"])cell(tr,row[k]);tr.lastElementChild.className="digest";byId("journal-rows").append(tr);}
+ result.hidden=false;
+}
+file.addEventListener("change",async()=>{
+ const token=++generation,f=file.files[0];clear("No local receipt loaded. Journal execution counts are unavailable.");
+ if(!f)return;
+ try{if(f.size>1024*1024)throw Error("receipt exceeds 1 MiB");const parsed=JSON.parse(await f.text());if(token!==generation)return;draw(validate(parsed));}
+ catch(e){if(token===generation)clear("Unavailable: "+e.message);}
+});
+byId("journal-reset").addEventListener("click",()=>{++generation;file.value="";clear("No local receipt loaded. Journal execution counts are unavailable.");});
+</script></body></html>
