@@ -97,6 +97,8 @@ def run():
                 expect(page.locator("#motor-controls")).to_be_visible()
                 page.locator("#motor-run").click()
                 expect(page.locator("#motor-output")).to_contain_text("original motor parity verified")
+                expect(page.locator("#inverter-status")).to_contain_text("original fitted model unavailable")
+                expect(page.locator("#inverter-controls")).to_be_hidden()
                 snap("04-laboratory-ml")
                 go("/replay")
                 expect(page.locator("#body")).to_be_visible()
