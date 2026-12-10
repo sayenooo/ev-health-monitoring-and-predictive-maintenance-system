@@ -30,3 +30,7 @@ Downloaded aggregate artifact 16402373862 from CI run 48540703724 and read stric
 | Brand 3 | 100 | 6 | 3 | 8 | 83 | 66.67% | 8.79% | 0.9451 | 0.4992 |
 
 All three fail the prespecified 70% recall gate. No model or thresholds promoted. The artifact's recall interval bounds are 43.86–80.07%, 35.43–84.80%, 29.93–92.51% respectively; these are the artifact's reported intervals, not independent field estimates. All 347 EVs previously exposed. Do not tune on these outcomes to obtain an artificial pass.
+
+## Subsequent separate NASA companion rerun
+
+After this local journal audit, the original Battery ZIP's held-out NASA forecasts were extracted and matched Git blob f81e5cec140a292f8deb8a801433d2066d11f782. The existing evaluate_replay procedure regenerated 7,136 policy rows from 1,784 forecasts, and both CSV SHA-256 values matched the historical pinned digests. [Separate rerun receipt](nasa_separate_recheck.json). This does not refit NASA models, rerun full Charging A/B, or establish continuous F07 execution.
