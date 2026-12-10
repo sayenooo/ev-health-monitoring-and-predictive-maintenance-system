@@ -27,7 +27,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 **10 December follow-up:** F04 robustness, F05 lifecycle, F06 acceptance reconciliation and durable SQLite storage are merged. The unified journal orchestrator covers 18 expected streams and 22 histories (14 regular-grid, 8 sparse); integration tests passed on synthetic inputs. The local journal viewer passed browser CI on PR #89. A subsequent local harness verified all five original ZIP hashes, 18/18 regenerated streams and 22/22 SQLite histories with rollback on the actual 10,957 records. [Original-source and Battery v14 evidence](reports/f07_local_original_source_evidence_20261210/README.md). All v14 profiles fail the 70% recall gate. The [final runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) subsequently completed on the five originals, including the unified journal audit.
 
-**Delivery status:** Academic report and ten-minute defense outline updated. Historical PPTX must be replaced, actual PRISMA search/screening evidence and midterm questions remain to be reconciled. No instructor or global scientific acceptance is claimed.
+**Delivery status:** Academic report and ten-minute defense outline updated. Historical PPTX must be replaced, a [PRISMA-style rapid evidence map](reports/f08_prisma_literature_20261210/README.md) now documents 40 captured web records and 17 retained evidence records; fuller systematic review and actual midterm feedback remain open. No instructor or global scientific acceptance is claimed.
 
 ## Historical research checkpoints
 
