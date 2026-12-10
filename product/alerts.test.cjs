@@ -1,0 +1,11 @@
+const test=require("node:test"),assert=require("node:assert/strict"),{build,filter,exportData}=require("./alerts.js");
+const source="Illustrative simulated sample — not real EV telemetry",c={unit:"V",latest:380,available:3,missing:1,state:"review",min:370,max:380,mean:375,thresholds:{max:375},breach_count:1,trend:null};
+const report={source,rows:4,duration_s:30,field_validated:false,trained_model_inference:false,channels:{battery_v:c}};
+const e={id:"r",savedAt:1000,report},t={reportId:"r",channel:"battery_v",source,breaches:1,status:"open",note:"PRIVATE NOTE",updatedAt:2000};
+const v={id:"a",name:"EV A",reports:[e],tasks:[t]};
+const withChannel=(id,channel)=>({id,savedAt:1000,report:{...report,channels:{battery_v:channel}}});
+test("three saved states, no cross-report incident claim",()=>{let d=build([{...v,reports:[e,withChannel("r2",{...c,latest:370,state:"within_user_limits"}),withChannel("r3",{...c,latest:null,state:"unavailable"})]}],"a");assert.equal(d.groups.length,3);assert.equal(filter(d.groups,{state:"latest_breach"}).length,1);assert.equal(filter(d.groups,{state:"earlier_breach"}).length,1);assert.equal(filter(d.groups,{state:"latest_missing"}).length,1);assert.equal(filter(d.groups,{task:"open"}).length,1);assert.equal(filter(d.groups,{task:"not_created"}).length,2)});
+test("vehicle isolation and empty reports",()=>{assert.equal(build([v,{id:"b",name:"B",reports:[],tasks:[]}],"b").groups.length,0);assert.equal(build([v],null).vehicle_alias,null)});
+test("invalid reports and duplicate task references excluded",()=>{const d=build([{...v,reports:[e,withChannel("bad",{...c,missing:5})],tasks:[t,t]}],"a");assert.equal(d.groups.length,0);assert.equal(d.invalid_reports,2)});
+test("orphan task retained as separate count, no group",()=>{const d=build([{...v,reports:[]}],"a");assert.equal(d.groups.length,0);assert.equal(d.orphan_task_count,1)});
+test("export excludes notes, internal report id and raw series",()=>{const d=exportData(build([v],"a"));assert.equal(d.groups[0].task_status,"open");assert.equal(d.field_validated,false);assert.ok(!JSON.stringify(d).includes("PRIVATE NOTE"));assert.equal(d.groups[0].report_id,undefined);assert.equal(d.groups[0].series,undefined)});
