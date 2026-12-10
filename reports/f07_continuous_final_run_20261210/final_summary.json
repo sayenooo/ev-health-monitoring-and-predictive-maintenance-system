@@ -1,0 +1,14 @@
+{
+  "bridge_sha256": "15f870d1990a32899db0c04a171ccc74ba87c5c01c74912c5186905fadf77b8a",
+  "do_not_consume": false,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "journal_receipt": "journals/summary.json",
+  "journal_sha256": "4c5ff4711ac8db8d74e485a0c328ea2148e375aa382a7d83f47b14ab19e72190",
+  "journals": 22,
+  "schema_version": "healthcar.final_research_run.v1",
+  "source_streams": 18,
+  "status": "passed",
+  "workflow_sha256": "a9c01dbc96f95dd6a47acdc000f7819057aaa6567498fa56320a5c94fce81fd5"
+}
