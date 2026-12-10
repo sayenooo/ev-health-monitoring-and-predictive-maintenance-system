@@ -73,7 +73,7 @@ def test_reject_symlink(tmp_path):
 
 @pytest.mark.parametrize("patch", [
     {"status": "different"}, {"status": "incomparable"},
-    {"full_g5_acceptance": True}, {"stream_mismatches": ["battery"]},
+    {"g5_full_acceptance": True}, {"g6_independent_ev_acceptance": True}, {"stream_mismatches": ["battery"]},
     {"provenance_mismatches": ["python"]}, {"compared_components": []},
 ])
 def test_no_false_pass(tmp_path, patch):
