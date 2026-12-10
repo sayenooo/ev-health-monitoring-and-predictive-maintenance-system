@@ -1,6 +1,6 @@
 # HealthCar BDAPP — research evidence dashboard
 
-**Defense demo · M08, 8 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
+**Defense demo · M08 with F05 receipt viewer, 10 December 2026.** [Scoped Linux acceptance](../../reports/g5_source_scenario_20261204/acceptance_review.md) · [Final academic report](../../docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md). This is an offline evidence viewer, not live vehicle diagnosis or global G5/G6 acceptance.
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
@@ -40,3 +40,7 @@ The 91 dashboard logic checks were rerun against the exact committed HTML, sourc
 Developer checks: `node demo/bdapp/run_checks.mjs`; for Chromium, install pinned Playwright 1.57.0 and its Chromium browser, then run `python demo/bdapp/browser_acceptance.py --artifacts /tmp/bdapp-browser-artifacts`. The user does not need these commands to view the bundled report.
 
 No continuous telemetry, physical fault probability, new inference, full original archive reattestation or independent EV validation is claimed. The canonical G5 verifier and [Master Plan closure ledger](../../docs/BDAPP_MASTER_PLAN_CLOSURE_20261201.md) remain separate.
+
+## F05 durable journal receipt viewer
+
+Open [journal.html](journal.html) via the dashboard's Durable warning history section. It is an offline local JSON inspector for `healthcar.unified_journal_audit.v1`. The default screen describes 18 expected streams and 22 expected histories; it does not display a completed run. Imported receipts must match the pinned stream hash declarations, historical aggregate and per-component counts, stage counts, and exact expected journal inventory. This is a structural comparison only, not authentication, SQLite integrity verification or source rehashing. No source-backed unified receipt is bundled. Generate a real receipt with `PYTHONPATH=src python scripts/audit_unified_episode_journals.py <source-output>/replay <fresh-journal-output>` and select its summary.json. Synthetic browser test receipts are not archive evidence.
