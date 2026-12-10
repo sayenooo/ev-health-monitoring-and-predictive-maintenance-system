@@ -58,6 +58,37 @@ def run(artifacts, executable=None, runtime_inventory=None):
         expect(page.locator("#final-run-evidence")).to_contain_text("105.18 s")
         expect(page.locator("#battery-validation")).to_contain_text("63.33%")
         print("PASS: interactive vehicle domain shortcuts, final replay and v14 evidence")
+        model = page.locator("#ev-model")
+        expect(model.locator("[data-part]")).to_have_count(5)
+        original_geometry = model.locator('[data-part="Battery"] polygon').first.get_attribute("points")
+        page.locator("#ev-angle").fill("95")
+        expect(page.locator("#ev-angle-value")).to_have_text("95°")
+        assert model.locator('[data-part="Battery"] polygon').first.get_attribute("points") != original_geometry
+        page.locator("#ev-tilt").fill("80")
+        expect(page.locator("#ev-tilt-value")).to_have_text("80°")
+        for rotation in ["-180", "-90", "0", "90", "180"]:
+            page.locator("#ev-angle").fill(rotation)
+            assert model.evaluate("""svg => [...svg.querySelectorAll("polygon,polyline")].every(p=>{
+              const b=p.getBBox();return b.x>=0&&b.y>=0&&b.x+b.width<=540&&b.y+b.height<=320;
+            })"""), "projected EV geometry outside viewport"
+        page.locator("#ev-shell").click()
+        expect(model.locator(".ev-outline")).to_have_count(0)
+        page.locator("#ev-reset").click()
+        expect(page.locator("#ev-angle-value")).to_have_text("35°")
+        expect(page.locator("#ev-tilt-value")).to_have_text("34°")
+        expect(page.locator("#ev-shell")).to_have_attribute("aria-pressed", "true")
+        expect(model.locator(".ev-outline")).to_have_count(6)
+        assert model.locator('[data-part="Battery"] polygon').first.get_attribute("points") == original_geometry
+        shortcuts.get_by_role("button", name="Battery", exact=True).click()
+        page.locator("#ev-angle").fill("-45")
+        expect(model.locator('[data-part="Battery"]')).to_have_class("selected-part")
+        expect(page.locator("#ev-selection")).to_contain_text("voltage monitoring")
+        page.locator("#ev-reset").click()
+        shortcuts.get_by_role("button", name="All", exact=True).click()
+        page.locator("#overview").scroll_into_view_if_needed()
+        page.screenshot(path=str(artifacts / "ev-cutaway.png"))
+        print("PASS: 3D geometry rotation, tilt, viewport, shell, selection persistence and reset")
+
 
 
         def choose(group, label):
