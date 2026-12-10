@@ -176,6 +176,14 @@ def run(artifacts, executable=None, runtime_inventory=None):
         expect(archive.locator("details")).to_have_attribute("open", "")
         print("PASS: full archive source counts and expandable provenance")
 
+        external = page.locator("#external-validation-status")
+        expect(external).to_contain_text("63.33 / 62.50 / 66.67%")
+        expect(external).to_contain_text("7.22%")
+        expect(external).to_contain_text("35,372")
+        expect(external).to_contain_text("Independent scientific acceptance: OPEN")
+        expect(external).to_contain_text("no new eligible external dataset")
+        print("PASS: external validation status retains development and retrospective scope")
+
         for width in (390, 320):
             page.set_viewport_size({"width": width, "height": 844})
             page.reload(wait_until="load")

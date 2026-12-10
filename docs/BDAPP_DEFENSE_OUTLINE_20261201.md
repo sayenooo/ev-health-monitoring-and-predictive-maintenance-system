@@ -11,8 +11,8 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 | 5. Methodology and architecture | 75 | Source-specific splits, models and baselines, clock-aware adapter, isolated streams, NASA/Charging companions, verified evidence dashboard |
 | 6. Implementation and experimental setup | 60 | Five datasets/domains; physical-group or time splits; tuning, calibration and test; 67/67 historical selection choices |
 | 7. Monitoring results | 60 | BMW 1.420 vs 1.143 V; Paderborn vibration F1 0.748, regime holdout 0.647; Inverter/Thermal/Charging A below 5% |
-| 8. Predictive results and discussion | 75 | Thermal 17.2/25.9/34.1% MAE gains; INL 2.304 vs 4.200 Ah on four VINs; Charging Brier 0.08010 vs 0.09096; Motor negative; distinguish NASA drift |
-| 9. Demonstration and system verification | 100 | Show 18 isolated streams, unavailable results and original notifications; 96.83 s historical continuous replay; 18/18 source hashes reverified 10 Dec; 22/22 journal and rollback checks; NASA/Charging historical companion results separately |
+| 8. Predictive results and discussion | 75 | Thermal 17.2/25.9/34.1% MAE gains; INL 2.304 vs 4.200 Ah on four VINs; Charging Brier 0.08010 vs 0.09096; retrospective 19-post holdout 7.22% Brier skill; Motor negative; distinguish NASA drift |
+| 9. Demonstration and system verification | 100 | Show 18 isolated streams, unavailable results and original notifications; 105.83 s F07 computation (109.93 s including bridge/journal audit); 18/18 source hashes; 22/22 journal and rollback checks; separate NASA/Charging companions; scoped restart |
 | 10. Conclusion and future work | 70 | Five domains, 10 executed studies, scoped Linux acceptance; independent physical EV validation, missing outcome coverage and warning calibration; address actual mid-term feedback when available |
 | Total | 600 | 10 minutes |
 
@@ -21,13 +21,14 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 1. 25 s: open [offline dashboard](../demo/bdapp/index.html), identify 10,957 archived source results and 228 unavailable.
 2. 25 s: filter component and inspect source identity, task, horizon and unavailable reason.
 3. 25 s: compare Thermal forecast with baseline and show original recommendation, not physical diagnosis.
-4. 25 s: show archived receipt (96.83 s), original 80 review flags / four notifications; distinguish the synthetic demonstration from 22/22 source-backed journal checks; local viewer does not authenticate a receipt.
+4. 25 s: show F07 archived receipt (approximately 110 s end-to-end), original 80 review flags / four notifications; distinguish the synthetic demonstration from 22/22 source-backed journal checks; local viewer does not authenticate a receipt.
 
 ## Evidence and caveats for speaker
 
 - Source-separated task metrics, not one overall EV accuracy.
 - Thermal +120 s temperature prediction has 34.1% lower MAE among evaluable outcomes; only 56.20% of potential complete-origin pairs at this horizon are evaluable.
-- Charging B predicts technical termination code at session start, not physical failure or an in-session forecast.
+- Charging B predicts technical termination code at session start, not physical failure or an in-session forecast. Retrospective 19-post holdout: 35,372 test sessions, Brier 0.07425 vs 0.08003, AUC 0.771; same previously exposed source, not an independent network.
+- F11–F15 tooling is merged and tested on documented revisions. F13 outreach sent; no new independent scores or model promotion. Cite these as prepared future-evaluation tools, not new experiments.
 - NC2023 all 347 development EVs previously exposed; v14 artifact verified, recall 63.33/62.50/66.67%; all fail 70% gate; FPR 7.74/6.06/8.79%.
 - The 96.83 s replay belongs to the documented 9 December environment; 10 December PR CI is separate. 10 December source-backed local harness verified 22/22 histories and rollback across 10,957 outputs. The committed full CLI subsequently passed end-to-end in approximately 110 seconds; full field validation remains open.
 - PRISMA-style rapid evidence map documented: 40 captured web records, 15 consolidated, 25 screened, 8 excluded, 17 retained for descriptive mapping. Do not present as a complete systematic review or full-text inclusion count. Actual mid-term questions remain evidence-dependent. [Search log and speaker wording](../reports/f08_prisma_literature_20261210/README.md).
