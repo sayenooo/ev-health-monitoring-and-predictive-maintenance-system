@@ -65,3 +65,7 @@ GET /api/ml/charging exposes original separate A controlled-current and B report
 ## v1.6 candidate — Unified Model Center
 
 /model center is available at /models, backed by GET /api/models. Five component groups; readiness derives from actual component metadata and parity checks, not static success flags. An unavailable component does not fabricate metrics or invalidate the remaining components. Search, status filtering, deep links to the original experiment, reference hashes, and read-only JSON export. Different units, source domains and sample-count definitions remain explicit; no aggregate model performance or vehicle health score. No new training, deployment of absent models or physical validation. The browser workflow covers nine routes at three widths.
+
+## v1.7 candidate — Local Reports Center
+
+/reports builds a deterministic read-only summary of a single selected saved measurement report and its linked review tasks in the browser. Validates counts, units, provenance, latest status and saved trend contract. Completeness counts only recorded channel values; breaches count per-channel measurements, not distinct incidents. Missing channels and missing latest readings remain explicit. JSON export and browser print dialog; no raw CSV, task notes, unrelated reports, research predictions or cloud uploads. No LLM, no health score, no trained-model inference, no safe-to-drive decision. Added five state tests and a tenth browser route with isolation/export checks. Await CI.
