@@ -13,6 +13,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 | Final defense presentation | [Historical PowerPoint (10 slides; update pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |
+| Academic release status | [F16 delivery and acceptance matrix](docs/BDAPP_F16_ACADEMIC_RELEASE_20261210.md) |
 | Current acceptance | [F06 reconciliation](docs/BDAPP_F06_FINAL_ACCEPTANCE_20261210.md) · [Unified journal audit](reports/f05_unified_journal_20261210/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
 | Verification | [Accepted Linux scenario](reports/g5_source_scenario_20261204/acceptance_review.md) · [Source results](reports/g5_source_scenario_20261204/source_results.md) · [Historical RC1](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) |
@@ -28,6 +29,14 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 **10 December follow-up:** F04 robustness, F05 lifecycle, F06 acceptance reconciliation and durable SQLite storage are merged. The unified journal orchestrator covers 18 expected streams and 22 histories (14 regular-grid, 8 sparse); integration tests passed on synthetic inputs. The local journal viewer passed browser CI on PR #89. A subsequent local harness verified all five original ZIP hashes, 18/18 regenerated streams and 22/22 SQLite histories with rollback on the actual 10,957 records. [Original-source and Battery v14 evidence](reports/f07_local_original_source_evidence_20261210/README.md). All v14 profiles fail the 70% recall gate. The [final runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) subsequently completed on the five originals, including the unified journal audit.
 
 **Delivery status:** Academic report and ten-minute defense outline updated. Historical PPTX must be replaced, a [PRISMA-style rapid evidence map](reports/f08_prisma_literature_20261210/README.md) now documents 40 captured web records and 17 retained evidence records; fuller systematic review and actual midterm feedback remain open. No instructor or global scientific acceptance is claimed.
+
+## F16 — academic release reconciliation (10 December 2026)
+
+Ten A/B studies executed; the declared Linux archive scenario has PASS_SCOPED engineering evidence. F07: five original ZIPs, 18/18 streams, 10,957 source results, 7,136 NASA policy rows, 560,329 Charging runtime results and 22/22 journal histories and rollback checks. Continuous computational workflow: 105.83 s; approximately 109.93 s including bridge and journal audit. Early interruption and clean restart: 105.18 s, matching 22 journal digests. These are archived, source-separated runs, not live vehicle latency.
+
+Battery A v14 development recall: 63.33/62.50/66.67%, below the 70% gate in all profiles. Charging B retrospective 19-post holdout: 35,372 test sessions, Brier 0.07425124 vs 0.08002927 history baseline (7.22% skill), AUC 0.77103714; not an independent network, cold start or physical fault label.
+
+F11–F15 merged: retained-tree verification (#102), external admission (#103), frozen-score evaluation (#105) and descriptive uncertainty (#106). F13 outreach requests sent for AITO and Caltrans; no eligible independent data or new scores established. The new utilities cannot prove source independence or scientific acceptance. Legacy _009 retained-tree reattestation remains unexecuted. No full G5/G6 or deployment acceptance is claimed.
 
 ## Historical research checkpoints
 

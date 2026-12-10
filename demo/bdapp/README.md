@@ -4,6 +4,10 @@
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
+## F16 release status
+
+The dashboard now includes a separate **External validation status** section: development Battery A recall, retrospective Charging B station holdout and the F11–F15 toolchain. It does not fetch external data, claim a new field experiment, or update archived model results. See [F16 release matrix](../../docs/BDAPP_F16_ACADEMIC_RELEASE_20261210.md). The PowerPoint binary is historical; use the updated outline for defense preparation.
+
 ## Suggested 90-second defense walkthrough
 
 | Time | Action | Message |
