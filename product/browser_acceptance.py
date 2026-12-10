@@ -45,6 +45,43 @@ def run():
                 page.locator("#garage-name").fill("Synthetic acceptance EV")
                 page.get_by_role("button",name="Add vehicle",exact=True).click()
                 expect(page.locator("#hc-vehicle-name")).to_have_text("Synthetic acceptance EV")
+                # Actual uploaded fixture, not the illustrative generator. No persistence.
+                page.locator("#upload").set_input_files({"name":"fixture.csv","mimeType":"text/csv","buffer":b"t_s,battery_v,coolant_temp_c\n0,370,30\n10,380,\n20,390,35"})
+                expect(page.locator("#source")).to_contain_text("Uploaded CSV")
+                page.locator("#battery_v-max").fill("375")
+                page.locator("#analyze").click()
+                expect(page.locator("#rows")).to_have_text("3")
+                expect(page.locator("#breaches")).to_have_text("2")
+                with page.expect_download() as fixture_download:
+                    page.locator("#export").click()
+                import json
+                exported=json.loads(Path(fixture_download.value.path()).read_text())
+                assert exported["source"]=="Uploaded CSV — user-provided measurements"
+                assert exported["channels"]["coolant_temp_c"]["missing"]==1
+                page.locator("#battery_v-min").fill("400")
+                expect(page.locator("#export")).to_be_disabled()
+                expect(page.locator("#save-report")).to_be_disabled()
+                page.locator("#analyze").click()
+                expect(page.locator("#status")).to_contain_text("Min must be below max")
+                expect(page.locator("#rows")).to_have_text("—")
+                expect(page.locator("#export")).to_be_disabled()
+                page.locator("#upload").set_input_files({"name":"invalid.csv","mimeType":"text/csv","buffer":b"t_s,battery_v\n0,nan"})
+                expect(page.locator("#source")).to_contain_text("Uploaded CSV")
+                page.locator("#analyze").click()
+                expect(page.locator("#status")).to_contain_text("Non-finite measurement")
+                expect(page.locator("#save-report")).to_be_disabled()
+                # Delayed successful response must not overwrite changed input.
+                page.locator("#sample").click()
+                held=[]
+                page.route("**/api/analyze",lambda route:held.append(route))
+                page.locator("#analyze").click()
+                page.wait_for_timeout(200)
+                assert len(held)==1
+                page.locator("#coolant_temp_c-max").fill("40")
+                held[0].fulfill(status=200,content_type="application/json",body=json.dumps(exported))
+                page.unroute("**/api/analyze")
+                expect(page.locator("#status")).to_contain_text("Limits changed")
+                expect(page.locator("#export")).to_be_disabled()
                 page.locator("#sample").click()
                 page.locator("#analyze").click()
                 expect(page.locator("#rows")).to_have_text("48")
@@ -149,6 +186,16 @@ def run():
                 page.locator("#submit").click()
                 expect(page.locator("#result")).to_be_visible()
                 expect(page.locator("#estimate")).to_contain_text("Ah")
+                held_ml=[]
+                page.route("**/api/ml/predict",lambda route:held_ml.append(route))
+                page.locator("#submit").click()
+                page.wait_for_timeout(200)
+                assert len(held_ml)==1
+                page.locator("#v0").fill("1.82")
+                held_ml[0].fulfill(status=200,content_type="application/json",body=json.dumps({"status":"available","estimate_ah":1.7,"persistence_ah":1.78}))
+                page.unroute("**/api/ml/predict")
+                expect(page.locator("#result")).to_be_hidden()
+                expect(page.locator("#status")).to_contain_text("Inputs changed")
                 expect(page.locator("#original-controls")).to_be_visible()
                 page.locator("#original-run").click()
                 expect(page.locator("#original-output")).to_contain_text("original model parity verified")
@@ -191,6 +238,12 @@ def run():
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
                     if width==390:
                         go("/")
+                        expect(page.locator("#hc-nav-toggle")).to_be_visible()
+                        expect(page.locator("#hc-navigation")).to_be_hidden()
+                        page.locator("#hc-nav-toggle").click()
+                        expect(page.locator("#hc-navigation")).to_be_visible()
+                        page.locator("#hc-nav-toggle").click()
+                        expect(page.locator("#hc-navigation")).to_be_hidden()
                         snap("07-mobile")
                 go("/")
                 page.once("dialog", lambda dialog: dialog.accept())

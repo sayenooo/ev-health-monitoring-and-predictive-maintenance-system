@@ -77,3 +77,7 @@ GET /api/ml/charging exposes original separate A controlled-current and B report
 ## v1.9 candidate — Fleet Management
 
 /fleet shows the browser-local inventory of up to 12 vehicles, validates each newest saved report without fallback, keeps per-vehicle sources/times/units and review workload separate, and offers search/status/task filters, channel comparison, vehicle selection and navigation to existing reports and tasks. No ranking, unique-fault aggregation, cross-vehicle ML, technician assignment or shared accounts. Export excludes task notes, raw CSV and internal vehicle IDs. Five unit tests and twelfth browser route, including two-vehicle isolation, filters, export and navigation. Await CI.
+
+## v2.0 candidate — stabilization
+
+Source/input epochs invalidate analysis and laboratory ML output on changes; invalid or failed recomputation leaves no exportable current result. Asynchronous file reads cannot overwrite newer source selections; same-file retry works. Historical controls lock while running and clear displayed output when selection changes. Mobile navigation collapses with keyboard-accessible toggle. Public smoke supports exact v2.0 and 12 routes, parity-backed historical inference, registry and fail-closed components. Browser tests now upload a real synthetic CSV fixture, inspect exported contents, reject malformed/contradictory input and simulate late responses. No new field acceptance, cloud or physical vehicle connection. Await CI and independent public verification.
