@@ -45,3 +45,7 @@ Quick start at /guide, eight-route browser acceptance, 100-second defense script
 ## v1.1 candidate — original Iteration 15 Ridge integration
 
 The original B0005 held-out folds at +5/+10 cycles are reconstructed with the same seven features, population standardization and Ridge alpha=10, using B0007/B0018 as fit cells and B0006 as separate calibration cell. Fixed archived selected model, no new selection. The runtime requires numerical parity (1e-7 percentage points) on every archived prediction and interval endpoint before exposing historical-origin recomputation. 311 archived windows checked. No arbitrary vehicle input, no failure risk, no claim of calibrated coverage or new independent evaluation. The existing v0.5 laboratory input model is separate. GET/POST /api/ml/original. Tests and browser acceptance required before deployment.
+
+## v1.2 candidate — original MOTOR-B fold 2
+
+Reconstruct original PRONOSTIA Ridge(alpha=10) from committed causal features using the original fit+tuning bearings, separate calibration bearing and held-out Bearing1_2. Check 836 predictions and empirical interval endpoints against the compressed original archive at 1e-7 tolerance before enabling historical recomputation. No new model selection; negative held-out result retained (Ridge MAE log 0.06433 vs persistence 0.04801). No raw sensor adapter, RUL, physical EV prediction or interval guarantee. GET/POST /api/ml/motor. Await CI before deployment.
