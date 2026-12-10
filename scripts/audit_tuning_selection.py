@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,io,json,zipfile
 from collections import defaultdict,Counter
 from pathlib import Path
-PINS={'Battery':'e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6','Motor':'d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472','Inverter':'5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343','Thermal':'6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4','Charging':'9907a93b1be4d515933a3dfa29d66b523b0e67f87a8913b1bd91d998f7ab4160'}
+PINS={'Battery':'e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6','Motor':'d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472','Inverter':'5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343','Thermal':'6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4','Charging':'9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160'}
 
 def require(ok,msg):
     if not ok:raise ValueError(msg)
