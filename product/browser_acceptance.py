@@ -1,0 +1,132 @@
+"""Synthetic browser acceptance against an isolated real HTTP server."""
+import os
+import sys
+import tempfile
+import threading
+from pathlib import Path
+from socketserver import ThreadingMixIn
+from wsgiref.simple_server import WSGIServer, make_server
+from playwright.sync_api import sync_playwright, expect
+
+class ThreadedServer(ThreadingMixIn, WSGIServer):
+    daemon_threads = True
+
+def run():
+    artifacts = Path("product-browser-artifacts")
+    artifacts.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["HEALTHCAR_LIVE_DB"] = str(Path(tmp)/"live.sqlite")
+        os.environ["HEALTHCAR_CLOUD_ENABLED"] = "false"
+        from app import application
+        server = make_server("127.0.0.1", 0, application, server_class=ThreadedServer)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                ctx = browser.new_context(viewport={"width":1440,"height":900},accept_downloads=True)
+                page = ctx.new_page()
+                errors=[]
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.set_default_timeout(15000)
+                def go(path):
+                    response=page.goto(base+path,wait_until="domcontentloaded")
+                    assert response.status==200,(path,response.status)
+                    expect(page.locator(".hc-shell")).to_be_visible()
+                def snap(name):
+                    page.screenshot(path=str(artifacts/(name+".png")),full_page=True)
+                go("/")
+                expect(page.locator("#connection")).to_have_text("API online")
+                page.locator("#garage-name").fill("Synthetic acceptance EV")
+                page.get_by_role("button",name="Add vehicle",exact=True).click()
+                expect(page.locator("#hc-vehicle-name")).to_have_text("Synthetic acceptance EV")
+                page.locator("#sample").click()
+                page.locator("#analyze").click()
+                expect(page.locator("#rows")).to_have_text("48")
+                expect(page.locator("#save-report")).to_be_enabled()
+                with page.expect_download() as download:
+                    page.locator("#export").click()
+                assert download.value.suggested_filename.endswith(".json")
+                page.locator("#save-report").click()
+                expect(page.locator("#hc-reports")).to_have_text("1")
+                expect(page.locator("#hc-report-context")).to_contain_text("Illustrative")
+                snap("01-dashboard")
+                go("/vehicle")
+                expect(page.locator("#source")).to_contain_text("Illustrative")
+                expect(page.locator("#mesh polygon").first).to_be_visible()
+                page.locator("#components").get_by_role("button",name="Thermal").click()
+                expect(page.locator("#component")).to_have_text("Thermal")
+                expect(page.locator("#value")).to_contain_text("°C")
+                page.locator("#yaw").focus()
+                page.keyboard.press("ArrowRight")
+                page.locator("#shell").click()
+                snap("02-vehicle")
+                go("/maintenance")
+                page.get_by_role("button",name="Create review task").first.click()
+                expect(page.locator("#tasks article")).to_have_count(1)
+                page.locator("#tasks select").first.select_option("in_progress")
+                page.locator("#tasks textarea").first.fill("Synthetic acceptance note")
+                page.get_by_role("button",name="Save changes").first.click()
+                expect(page.locator("#tasks select")).to_have_value("in_progress")
+                page.reload()
+                expect(page.locator("#tasks textarea")).to_have_value("Synthetic acceptance note")
+                snap("03-maintenance")
+                go("/")
+                expect(page.locator("#hc-tasks")).to_have_text("1")
+                page.locator("#garage-name").fill("Second synthetic EV")
+                page.get_by_role("button",name="Add vehicle",exact=True).click()
+                expect(page.locator("#hc-reports")).to_have_text("0")
+                expect(page.locator("#hc-breaches")).to_have_text("—")
+                go("/maintenance")
+                expect(page.locator("#tasks article")).to_have_count(0)
+                go("/ml")
+                expect(page.locator("#submit")).to_be_enabled()
+                page.locator("#example").click()
+                page.locator("#confirm").check()
+                page.locator("#submit").click()
+                expect(page.locator("#result")).to_be_visible()
+                expect(page.locator("#estimate")).to_contain_text("Ah")
+                snap("04-laboratory-ml")
+                go("/replay")
+                expect(page.locator("#body")).to_be_visible()
+                page.locator("#component").select_option("charging")
+                page.locator("#stream").select_option("charging_05")
+                expect(page.locator("#metadata")).to_contain_text("not physical component failure")
+                snap("05-replay")
+                go("/live")
+                page.locator("#sample").click()
+                expect(page.locator("#count")).not_to_have_text("0 / 600 samples")
+                expect(page.locator("#source")).to_contain_text("Illustrative")
+                expect(page.locator("#status")).to_contain_text("Receiving measurements")
+                snap("06-live")
+                page.locator("#stop").click()
+                expect(page.locator("#status")).to_have_text("Session deleted.")
+                expect(page.locator("#monitor")).to_be_hidden()
+                go("/account")
+                expect(page.locator("#availability")).to_contain_text("dedicated cloud project")
+                expect(page.locator("#auth")).to_be_hidden()
+                # Responsive navigation on all module routes. No horizontal body overflow.
+                for width in (390,768,1440):
+                    page.set_viewport_size({"width":width,"height":900})
+                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account"):
+                        go(route)
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
+                    if width==390:
+                        go("/")
+                        snap("07-mobile")
+                go("/")
+                page.once("dialog", lambda dialog: dialog.accept())
+                page.locator("#clear-garage").click()
+                expect(page.locator("#hc-reports")).to_have_text("—")
+                assert not errors,errors
+                ctx.close()
+                browser.close()
+                print("PRODUCT BROWSER ACCEPTANCE PASS: seven routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+
+if __name__=="__main__":
+    run()
