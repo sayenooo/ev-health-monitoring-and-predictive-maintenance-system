@@ -1,6 +1,6 @@
 # F06 — Final Master Plan acceptance reconciliation (10 December 2026)
 
-Reviewed main a39f86755ccbe96a1bb73f3e12a83fc42ff8fccf, including merged F04 (#82) and F05 (#83). This is an evidence reconciliation, not a new original-archive run or instructor approval. The six original plans were previously reconciled in [research scope closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md); this increment uses that crosswalk, the ten-task registry and subsequent reports, not a fresh reading of all six PDFs.
+Updated after merging PR #91 at main 3fd19acb651ec12e538e39b597e8e2e3e32ae44b. The original F06 review used main a39f86755ccbe96a1bb73f3e12a83fc42ff8fccf. This document reconciles prior and subsequent evidence; it does not itself execute an original-archive run or imply instructor approval. The six original plans were previously reconciled in [research scope closure](BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md); this increment uses that crosswalk, the ten-task registry and subsequent reports, not a fresh reading of all six PDFs.
 
 ## Gate matrix
 
@@ -10,8 +10,8 @@ Reviewed main a39f86755ccbe96a1bb73f3e12a83fc42ff8fccf, including merged F04 (#8
 | G2 Data | COMPLETE_RESEARCH (audit and gaps) | PARTIAL | Pinned sources, passports, Thermal reconstruction; primary extraction/lineage, additional channels and independent outcomes missing. |
 | G3 Common foundation | PASS_SCOPED | Scoped only | Canonical source-specific contract and retained export verification; no cross-source fictitious vehicle. |
 | G4 Experiments | 10/10 EXECUTED | PARTIAL | Baselines and negative results retained; 67/67 historical selections; usefulness and generalization gates not uniformly passed. |
-| G5 Integration | PASS_SCOPED | Scoped only | 96.8257 s uninterrupted Linux replay on the documented 9 December revision; 18/18 stream hashes, two NASA tables, 560329 Charging results. No new archive run on merged F04/F05. |
-| G6 System verification | PASS_SCOPED for historical accepted scenario | PARTIAL | Historical recovery/browser acceptance; current replay preflight and matching outputs; new full stage-failure recovery, F05 source-backed cadence and durable journal open. |
+| G5 Integration | PASS_SCOPED | Scoped only | 96.8257 s uninterrupted Linux replay on the documented 9 December revision; 18/18 stream hashes, two NASA tables, 560329 Charging results. 10 December separately regenerated all 18 source hashes; full combined CLI rerun remains open. |
+| G6 System verification | PASS_SCOPED for historical accepted scenario | PARTIAL | Historical recovery/browser acceptance; current replay preflight and matching outputs; 22/22 source-backed journal module and rollback checks passed in local harness; full current-revision CLI stage recovery, field calibration and wider source coverage remain open. |
 
 All five C1–C6 component research packages were reconciled in the earlier six-plan crosswalk. Full target acceptance flags remain false. No percentage of full completion is inferred.
 
@@ -19,7 +19,7 @@ All five C1–C6 component research packages were reconciled in the earlier six-
 
 | Task | Retained evidence | Full capability limitation |
 |---|---|---|
-| Battery A | BMW electrical Ridge 1.143 V vs 1.420 V historical selected policy; v14 executed in CI | No independent compatible fault cohort; recall threshold not demonstrated by new independent evaluation; no new promotion. |
+| Battery A | BMW electrical Ridge 1.143 V vs 1.420 V historical selected policy; v14 artifact verified: recall 63.33/62.50/66.67%, all below 70% | No independent compatible fault cohort; recall threshold not demonstrated by new independent evaluation; no new promotion. |
 | Battery B | NASA +1/+5/+10, drift ties or wins; INL 2.304 vs 4.200 Ah on four VINs | Eight VIN target not met; live pack SOH and dated failures unvalidated. |
 | Motor A | Vibration macro F1 0.748, joint bearing/regime 0.647 | Laboratory bearings, not independent traction motors. |
 | Motor B | Smoothing 2.64% gain below 5%; persistence retained | Longitudinal traction-motor target and field RUL unvalidated. |
@@ -36,16 +36,20 @@ All five C1–C6 component research packages were reconciled in the earlier six-
 |---|---|---|
 | F01 | [Strict ML matrix](BDAPP_F01_F02_ML_ACCEPTANCE_20261210.md) | Partial scientific acceptance; do not retune exposed tests. |
 | F02 | NASA correction and [Thermal/NC2023](../reports/f02_thermal_nc2023_20261210/README.md) | Partial provenance; new primary sources needed. |
-| F03 | [67 selection decisions and v14 protocol](../reports/f03_selection_calibration_20261210/README.md) | Execution confirmed by [CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48498270802); direct artifact transcription pending here. |
+| F03 | [67 selection decisions and v14 protocol](../reports/f03_selection_calibration_20261210/README.md) | Execution confirmed by [CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48498270802); direct artifact inspected, see [actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md). All three development recall gates fail. |
 | F04 | [Group robustness](../reports/f04_group_robustness_20261210/README.md); [PR #82](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/82) | Merged; scoped calculations complete, per-group missing inputs and external validation open. |
-| F05 | [Episode journal](../reports/f05_episode_journal_20261210/README.md); [PR #83](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/83) | Merged; tests pass on PR head; not integrated into accepted archive path. |
+| F05 | [Episode journal](../reports/f05_episode_journal_20261210/README.md); [PR #83](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/83) | Merged; all 22 histories and rollback verified by source-backed local harness; committed unified CLI not yet run end-to-end. |
 | F06 | This reconciliation | COMPLETE_RESEARCH review; full plan PARTIAL. |
 
 PR #82 push CI 48535576179 and PR #83 push CI 48536064173 completed successfully. Post-merge main CI 48536473692 was in progress at inspection. Original hashes, models and acceptance flags unchanged by these additions.
 
+## Subsequent F07 verification
+
+PRs #85–#91 merged. All five original ZIP hashes, 18/18 regenerated source stream hashes, 22/22 SQLite histories, 22/22 rollback checks, and browser CI for PR #89 are confirmed in their declared scopes. The actual journal check was an independent harness using the exact committed modules. The committed F07 CLI and its bridge are not yet attested by a full combined run. Historical 9 December companion evidence is not relabeled as a 10 December run. No full acceptance flag changes.
+
 ## Delivery to BDAPP
 
-- Academic report updated with the 10 December audits; v14 artifact requires direct inspection before exact score transcription.
+- Academic report updated with directly inspected v14 metrics and 22/22 real-source journal checks. See [actual evidence](../reports/f07_local_original_source_evidence_20261210/README.md).
 - Presentation: user-supplied requirement is 10 minutes, including background, objectives, PRISMA survey, methods/architecture, implementation, results, conclusion/future work, individual contribution and mid-term questions. An updated outline is provided; no PowerPoint export is claimed.
 - No dedicated PRISMA/literature/survey file was found by name in the reviewed tree. This is not a claim no review exists elsewhere. Need actual search log, databases, dates, query strings, deduplication, screening counts, inclusion criteria, exclusions and final sources before drawing a PRISMA flow. Do not invent counts.
 - Obtain actual mid-term feedback before asserting that all questions were answered. Instructor acceptance, final authorship and submission requirements are not established.
