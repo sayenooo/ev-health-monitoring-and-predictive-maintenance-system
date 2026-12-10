@@ -4,9 +4,9 @@
 
 Open [index.html](index.html) locally in a browser (download the raw HTML from GitHub). No Python, npm, login, backend, or internet connection is needed to view the bundled results.
 
-## 90-second defense walkthrough
+## 65-second live defense walkthrough
 
-Use the [timed script and speaker cues](../../docs/BDAPP_DEFENSE_OUTLINE_20261201.md#90-second-offline-demo). Start at **Verified archive replay** and distinguish its 10,957 records from the 15 example outputs shown farther down the page. See the [9 December replay receipt](../../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) for the 96.83-second run and its companion results.
+Use the [timed script and speaker cues](../../docs/BDAPP_DEFENSE_OUTLINE_20261201.md#live-dashboard-cues). Start at **Verified archive replay** and distinguish its 10,957 records from the 15 example outputs shown farther down the page. See the [9 December replay receipt](../../reports/g5_uninterrupted_pinned_runtime_20261209/README.md) for the 96.83-second run and its companion results.
 
 ## What to demonstrate
 

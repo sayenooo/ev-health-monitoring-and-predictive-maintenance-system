@@ -10,7 +10,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
 | Academic research report | [Final academic report candidate (English · 10 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
-| Final defense presentation | [Download PowerPoint (10 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Speaker cues and 90-second demo](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Final defense presentation | [Download PowerPoint (11 slides)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [10-minute script and live demo](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) |
 | Architecture and scientific scope | [Task-aware result contract](docs/COMPONENT_RESULT_API.md) · [Component milestones](docs/COMPONENT_MILESTONES.md) |
 | Verification | [Accepted Linux scenario](reports/g5_source_scenario_20261204/acceptance_review.md) · [Source results](reports/g5_source_scenario_20261204/source_results.md) · [Historical RC1](docs/BDAPP_RELEASE_CANDIDATE_20261201.md) |
@@ -23,7 +23,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 **Research follow-up (8 December):** All ten selected studies and scoped C1–C6 deliverables have been reconciled against the original six plans. New evidence includes additional component holdouts/calibration, role-aware saved replay v2, two-pass verification of 776,301 retained records, 18/18 source-inference hash matches and separate NASA/Charging companion recomputation. The 9 December uninterrupted pinned replay completed in 96.83 s: all 18 source hashes, both NASA CSV hashes and the combined 560,329 Charging runtime digest matched. The original focused verifier's additional candidate metrics and a new full stage-failure recovery remain separate limitations. PR #72 and its post-merge research CI passed. See the [closure and remaining gates](docs/BDAPP_RESEARCH_SCOPE_CLOSURE_20261208_RU.md). No global acceptance flags or model selections changed.
 
-**Defense materials (10 December):** The academic report, 10-slide deck and timed demo cover the 96.83-second archive replay and the 10 December scientific audit. The NC2023 v14 CI receipt confirms isolated calibration and recall below 70% for all three development profiles. The course rubric and total presentation duration remain to be confirmed.
+**Defense materials (10 December):** The academic report, 11-slide deck and timed demo cover the 96.83-second archive replay and the 10 December scientific audit. The NC2023 v14 CI receipt confirms isolated calibration and recall below 70% for all three development profiles. The defense script allocates 10 minutes, including a 65-second live walkthrough.
 
 ## Historical research checkpoints
 
