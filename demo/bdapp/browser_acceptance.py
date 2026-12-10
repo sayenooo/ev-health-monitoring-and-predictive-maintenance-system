@@ -43,6 +43,22 @@ def run(artifacts, executable=None, runtime_inventory=None):
         page.screenshot(path=str(artifacts / "desktop-overview.png"))
         print("PASS: defense navigation, key findings, companion counts and scoped acceptance")
         print("PASS: offline desktop initialization and verified report")
+        shortcuts = page.locator(".vehicle-choices")
+        expect(shortcuts.get_by_role("button")).to_have_count(6)
+        expect(shortcuts.get_by_role("button", name="All", exact=True)).to_have_attribute("aria-pressed", "true")
+        for name in ["Battery", "Motor", "Inverter", "Thermal", "Charging"]:
+            shortcuts.get_by_role("button", name=name, exact=True).click()
+            expect(shortcuts.get_by_role("button", name=name, exact=True)).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#cards article")).to_have_count(2)
+            expect(page.locator(f'.vehicle-svg [data-part="{name}"]')).to_have_class("selected-part")
+            expect(page.locator("#components").get_by_role("button", name=name, exact=True)).to_be_focused()
+        shortcuts.get_by_role("button", name="All", exact=True).click()
+        expect(page.locator("#cards article")).to_have_count(10)
+        expect(page.locator(".vehicle-svg .selected-part")).to_have_count(0)
+        expect(page.locator("#final-run-evidence")).to_contain_text("105.18 s")
+        expect(page.locator("#battery-validation")).to_contain_text("63.33%")
+        print("PASS: interactive vehicle domain shortcuts, final replay and v14 evidence")
+
 
         def choose(group, label):
             button = page.locator(group).get_by_role("button", name=label, exact=True)
