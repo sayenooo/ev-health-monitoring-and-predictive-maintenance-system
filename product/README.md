@@ -29,3 +29,7 @@ New experimental Ridge regression (alpha 1), fit on the existing NASA secondary 
 ## v0.8 — Temporary live telemetry
 
 /live supports browser-generated illustrative streaming or external unverified HTTP producers. POST /api/live/sessions creates a 30-minute session; POST and GET /api/live/sessions/{id}/samples require separate write/read bearer keys respectively; DELETE /api/live/sessions/{id} requires write key. Temporary SQLite shares state across workers on a single instance, not durable or multi-instance storage. Hashed keys; 600 samples per session, 30 concurrent sessions and five writes/s per session. Expired sessions reject access; cleanup on subsequent successful transactions, not guaranteed host-level secure erase. Anonymous session creation can exhaust capacity; production abuse protection is not implemented. No OBD/MQTT adapter, vehicle identity verification, trained inference, fault diagnosis or cloud sync. Use non-sensitive data only.
+
+## v0.9 — Unified workspace
+
+Shared server-rendered navigation, styling and local garage context on all seven module routes. Overview uses the selected vehicle's latest saved report only, with explicit source label and missing measurements; no inferred health score. Counts of open and in-progress tasks are local workflow counts, not diagnoses. Research, lab, temporary streams and cloud accounts remain separate data contexts. Existing import/analysis, garage, replay, lab inference, maintenance and EV explorer preserved. Four state tests and three HTTP tests. No cloud or physical vehicle integration implied.
