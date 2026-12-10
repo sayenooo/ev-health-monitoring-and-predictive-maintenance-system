@@ -34,3 +34,7 @@ All three fail the prespecified 70% recall gate. No model or thresholds promoted
 ## Subsequent separate NASA companion rerun
 
 After this local journal audit, the original Battery ZIP's held-out NASA forecasts were extracted and matched Git blob f81e5cec140a292f8deb8a801433d2066d11f782. The existing evaluate_replay procedure regenerated 7,136 policy rows from 1,784 forecasts, and both CSV SHA-256 values matched the historical pinned digests. [Separate rerun receipt](nasa_separate_recheck.json). This does not refit NASA models, rerun full Charging A/B, or establish continuous F07 execution.
+
+## Subsequent separate Charging A/B reruns
+
+Both original-source verifiers passed on 10 December: Charging A 404488 outputs from 238 trials, Charging B 155841 outputs from 92 post IDs. All 330 output file hashes and the combined historical digest matched. See [actual Charging rerun](CHARGING_AB_RECHECK.md) and [aggregate receipt](charging_ab_separate_recheck.json). This supersedes the earlier open companion-rerun item only at the separate-stage scope. Continuous F07 execution remains open.
