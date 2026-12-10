@@ -1,0 +1,26 @@
+{
+  "version": "v14-strict-calibration-old-features-only",
+  "stage": "RETROSPECTIVE_DEVELOPMENT_ONLY",
+  "source_revision": "60435bab79ff3f5e51781cd8acfd8a16a6a6f7d6",
+  "outer_roles": "reports/experiments/20261105_feature_augmentation_v11/roles.csv",
+  "outer_roles_git_blob": "664da45e0e1b787b2b9841d6c14686dcc2ad7dd1",
+  "preserve_outer_test_and_calibration": true,
+  "inner_folds": {
+    "brand1": 3,
+    "brand2": 6,
+    "brand3": 3
+  },
+  "seed": 20261210,
+  "inner_calibration": "max(9, ceil(0.35 * inner training normals)); require >=4 fit normals, >=1 fit positive and both validation labels",
+  "selection": "v9 rank_candidates; only inner validation predictions; fixed old__logistic and old__et from v11; no test selection",
+  "final_threshold": "original cut: ceil((n+1)*0.9), strict greater than",
+  "hashes": {
+    "data/processed/vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "data/processed/brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5"
+  },
+  "fresh_independent_cohort": false,
+  "promotion_allowed": false,
+  "reason": "Raw conditional-response caches not established; isolate calibration and execute old representation only. All 347 source IDs exposed. No direct six-candidate v11 comparison."
+}
