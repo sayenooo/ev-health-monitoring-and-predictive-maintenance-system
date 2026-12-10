@@ -163,6 +163,10 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"workspace.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/fleet":
+            return response(start_response,"200 OK",render_workspace(ROOT/"fleet.html","/fleet"),"text/html; charset=utf-8")
+        if path == "/fleet.js":
+            return response(start_response,"200 OK",(ROOT/"fleet.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/alerts":
             return response(start_response,"200 OK",render_workspace(ROOT/"alerts.html","/alerts"),"text/html; charset=utf-8")
         if path == "/alerts.js":
