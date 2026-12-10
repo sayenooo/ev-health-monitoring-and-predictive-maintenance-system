@@ -41,3 +41,7 @@ Global creation budget of six accepted sessions per minute (shared, not per-user
 ## v1.0 — research release candidate for publication
 
 Quick start at /guide, eight-route browser acceptance, 100-second defense script in DEFENSE_DEMO.md, and manual public smoke workflow. Public smoke verifies the exact deployed version, routes, analysis, laboratory inference and archived replay; optional live check uses one illustrative temporary session and deletes it. Version identifier does not imply production certification or new scientific acceptance. Cloud and physical vehicle integration remain unavailable.
+
+## v1.1 candidate — original Iteration 15 Ridge integration
+
+The original B0005 held-out folds at +5/+10 cycles are reconstructed with the same seven features, population standardization and Ridge alpha=10, using B0007/B0018 as fit cells and B0006 as separate calibration cell. Fixed archived selected model, no new selection. The runtime requires numerical parity (1e-7 percentage points) on every archived prediction and interval endpoint before exposing historical-origin recomputation. 311 archived windows checked. No arbitrary vehicle input, no failure risk, no claim of calibrated coverage or new independent evaluation. The existing v0.5 laboratory input model is separate. GET/POST /api/ml/original. Tests and browser acceptance required before deployment.
