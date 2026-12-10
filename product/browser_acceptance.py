@@ -66,8 +66,18 @@ def run():
                 page.keyboard.press("ArrowRight")
                 page.locator("#shell").click()
                 snap("02-vehicle")
-                go("/maintenance")
+                go("/alerts")
+                expect(page.locator("#vehicle-context")).to_contain_text("Synthetic acceptance EV")
+                expect(page.locator("#events article").first).to_contain_text("Illustrative")
                 page.get_by_role("button",name="Create review task").first.click()
+                expect(page.locator('#events article[data-task="open"]')).to_have_count(1)
+                page.locator("#task").select_option("open")
+                expect(page.locator("#events article")).to_have_count(1)
+                with page.expect_download() as queue_download:
+                    page.locator("#export").click()
+                assert queue_download.value.suggested_filename=="healthcar-review-queue.json"
+                snap("10-alert-center")
+                go("/maintenance")
                 expect(page.locator("#tasks article")).to_have_count(1)
                 page.locator("#tasks select").first.select_option("in_progress")
                 page.locator("#tasks textarea").first.fill("Synthetic acceptance note")
@@ -97,6 +107,9 @@ def run():
                 go("/reports")
                 expect(page.locator("#report-content")).to_be_hidden()
                 expect(page.locator("#export-report")).to_be_disabled()
+                go("/alerts")
+                expect(page.locator("#events article")).to_have_count(0)
+                expect(page.locator("#vehicle-context")).to_contain_text("Second synthetic EV")
                 go("/models")
                 expect(page.locator("#registry article")).to_have_count(5)
                 expect(page.locator("#active")).to_have_text("2")
@@ -158,7 +171,7 @@ def run():
                 # Responsive navigation on all module routes. No horizontal body overflow.
                 for width in (390,768,1440):
                     page.set_viewport_size({"width":width,"height":900})
-                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide","/models","/reports"):
+                    for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide","/models","/reports","/alerts"):
                         go(route)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
                     if width==390:
@@ -171,7 +184,7 @@ def run():
                 assert not errors,errors
                 ctx.close()
                 browser.close()
-                print("PRODUCT BROWSER ACCEPTANCE PASS: ten routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
+                print("PRODUCT BROWSER ACCEPTANCE PASS: eleven routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
         finally:
             server.shutdown()
             server.server_close()
