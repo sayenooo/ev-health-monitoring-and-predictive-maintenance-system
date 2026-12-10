@@ -6,6 +6,7 @@ import math
 import os
 import re
 import statistics
+from replay import load_replay, ReplayUnavailable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -146,6 +147,13 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"index.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/replay":
+            return response(start_response,"200 OK",(ROOT/"replay.html").read_bytes(),"text/html; charset=utf-8")
+        if path == "/api/replay":
+            try:
+                return json_response(start_response,"200 OK",load_replay())
+            except ReplayUnavailable:
+                return json_response(start_response,"503 Service Unavailable",{"error":"Archived evidence unavailable or integrity check failed."})
         if path == "/account":
             return response(start_response,"200 OK",(ROOT/"cloud/account.html").read_bytes(),"text/html; charset=utf-8")
         if path == "/cloud-client.js":
@@ -153,7 +161,7 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.2.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"0.4.0"})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/analyze":
