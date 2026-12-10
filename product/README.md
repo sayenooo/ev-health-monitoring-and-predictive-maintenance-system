@@ -21,3 +21,7 @@ New experimental Ridge regression (alpha 1), fit on the existing NASA secondary 
 ## v0.6 — Maintenance center
 
 /maintenance uses the existing local garage store. Explicitly create one review task per saved report/channel with recorded threshold breaches, set open/in progress/closed, save a non-sensitive note, filter, export and delete. Up to 60 tasks per vehicle; source labels preserved; deleting a vehicle or clearing the garage removes tasks. Removing a report retains the task's counts-only reference. Legacy garage records migrate in memory. Best-effort stale-tab protection (not transactional multi-tab locking). No automatic diagnosis, repair instruction, vehicle safety decision, push notification or cloud sync. Closing a task is a user workflow status only. Tests: node --test product/maintenance.test.cjs.
+
+## v0.7 — Interactive EV explorer
+
+/vehicle is a dependency-free orthographic 3D mesh projected into SVG, with rotation, tilt, zoom, body outline, component selection and keyboard-accessible controls. Reads one selected saved local vehicle report, not a live vehicle. Missing data remain unavailable, illustrative provenance remains labeled. All geometry and component placement are generic and not manufacturer-specific; this is not a calibrated digital twin. No new model inference, diagnosis or safety certification. Six JS state/geometry tests and two HTTP page tests. No external CDN.
