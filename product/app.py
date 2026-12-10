@@ -16,6 +16,7 @@ from original_thermal import metadata as thermal_metadata, ThermalUnavailable
 from original_charging import metadata as charging_metadata, ChargingUnavailable
 from pathlib import Path
 from workspace import render_workspace
+from model_center import catalog, VERSION
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 2_000_000
@@ -162,6 +163,10 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"workspace.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/garage.js":
             return response(start_response,"200 OK",(ROOT/"garage.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/models":
+            return response(start_response,"200 OK",render_workspace(ROOT/"models.html","/models"),"text/html; charset=utf-8")
+        if path == "/api/models":
+            return json_response(start_response,"200 OK",catalog())
         if path == "/guide":
             return response(start_response,"200 OK",render_workspace(ROOT/"guide.html","/guide"),"text/html; charset=utf-8")
         if path == "/live":
@@ -210,7 +215,7 @@ def application(environ,start_response):
         if path == "/api/cloud-config":
             return json_response(start_response,"200 OK",cloud_config())
         if path == "/api/health":
-            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":"1.5.0"})
+            return json_response(start_response,"200 OK",{"status":"ok","service":"healthcar-telemetry","version":VERSION})
         if path == "/api/evidence":
             return json_response(start_response,"200 OK",EVIDENCE)
     if method == "POST" and path == "/api/ml/charging":
