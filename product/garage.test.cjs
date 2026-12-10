@@ -1,0 +1,9 @@
+const test=require("node:test"), assert=require("node:assert/strict"), {create}=require("./garage.js");
+function storage(){let v=null;return {getItem:()=>v,setItem:(k,x)=>v=x,removeItem:()=>v=null}}
+function report(){return {rows:2,source:"Illustrative simulated sample — not real EV telemetry",field_validated:false,trained_model_inference:false,channels:{battery_v:{series:[[0,1],[10,2]],recent_breaches:[]}}}}
+test("vehicle selection and persistence",()=>{let s=storage(),g=create(s),a=g.add("A"),b=g.add("B","EV");assert.equal(g.active(),b);g.select(a);assert.equal(create(s).active(),a)});
+test("report belongs to active vehicle",()=>{let g=create(storage()),a=g.add("A"),b=g.add("B");assert.throws(()=>g.save(a,report()));g.save(b,report());assert.equal(g.history(a).length,0);assert.equal(g.history(b)[0].report.source,report().source)});
+test("saved data can reopen after reload and raw removed",()=>{let s=storage(),g=create(s),a=g.add("A");g.save(a,{...report(),csv:"private"});let h=create(s).history(a);assert.equal(h.length,1);assert.equal(h[0].report.csv,undefined);assert.deepEqual(h[0].report.channels.battery_v.series,[[0,1],[10,2]])});
+test("delete and clear",()=>{let s=storage(),g=create(s),a=g.add("A");g.save(a,report());g.removeReport(a,g.history(a)[0].id);assert.equal(g.history(a).length,0);g.remove(a);assert.equal(g.active(),null);g.add("B");g.clear();assert.deepEqual(create(s).list(),[])});
+test("failed storage write is atomic",()=>{let g=create({getItem:()=>null,setItem:()=>{throw Error()},removeItem:()=>{}});assert.throws(()=>g.add("A"));assert.equal(g.list().length,0)});
+test("invalid data and report cap",()=>{let g=create(storage()),a=g.add("A");assert.throws(()=>g.save(a,{}));for(let i=0;i<20;i++)g.save(a,report());assert.throws(()=>g.save(a,report()));assert.equal(g.history(a).length,20)});
