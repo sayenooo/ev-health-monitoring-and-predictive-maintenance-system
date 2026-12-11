@@ -153,3 +153,8 @@ Cao small-table scan run 48729247627 FAILED: Europe PMC read timeout, Springer D
 ## Completed Li V3 paired CSV audit
 
 [Li V3 full paired CSV audit](../reports/p01_li_v3_schema_20261211.json) SUCCESS, run 48731037688: 3407 snapshots of shape 50x14, 170350 rows, 2384900 finite voltage measurements, 47698 cell-snapshot labels, 2896 nonzero labels in 2236 snapshots. All 6814 selected CSV members streamed. No physical IDs, calendar time, current, temperature or SOC in released CSV. Publisher README mentions 99 vehicles and 3408 segments, but actual files number 3407. No independent physical-vehicle count or onset established; no model scoring, no raw retention. Excluded from original Battery A field acceptance; auxiliary voltage-only study possible under separately declared protocol.
+
+
+## Outreach status update — 11 December 2026
+
+Both TUM and Li research inquiries are now confirmed SENT in Gmail. The TUM inquiry was already sent; no duplicate was transmitted. The Li inquiry was sent after explicit user authorization. Requests cover original pre-diagnosis BMS measurements, independent physical asset linkage and dated adjudicated outcomes, and lawful research access. Sending requests does not establish permission, data acquisition, or cohort admission. P0.1 remains PARTIAL.
