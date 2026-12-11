@@ -1,0 +1,23 @@
+name: P0.1 Cao remote inventory
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p01-cao-remote-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/audit_cao_remote_inventory.py --output "$RUNNER_TEMP/cao-inventory.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cao-remote-inventory
+          path: ${{ runner.temp }}/cao-inventory.json
+          if-no-files-found: warn
