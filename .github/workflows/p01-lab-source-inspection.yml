@@ -1,0 +1,98 @@
+name: P0.1 pinned laboratory source inspection
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p01-lab-source-inspection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 scipy==1.15.3
+      - name: Reacquire pinned CALCE archives and inspect schema
+        run: |
+          set -euo pipefail
+          for n in 1 2; do curl -fsSL --max-time 180 --max-filesize 10000000 "https://web.calce.umd.edu/batteries/data/anomaly/Dataset$n.zip" -o "$RUNNER_TEMP/calce$n.zip"; done
+          python - <<'PY'
+          import hashlib,io,json,os,zipfile
+          from pathlib import Path
+          from openpyxl import load_workbook
+          from scipy.io import whosmat
+          root=Path(os.environ['RUNNER_TEMP'])
+          pins={1:'e5762b93485ab764cb6433806e7eb6ffd4cb6432369ebac5b5e980208e3a1ff3',2:'c2225d46e959603e14d3c033806a16a5fc2a8458854aabf97f9e3a64de681af0'}
+          results=[]
+          for n,pin in pins.items():
+              p=root/f'calce{n}.zip'
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==pin
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  members=[]
+                  for x in z.infolist():
+                      if x.is_dir():continue
+                      if x.file_size>10000000:raise ValueError('oversized member')
+                      b=z.read(x)
+                      m=dict(name=x.filename,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                      if x.filename.lower().endswith('.xlsx'):
+                          wb=load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                          m['sheets']=[dict(name=s.title,rows=s.max_row,columns=s.max_column) for s in wb]
+                          wb.close()
+                      elif x.filename.lower().endswith('.mat'):
+                          m['variables']=[dict(name=name,shape=list(shape),dtype=kind) for name,shape,kind in whosmat(io.BytesIO(b))]
+                      elif x.filename.lower().endswith('.txt'):
+                          m['documentation']=b.decode('utf-8',errors='replace')[:12000]
+                      members.append(m)
+                  results.append(dict(dataset=n,sha256=pin,crc_pass=True,members=members))
+          d=dict(results=results,individual_outcomes_not_adjudicated=True,passenger_ev_eligible=False)
+          (root/'calce-schema.json').write_text(json.dumps(d,indent=2));print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-anomaly-schema
+          path: ${{ runner.temp }}/calce-schema.json
+  osf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify real experiment archive from OSF (not simulation)
+        run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib,os,zipfile
+          from pathlib import Path,PurePosixPath
+          root=Path(os.environ['RUNNER_TEMP'])
+          url='https://api.osf.io/v2/nodes/26bhx/files/osfstorage/'
+          selected=None
+          while url:
+              with urllib.request.urlopen(url,timeout=30) as f:page=json.load(f)
+              for item in page['data']:
+                  if item['attributes']['name']=='Experimental_fault_data.zip':selected=item
+              url=page['links'].get('next')
+          if selected is None:raise ValueError('missing experimental archive')
+          expected='5c8790d1d1dd53da161b7453e76f018c7bef64880c1996791a872f35aab92bb5'
+          assert selected['attributes']['extra']['hashes']['sha256']==expected
+          assert selected['attributes']['size']==295179020
+          p=root/'experiment.zip'; h=hashlib.sha256(); size=0
+          with urllib.request.urlopen(selected['links']['download'],timeout=90) as f,p.open('xb') as out:
+              while block:=f.read(4*1024*1024):
+                  size+=len(block)
+                  if size>295179020:raise ValueError('size overflow')
+                  h.update(block);out.write(block)
+          assert size==295179020 and h.hexdigest()==expected
+          from collections import Counter
+          with zipfile.ZipFile(p) as z:
+              files=[x for x in z.infolist() if not x.is_dir()]
+              assert sum(x.file_size for x in files)<8*1024**3
+              assert all(not PurePosixPath(x.filename).is_absolute() and '..' not in PurePosixPath(x.filename).parts for x in files)
+              assert z.testzip() is None
+              d=dict(source='OSF 26bhx Experimental_fault_data.zip',bytes=size,sha256=expected,publisher_sha256_verified=True,crc_pass=True,entries=len(files),extensions=dict(Counter(Path(x.filename).suffix.lower() for x in files)),top_level=dict(Counter(PurePosixPath(x.filename).parts[0] for x in files)),individual_outcomes_adjudicated=False,passenger_ev_eligible=False)
+          (root/'osf-experiment.json').write_text(json.dumps(d,indent=2));print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osf-physical-experiment-inventory
+          path: ${{ runner.temp }}/osf-experiment.json
