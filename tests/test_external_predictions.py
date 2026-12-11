@@ -96,3 +96,45 @@ def test_prediction_hash_mismatch():
     with pytest.raises(ValueError, match="prediction digest"):
         evaluate(b"{}", b"changed", b"", expected_plan_sha256=sha(b"{}"),
                  expected_predictions_sha256="0"*64)
+
+
+def test_one_positive_perfect_scores_do_not_satisfy_historical_sample_gate():
+    r = run()
+    assert r["numeric_gate"] == "NUMERIC_PASS_ONLY"
+    assert r["historical_sample_gate"] == "INSUFFICIENT_CLASS_COUNTS"
+    assert r["battery_research_gate"] == "BLOCKED_NUMERIC_OR_SAMPLE_EVIDENCE"
+    assert not r["independent_scientific_acceptance"]
+
+
+def test_historical_minimum_applies_per_profile_not_pooled():
+    predictions = ["unit_id,group_id,score,baseline_score"]
+    labels = ["unit_id,label"]
+    for group, positives in [("p1", 3), ("p2", 2)]:
+        for i in range(positives + 10):
+            uid = f"{group}-{i}"
+            y = int(i < positives)
+            predictions.append(f"{uid},{group},{.9 if y else .1},.5")
+            labels.append(f"{uid},{y}")
+    r = run(predictions="\n".join(predictions)+"\n", outcomes="\n".join(labels)+"\n", groups=("p1","p2"))
+    assert r["numeric_gate"] == "NUMERIC_PASS_ONLY"
+    assert r["historical_sample_gate"] == "INSUFFICIENT_CLASS_COUNTS"
+    assert r["battery_research_gate"] == "BLOCKED_NUMERIC_OR_SAMPLE_EVIDENCE"
+
+
+def test_historical_minimum_met_is_not_scientific_acceptance():
+    predictions = ["unit_id,group_id,score,baseline_score"]
+    labels = ["unit_id,label"]
+    for i in range(13):
+        y = int(i < 3)
+        predictions.append(f"ev{i},p1,{.9 if y else .1},.5")
+        labels.append(f"ev{i},{y}")
+    r = run(predictions="\n".join(predictions)+"\n", outcomes="\n".join(labels)+"\n")
+    assert r["historical_sample_gate"] == "MINIMUM_COUNTS_MET"
+    assert r["battery_research_gate"] == "NUMERIC_AND_MINIMUM_COUNTS_MET_ONLY"
+    assert not r["model_promotion"]
+
+
+def test_charging_sample_gate_not_applicable():
+    r = run("charging_b")
+    assert r["historical_sample_gate"] is None
+    assert r["battery_research_gate"] is None
