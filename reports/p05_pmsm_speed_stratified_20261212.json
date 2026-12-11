@@ -1,0 +1,1002 @@
+{
+  "run_id": 48836226887,
+  "job_id": 150163615254,
+  "branch_head": "576d1d813ba0e3f9c93cb6388f6bcf7d41c7c5e8",
+  "matched_bins": 18,
+  "model_fit": false,
+  "pairs": [
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.012756823247053392,
+        "imbalance_sub2": 0.09849603781606686,
+        "phase_sum_rms_sub1": -0.17255910578601608,
+        "phase_sum_rms_sub2": 0.0024518633071135554,
+        "rms_sub1": 3.3288223669637413,
+        "rms_sub2": 3.334034801416,
+        "subsystem_rms_difference": -0.0019999998696560274
+      },
+      "fault_n": 66644,
+      "healthy_n": 66792,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": 0.47146219534704414,
+      "speed_low_rpm": 500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.009808892078213088,
+        "imbalance_sub2": 0.2132074649419165,
+        "phase_sum_rms_sub1": -0.11398602756554843,
+        "phase_sum_rms_sub2": 0.06530140482303182,
+        "rms_sub1": 5.457925404508407,
+        "rms_sub2": 5.5156821668453695,
+        "subsystem_rms_difference": 0.0033903620385777357
+      },
+      "fault_n": 35744,
+      "healthy_n": 35655,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": 0.6316650700671289,
+      "speed_low_rpm": 1000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.006324547903038005,
+        "imbalance_sub2": 0.28016980091642346,
+        "phase_sum_rms_sub1": -0.18066099352803788,
+        "phase_sum_rms_sub2": -0.014031799730474859,
+        "rms_sub1": 7.692711851329948,
+        "rms_sub2": 7.821280095903351,
+        "subsystem_rms_difference": 0.005709688716986903
+      },
+      "fault_n": 21554,
+      "healthy_n": 22295,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": -4.230318643890769,
+      "speed_low_rpm": 1500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.013535970678388382,
+        "imbalance_sub2": 0.31973864503300997,
+        "phase_sum_rms_sub1": -0.22496762444450713,
+        "phase_sum_rms_sub2": 0.07850006997966963,
+        "rms_sub1": 8.163091875028217,
+        "rms_sub2": 8.404869056281694,
+        "subsystem_rms_difference": 0.015460936851135093
+      },
+      "fault_n": 17847,
+      "healthy_n": 17082,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": -5.79273111780094,
+      "speed_low_rpm": 2000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.06731125113354174,
+        "imbalance_sub2": 0.3469358739038426,
+        "phase_sum_rms_sub1": -0.17853146474148196,
+        "phase_sum_rms_sub2": 0.041003963330887405,
+        "rms_sub1": 9.524911100359036,
+        "rms_sub2": 9.865794752068696,
+        "subsystem_rms_difference": 0.005368120834409677
+      },
+      "fault_n": 14132,
+      "healthy_n": 13742,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": 5.0939073606045895,
+      "speed_low_rpm": 2500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.0056322531406616805,
+        "imbalance_sub2": 0.41992642549173226,
+        "phase_sum_rms_sub1": -0.16873659009189734,
+        "phase_sum_rms_sub2": 0.045600009702652766,
+        "rms_sub1": 10.191719515868543,
+        "rms_sub2": 10.887158336534611,
+        "subsystem_rms_difference": 0.05067389525795536
+      },
+      "fault_n": 12557,
+      "healthy_n": 11774,
+      "load_nm": 0,
+      "mean_speed_difference_rpm": 8.244860855124898,
+      "speed_low_rpm": 3500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.0020713158792356468,
+        "imbalance_sub2": 0.033675705406689176,
+        "phase_sum_rms_sub1": -0.3232703893687219,
+        "phase_sum_rms_sub2": -0.6967781925395102,
+        "rms_sub1": 1.960823234193029,
+        "rms_sub2": 1.9793365803973515,
+        "subsystem_rms_difference": 0.00040433023476353554
+      },
+      "fault_n": 66680,
+      "healthy_n": 66436,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": -1.1052488756077992,
+      "speed_low_rpm": 500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": -0.0001461604586188263,
+        "imbalance_sub2": 0.06282793874603058,
+        "phase_sum_rms_sub1": -0.3550588649517066,
+        "phase_sum_rms_sub2": -0.659227272788903,
+        "rms_sub1": 2.782084575434766,
+        "rms_sub2": 2.8260896358432106,
+        "subsystem_rms_difference": 0.0009427950490496429
+      },
+      "fault_n": 35839,
+      "healthy_n": 35913,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": 0.46642601392204597,
+      "speed_low_rpm": 1000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.006735244637705078,
+        "imbalance_sub2": 0.11109453457191665,
+        "phase_sum_rms_sub1": -0.3451901843342837,
+        "phase_sum_rms_sub2": -0.6278845704134468,
+        "rms_sub1": 3.237933693809204,
+        "rms_sub2": 3.3215154425278755,
+        "subsystem_rms_difference": 0.001797888498452849
+      },
+      "fault_n": 22386,
+      "healthy_n": 22257,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": 0.6060956986702877,
+      "speed_low_rpm": 1500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.011834713610101147,
+        "imbalance_sub2": 0.15645226234326795,
+        "phase_sum_rms_sub1": -0.35698159909946003,
+        "phase_sum_rms_sub2": -0.6330815580108768,
+        "rms_sub1": 3.4179546859718,
+        "rms_sub2": 3.557618402761051,
+        "subsystem_rms_difference": 0.003032928549313062
+      },
+      "fault_n": 16858,
+      "healthy_n": 16937,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": 2.729537311352942,
+      "speed_low_rpm": 2000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.017256699663478467,
+        "imbalance_sub2": 0.20100452874749597,
+        "phase_sum_rms_sub1": -0.3229756752328059,
+        "phase_sum_rms_sub2": -0.6226774359738263,
+        "rms_sub1": 3.5713232553441188,
+        "rms_sub2": 3.80444129342154,
+        "subsystem_rms_difference": 0.00509331586727411
+      },
+      "fault_n": 13840,
+      "healthy_n": 13949,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": -1.828802157456721,
+      "speed_low_rpm": 2500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.007221785928785057,
+        "imbalance_sub2": 0.25624226027441,
+        "phase_sum_rms_sub1": -0.339250055623175,
+        "phase_sum_rms_sub2": -0.6145374810077266,
+        "rms_sub1": 3.6961115874441077,
+        "rms_sub2": 4.1436471880532935,
+        "subsystem_rms_difference": 0.009760426782564372
+      },
+      "fault_n": 11766,
+      "healthy_n": 11624,
+      "load_nm": 20,
+      "mean_speed_difference_rpm": -0.9822795909130946,
+      "speed_low_rpm": 3500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.0006742704003986702,
+        "imbalance_sub2": 0.024281473171001787,
+        "phase_sum_rms_sub1": -0.2637081938987422,
+        "phase_sum_rms_sub2": -0.7652466048114859,
+        "rms_sub1": 2.3109367301524912,
+        "rms_sub2": 2.3211108633525583,
+        "subsystem_rms_difference": 0.0001328087215220334
+      },
+      "fault_n": 66683,
+      "healthy_n": 66757,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": -0.5929771711550984,
+      "speed_low_rpm": 500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.0016478764726910108,
+        "imbalance_sub2": 0.04905363660988586,
+        "phase_sum_rms_sub1": -0.31454707750976674,
+        "phase_sum_rms_sub2": -0.7223942051191681,
+        "rms_sub1": 3.3349857388823096,
+        "rms_sub2": 3.3677555050262526,
+        "subsystem_rms_difference": 0.0004234814932057971
+      },
+      "fault_n": 35847,
+      "healthy_n": 35776,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": 2.4800677700354754,
+      "speed_low_rpm": 1000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.004179674887301248,
+        "imbalance_sub2": 0.06877938891176655,
+        "phase_sum_rms_sub1": -0.4531736593590183,
+        "phase_sum_rms_sub2": -0.7775707877095552,
+        "rms_sub1": 3.9131804155484673,
+        "rms_sub2": 3.9803319920196287,
+        "subsystem_rms_difference": 0.0008673438065343964
+      },
+      "fault_n": 22239,
+      "healthy_n": 22166,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": -0.35692403153620944,
+      "speed_low_rpm": 1500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.008081966244290986,
+        "imbalance_sub2": 0.10399517953050766,
+        "phase_sum_rms_sub1": -0.4351807135653025,
+        "phase_sum_rms_sub2": -0.7211406035364025,
+        "rms_sub1": 4.249719870668315,
+        "rms_sub2": 4.3567043785023,
+        "subsystem_rms_difference": 0.0013877535864358199
+      },
+      "fault_n": 17017,
+      "healthy_n": 17056,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": 2.4355369985055404,
+      "speed_low_rpm": 2000
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.017410988658310457,
+        "imbalance_sub2": 0.14229373955424443,
+        "phase_sum_rms_sub1": -0.42797172678565953,
+        "phase_sum_rms_sub2": -0.7308598556736519,
+        "rms_sub1": 4.524809982127707,
+        "rms_sub2": 4.701065500240418,
+        "subsystem_rms_difference": 0.002284158869367332
+      },
+      "fault_n": 13740,
+      "healthy_n": 13976,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": -3.274265006656151,
+      "speed_low_rpm": 2500
+    },
+    {
+      "fault_minus_healthy": {
+        "imbalance_sub1": 0.017568006165953748,
+        "imbalance_sub2": 0.19686448090418673,
+        "phase_sum_rms_sub1": -0.38591021881528653,
+        "phase_sum_rms_sub2": -0.6287628227552204,
+        "rms_sub1": 5.217834577399017,
+        "rms_sub2": 5.551242341757003,
+        "subsystem_rms_difference": 0.004288204596570044
+      },
+      "fault_n": 12128,
+      "healthy_n": 12051,
+      "load_nm": 35,
+      "mean_speed_difference_rpm": -11.81624988624526,
+      "speed_low_rpm": 3500
+    }
+  ],
+  "physical_motor_count_publisher": 1,
+  "raw_signals_retained": false,
+  "records": [
+    {
+      "bytes": 21868833,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.04678041474736407,
+            "imbalance_sub2": 0.03507785100248911,
+            "mean_speed_rpm": 723.3549632886767,
+            "phase_sum_rms_sub1": 1.7990205107948483,
+            "phase_sum_rms_sub2": 1.7378810984978776,
+            "rms_sub1": 3.3938798122789327,
+            "rms_sub2": 3.4129656806414843,
+            "rms_tracking_error": 30.600540942622914,
+            "samples": 66792,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.005607845332291519
+          },
+          {
+            "imbalance_sub1": 0.07356256708893844,
+            "imbalance_sub2": 0.029198890464142143,
+            "mean_speed_rpm": 1259.4275156378728,
+            "phase_sum_rms_sub1": 1.788150439234525,
+            "phase_sum_rms_sub2": 1.6763481567015392,
+            "rms_sub1": 3.7126012331413114,
+            "rms_sub2": 3.7306007630243996,
+            "rms_tracking_error": 37.03109452817041,
+            "samples": 35655,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.0048365017884400945
+          },
+          {
+            "imbalance_sub1": 0.10011052807846815,
+            "imbalance_sub2": 0.05225777784242226,
+            "mean_speed_rpm": 1773.149147895014,
+            "phase_sum_rms_sub1": 1.7991901087923856,
+            "phase_sum_rms_sub2": 1.7508170348847945,
+            "rms_sub1": 2.693086183204633,
+            "rms_sub2": 2.7170902356574884,
+            "rms_tracking_error": 41.69206855677718,
+            "samples": 22295,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.00887366717623752
+          },
+          {
+            "imbalance_sub1": 0.11696388224294826,
+            "imbalance_sub2": 0.09802645519719741,
+            "mean_speed_rpm": 2263.209388331833,
+            "phase_sum_rms_sub1": 1.8134947453563708,
+            "phase_sum_rms_sub2": 1.677332287128405,
+            "rms_sub1": 1.8157889754013894,
+            "rms_sub2": 1.8346226785459352,
+            "rms_tracking_error": 41.037610310682986,
+            "samples": 17082,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.010318673579830495
+          },
+          {
+            "imbalance_sub1": 0.07840255575393408,
+            "imbalance_sub2": 0.1128097270393072,
+            "mean_speed_rpm": 2805.473109621024,
+            "phase_sum_rms_sub1": 1.804218128869581,
+            "phase_sum_rms_sub2": 1.7401871329935004,
+            "rms_sub1": 1.504521756506625,
+            "rms_sub2": 1.5487113692269148,
+            "rms_tracking_error": 46.77965425115728,
+            "samples": 13742,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.028946111155317242
+          },
+          {
+            "samples": 6365,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.14730097353273805,
+            "imbalance_sub2": 0.10149278671081247,
+            "mean_speed_rpm": 3774.109863613019,
+            "phase_sum_rms_sub1": 1.781321089870491,
+            "phase_sum_rms_sub2": 1.7160008555135322,
+            "rms_sub1": 1.7878038481475926,
+            "rms_sub2": 1.7997970025586973,
+            "rms_tracking_error": 52.19416640719763,
+            "samples": 11774,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.006685891162470665
+          },
+          {
+            "samples": 4709,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 167340,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt0z_0NM.mat",
+      "load_nm": 0,
+      "md5": "68c12378db1a4c1f8b9599a3d370a4bd",
+      "sha256": "84febf7d90621a0875d4f55f3193d9e6206717e2a3874df8223dcd1983ca0bfd",
+      "shorted_turns": 0
+    },
+    {
+      "bytes": 22214879,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.059537237994417465,
+            "imbalance_sub2": 0.13357388881855597,
+            "mean_speed_rpm": 723.8264254840237,
+            "phase_sum_rms_sub1": 1.6264614050088322,
+            "phase_sum_rms_sub2": 1.7403329618049912,
+            "rms_sub1": 6.722702179242674,
+            "rms_sub2": 6.7470004820574845,
+            "rms_tracking_error": 31.301508663110276,
+            "samples": 66644,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.0036078454626354917
+          },
+          {
+            "imbalance_sub1": 0.08337145916715152,
+            "imbalance_sub2": 0.24240635540605865,
+            "mean_speed_rpm": 1260.05918070794,
+            "phase_sum_rms_sub1": 1.6741644116689767,
+            "phase_sum_rms_sub2": 1.741649561524571,
+            "rms_sub1": 9.170526637649719,
+            "rms_sub2": 9.24628292986977,
+            "rms_tracking_error": 37.47753978702851,
+            "samples": 35744,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.00822686382701783
+          },
+          {
+            "imbalance_sub1": 0.10643507598150616,
+            "imbalance_sub2": 0.3324275787588457,
+            "mean_speed_rpm": 1768.9188292511233,
+            "phase_sum_rms_sub1": 1.6185291152643477,
+            "phase_sum_rms_sub2": 1.7367852351543196,
+            "rms_sub1": 10.38579803453458,
+            "rms_sub2": 10.53837033156084,
+            "rms_tracking_error": 41.481289151730586,
+            "samples": 21554,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.014583355893224422
+          },
+          {
+            "imbalance_sub1": 0.13049985292133665,
+            "imbalance_sub2": 0.41776510023020735,
+            "mean_speed_rpm": 2257.416657214032,
+            "phase_sum_rms_sub1": 1.5885271209118637,
+            "phase_sum_rms_sub2": 1.7558323571080747,
+            "rms_sub1": 9.978880850429606,
+            "rms_sub2": 10.239491734827629,
+            "rms_tracking_error": 38.10888128928997,
+            "samples": 17847,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.025779610430965588
+          },
+          {
+            "imbalance_sub1": 0.14571380688747582,
+            "imbalance_sub2": 0.4597456009431498,
+            "mean_speed_rpm": 2810.5670169816285,
+            "phase_sum_rms_sub1": 1.6256866641280991,
+            "phase_sum_rms_sub2": 1.7811910963243878,
+            "rms_sub1": 11.029432856865661,
+            "rms_sub2": 11.414506121295611,
+            "rms_tracking_error": 43.24956042068384,
+            "samples": 14132,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.03431423198972692
+          },
+          {
+            "samples": 6808,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.15293322667339973,
+            "imbalance_sub2": 0.5214192122025447,
+            "mean_speed_rpm": 3782.354724468144,
+            "phase_sum_rms_sub1": 1.6125844997785936,
+            "phase_sum_rms_sub2": 1.761600865216185,
+            "rms_sub1": 11.979523364016137,
+            "rms_sub2": 12.68695533909331,
+            "rms_tracking_error": 46.82125866661723,
+            "samples": 12557,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.05735978642042602
+          },
+          {
+            "samples": 6019,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 168478,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt1zu_0NM.mat",
+      "load_nm": 0,
+      "md5": "bb198e29517117d1c24fc825e6e3554a",
+      "sha256": "7bad141224b7a6df2b10189c13795deeb263ead3acd59b3389f05b83c01de301",
+      "shorted_turns": 1
+    },
+    {
+      "bytes": 23719364,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.02111737625136008,
+            "imbalance_sub2": 0.013684771505576529,
+            "mean_speed_rpm": 724.436807475692,
+            "phase_sum_rms_sub1": 1.9749555110818875,
+            "phase_sum_rms_sub2": 2.463820166462485,
+            "rms_sub1": 43.80616381951831,
+            "rms_sub2": 43.80626624020465,
+            "rms_tracking_error": 30.732115411994236,
+            "samples": 66436,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.0000023380400764897587
+          },
+          {
+            "imbalance_sub1": 0.03119135171498748,
+            "imbalance_sub2": 0.01958859742482118,
+            "mean_speed_rpm": 1259.0166349684264,
+            "phase_sum_rms_sub1": 1.9826284024922818,
+            "phase_sum_rms_sub2": 2.4287372709142994,
+            "rms_sub1": 43.80726432476485,
+            "rms_sub2": 43.80819653196777,
+            "rms_tracking_error": 37.084537908979215,
+            "samples": 35913,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.000021279513770895213
+          },
+          {
+            "imbalance_sub1": 0.04073327655658504,
+            "imbalance_sub2": 0.024985661043776145,
+            "mean_speed_rpm": 1774.1406016466553,
+            "phase_sum_rms_sub1": 1.9759572985266547,
+            "phase_sum_rms_sub2": 2.4653397945185054,
+            "rms_sub1": 43.08755721096688,
+            "rms_sub2": 43.0903949520337,
+            "rms_tracking_error": 41.853269358718734,
+            "samples": 22257,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.0000658577047979155
+          },
+          {
+            "imbalance_sub1": 0.050637730014991764,
+            "imbalance_sub2": 0.028042763993345536,
+            "mean_speed_rpm": 2266.106534373305,
+            "phase_sum_rms_sub1": 1.9859230105015828,
+            "phase_sum_rms_sub2": 2.441204246025118,
+            "rms_sub1": 42.529458609041434,
+            "rms_sub2": 42.53061636156445,
+            "rms_tracking_error": 40.9695058812339,
+            "samples": 16937,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.00002722199629882383
+          },
+          {
+            "imbalance_sub1": 0.059478495438875664,
+            "imbalance_sub2": 0.035240279902907554,
+            "mean_speed_rpm": 2809.8196357706815,
+            "phase_sum_rms_sub1": 2.0047989438358136,
+            "phase_sum_rms_sub2": 2.5035429181804845,
+            "rms_sub1": 42.06212015968156,
+            "rms_sub2": 42.06321550383964,
+            "rms_tracking_error": 46.3471084829397,
+            "samples": 13949,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.000026040767610415814
+          },
+          {
+            "samples": 6252,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.07860595157918064,
+            "imbalance_sub2": 0.04495217405312735,
+            "mean_speed_rpm": 3773.160434478739,
+            "phase_sum_rms_sub1": 2.011016577861739,
+            "phase_sum_rms_sub2": 2.49283672474996,
+            "rms_sub1": 41.9126122436511,
+            "rms_sub2": 41.91455244441851,
+            "rms_tracking_error": 52.21652174625402,
+            "samples": 11624,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.00004629050200216674
+          },
+          {
+            "samples": 4760,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 167116,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt0z_20NM.mat",
+      "load_nm": 20,
+      "md5": "2b5e9f199e5ceb3ac76b98242370b2e7",
+      "sha256": "b52260abd7958d5e41a4d1d8d72382a27b1ac0d284bc71679c5435f6e6cab026",
+      "shorted_turns": 0
+    },
+    {
+      "bytes": 23823385,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.023188692130595726,
+            "imbalance_sub2": 0.047360476912265706,
+            "mean_speed_rpm": 723.3315586000842,
+            "phase_sum_rms_sub1": 1.6516851217131656,
+            "phase_sum_rms_sub2": 1.7670419739229746,
+            "rms_sub1": 45.76698705371134,
+            "rms_sub2": 45.785602820602,
+            "rms_tracking_error": 30.71436464333647,
+            "samples": 66680,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.0004066682748400253
+          },
+          {
+            "imbalance_sub1": 0.031045191256368655,
+            "imbalance_sub2": 0.08241653617085176,
+            "mean_speed_rpm": 1259.4830609823484,
+            "phase_sum_rms_sub1": 1.6275695375405752,
+            "phase_sum_rms_sub2": 1.7695099981253963,
+            "rms_sub1": 46.58934890019962,
+            "rms_sub2": 46.634286167810984,
+            "rms_tracking_error": 36.9130969201048,
+            "samples": 35839,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.0009640745628205381
+          },
+          {
+            "imbalance_sub1": 0.04746852119429012,
+            "imbalance_sub2": 0.1360801956156928,
+            "mean_speed_rpm": 1774.7466973453256,
+            "phase_sum_rms_sub1": 1.630767114192371,
+            "phase_sum_rms_sub2": 1.8374552241050586,
+            "rms_sub1": 46.32549090477608,
+            "rms_sub2": 46.41191039456157,
+            "rms_tracking_error": 41.64261461706648,
+            "samples": 22386,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.0018637462032507644
+          },
+          {
+            "imbalance_sub1": 0.06247244362509291,
+            "imbalance_sub2": 0.1844950263366135,
+            "mean_speed_rpm": 2268.836071684658,
+            "phase_sum_rms_sub1": 1.6289414114021228,
+            "phase_sum_rms_sub2": 1.8081226880142411,
+            "rms_sub1": 45.947413295013234,
+            "rms_sub2": 46.0882347643255,
+            "rms_tracking_error": 40.99372146948525,
+            "samples": 16858,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.0030601505456118857
+          },
+          {
+            "imbalance_sub1": 0.07673519510235413,
+            "imbalance_sub2": 0.2362448086504035,
+            "mean_speed_rpm": 2807.990833613225,
+            "phase_sum_rms_sub1": 1.6818232686030077,
+            "phase_sum_rms_sub2": 1.8808654822066582,
+            "rms_sub1": 45.63344341502568,
+            "rms_sub2": 45.86765679726118,
+            "rms_tracking_error": 46.686346703574884,
+            "samples": 13840,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.005119356634884526
+          },
+          {
+            "samples": 6366,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.0858277375079657,
+            "imbalance_sub2": 0.30119443432753734,
+            "mean_speed_rpm": 3772.1781548878257,
+            "phase_sum_rms_sub1": 1.671766522238564,
+            "phase_sum_rms_sub2": 1.8782992437422334,
+            "rms_sub1": 45.608723831095205,
+            "rms_sub2": 46.058199632471805,
+            "rms_tracking_error": 52.22188283373567,
+            "samples": 11766,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.009806717284566538
+          },
+          {
+            "samples": 4771,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 167369,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt1zu_20NM.mat",
+      "load_nm": 20,
+      "md5": "8d7213c6d669df3bbbaedec153e01172",
+      "sha256": "409d0a9f4ba161002b667bf46676be448f85db1d58bd27db245b22297baf103c",
+      "shorted_turns": 1
+    },
+    {
+      "bytes": 24343441,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.015980739509658486,
+            "imbalance_sub2": 0.010660052667512604,
+            "mean_speed_rpm": 723.963653563996,
+            "phase_sum_rms_sub1": 2.0446843168404976,
+            "phase_sum_rms_sub2": 2.5994389910595346,
+            "rms_sub1": 73.66993827714619,
+            "rms_sub2": 73.6725581205117,
+            "rms_tracking_error": 30.641495588888507,
+            "samples": 66757,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.00003556127294650465
+          },
+          {
+            "imbalance_sub1": 0.023349595913089664,
+            "imbalance_sub2": 0.015808472518616775,
+            "mean_speed_rpm": 1257.3504444814964,
+            "phase_sum_rms_sub1": 2.049723705039513,
+            "phase_sum_rms_sub2": 2.5718179306920637,
+            "rms_sub1": 73.80007358176914,
+            "rms_sub2": 73.8022119392357,
+            "rms_tracking_error": 37.09893072589472,
+            "samples": 35776,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.000028974584763582555
+          },
+          {
+            "imbalance_sub1": 0.02939003840587906,
+            "imbalance_sub2": 0.02143141351823593,
+            "mean_speed_rpm": 1774.4007901759028,
+            "phase_sum_rms_sub1": 2.1235713145932706,
+            "phase_sum_rms_sub2": 2.651216363550275,
+            "rms_sub1": 73.22362541660311,
+            "rms_sub2": 73.22764372986178,
+            "rms_tracking_error": 41.95659222377976,
+            "samples": 22166,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.00005487577242707805
+          },
+          {
+            "imbalance_sub1": 0.0351163626231691,
+            "imbalance_sub2": 0.023193601923522714,
+            "mean_speed_rpm": 2264.425343626212,
+            "phase_sum_rms_sub1": 2.1442213199778015,
+            "phase_sum_rms_sub2": 2.6347716936240873,
+            "rms_sub1": 72.68089025261135,
+            "rms_sub2": 72.6833868167973,
+            "rms_tracking_error": 40.96947591733721,
+            "samples": 17056,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.00003434907442568741
+          },
+          {
+            "imbalance_sub1": 0.04068796231393987,
+            "imbalance_sub2": 0.02938874277327026,
+            "mean_speed_rpm": 2809.4093418132256,
+            "phase_sum_rms_sub1": 2.1592017061027886,
+            "phase_sum_rms_sub2": 2.6917731193829546,
+            "rms_sub1": 72.40795850514301,
+            "rms_sub2": 72.41300966372991,
+            "rms_tracking_error": 46.444676520250034,
+            "samples": 13976,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.00006975728239856242
+          },
+          {
+            "samples": 6375,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.05508620102476172,
+            "imbalance_sub2": 0.036699603012589066,
+            "mean_speed_rpm": 3780.0228744834776,
+            "phase_sum_rms_sub1": 2.2372922959985244,
+            "phase_sum_rms_sub2": 2.7135502210718965,
+            "rms_sub1": 72.19028965830559,
+            "rms_sub2": 72.20007797476134,
+            "rms_tracking_error": 52.99566305228029,
+            "samples": 12051,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.00013558129418478977
+          },
+          {
+            "samples": 5312,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 167782,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt0z_35NM.mat",
+      "load_nm": 35,
+      "md5": "8d6c9e847d6ea60413d5564c52101a77",
+      "sha256": "519b840685b9f885fff5496bf8f61c70e442be0b5123bc98f32fa82b2d73e982",
+      "shorted_turns": 0
+    },
+    {
+      "bytes": 24432504,
+      "features": {
+        "bins": [
+          {
+            "imbalance_sub1": 0.016655009910057157,
+            "imbalance_sub2": 0.03494152583851439,
+            "mean_speed_rpm": 723.3706763928409,
+            "phase_sum_rms_sub1": 1.7809761229417553,
+            "phase_sum_rms_sub2": 1.8341923862480487,
+            "rms_sub1": 75.98087500729868,
+            "rms_sub2": 75.99366898386425,
+            "rms_tracking_error": 30.69527065679369,
+            "samples": 66683,
+            "speed_high_rpm": 1000,
+            "speed_low_rpm": 500,
+            "subsystem_rms_difference": 0.00016836999446853806
+          },
+          {
+            "imbalance_sub1": 0.024997472385780675,
+            "imbalance_sub2": 0.06486210912850264,
+            "mean_speed_rpm": 1259.830512251532,
+            "phase_sum_rms_sub1": 1.7351766275297464,
+            "phase_sum_rms_sub2": 1.8494237255728956,
+            "rms_sub1": 77.13505932065145,
+            "rms_sub2": 77.16996744426196,
+            "rms_tracking_error": 37.030283145131875,
+            "samples": 35847,
+            "speed_high_rpm": 1500,
+            "speed_low_rpm": 1000,
+            "subsystem_rms_difference": 0.00045245607796937966
+          },
+          {
+            "imbalance_sub1": 0.03356971329318031,
+            "imbalance_sub2": 0.09021080243000248,
+            "mean_speed_rpm": 1774.0438661443666,
+            "phase_sum_rms_sub1": 1.6703976552342523,
+            "phase_sum_rms_sub2": 1.8736455758407198,
+            "rms_sub1": 77.13680583215158,
+            "rms_sub2": 77.20797572188141,
+            "rms_tracking_error": 41.8199115832967,
+            "samples": 22239,
+            "speed_high_rpm": 2000,
+            "speed_low_rpm": 1500,
+            "subsystem_rms_difference": 0.0009222195789614744
+          },
+          {
+            "imbalance_sub1": 0.043198328867460084,
+            "imbalance_sub2": 0.12718878145403037,
+            "mean_speed_rpm": 2266.8608806247175,
+            "phase_sum_rms_sub1": 1.709040606412499,
+            "phase_sum_rms_sub2": 1.9136310900876847,
+            "rms_sub1": 76.93061012327966,
+            "rms_sub2": 77.0400911952996,
+            "rms_tracking_error": 40.78867781472057,
+            "samples": 17017,
+            "speed_high_rpm": 2500,
+            "speed_low_rpm": 2000,
+            "subsystem_rms_difference": 0.0014221026608615072
+          },
+          {
+            "imbalance_sub1": 0.058098950972250325,
+            "imbalance_sub2": 0.17168248232751468,
+            "mean_speed_rpm": 2806.1350768065695,
+            "phase_sum_rms_sub1": 1.731229979317129,
+            "phase_sum_rms_sub2": 1.9609132637093027,
+            "rms_sub1": 76.93276848727072,
+            "rms_sub2": 77.11407516397033,
+            "rms_tracking_error": 46.807337046458784,
+            "samples": 13740,
+            "speed_high_rpm": 3000,
+            "speed_low_rpm": 2500,
+            "subsystem_rms_difference": 0.0023539161517658947
+          },
+          {
+            "samples": 6287,
+            "speed_high_rpm": 3500,
+            "speed_low_rpm": 3000
+          },
+          {
+            "imbalance_sub1": 0.07265420719071547,
+            "imbalance_sub2": 0.2335640839167758,
+            "mean_speed_rpm": 3768.2066245972323,
+            "phase_sum_rms_sub1": 1.8513820771832379,
+            "phase_sum_rms_sub2": 2.084787398316676,
+            "rms_sub1": 77.4081242357046,
+            "rms_sub2": 77.75132031651835,
+            "rms_tracking_error": 52.28375741816579,
+            "samples": 12128,
+            "speed_high_rpm": 4000,
+            "speed_low_rpm": 3500,
+            "subsystem_rms_difference": 0.004423785890754833
+          },
+          {
+            "samples": 4777,
+            "speed_high_rpm": 4500,
+            "speed_low_rpm": 4000
+          },
+          {
+            "samples": 0,
+            "speed_high_rpm": 5000,
+            "speed_low_rpm": 4500
+          }
+        ],
+        "dt_max": 0.00010000000000331966,
+        "dt_min": 0.0000999999999891088,
+        "duration_s": 41.5,
+        "eligible_samples": 167654,
+        "sample_count": 415001
+      },
+      "file": "spd10-5000rpm_flt1zu_35NM.mat",
+      "load_nm": 35,
+      "md5": "84534953068705edc83355faf6babc1d",
+      "sha256": "a644d5eb6abc6a54157a9d417569fa1d540bb2ad5b422da0a5e242e83ec2ad86",
+      "shorted_turns": 1
+    }
+  ],
+  "scientific_acceptance": false,
+  "scope": "same motor, nominal load and actual speed strata; no independent repetitions or inference",
+  "status": "PASS_DESCRIPTIVE",
+  "synthetic_self_test": true,
+  "threshold_selected": false
+}
