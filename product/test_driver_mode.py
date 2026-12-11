@@ -11,7 +11,7 @@ def request(path, data=None):
 
 class DriverModeTests(unittest.TestCase):
     def test_routes(self):
-        for path,mime in [("/driver","text/html"),("/driver.css","text/css"),("/driver.js","application/javascript"),("/driver-vehicle.webp","image/webp")]:
+        for path,mime in [("/driver","text/html"),("/driver.css","text/css"),("/studio.css","text/css"),("/driver.js","application/javascript"),("/driver-vehicle.webp","image/webp")]:
             (status,headers),body=request(path)
             self.assertEqual(status,"200 OK")
             self.assertTrue(headers["Content-Type"].startswith(mime))
@@ -20,6 +20,10 @@ class DriverModeTests(unittest.TestCase):
     def test_empty_entry(self):
         _,body=request("/driver")
         self.assertIn(b"No measurements",body)
+        self.assertIn(b'href="/studio.css"',body)
+        _,cockpit=request("/cockpit")
+        self.assertIn(b'href="/studio.css"',cockpit)
+        self.assertIn(b'data-theme="light"',cockpit)
         self.assertIn(b"not a fault diagnosis",body)
     def test_data_contract(self):
         _,body=request("/api/analyze",{"csv":"t_s,coolant_temp_c\\n0,35\\n10,42\\n20,".replace("\\n","\n"),"thresholds":{"coolant_temp_c":{"max":40}}})
