@@ -2,7 +2,7 @@
 
 | Evidence | Receipt |
 | --- | --- |
-| Five-archive Linux replay | [Exact-checkout run with 18 streams and 22 journals](plan_audit_replay_20261211/README.md) |
+| Five-archive Linux replay | [12 December exact-checkout replay](source_archive_replay_20261212.md) · [Earlier exact-checkout evidence](plan_audit_replay_20261211/README.md) |
 | Academic replay kit | [Candidate source-kit run](defense_candidate_source_kit_replay_20261212.md) · [RC4 offline kit](defense_offline_kit_receipt_20261212.md) |
 | Public application | [Deployment verification](defense_public_deployment_20261211.md) · [HTTP and browser recheck](defense_public_recheck_20261212.md) |
 | Historical Windows replay | [Local read-only verification of the _009 receipt and saved run trees](../docs/BDAPP_WINDOWS_REPLAY_REATTESTATION.md) |
