@@ -1,0 +1,90 @@
+{
+  "status": "PASS_SCOPED",
+  "revision": "cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7",
+  "scope": "source outputs from interrupted invocation and separately executed NASA, Charging A/B and journal audit; no continuous final receipt",
+  "archives_sha256": {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+  },
+  "source": {
+    "matched_streams": 18,
+    "totals": {
+      "records": 10957,
+      "available": 10729,
+      "unavailable": 228,
+      "reviews": 80,
+      "notifications": 4
+    },
+    "receipt_sha256": "736f6920ef25ca4e46f47c8295a8756a5be1f414dbe6a2ecf83643fa9af9a01d"
+  },
+  "nasa": {
+    "revision": "cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7",
+    "status": "PASS_SCOPED",
+    "forecast_rows": 1784,
+    "policy_rows": 7136,
+    "hashes": {
+      "policy_summary.csv": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+      "prequential_predictions.csv": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b"
+    },
+    "seconds": 0.3412269450000167,
+    "continuous_replay": false,
+    "scientific_acceptance": false
+  },
+  "charging_a": {
+    "trials": 238,
+    "runtime_records": 404488,
+    "source_artifacts_verified": 19,
+    "max_prediction_delta": 0,
+    "current_runtime_sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba",
+    "seconds": 26.989248745000168
+  },
+  "charging_b": {
+    "posts": 92,
+    "history_rows": 441072,
+    "records": 155841,
+    "notifications": 14785,
+    "single_matches": 276,
+    "max_probability_delta": 0,
+    "session_runtime_sha256": "171c77190ea82b93a5d2e49e28190b39a8d99ea5da132c7de9b520b271f9fcc1",
+    "seconds": 28.648333712000294
+  },
+  "charging_combined": {
+    "records": 560329,
+    "sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b"
+  },
+  "journals": {
+    "count": 22,
+    "totals": {
+      "original_notifications": 4,
+      "original_reviews": 80,
+      "records": 10957,
+      "unavailable": 228
+    },
+    "stages": {
+      "battery": {
+        "journals": 8,
+        "receipt_sha256": "8ada6f513c83ff45a5676f8815f428f13e0d4926f342fbe00c2ae57765983e22",
+        "records": 555
+      },
+      "regular_grid": {
+        "journals": 6,
+        "receipt_sha256": "26e1fcb1cd30dbcbd77b128be4755580c3b19fdd0d22c0c7373c2547397c40bf",
+        "records": 2654
+      },
+      "sparse": {
+        "journals": 8,
+        "receipt_sha256": "a31b3e0a91d0c3e8939d576daa1a0a85d27dd8a463e31b7dc9b2326e8aed39e1",
+        "records": 7748
+      }
+    },
+    "receipt_sha256": "c691151a8c9b3dcd3503a255a2ee6abc06c8472a4568348caefc0695edba4dda"
+  },
+  "continuous_replay": false,
+  "git_revision_attestation": false,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
