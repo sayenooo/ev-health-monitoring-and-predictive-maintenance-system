@@ -18,7 +18,7 @@ All ten A/B studies ran. Full physical-EV validation remains open.
 | [Thermal](components/thermal/README.md) | Coolant temperature monitoring on four CUPRA Born EVs | Temperature forecast reduced MAE by 17.2–34.1% at 30–120 s; threshold-event validation open |
 | [Charging](components/charging/README.md) | Short-horizon current MAE improved 1.54% in controlled trials | Session-start risk improved Brier score; measured in-session prediction on an independent network remains open |
 
-[Five-component evidence and limitations](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) · [Scientific acceptance criteria](docs/BDAPP_P0_SCIENTIFIC_ACCEPTANCE_20261211.md) · [Retained evidence snapshot](reports/current_evidence_snapshot_20261211.json)
+[Five-component evidence and limitations](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) · [Motor source follow-up](docs/BDAPP_MOTOR_SOURCE_FOLLOWUP.md) · [Scientific acceptance criteria](docs/BDAPP_P0_SCIENTIFIC_ACCEPTANCE_20261211.md) · [Retained evidence snapshot](reports/current_evidence_snapshot_20261211.json)
 
 ## Verify the repository
 
