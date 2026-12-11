@@ -7,7 +7,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 ## Start here — defense submission
 
-[Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
+[Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Historical research catalog](docs/BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
 
 Latest full original-archive replay: **92.58 s**, on exact published commit `019371a`, exit 0; [retained evidence](reports/plan_audit_replay_20261211/README.md). The slides show a separate earlier 164.24 s run. Historical reports remain tied to their own revisions. No field scientific acceptance.
 

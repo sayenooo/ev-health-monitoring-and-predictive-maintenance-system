@@ -12,7 +12,7 @@
 | Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
 | Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md) |
 | Product acceptance | [Public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
-| Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) |
+| Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) · [Historical research and remaining PR catalog](BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) |
 
 Ten research tasks were executed. Battery A remains below the recall gate, and measured-prefix Charging B and independent physical-EV validation remain open. Report negative baseline comparisons transparently. The published deck preserves the earlier verified 164.24-second run; 92.58 seconds is a separate later offline run, not a speed or live latency comparison. Public cloud accounts and private Thermal/Charging model hosting remain gated.
 
