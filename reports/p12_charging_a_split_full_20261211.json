@@ -1,0 +1,42 @@
+{
+  "status": "PASS_SCOPED",
+  "revision": "d7b62c8f0b242d6188702d83113424fb96a512fb",
+  "scope": "100 ordered confirmed trials from interrupted original verifier plus 138 fresh original run_trial invocations in three independent batches; byte-exact aggregate verification in sorted trial order; no continuous run",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "archive_unchanged": true,
+  "trials": 238,
+  "records": 404488,
+  "batches": [
+    {
+      "start": 100,
+      "end": 146,
+      "trials": 46,
+      "records": 100172,
+      "digest": "fcb0565891f8263e350e5cbd4513874b0e4665cde89eee626e5252bc3571116d"
+    },
+    {
+      "start": 146,
+      "end": 192,
+      "trials": 46,
+      "records": 67032,
+      "digest": "0f8530f7d30312c5befb3af14f6df954733a54a3f706ff602d0a77e9bac5c1d5"
+    },
+    {
+      "start": 192,
+      "end": 238,
+      "trials": 46,
+      "records": 69152,
+      "digest": "73ccd68ae1bcf94a49f8768ed2580198d2ddd36f4ad1352b45d0d7cdd8e2443f"
+    }
+  ],
+  "retained_first_100_records": 168132,
+  "current_runtime_sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba",
+  "historical_expected_sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba",
+  "historical_digest_matches": true,
+  "local_detailed_receipt_sha256": "ef652d54eb7074993d3c4ecf34db53f5a2952505d629ac742fb21ee580f9ce53",
+  "continuous_replay": false,
+  "scientific_acceptance": false,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
