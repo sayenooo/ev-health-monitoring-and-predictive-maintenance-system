@@ -21,3 +21,28 @@ Read alongside the frozen [10-slide deck](HealthCar_BDAPP_Defense_Final_20261211
 **What remains before submission?** Rehearse the original 600-second deck, confirm real midterm questions and actual individual contributions with the student, verify instructor submission format, and keep the latest auxiliary work as Q&A material rather than silently altering frozen scores.
 
 P0 ledger: 6 PARTIAL, 2 WAITING_ACCESS, 1 NOT_ACCEPTED, 1 DONE_REVIEW. No full scientific/field or production acceptance.
+
+
+## Subsequent Li V3 battery research — evidence freeze
+
+This supplement is on moving main only. The RC3 slide deck, pinned report and rehearsal materials are not modified. The following is a different, auxiliary voltage-only snapshot detection task on 3,407 previously exposed released snapshots (2,236 nonzero-coded, 1,171 all-zero). The five blocks follow arbitrary release order, not verified physical EV identity or chronological separation.
+
+| Operating point | Pooled recall | Pooled FPR | Mean within-block AUC | All numerical goals by block |
+|---|---:|---:|---:|---:|
+| Mean absolute residual | 79.29% | 9.82% | 0.8804 | 2/5 |
+| Hybrid MAX, pooled 10% | 88.06% | 10.85% | 0.9526 | 2/5 |
+| Hybrid MAX, worst-training-block 10% | 82.69% | 7.86% | 0.9526 | 4/5 |
+
+Sources: [snapshot detection](BDAPP_P01_LI_V3_SNAPSHOT_DETECTION_PROTOCOL_20261212.md), [distribution shift](BDAPP_P01_LI_V3_THRESHOLD_DRIFT_PROTOCOL_20261212.md), [hybrid results](BDAPP_P01_LI_V3_HYBRID_DETECTOR_RESULTS_20261212.md), [calibration results](BDAPP_P01_LI_V3_ROBUST_CALIBRATION_RESULTS_20261212.md), [evidence freeze](BDAPP_P01_LI_V3_EVIDENCE_FREEZE_20261212.md). The [audit run](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48830571767) verified 11 file digests and 40+5 parity checks. All six calibration policies retained; no policy passed every block or was selected for deployment. Worst-training-block 10% still had FPR 12.12% in block 4. No independent vehicle identity, fault onset or prospective early warning established.
+
+### Additional defense Q&A (practice, not actual instructor questions)
+
+**What changed in your battery research?** We combined static voltage deviations and dynamic residual changes using fixed fusion rules, then compared calibration strategies. Relative to the mean residual baseline, the worst-training-block 10% policy detected 76 more positive snapshots and produced 23 fewer false alerts on the same exposed data.
+
+**What does ROC-AUC 0.9526 mean?** It is the unweighted mean of five within-block ranking AUCs for the auxiliary score, not a vehicle-level independent test AUC. Changing decision cutoffs alone does not change this ranking metric.
+
+**Did you satisfy Battery A acceptance?** No. The auxiliary study meets pooled numerical targets but fails the FPR limit in one block. The original Battery A v14 recall remains 63.33/62.50/66.67%. We have no approved independent physical passenger-EV cohort with compatible measured features, dated adjudicated outcomes and verified non-overlap.
+
+**Why not keep tuning the fourth block?** The released outcomes have already been examined. Additional selection on these same blocks cannot establish generalization. The exploratory evidence is frozen; independent admission and pre-outcome model freeze must precede a new scientific test.
+
+**What is the data acquisition plan?** The [SCUT screen](BDAPP_P01_SCUT_MEASURED_FLEET_SCREEN_20261212.md) and [CH-BatteryGen/Guangzhou screen](BDAPP_P01_CH_BATTERYGEN_GUANGZHOU_SCREEN_20261212.md) identify auxiliary or owner-dependent candidates. Three additional requests (Purdue, Central South University, SCUT) have been sent; no permission or eligible cohort confirmed. See [issue #175](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/issues/175). P0.1 PARTIAL / P0.2 NOT_ACCEPTED.
