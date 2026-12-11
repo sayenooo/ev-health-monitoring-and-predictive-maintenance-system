@@ -1,0 +1,90 @@
+{
+  "status": "CHARGING_RAW_PREPARATION_AUDIT",
+  "task": "A",
+  "sources": [
+    {
+      "name": "Technical Validation Code.zip",
+      "bytes": 16909,
+      "sha256": "3e6f1cecf9e0f64855be196ccfd8e84de7f46a9c16ebe45133bfedea70c6aaed",
+      "url": "https://osf.io/download/t7bhp/"
+    },
+    {
+      "name": "High-resolution dataset of electric vehicle charging responses under varied power quality disturbances.zip",
+      "bytes": 23008269,
+      "sha256": "aeda813fbc12dfa167e372bcaa594d9672b7ef3d34ae2f75ff2808252fabe943",
+      "url": "https://osf.io/download/k8qjs/"
+    },
+    {
+      "name": "README.md",
+      "bytes": 5000,
+      "sha256": "9899927eb0f72469cdddaecf8cf9467aeecb4e9d266a1caa1ca5c36177c4f71f",
+      "url": "https://osf.io/download/b6h8u/"
+    }
+  ],
+  "summary": {
+    "stage": "audit_and_causal_preparation_only",
+    "files": 313,
+    "raw_rows": 4061379,
+    "grid_rows": 237582,
+    "complete_current_voltage_rows": 237498,
+    "categories": {
+      "Frequency Deviation": 14,
+      "Harmonic": 27,
+      "Sag_extended": 63,
+      "Temporary Overvoltage": 31,
+      "Temporary Undervoltage": 27,
+      "Transient Overvoltage": 10,
+      "Transient Undervoltage": 10,
+      "Voltage Deviation": 47,
+      "Voltage Interruption": 30,
+      "Voltage Sag": 30,
+      "voltage Swell": 24
+    },
+    "encodings": {
+      "utf-8": 295,
+      "cp1252": 18
+    },
+    "time_backsteps": 0,
+    "time_duplicates": 0,
+    "missing_time": 0,
+    "files_missing_event_start": 12,
+    "files_event_start_outside_record": 10,
+    "duplicate_core_files": 36,
+    "physical_ev_id_available": false,
+    "physical_evse_id_available": false,
+    "source_is_controlled_disturbance": true,
+    "unplanned_failure_outcome_available": false,
+    "models_trained": false,
+    "ttl_seconds": {
+      "current": 0.05,
+      "voltage": 0.05,
+      "status": 0.3,
+      "temperature": 2,
+      "soc": 2
+    },
+    "grid_step_seconds": 0.1,
+    "processing": "backward as-of only; no interpolation, no zero replacement, no clipping of negative current",
+    "provenance_note": "Published source describes adjacent-value interpolation during its own processing; primary pre-processing provenance is not known for each row. No strict live validity claimed.",
+    "checks": 313,
+    "all_checks_passed": true
+  },
+  "historical_counts_match": true,
+  "prepared_path": "data/processed/charging_grid_100ms.parquet",
+  "prepared_sha256": "e5598a49be5c4584e7c1329a38712ffbb53dc8a7a88cf127e50d1174bf198cd3",
+  "expected_sha256": "e5598a49be5c4584e7c1329a38712ffbb53dc8a7a88cf127e50d1174bf198cd3",
+  "prepared_byte_match": true,
+  "independent_alignment": {
+    "files_checked": 313,
+    "snapshots_checked": 237582,
+    "all_passed": true,
+    "method": "independent numpy searchsorted comparison of every released-file snapshot",
+    "models_or_diagnostic_accuracy_tested": false
+  },
+  "models_retrained": false,
+  "physical_failure_validated": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48716156122,
+  "job_id": 149751095607,
+  "executed_commit": "2dab9563ee9517288ac3106ce6783227804d04bf",
+  "evidence_source": "actual hosted job stdout"
+}
