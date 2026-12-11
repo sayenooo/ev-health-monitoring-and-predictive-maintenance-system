@@ -242,3 +242,26 @@ def test_cli_rejects_ambiguous_json_without_report(tmp_path, bad_json):
                            "--output", str(output)], text=True, capture_output=True)
     assert proc.returncode == 1
     assert not output.exists()
+
+
+@pytest.mark.parametrize("number", [1, 2])
+def test_evbattery_public_candidates_remain_blocked(number):
+    path = ROOT / "examples" / "g6" / f"evbattery_dataset{number}_claims.json"
+    report = evaluate(json.loads(path.read_text(encoding="utf-8")))
+    assert report["public_partition"] == f"battery_dataset{number}"
+    assert report["status"] == "BLOCKED"
+    assert {"DEV_OVERLAP_NOT_EXCLUDED", "FAULT_EVENT_TIME_UNVERIFIED",
+            "FAULT_LABEL_NOT_ADJUDICATED", "PACK_IDENTITY_UNKNOWN"} <= codes(report)
+    assert report["independent_ev_acceptance"] is False
+
+
+@pytest.mark.parametrize(("partition", "expected"), [
+    ("battery_dataset1", "TARGETED_NC2023_BRAND1_SUSPECT_OVERLAP"),
+    ("battery_dataset2", "PUBLIC_DATASET2_INSUFFICIENT_POSITIVES"),
+])
+def test_evbattery_known_limitations_cannot_be_overridden(partition, expected):
+    result = evaluate(claimed_ready(source="evbattery_figshare_23301881", partition=partition))
+    assert result["status"] == "BLOCKED"
+    assert expected in codes(result)
+    assert "PUBLIC_EVBATTERY_DATED_FAULT_NOT_ESTABLISHED" in codes(result)
+    assert not result["independent_ev_acceptance"]

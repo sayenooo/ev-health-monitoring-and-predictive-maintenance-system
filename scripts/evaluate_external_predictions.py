@@ -142,6 +142,12 @@ def battery_gate(m):
             and m["average_precision"] > m["prevalence"] else "NUMERIC_FAIL")
 
 
+def battery_sample_gate(m):
+    """Historical 20 October minimum, reported separately from F14 v1 numeric gate."""
+    return ("MINIMUM_COUNTS_MET" if m["positives"] >= 3 and m["negatives"] >= 10
+            else "INSUFFICIENT_CLASS_COUNTS")
+
+
 def charging_gate(m):
     if not (m["units"] == m["labeled"] == m["paired_labeled"]
             and m["positives"] > 0 and m["negatives"] > 0
@@ -177,7 +183,8 @@ def evaluate(plan_raw, predictions_raw, outcomes_raw, *, expected_plan_sha256,
         m = metrics(rows, threshold)
         # Output group identifiers are hashed; report still remains local.
         per_group.append(dict(group_sha256=sha(g.encode()), metrics=m,
-                              numeric_gate=battery_gate(m) if plan["task"] == "battery_a" else None))
+                              numeric_gate=battery_gate(m) if plan["task"] == "battery_a" else None,
+                              historical_sample_gate=battery_sample_gate(m) if plan["task"] == "battery_a" else None))
     if plan["task"] == "battery_a":
         gates = [g["numeric_gate"] for g in per_group]
         gate = ("NUMERIC_FAIL" if "NUMERIC_FAIL" in gates else
@@ -185,11 +192,16 @@ def evaluate(plan_raw, predictions_raw, outcomes_raw, *, expected_plan_sha256,
                 else "NUMERIC_PASS_ONLY")
     else:
         gate = charging_gate(overall)
+    sample_gate = (("MINIMUM_COUNTS_MET" if all(g["historical_sample_gate"] == "MINIMUM_COUNTS_MET" for g in per_group)
+                    else "INSUFFICIENT_CLASS_COUNTS") if plan["task"] == "battery_a" else None)
+    battery_research_gate = (("NUMERIC_AND_MINIMUM_COUNTS_MET_ONLY" if gate == "NUMERIC_PASS_ONLY" and sample_gate == "MINIMUM_COUNTS_MET"
+                              else "BLOCKED_NUMERIC_OR_SAMPLE_EVIDENCE") if plan["task"] == "battery_a" else None)
     return dict(schema_version="healthcar.external_scores_report.v1",
                 task=plan["task"], target=plan["target"], horizon_seconds=plan["horizon_seconds"],
                 threshold=threshold, plan_sha256=expected_plan_sha256,
                 predictions_sha256=expected_predictions_sha256, outcomes_sha256=sha(outcomes_raw),
-                numeric_gate=gate, overall=overall, groups=per_group,
+                numeric_gate=gate, historical_sample_gate=sample_gate,
+                battery_research_gate=battery_research_gate, overall=overall, groups=per_group,
                 score_provenance_verified=False, cohort_independence_verified=False,
                 chronological_freeze_verified=False, independent_scientific_acceptance=False,
                 model_promotion=False)

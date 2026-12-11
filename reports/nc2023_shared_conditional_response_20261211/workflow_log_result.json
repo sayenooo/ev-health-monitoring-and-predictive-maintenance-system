@@ -1,0 +1,212 @@
+{
+  "status": "NC2023_CONDITIONAL_RESPONSE_DEVELOPMENT_ONLY",
+  "responses": [
+    "cell_midpoint_delta",
+    "temperature_midpoint_delta",
+    "mean_cell_spread",
+    "mean_temperature_spread"
+  ],
+  "sample_budget_per_vehicle": 256,
+  "model_evaluations": 6,
+  "ridge_fits": 3,
+  "audit": {
+    "sources": [
+      {
+        "source": "brand1",
+        "raw_windows": 476739,
+        "clean_windows_before_duplicate_filter": 476739,
+        "rejected_qc": 0,
+        "released_ids": 198
+      },
+      {
+        "source": "brand2",
+        "raw_windows": 194245,
+        "clean_windows_before_duplicate_filter": 193101,
+        "rejected_qc": 1144,
+        "released_ids": 49
+      },
+      {
+        "source": "brand3",
+        "raw_windows": 29598,
+        "clean_windows_before_duplicate_filter": 29598,
+        "rejected_qc": 0,
+        "released_ids": 100
+      }
+    ],
+    "clean_cross_owner_hashes": 412,
+    "sampled_cross_owner_removed": 291,
+    "sampled_same_owner_duplicates_removed": 967,
+    "sampled_windows": 75950,
+    "released_ids": 347
+  },
+  "results": [
+    {
+      "held_source": "brand1",
+      "method": "constant",
+      "fit_normal_vehicles": 80,
+      "calibration_normal_vehicles": 44,
+      "threshold": 3.173046331464199,
+      "evs": 198,
+      "TN": 154,
+      "FP": 14,
+      "FN": 14,
+      "TP": 16,
+      "auc": 0.7737103174603175,
+      "AP": 0.6363530320899798,
+      "partial_auc_fpr010": 0.7445697577276525,
+      "recall": 0.5333333333333333,
+      "fpr": 0.08333333333333333,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.3432552381607341,
+        0.7165819208164629
+      ],
+      "fpr_ci95": [
+        0.046308537230498305,
+        0.1358665947160331
+      ],
+      "numeric_gates_met": false
+    },
+    {
+      "held_source": "brand1",
+      "method": "ridge",
+      "fit_normal_vehicles": 80,
+      "calibration_normal_vehicles": 44,
+      "threshold": 2.5234077229497167,
+      "evs": 198,
+      "TN": 160,
+      "FP": 8,
+      "FN": 14,
+      "TP": 16,
+      "auc": 0.8311507936507937,
+      "AP": 0.6648253053205775,
+      "partial_auc_fpr010": 0.7527151211361738,
+      "recall": 0.5333333333333333,
+      "fpr": 0.047619047619047616,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.3432552381607341,
+        0.7165819208164629
+      ],
+      "fpr_ci95": [
+        0.020779820575952988,
+        0.09167016576496509
+      ],
+      "numeric_gates_met": false
+    },
+    {
+      "held_source": "brand2",
+      "method": "constant",
+      "fit_normal_vehicles": 168,
+      "calibration_normal_vehicles": 91,
+      "threshold": 3.614159912421173,
+      "evs": 49,
+      "TN": 30,
+      "FP": 3,
+      "FN": 6,
+      "TP": 10,
+      "auc": 0.8191287878787878,
+      "AP": 0.7901412543244819,
+      "partial_auc_fpr010": 0.782695374800638,
+      "recall": 0.625,
+      "fpr": 0.09090909090909091,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.35434609430207814,
+        0.8480163249188779
+      ],
+      "fpr_ci95": [
+        0.01915494298740492,
+        0.24331635075915503
+      ],
+      "numeric_gates_met": false
+    },
+    {
+      "held_source": "brand2",
+      "method": "ridge",
+      "fit_normal_vehicles": 168,
+      "calibration_normal_vehicles": 91,
+      "threshold": 2.588000578695977,
+      "evs": 49,
+      "TN": 26,
+      "FP": 7,
+      "FN": 5,
+      "TP": 11,
+      "auc": 0.8162878787878787,
+      "AP": 0.8027951649095967,
+      "partial_auc_fpr010": 0.782695374800638,
+      "recall": 0.6875,
+      "fpr": 0.21212121212121213,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.41337936354864135,
+        0.8898300452828825
+      ],
+      "fpr_ci95": [
+        0.08980424454270132,
+        0.3890809196741135
+      ],
+      "numeric_gates_met": false
+    },
+    {
+      "held_source": "brand3",
+      "method": "constant",
+      "fit_normal_vehicles": 130,
+      "calibration_normal_vehicles": 71,
+      "threshold": 3.0553256703636107,
+      "evs": 100,
+      "TN": 69,
+      "FP": 22,
+      "FN": 8,
+      "TP": 1,
+      "auc": 0.5378510378510378,
+      "AP": 0.09974420485045928,
+      "partial_auc_fpr010": 0.47368421052631576,
+      "recall": 0.1111111111111111,
+      "fpr": 0.24175824175824176,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.002809136746599214,
+        0.48249651491733697
+      ],
+      "fpr_ci95": [
+        0.15812981393594333,
+        0.3428344014520479
+      ],
+      "numeric_gates_met": false
+    },
+    {
+      "held_source": "brand3",
+      "method": "ridge",
+      "fit_normal_vehicles": 130,
+      "calibration_normal_vehicles": 71,
+      "threshold": 2.4166393392138397,
+      "evs": 100,
+      "TN": 65,
+      "FP": 26,
+      "FN": 8,
+      "TP": 1,
+      "auc": 0.6019536019536018,
+      "AP": 0.11260240108523609,
+      "partial_auc_fpr010": 0.47368421052631576,
+      "recall": 0.1111111111111111,
+      "fpr": 0.2857142857142857,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.002809136746599214,
+        0.48249651491733697
+      ],
+      "fpr_ci95": [
+        0.19586581460112518,
+        0.38998824905766266
+      ],
+      "numeric_gates_met": false
+    }
+  ],
+  "evbattery_records_read": false,
+  "evbattery_outcomes_read": false,
+  "external_evaluation": false,
+  "prediction_horizon_validated": false,
+  "model_promotion": false,
+  "scientific_acceptance": false
+}

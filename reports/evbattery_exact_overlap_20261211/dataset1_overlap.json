@@ -1,0 +1,38 @@
+{
+  "status": "EXACT_SCREEN_ONLY",
+  "candidate": "battery_dataset1.tar.gz",
+  "candidate_snippets": 629121,
+  "candidate_released_ids": 217,
+  "sources": [
+    {
+      "source": "battery_brand1.tar.gz",
+      "scanned_snippets": 476739,
+      "released_ids": 198,
+      "exact_reuse_pairs": 0,
+      "candidate_ids_with_reuse": 0,
+      "matching_window_pair_occurrences": 0
+    },
+    {
+      "source": "battery_brand2.tar.gz",
+      "scanned_snippets": 194245,
+      "released_ids": 49,
+      "exact_reuse_pairs": 0,
+      "candidate_ids_with_reuse": 0,
+      "matching_window_pair_occurrences": 0
+    },
+    {
+      "source": "battery_brand3.tar.gz",
+      "scanned_snippets": 29598,
+      "released_ids": 100,
+      "exact_reuse_pairs": 0,
+      "candidate_ids_with_reuse": 0,
+      "matching_window_pair_occurrences": 0
+    }
+  ],
+  "candidate_ids_with_any_exact_reuse": 0,
+  "candidate_ids_without_exact_reuse": 217,
+  "physical_independence_verified": false,
+  "independent_ev_validation": false,
+  "label_values_used": false,
+  "scientific_acceptance": false
+}

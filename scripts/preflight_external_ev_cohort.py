@@ -19,7 +19,7 @@ SOURCE_IDS = {
 }
 ALLOWED_PARTITIONS = {
     "cao_zenodo_10656500": {"DTI", "QAS", "GIS", "all"},
-    "evbattery_figshare_23301881": {"battery_dataset3", "all"},
+    "evbattery_figshare_23301881": {"battery_dataset1", "battery_dataset2", "battery_dataset3", "all"},
     "changan_ivst": {"one_ev_sample", "all"},
     "xie_zenodo_18328701": {"pilot", "all"},
     "other_public": {"other"},
@@ -62,6 +62,11 @@ KNOWN_CONFLICTS = {
     ("cao_zenodo_10656500", "all"): (
         "KNOWN_SOURCE_EXPOSURE_DTI",
         "A whole-Cao holdout includes already inspected DTI source data.",
+    ),
+    ("evbattery_figshare_23301881", "battery_dataset1"): (
+        "TARGETED_NC2023_BRAND1_SUSPECT_OVERLAP",
+        "14 suspect pairs; 9 corroborated in at least three released sessions. "
+        "Entire partition blocked pending identity adjudication and new reviewed cohort.",
     ),
     ("evbattery_figshare_23301881", "battery_dataset3"): (
         "REPORTED_NC2023_BRAND2_OVERLAP",
@@ -140,6 +145,12 @@ def evaluate(manual):
     if c["target_horizon"] != "frozen_before_holdout":
         block("HORIZON_NOT_FROZEN", "Target horizon and evaluation procedure not preregistered.")
     if task == "battery_a_fault":
+        if src == "evbattery_figshare_23301881":
+            block("PUBLIC_EVBATTERY_DATED_FAULT_NOT_ESTABLISHED",
+                  "The released health labels do not provide verified event dates; an independently reviewed new source record is required.")
+            if partition == "battery_dataset2":
+                block("PUBLIC_DATASET2_INSUFFICIENT_POSITIVES",
+                      "One published positive before exclusions is below the historical three-positive minimum.")
         if c["label_provenance"] != "adjudicated_dated_fault":
             block("FAULT_LABEL_NOT_ADJUDICATED", "Historical binary/engineering labels do not prove dated faults.")
         if c["fault_event_dates"] != "verified_dated":

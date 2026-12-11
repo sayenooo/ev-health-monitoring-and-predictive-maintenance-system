@@ -1,0 +1,52 @@
+# Battery A — external source acquisition update (11 December 2026)
+
+Metadata-only review against Master Plan G2/G4/G6, Battery subplan and existing M04/F12/F14. No publisher data bytes downloaded, no label files accessed, no fit, no new score, no acceptance or model promotion. Keep the original plans and numerical gates unchanged.
+
+## Admission matrix
+
+| Source | Evidence | Decision / next action |
+|---|---|---|
+| Cao DTI/QAS/GIS | [Original public record](https://zenodo.org/records/10656500), CC BY 4.0, 38.1 GB; paper reports 515 EV and 18.2M records. [Curator schema](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/cao_SCHEMA.md) reports no physical timestamps, one temperature scalar, inferred channels and GIS unmapped. DTI previously inspected. | BLOCK direct frozen 128x8 transfer. Request original clock, raw measured channels including both temperature extrema, deidentified identity crosswalk, dated adjudicated outcomes and normal controls. QAS is a possible separate retrospective voltage/current/SOC research task, not evidence of independent acceptance. Do not deserialize untrusted pickles on host or in public service. |
+| Li/DeFault | [Final paper](https://www.sciencedirect.com/science/article/pii/S2405829726007701), [processed release cited by authors](https://zenodo.org/records/23980122) (direct access not verified); [curator schema](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/li2026_evfault_SCHEMA.md) reports 3407 snapshots, 50x14 cell voltage in mV, no EV IDs, measured time, current or temperature. Earlier [record](https://zenodo.org/records/19006180) has restricted files. | BLOCK independent EV scoring and random snapshot train/test splitting. Request snapshot-to-EV/pack groups, original clocks and channels, independently adjudicated outcomes and dates, license confirmation. Separate voltage-only development protocol possible with trustworthy vehicle groups; raw data withheld. |
+| EVBattery datasets 1/2 | [Paper](https://arxiv.org/abs/2201.12358), [previous exact feasibility audit](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/1115c47717451b3b42ccd0bed65a09fd81f1c30d/docs/BATTERY_EXTERNAL_COHORT_FEASIBILITY_20261114.md). Nominal 128x8 shape; known dataset3 overlap with all 49 NC2023 brand2 vehicles; remaining 415 not cleared. | PRIORITY for compatibility screening. Exclude dataset3; verify overlap of remaining candidates with all exposed NC2023 vehicles, physical channel semantics and anonymized clock transforms, then adjudication. Do not read test outcomes for model selection. |
+| CH-BatteryGen | [Publisher repository](https://github.com/CH-BatteryGen/dataset-warehouse) explicitly describes AI-generated data based on real NEV data. | SYNTHETIC benchmark only; never count as independent physical EVs. |
+| SCANIA Component X | [Original paper](https://www.nature.com/articles/s41597-025-04802-6), [dataset](https://researchdata.se/en/catalogue/dataset/2024-34). Anonymized truck engine component and repair records. | Separate cross-domain benchmark; verify historical exposure and independent split first. Not a Battery A dataset. |
+| Public Battery Field Data | [Curator repository](https://github.com/Astrolabe-Analytics/public-battery-field-data), v1.3 describes 37 releases. | Discovery/schema audit resource, not a single homogeneous cohort. Cite original sources; verify per-source rights. |
+
+## Execution order and gates
+
+1. Freeze the precise deployed candidate, feature extraction, preprocessing, profile mapping, threshold, calibration and abstention policy. The existing nested development predictions alone do not constitute a single deployable frozen estimator.
+2. Establish physical identity non-overlap, full measured-channel semantics and clock for `volt,current,soc,max_single_volt,min_single_volt,max_temp,min_temp,timestamp`. Do not fabricate missing inputs or timing. Prefer EVBattery 1/2 metadata screening and authorized compatible independent data.
+3. Verify independently adjudicated fault timing and comparable normal controls, source rights, and independent reviewer approval; use existing F12 preflight. If voltage-only, register a distinct target and group-disjoint protocol, not a silent substitution.
+4. Produce and hash predictions before opening outcomes. Use existing F14 evaluator; per predeclared profile AUC >=0.75, recall >=0.70, FPR <=0.10, AP above prevalence; retain unknowns and abstentions. Negative outcomes remain valid research evidence.
+5. Update scientific registry only with verified results; no private raw data or vehicle identifiers in GitHub.
+
+Status: OPEN_FIELD / METADATA_SCREEN_ONLY. No independent cohort admitted. The published metadata and curator audits are useful but not direct inspection of publisher files. No new request was sent.
+
+## EVBattery acquisition increment
+
+Primary paper v3: https://arxiv.org/abs/2201.12358. Publisher record v1: https://doi.org/10.6084/m9.figshare.23301881.v1. Third-party schema: https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/evbattery_SCHEMA.md (CC BY-NC-SA 4.0 listed by curator; verify publisher terms before use).
+
+The two candidate archives contain 217 and 198 labeled EVs respectively; published anomaly counts 31 and 1. Dataset3 is excluded (known overlap). Dataset2 alone has too few positive EVs for a convincing recall estimate. Labels reflect a reported fire or lithium-plating event up to collection, not a dated incident per snippet. The public timestamps are transformed within-snippet clocks; do not interpret as physical calendar time or demonstrate lead time. `volt` denotes average cell voltage, not measured pack voltage. Overlap across the remaining 415 EVs and all exposed NC2023 development EVs is not cleared.
+
+```powershell
+python scripts/acquire_evbattery.py --output-dir ../HealthCar-private/evbattery --metadata-only
+python scripts/acquire_evbattery.py --output-dir ../HealthCar-private/evbattery
+python -m pytest -q tests/test_acquire_evbattery.py
+```
+
+The new script queries the pinned publisher article version, selects only archives 1/2, requires publisher byte size and MD5, computes SHA-256, and leaves all data private. It neither extracts archives nor reads labels/pickles. The receipt attests downloaded archive integrity only. If the publisher metadata schema or filename differs, stop rather than silently substituting another release. Interrupted downloads retain .partial files; inspect/delete them before retry. Existing valid completed archives can be reused prior to receipt publication.
+
+Actual download attempt in the current execution container failed DNS resolution for api.figshare.com. The publisher web record was also inaccessible via the browsing tool. No archives were acquired and no live API validation was performed. Unit tests are synthetic and await hosted CI. No raw dataset committed. Source acquisition, overlap adjudication, compatible frozen model and independent scientific evaluation remain OPEN.
+
+## User-supplied EVBattery archives — 11 December
+
+Google Drive metadata returned the following aggregate file inventory. These are provider-reported hashes, not independently computed local hashes or matched publisher checksums.
+
+| Archive | Bytes | SHA-256 reported by Drive | Disposition |
+|---|---:|---|---|
+| battery_dataset1.tar.gz | 812110847 | `bf56f38ef1f0c96bb184f085f261f72092d16366c5efb7264df55e68fba16be5` | Candidate; transfer rejected HTTP 413 |
+| battery_dataset2.tar.gz | 418251471 | `265e3a7b6cedcd8a6c1844c20c9e69f0de7dcdee07f10816c29479791366107f` | Candidate; working-copy transfer reported success, runtime unavailable for readback |
+| battery_dataset3.tar.gz | 177847087 | `0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad` | Excluded known overlapping cohort; not transferred |
+
+No raw records or outcomes inspected, no local checksum computed, no publisher checksum comparison, no new model scores. No private Drive IDs/links or source bytes published. External acceptance remains open. Next: obtain archive 1 in bounded parts or execute the local audit; rehash both complete files before inspecting archive structure.

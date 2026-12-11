@@ -1,0 +1,60 @@
+name: EVBattery targeted suspect-pair recheck
+on:
+  push:
+    branches: [research/battery-external-source-admission-20261211]
+    paths: ['.github/workflows/evbattery-targeted-recheck.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: evbattery-targeted-recheck
+  cancel-in-progress: false
+jobs:
+  targeted-recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.3.5 pytest==8.4.2
+      - name: Test exact-overlap and acquisition logic
+        run: python -m pytest -q tests/test_screen_evbattery_nc2023_overlap.py tests/test_acquire_evbattery.py tests/test_screen_evbattery_rounded_tolerance.py tests/test_recheck_evbattery_suspect_pairs.py
+      - name: Acquire only public publisher archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/healthcar-public"
+          mkdir -p "$base/evbattery" "$base/nc2023" "$base/receipts"
+          get() {
+            curl --fail --location --silent --show-error --retry 2 --connect-timeout 30 --max-time 600 --output "$2.partial" "https://ndownloader.figshare.com/files/$1"
+            printf '%s  %s\n' "$3" "$2.partial" | sha256sum -c -
+            mv "$2.partial" "$2"
+          }
+          get 41076449 "$base/evbattery/battery_dataset1.tar.gz" bf56f38ef1f0c96bb184f085f261f72092d16366c5efb7264df55e68fba16be5
+          get 41520222 "$base/nc2023/battery_brand1.tar.gz" eed43833f20dc81f943512a639c2a1896f4000f1280972270807ec3b19adb0f6
+          get 41519265 "$base/nc2023/battery_brand2.tar.gz" 9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47
+          get 41076458 "$base/evbattery/battery_dataset3.tar.gz" 0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad
+          mkdir -p "$base/all"
+          for file in "$base/evbattery/"*.tar.gz "$base/nc2023/"*.tar.gz; do ln "$file" "$base/all/"; done
+      - name: Reference identity and targeted session checks
+        run: python scripts/recheck_evbattery_suspect_pairs.py --archives "$RUNNER_TEMP/healthcar-public/all" --output "$RUNNER_TEMP/healthcar-public/receipts/targeted_recheck.json"
+      - name: Publish aggregate receipt only
+        uses: actions/upload-artifact@v4
+        with:
+          name: evbattery-targeted-recheck-aggregate
+          path: ${{ runner.temp }}/healthcar-public/receipts/targeted_recheck.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove downloaded public archives
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/healthcar-public"
