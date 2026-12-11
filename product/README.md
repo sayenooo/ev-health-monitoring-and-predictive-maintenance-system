@@ -93,3 +93,7 @@ Original depth-sorted SVG projection with shaded body/cabin, wheels, X-ray, exte
 ## v2.3 candidate — WebGL cockpit
 
 GPU triangle rasterization of the original procedural mesh with per-face illumination, opaque depth test and separate translucent draw pass. On-demand redraw, fixed 1200x675 framebuffer, component picking, user-selectable SVG compatibility mode and automatic fallback on WebGL context loss. Software WebGL browser CI is not proof of physical GPU performance. No photorealistic CAD asset or actual vehicle integration. Depends on the v2.2 SVG visibility fix; await both sets of acceptance checks.
+
+## v2.4 candidate — detailed procedural fastback
+
+Original interpolated body and cabin sections, wheel-arch clearance, 32-segment tires, rim bands, brake discs and ten spokes per wheel, glass roof, light and trim surfaces. Shared-vertex illumination for WebGL and averaged face shading for SVG; five internal component meshes and view modes preserved. New geometry checks and exterior/X-ray screenshot coverage. No licensed external model or OEM CAD; stylized geometry rather than photorealism. Depends on v2.3 acceptance.

@@ -5,11 +5,11 @@ function color(hex,shade){return [1,3,5].map(i=>Math.min(1,parseInt(hex.slice(i,
 function buffers(faces,selected){
  const solid=[],alpha=[];
  for(const f of faces){
-  const rgb=color(f.key?(f.key===selected?"#72d2ff":"#577f9c"):f.color,f.shade);
+  const hex=f.key?(f.key===selected?"#72d2ff":"#577f9c"):f.color;
   const dst=f.opacity>=1?solid:alpha;
   for(let i=1;i+1<f.points.length;i++)for(const k of [0,i,i+1]){
    const [x,y]=f.points[k],z=f.depths[k];
-   dst.push(x/W*2-1,1-y/H*2,-z/20,...rgb,f.opacity);
+   const rgb=color(hex,f.vertexShades?.[k]??f.shade);dst.push(x/W*2-1,1-y/H*2,-z/20,...rgb,f.opacity);
   }
  }
  return {solid:new Float32Array(solid),alpha:new Float32Array(alpha)}
