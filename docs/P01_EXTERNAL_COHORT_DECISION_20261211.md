@@ -47,3 +47,8 @@ Kaleem et al., DOI 10.1038/s41598-024-82960-0 (30 Dec 2024), describes two real 
 ## Attached archive scope check (11 December 2026)
 
 Two available user-provided ZIP attachments were locally opened and CRC-tested, without loading serialized models. `github-actions-artifact-16490848216.zip` (SHA-256 e7c8a73f7f699868c3b7ba9b1d6e37f36f58c478887527f54b13ac1b445ab236) contains one `nasa-current-integration.json` report. Recalculation from its 636 unique cell/discharge rows across B0005/B0006/B0007/B0018 reproduced CellTwin-style MAE 1.1138270115698138e-6 Ah and 636/636 within 20 ppm; this is internal report arithmetic verification, not new raw-MAT or publisher ZIP attestation. The report itself has publisher_zip_verified=false and scientific_acceptance=false. `HealthCar_Inverter_Completed_Research_Package(2).zip` (SHA-256 5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343) has 55 members under HealthCar_Inverter/, CRC PASS; not a passenger-EV battery fault cohort. Neither attachment changes P0.1 admission. Gmail: AVILOO automatic acknowledgement only; Heng Li inquiry remains a draft. No new run or model score. P0.1 PARTIAL / EXTERNAL DATA REQUIRED.
+
+
+## Alok9303 user-supplied RUL repository
+
+[Executed CSV and code review](P01_ALOK9303_RUL_SOURCE_REVIEW_20261211.md): 15064 rows, 14 inferred sequences, all RUL values equal last cycle index minus current cycle index. Matches published laboratory HNEI cell RUL summary characteristics; primary raw linkage not attested. No physical EV identities, dated faults or compatible BMS. Random row split and full-data feature selection/filtering do not meet frozen independent validation. NOT_ADMITTED, no model execution or raw redistribution.
