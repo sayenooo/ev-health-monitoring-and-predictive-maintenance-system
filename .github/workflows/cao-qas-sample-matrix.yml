@@ -1,0 +1,32 @@
+name: Cao QAS five-archive numeric sample
+on:
+  push:
+    branches: [research/cao-nc2023-comparability-20261211]
+    paths: ['scripts/audit_cao_qas_sample_matrix.py', '.github/workflows/cao-qas-sample-matrix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        archive: [QAS_1.zip, QAS_2.zip, QAS_3.zip, QAS_4.zip, QAS_5.zip]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python scripts/audit_cao_qas_sample_matrix.py --archive "${{ matrix.archive }}" --output "$RUNNER_TEMP/qas-sample.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qas-sample-${{ matrix.archive }}
+          path: ${{ runner.temp }}/qas-sample.json
+          if-no-files-found: warn
+          retention-days: 7
