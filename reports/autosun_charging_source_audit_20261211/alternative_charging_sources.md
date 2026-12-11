@@ -62,3 +62,15 @@ All strata reconcile. No prospective activity or receipt-clock evidence; end tim
 ### Jiaxing retrospective start-clock baseline — registered
 
 Frozen script c7e089607aa6fecd612019f2c50dc2d8ed6e907b, workflow 7b1e1ad2ecec1e8fd2d089fcb5d9098585a3c69b. Reverify the pinned original archive. Use only four start-time cyclic features (time of day and weekday sine/cosine), fixed L2 logistic regression C=1, chronological 60/20/20 split by unique start dates and 30-minute boundary purge. No identifiers, total energy, prices, session duration or outcome as predictors. Fit on first block, choose a conservative threshold on calibration negatives only for empirical FPR <=10%, evaluate once on final block. Compare with training prevalence constant, report AUC/AP, Brier/log loss, recall/FPR and confusion counts. For each landmark select recorded sessions ending after L; target is recorded end in three named fault families by minute 30. Other faults are competing events for this defined endpoint; test-only sensitivity excludes those occurring in the window. This is retrospective conditional risk, not confirmed active status; no physical group disjointness or validated HealthCar target, no prefix telemetry, no promotion. Results pending.
+
+### Executed Jiaxing retrospective start-clock baseline
+
+[Run 48749198257](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48749198257) SUCCESS; artifact 16502137474 downloaded, local ZIP CRC passed and SHA-256 matched Actions metadata `1c0f8af1435484f25cdf8b5ca60d13824880bd47961025cd77d6a0001d24d10d`. [Actual aggregate receipt](jiaxing_start_clock_baseline_receipt.json) preserved from the run's JSON log. 441,077 rows, 24 boundary purges, 218,961/95,335/126,757 session split before landmark conditioning. Date cuts 2021-03-14 and 2021-08-07. Eight synthetic guard checks passed. Calibration-only FPR <=10%; fixed threshold carried unchanged to test.
+
+| Landmark min | Test n | Positive | AUC | Recall | FPR | Brier relative improvement vs prior |
+|---|---:|---:|---:|---:|---:|---:|
+| 5 | 104970 | 3634 | 0.4921 | 10.98% | 10.20% | -0.114% |
+| 10 | 98787 | 2646 | 0.4941 | 11.22% | 10.28% | -0.065% |
+| 15 | 91811 | 1983 | 0.4977 | 10.84% | 10.10% | -0.035% |
+
+All test AUCs below 0.5, recall around 11%, test FPR above 10%, Brier and log loss worse than training-prevalence constant. Excluding ambiguous other-fault events in test does not materially change discrimination. Negative result retained, no tuning against this test set, no model promoted. One positive per landmark lost to the boundary purge relative to previous full census. These are descriptive results for the recorded-end surrogate and a temporal split within Jiaxing, not a test of the original P0.8/P0.9 target or an independent physical network. Calendar-only covariates are insufficient in this fixed model; no conclusion that all other models or features fail. Linked source telemetry, prospective availability, outcome mapping and independence are unresolved.
