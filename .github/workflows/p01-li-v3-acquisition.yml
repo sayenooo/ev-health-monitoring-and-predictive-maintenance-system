@@ -1,0 +1,43 @@
+name: P0.1 Li open V3 fault dataset acquisition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p01-li-v3-acquisition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y libarchive-tools
+      - name: Verify original public RAR and metadata
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,json,os,subprocess
+          from pathlib import Path,PurePosixPath
+          from collections import Counter
+          root=Path(os.environ['RUNNER_TEMP']); p=root/'li-v3.rar'
+          with urllib.request.urlopen('https://zenodo.org/api/records/23980122',timeout=40) as f:meta=json.load(f)
+          entry=[x for x in meta['files'] if x['key']=='Data & Code.rar']
+          assert len(entry)==1
+          entry=entry[0];size=int(entry['size']);assert 0<size<40*1024**2
+          assert entry['checksum']=='md5:33d92788aa81eb78b5184a106140ad02'
+          md5=hashlib.md5();sha=hashlib.sha256();n=0
+          with urllib.request.urlopen(entry['links']['self'],timeout=60) as f,p.open('xb') as out:
+              while b:=f.read(1024*1024):
+                  n+=len(b);assert n<=size;md5.update(b);sha.update(b);out.write(b)
+          assert n==size and md5.hexdigest()==entry['checksum'].split(':')[1]
+          names=subprocess.check_output(['bsdtar','-tf',str(p)],text=True).splitlines()
+          assert all(not PurePosixPath(x).is_absolute() and '..' not in PurePosixPath(x).parts for x in names)
+          files=[x for x in names if not x.endswith('/')]
+          data=[x for x in files if 'data' in [s.lower() for s in PurePosixPath(x).parts[:-1]] and x.lower().endswith('.csv')]
+          labels=[x for x in files if 'label' in [s.lower() for s in PurePosixPath(x).parts[:-1]] and x.lower().endswith('.csv')]
+          d=dict(record=23980122,bytes=n,publisher_md5_verified=True,sha256=sha.hexdigest(),entries=len(files),extensions=dict(Counter(PurePosixPath(x).suffix.lower() for x in files)),data_csv_members=len(data),label_csv_members=len(labels),matching_snapshot_names=len({PurePosixPath(x).stem for x in data}&{PurePosixPath(x).stem for x in labels}),raw_outcome_values_opened=False,archive_member_crc_verified=False,physical_vehicle_identity_verified=False,full_bms_contract_verified=False,field_cohort_admitted=False)
+          (root/'li-receipt.json').write_text(json.dumps(d,indent=2));print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: li-v3-acquisition-receipt
+          path: ${{ runner.temp }}/li-receipt.json
