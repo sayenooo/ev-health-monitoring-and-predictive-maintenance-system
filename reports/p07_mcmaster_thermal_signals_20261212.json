@@ -1,0 +1,3008 @@
+{
+  "archive_sha256": "74885cc1c90f0f8e49b15ad317b59037826418c5f32defaa8bb3527e44cb67e1",
+  "doi": "10.5683/SP3/THZTJC",
+  "fault_onset_verified": false,
+  "matlab_code_executed": false,
+  "measured_temperature_elements": 2803896,
+  "measured_temperature_finite": 2803896,
+  "member_count": 14,
+  "members": [
+    {
+      "clock": {
+        "duration_seconds": 11187,
+        "first": 1,
+        "last": 11188,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 11188,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/Fanoffon_15C_Long_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 805536,
+          "finite": 805536,
+          "max": 46,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 11188,
+          "finite": 11188,
+          "max": 136.38568688528875,
+          "min": -160.5828550502232,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 805536,
+          "finite": 805536,
+          "max": 143.85933256313905,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 805536,
+          "finite": 805536,
+          "max": 1.06349310329191,
+          "min": 0.1516302074623652,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 805536,
+          "finite": 805536,
+          "max": 32.74535209056967,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 11188,
+          "finite": 11188,
+          "max": 11188,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            11188,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 805536,
+          "finite": 805527,
+          "max": 4.2,
+          "min": 2.872,
+          "nonfinite": 9,
+          "shape": [
+            11188,
+            72
+          ]
+        }
+      },
+      "sha256": "abc12d3122dc966d50ad603d7ff2d2f682c3813ba39b436652773d0bb0094695",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            11188,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            11188,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            11188,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            11188,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            11188,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 757,
+        "first": 1,
+        "last": 758,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 758,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/HWCUST_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 54576,
+          "finite": 54576,
+          "max": 31,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 758,
+          "finite": 758,
+          "max": 52.36,
+          "min": -192.84,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 54576,
+          "finite": 54576,
+          "max": 182.6149891148344,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 54576,
+          "finite": 54576,
+          "max": 0.9208286064359237,
+          "min": 0.17492448045321277,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 54576,
+          "finite": 54576,
+          "max": 25.85858986836479,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 758,
+          "finite": 758,
+          "max": 758,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 54576,
+          "finite": 54576,
+          "max": 4.2,
+          "min": 2.897,
+          "nonfinite": 0,
+          "shape": [
+            758,
+            72
+          ]
+        }
+      },
+      "sha256": "57f2572a538e12e1a3ede90dec49e765d53321df3986d04be8e2d52767c04e7a",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            758,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            758,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Obj1",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            758,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            758,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            758,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 837,
+        "first": 1,
+        "last": 838,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 838,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/HWCUST_25C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 60336,
+          "finite": 60336,
+          "max": 39,
+          "min": 24,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 838,
+          "finite": 838,
+          "max": 54.005712062307694,
+          "min": -176.72571428571428,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 60336,
+          "finite": 60336,
+          "max": 146.89509966,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 60336,
+          "finite": 60336,
+          "max": 0.9516281475226658,
+          "min": 0.1274927504918269,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 60336,
+          "finite": 60336,
+          "max": 32.93865543752378,
+          "min": 24,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 838,
+          "finite": 838,
+          "max": 838,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 60336,
+          "finite": 60336,
+          "max": 4.186,
+          "min": 2.901,
+          "nonfinite": 0,
+          "shape": [
+            838,
+            72
+          ]
+        }
+      },
+      "sha256": "dff117242e3913a33424ae92894d51a5348198479815be8dcc679763059f1071",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            838,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            838,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            838,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            838,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            838,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 4232,
+        "first": 1,
+        "last": 4233,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 4233,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/HWFET_15C_ModuleBlocked_Long_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 304776,
+          "finite": 304776,
+          "max": 37,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 4233,
+          "finite": 4233,
+          "max": 75.41142857142857,
+          "min": -84.6,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 304776,
+          "finite": 304776,
+          "max": 50.543284288891726,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 304776,
+          "finite": 304776,
+          "max": 0.930034438480494,
+          "min": 0.0834874658515692,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 304776,
+          "finite": 304776,
+          "max": 30.483679450243926,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 4233,
+          "finite": 4233,
+          "max": 4233,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            4233,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 304776,
+          "finite": 304773,
+          "max": 4.148,
+          "min": 2.938,
+          "nonfinite": 3,
+          "shape": [
+            4233,
+            72
+          ]
+        }
+      },
+      "sha256": "77d223c3b8a1992e83d42516bc0bd647ba85f15c60d0d88186982f0b79d7d38d",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            4233,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            4233,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            4233,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            4233,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            4233,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 1272,
+        "first": 1,
+        "last": 1273,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 1273,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/HWFET_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 91656,
+          "finite": 91656,
+          "max": 28,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 1273,
+          "finite": 1273,
+          "max": 66.57142857142857,
+          "min": -77.6742857142857,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 91656,
+          "finite": 91656,
+          "max": 35.64495459088636,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 91656,
+          "finite": 91656,
+          "max": 0.9272807916370287,
+          "min": 0.16361104955576866,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 91656,
+          "finite": 91656,
+          "max": 22.59554243809265,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 1273,
+          "finite": 1273,
+          "max": 1273,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 91656,
+          "finite": 91656,
+          "max": 4.199,
+          "min": 2.901,
+          "nonfinite": 0,
+          "shape": [
+            1273,
+            72
+          ]
+        }
+      },
+      "sha256": "cd14de092353e907a4e7918855c132c35e319d1a2602c3caac1b9e413cf19334",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            1273,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            1273,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Obj1",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            1273,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            1273,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            1273,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 1492,
+        "first": 1,
+        "last": 1493,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 1493,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/HWFET_25C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 107496,
+          "finite": 107496,
+          "max": 37,
+          "min": 25,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 1493,
+          "finite": 1493,
+          "max": 71.96857142857144,
+          "min": -56.842857142857135,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 107496,
+          "finite": 107496,
+          "max": 21.62566584,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 107496,
+          "finite": 107496,
+          "max": 0.9409173146368423,
+          "min": 0.08389069994240368,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 107496,
+          "finite": 107496,
+          "max": 31.521316919359037,
+          "min": 25,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 1493,
+          "finite": 1493,
+          "max": 1493,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 107496,
+          "finite": 107496,
+          "max": 4.2,
+          "min": 2.922,
+          "nonfinite": 0,
+          "shape": [
+            1493,
+            72
+          ]
+        }
+      },
+      "sha256": "6f8f00d2501032fb3e613fdd5c8d386262a1abbd362f5d4b27af9f528b732c83",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            1493,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            1493,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            1493,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            1493,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            1493,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 2256,
+        "first": 1,
+        "last": 2257,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 2257,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/LA92_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 162504,
+          "finite": 162504,
+          "max": 30,
+          "min": 10,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 2257,
+          "finite": 2257,
+          "max": 135.79714285714283,
+          "min": -125.52286106654574,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 162504,
+          "finite": 162504,
+          "max": 78.38661148190087,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 162504,
+          "finite": 162504,
+          "max": 0.9489859660453281,
+          "min": 0.1179344515574312,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 162504,
+          "finite": 162504,
+          "max": 25.078906662621705,
+          "min": 11,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 2257,
+          "finite": 2257,
+          "max": 2257,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 162504,
+          "finite": 162504,
+          "max": 4.199,
+          "min": 2.936,
+          "nonfinite": 0,
+          "shape": [
+            2257,
+            72
+          ]
+        }
+      },
+      "sha256": "10fe977b73354ea504ba1085e97a8f466dd971d518510fb12181c4fdb5f273fb",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            2257,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            2257,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            2257,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            2257,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            2257,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 2313,
+        "first": 1,
+        "last": 2314,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 2314,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/LA92_25C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 166608,
+          "finite": 166608,
+          "max": 37,
+          "min": 25,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 2314,
+          "finite": 2314,
+          "max": 138.7257142857143,
+          "min": -131.68567092895506,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 166608,
+          "finite": 166608,
+          "max": 77.80473351863198,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 166608,
+          "finite": 166608,
+          "max": 0.9212250656632441,
+          "min": 0.07462621370811526,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 166608,
+          "finite": 166608,
+          "max": 32.9594607369047,
+          "min": 24.999999992779067,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 2314,
+          "finite": 2314,
+          "max": 2314,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 166608,
+          "finite": 166608,
+          "max": 4.194999633789063,
+          "min": 2.91,
+          "nonfinite": 0,
+          "shape": [
+            2314,
+            72
+          ]
+        }
+      },
+      "sha256": "67d6f1a9495d9d2354934c4af0cf3785e973379af1692861495305fc5a44621f",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            2314,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            2314,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            2314,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            2314,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            2314,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 2011,
+        "first": 1,
+        "last": 2012,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 2012,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/LA92_HighFan_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 144864,
+          "finite": 144864,
+          "max": 26,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 2012,
+          "finite": 2012,
+          "max": 129.3485714285714,
+          "min": -119.64571356637686,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 144864,
+          "finite": 144864,
+          "max": 89.60093061920773,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 144864,
+          "finite": 144864,
+          "max": 0.9525331266616003,
+          "min": 0.14837543186898117,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 144864,
+          "finite": 144864,
+          "max": 25.086897822897754,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 2012,
+          "finite": 2012,
+          "max": 2012,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 144864,
+          "finite": 144864,
+          "max": 4.165,
+          "min": 2.893,
+          "nonfinite": 0,
+          "shape": [
+            2012,
+            72
+          ]
+        }
+      },
+      "sha256": "4be9e9c127a9e7cca9bb841e2e2aa77330a6bc2f1bf16c14dc67a9f036974551",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            2012,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            2012,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            2012,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            2012,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            2012,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 3150,
+        "first": 1,
+        "last": 3151,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 3151,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/UDDS_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 226872,
+          "finite": 226872,
+          "max": 24,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 3151,
+          "finite": 3151,
+          "max": 50.35999814716117,
+          "min": -92.13142857142854,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 226872,
+          "finite": 226872,
+          "max": 49.38148177068554,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 226872,
+          "finite": 226872,
+          "max": 0.9753571193044029,
+          "min": 0.12151543619812474,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 226872,
+          "finite": 226872,
+          "max": 19.857157634439773,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 3151,
+          "finite": 3151,
+          "max": 3151,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 226872,
+          "finite": 226872,
+          "max": 4.2,
+          "min": 2.886,
+          "nonfinite": 0,
+          "shape": [
+            3151,
+            72
+          ]
+        }
+      },
+      "sha256": "33d5029fd1f2e15781a38f331000fd603b540c5d2deac24af440505f3957f6bd",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            3151,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            3151,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            3151,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            3151,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            3151,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 3887,
+        "first": 1,
+        "last": 3888,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 3888,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/UDDS_25C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 279936,
+          "finite": 279936,
+          "max": 32,
+          "min": 26,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 3888,
+          "finite": 3888,
+          "max": 50.96857142857143,
+          "min": -112.86285714285714,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 279936,
+          "finite": 279936,
+          "max": 45.779247795126395,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 279936,
+          "finite": 279936,
+          "max": 1.0192210767686376,
+          "min": 0.07462638252533862,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 279936,
+          "finite": 279936,
+          "max": 28.903029431396078,
+          "min": 25.936057912933563,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 3888,
+          "finite": 3888,
+          "max": 3888,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 279936,
+          "finite": 279936,
+          "max": 4.2,
+          "min": 2.941,
+          "nonfinite": 0,
+          "shape": [
+            3888,
+            72
+          ]
+        }
+      },
+      "sha256": "d84c45af4e66dd04fab230a2bb152de08ea68a4da8016a17542a5f4d1dba987b",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            3888,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            3888,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            3888,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            3888,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            3888,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 3380,
+        "first": 1,
+        "last": 3381,
+        "max_delta_seconds": 181,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 3201,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/UDDS_Blocked_25C_with_TEM.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 230472,
+          "finite": 230472,
+          "max": 37,
+          "min": 25,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 3201,
+          "finite": 3201,
+          "max": 52.877121124267575,
+          "min": -105.25999999999999,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 230472,
+          "finite": 230472,
+          "max": 51.24926155070076,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 230472,
+          "finite": 230472,
+          "max": 0.9254229677863419,
+          "min": 0.07541100728061345,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 230472,
+          "finite": 230472,
+          "max": 29.436067471854017,
+          "min": 25,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 3201,
+          "finite": 3201,
+          "max": 3381,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 230472,
+          "finite": 230472,
+          "max": 4.137,
+          "min": 2.927000503540039,
+          "nonfinite": 0,
+          "shape": [
+            3201,
+            72
+          ]
+        }
+      },
+      "sha256": "9edc7e5efb4954dcb5c8b2dbebdcaa027feb77d81d75baf86500aa46f2d31518",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            3201,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            3201,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            3201,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            3201,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            3201,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 1072,
+        "first": 1,
+        "last": 1073,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 1073,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/US06_15C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 77256,
+          "finite": 77256,
+          "max": 30,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 1073,
+          "finite": 1073,
+          "max": 86.8,
+          "min": -186.19142857142853,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 77256,
+          "finite": 77256,
+          "max": 157.7979755358598,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 77256,
+          "finite": 77256,
+          "max": 0.9751004648577157,
+          "min": 0.1659359556580608,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 77256,
+          "finite": 77256,
+          "max": 26.332042138248312,
+          "min": 14,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 1073,
+          "finite": 1073,
+          "max": 1073,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 77256,
+          "finite": 77256,
+          "max": 4.232,
+          "min": 2.952,
+          "nonfinite": 0,
+          "shape": [
+            1073,
+            72
+          ]
+        }
+      },
+      "sha256": "a20d63c4d5f27fa0e4f8dca57ba975a8e81ee37ec6af6075adb4d37d657b8091",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            1073,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            1073,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            1073,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            1073,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            1073,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "clock": {
+        "duration_seconds": 1263,
+        "first": 1,
+        "last": 1264,
+        "max_delta_seconds": 1,
+        "median_delta_seconds": 1,
+        "min_delta_seconds": 1,
+        "n": 1264,
+        "nonpositive_deltas": 0,
+        "usable_vector": true
+      },
+      "matching_clock_axes": {
+        "CellTemp_R": [
+          0
+        ],
+        "Current_Smooth": [
+          0
+        ],
+        "Power_ah": [
+          0
+        ],
+        "SOC_R2": [
+          0
+        ],
+        "Temp_Est": [
+          0
+        ],
+        "Voltages_R2": [
+          0
+        ]
+      },
+      "member": "Drive Cycle Data/US06_25C_with_TEM_data.mat",
+      "missing_fields": [],
+      "selected_fields": {
+        "CellTemp_R": {
+          "dtype": "float64",
+          "elements": 91008,
+          "finite": 91008,
+          "max": 39,
+          "min": 26,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        "Current_Smooth": {
+          "dtype": "float64",
+          "elements": 1264,
+          "finite": 1264,
+          "max": 99.59142857142855,
+          "min": -160.4628571428571,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            1
+          ]
+        },
+        "Power_ah": {
+          "dtype": "float64",
+          "elements": 91008,
+          "finite": 91008,
+          "max": 117.09897696000002,
+          "min": 0,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        "SOC_R2": {
+          "dtype": "float64",
+          "elements": 91008,
+          "finite": 91008,
+          "max": 0.9714166922058919,
+          "min": 0.09987292867638191,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        "Temp_Est": {
+          "dtype": "float64",
+          "elements": 91008,
+          "finite": 91008,
+          "max": 34.77761641706843,
+          "min": 25.96424565855159,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        "Temptime": {
+          "dtype": "uint16",
+          "elements": 1264,
+          "finite": 1264,
+          "max": 1264,
+          "min": 1,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            1
+          ]
+        },
+        "Voltages_R2": {
+          "dtype": "float64",
+          "elements": 91008,
+          "finite": 91008,
+          "max": 4.18,
+          "min": 3.048,
+          "nonfinite": 0,
+          "shape": [
+            1264,
+            72
+          ]
+        }
+      },
+      "sha256": "254c0f994a0aa3eedf863f328807c7c4276db58e1fdebeec28396d394cad940d",
+      "variables": [
+        {
+          "mat_class": "double",
+          "name": "CellTemp_R",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_R2",
+          "shape": [
+            1264,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Current_Smooth",
+          "shape": [
+            1264,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_ah",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Power_avg",
+          "shape": [
+            1,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "SOC_R2",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Est",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temp_Smooth",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Temptime",
+          "shape": [
+            1264,
+            1
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_R2",
+          "shape": [
+            1264,
+            72
+          ]
+        },
+        {
+          "mat_class": "double",
+          "name": "Voltages_Smooth",
+          "shape": [
+            1264,
+            72
+          ]
+        }
+      ]
+    }
+  ],
+  "model_trained": false,
+  "oem_threshold_verified": false,
+  "physical_unit_independence_verified": false,
+  "raw_data_published": false,
+  "readme_doi_discrepancy": "README cites 10.5683/SP3/UYPYDJ; archive acquired under 10.5683/SP3/THZTJC; identity equivalence not established",
+  "strict_increasing_clock_vectors": 14,
+  "usable_clock_vectors": 14,
+  "workflow": {
+    "run_id": 48813246865,
+    "job_id": 150081969386,
+    "source_revision": "4010707361ddb06977feee27113129bf4f377bde",
+    "observed_at_utc": "2026-12-11T15:25:16.1862041Z"
+  }
+}
