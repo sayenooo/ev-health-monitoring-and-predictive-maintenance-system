@@ -34,8 +34,8 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 | P2.1 | PRISMA eligibility | PARTIAL | [Rapid map](../reports/f08_prisma_literature_20261210/README.md) 40 captured/25 unique/17 retained; full-text eligibility and exhaustive review open. |
 | P2.2 | Actual midterm questions | OPEN | Student feedback needed; do not invent. |
 | P2.3 | Final academic report | PARTIAL | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) 11 Dec source and engineering evidence added in this increment; final review and submission formatting open. |
-| P2.4 | Replace historical PowerPoint | OPEN | [Historical binary](HealthCar_BDAPP_RC1_Defense.pptx) remains; separate draft decks not attested as final. |
-| P2.5 | README, metrics, report, slides consistency | PARTIAL | Current ledger, README, report and outline synchronized for latest P0.1 source results. Final PPTX and complete metrics consistency verification remain open. |
+| P2.4 | Replace historical PowerPoint | PARTIAL | [New 10-slide candidate](BDAPP_DEFENSE_CANDIDATE_20261211.md) built locally, all slides rendered, overflow test PASS, exact SHA-256 recorded. Historical binary remains; new binary repository publication and final approval open. |
+| P2.5 | README, metrics, report, slides consistency | PARTIAL | Current ledger, README, report and outline synchronized for latest P0.1 source results. New local PPTX candidate aligns with current evidence; repository binary replacement and independent complete metrics consistency verification remain open. |
 | P2.6 | Individual contribution | PARTIAL | Organization of work confirmed by student; detailed contribution verification open. |
 | P2.7 | Demo and public version | PARTIAL | v3.9 public smoke 13 routes passed at tested deployment, final defense rehearsal/current deployment verification open. |
 
