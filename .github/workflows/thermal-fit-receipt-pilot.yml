@@ -1,0 +1,31 @@
+name: P0.4 Thermal fit receipt pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pilot_thermal_fit_receipts.py'
+      - '.github/workflows/thermal-fit-receipt-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 joblib==1.5.3 pyarrow==26.0.0 pytest
+      - run: python -m pytest -q tests/test_fit_receipts.py
+      - run: python scripts/pilot_thermal_fit_receipts.py --output "$RUNNER_TEMP/thermal-fit-receipts.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thermal-prospective-fit-receipts
+          path: ${{ runner.temp }}/thermal-fit-receipts.json
+          retention-days: 7
