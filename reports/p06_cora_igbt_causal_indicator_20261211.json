@@ -1,0 +1,143 @@
+{
+  "workflow": {
+    "run_id": 48807799411,
+    "source_revision": "ec2d9efdba5b33295499fa14388075f4f8b134ac",
+    "research_run_id": 48807799156
+  },
+  "devices": [
+    {
+      "complete_bins": 2997,
+      "conditioned_count_max": 2300,
+      "conditioned_count_min": 2185,
+      "conditioned_samples": 6742748,
+      "device": "DUT1",
+      "duration_s": 179859.68,
+      "eligible_bins": 2997,
+      "endpoint_verified": false,
+      "evaluation": {
+        "eligible_origins": 2995,
+        "metrics": {
+          "past_two_bin_trend": {
+            "mae": 0.0022723571732888143,
+            "rmse": 0.0075929867875454745
+          },
+          "persistence": {
+            "mae": 0.0011335605856427381,
+            "rmse": 0.004646119291682419
+          }
+        },
+        "potential_origins": 2995,
+        "relative_trend_mae_improvement": -1.0046190755656603
+      },
+      "model_trained": false,
+      "modified_device": false,
+      "prefix_invariance": true,
+      "raw_records_published": false,
+      "sample_instants": 8992484,
+      "scientific_acceptance": false,
+      "scope": "source-recorded Vce median at Ic>=20, complete 60s bins; not gate-qualified on-state",
+      "source": {
+        "bytes": 118924316,
+        "file_id": 449961,
+        "md5": "560033ed560ec6de17e9d19954173832",
+        "sha256": "f0695cf3aa02e9fde5d61107d88c6e48477de74501dd62a90a6903abbe60153a"
+      },
+      "whole_ev_inverter_validation": false,
+      "job_id": 150062795510
+    },
+    {
+      "complete_bins": 2488,
+      "conditioned_count_max": 2300,
+      "conditioned_count_min": 2195,
+      "conditioned_samples": 5597631,
+      "device": "DUT2",
+      "duration_s": 149312.4,
+      "eligible_bins": 2488,
+      "endpoint_verified": false,
+      "evaluation": {
+        "eligible_origins": 2486,
+        "metrics": {
+          "past_two_bin_trend": {
+            "mae": 0.0011608489581657324,
+            "rmse": 0.00519654050350485
+          },
+          "persistence": {
+            "mae": 0.0005818278664521335,
+            "rmse": 0.0033114222432777804
+          }
+        },
+        "potential_origins": 2486,
+        "relative_trend_mae_improvement": -0.9951759362169268
+      },
+      "model_trained": false,
+      "modified_device": true,
+      "prefix_invariance": true,
+      "raw_records_published": false,
+      "sample_instants": 7465220,
+      "scientific_acceptance": false,
+      "scope": "source-recorded Vce median at Ic>=20, complete 60s bins; not gate-qualified on-state",
+      "source": {
+        "bytes": 98840161,
+        "file_id": 449966,
+        "md5": "2e8011c8793682d8e36bf6e3c9194f7f",
+        "sha256": "a004d0e4c70042208c3cc917964fd0525b12a4badb26bd981f264c825e507c93"
+      },
+      "whole_ev_inverter_validation": false,
+      "job_id": 150062795545
+    },
+    {
+      "complete_bins": 2087,
+      "conditioned_count_max": 2300,
+      "conditioned_count_min": 2196,
+      "conditioned_samples": 4695399,
+      "device": "DUT3",
+      "duration_s": 125273.6,
+      "eligible_bins": 2087,
+      "endpoint_verified": false,
+      "evaluation": {
+        "eligible_origins": 2085,
+        "metrics": {
+          "past_two_bin_trend": {
+            "mae": 0.0037106760748201384,
+            "rmse": 0.009360410889603247
+          },
+          "persistence": {
+            "mae": 0.0018575548815347692,
+            "rmse": 0.005967129673691873
+          }
+        },
+        "potential_origins": 2085,
+        "relative_trend_mae_improvement": -0.9976131589470256
+      },
+      "model_trained": false,
+      "modified_device": false,
+      "prefix_invariance": true,
+      "raw_records_published": false,
+      "sample_instants": 6263330,
+      "scientific_acceptance": false,
+      "scope": "source-recorded Vce median at Ic>=20, complete 60s bins; not gate-qualified on-state",
+      "source": {
+        "bytes": 83111305,
+        "file_id": 449963,
+        "md5": "35765272d0ab3f0078e4ce375791212e",
+        "sha256": "9009919ccce679a686a4ef50ec51a570555f052a3fedc83002556702570c426f"
+      },
+      "whole_ev_inverter_validation": false,
+      "job_id": 150062795159
+    }
+  ],
+  "aggregate": {
+    "complete_bins": 7572,
+    "eligible_bins": 7572,
+    "conditioned_samples": 17035778,
+    "eligible_origins": 7566,
+    "equal_device_mean_mae_v": {
+      "persistence": 0.0011909811112098803,
+      "past_two_bin_trend": 0.0023812940687582287
+    },
+    "relative_trend_improvement": -0.9994389888678812
+  },
+  "disposition": "PASS_SCOPED_BASELINE_FEASIBILITY",
+  "whole_ev_inverter_validation": false,
+  "scientific_acceptance": false
+}
