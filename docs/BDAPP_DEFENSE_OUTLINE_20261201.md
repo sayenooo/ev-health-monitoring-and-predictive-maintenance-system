@@ -73,3 +73,8 @@ If asked about external validation: "We checked 473 original Cao labels, one doc
 ## Current slide 4 speaker wording (45 seconds)
 
 See [consolidated review](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md#defense-wording-45-seconds). The initial 40/25/17 flow is historical and accurate for that pool; a separate Crossref supplement is now documented. Keep the 600-second allocation; local PPTX still requires synchronization with this increment.
+
+
+## 11 December — consolidated evidence integration
+
+[Revision-attested offline replay](../reports/p12_cb3429b_attested_full_20261211.md): exit 0, 106.50 s, five archives, 18 streams, 560329 Charging results, 22 journals; tested cb3429b, not post-#192 current code. [Charging research increment](../docs/BDAPP_CHARGING_RESEARCH_INCREMENT_20261211.md): exploratory temporal results and synthetic engineering checks; no accepted measured-prefix model or independent network. [INL/v14 reconstruction](../reports/p15_inl_individual_reconstruction_20261211.md) and [selected Thermal/Charging audit](../reports/p15_thermal_charging_selected_audit_20261211.md) corroborate retained metrics; overlapping observations must not be summed. [Public and browser evidence](../reports/p27_defense_product_acceptance_20261211.json): public 13 routes and 10 additional checks passed, separate isolated Chromium workflow passed; public live not run, deployed commit not independently confirmed. [Local PPTX literature update](../docs/BDAPP_DEFENSE_LITERATURE_SYNC_20261211.md) documents the local binary, not repository publication. No scientific promotion or full acceptance.
