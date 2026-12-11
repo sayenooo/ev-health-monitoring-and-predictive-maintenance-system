@@ -1,0 +1,13 @@
+{
+  "status": "SYNTHETIC_GUARDS_PASS",
+  "checks": 10,
+  "real_owner_data_read": false,
+  "scientific_acceptance": false,
+  "workflow": {
+    "run_id": 48818471487,
+    "job_id": 150100516610,
+    "source_revision": "273ee05895ad639bab99f014a95a03a491d4c8c3",
+    "research_ci": 48818471378,
+    "merge_commit": "f41963d1eae62f7b0af337989a9452b645d3f804"
+  }
+}

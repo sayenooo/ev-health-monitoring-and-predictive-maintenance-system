@@ -12,3 +12,13 @@ python scripts/audit_battery_owner_feasibility.py --input /private/owner-summary
 ```
 
 Keep all files local to the custodian. Output only counts and fixed flags; do not automatically upload even aggregate small cells, which can be identifying. The independent reviewer must verify permissions, source identities, coverage, clock semantics, outcome and channel mappings and approve any disclosure. A synthetic PASS is not an owner run or admission. P0.1 PARTIAL, P0.2 NOT_ACCEPTED. 
+
+## Executed guard run and inventory integrity correction
+
+[Run 48818471487](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48818471487), job 150100516610, ten synthetic checks passed; research CI 48818471378 passed and #256 merged. [Retained synthetic receipt](../reports/p01_battery_owner_feasibility_synthetic_20261212.json). This is NOT an owner execution. Follow-up: quarantine all otherwise-ready rows when any row is invalid or any explicitly listed exposed identity is unconfirmed; incomplete identity inventory can conceal overlap. Four additional guards registered, not yet confirmed. The historical sample floor cannot pass with an unresolved inventory.
+
+## Custodian handoff (no real data transfer)
+
+1. Owner reviews source terms and the unfilled attestation; agrees with independent reviewer on target, horizon, physical identity namespace and control criteria. Do not send VINs or hashes of private identifiers. If identity mapping cannot be verified, stop.
+2. Custodian runs the local census, checks all blocker counts, reconciles the inventory against source records, and retains the private summary. No automatic admission, no upload of small counts; reviewer must authorize aggregate disclosure.
+3. Use F12 for independently reviewed eligibility and freeze all model/feature/calibration/threshold artifacts before opening evaluation outcomes. Existing F14 accepts only previously issued scores and adjudicated outcomes. No owner run or eligible frozen external scoring demonstrated. Any numerical result is distinct from independent acceptance.
