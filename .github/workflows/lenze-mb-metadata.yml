@@ -1,0 +1,27 @@
+name: Lenze MB metadata audit
+on:
+  push:
+    branches: [research/motor-eol-source-audit-20261211]
+    paths: ['scripts/audit_lenze_mb_metadata.py', '.github/workflows/lenze-mb-metadata.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python scripts/audit_lenze_mb_metadata.py --output "$RUNNER_TEMP/lenze-mb.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lenze-mb-metadata
+          path: ${{ runner.temp }}/lenze-mb.json
+          if-no-files-found: error
+          retention-days: 30
