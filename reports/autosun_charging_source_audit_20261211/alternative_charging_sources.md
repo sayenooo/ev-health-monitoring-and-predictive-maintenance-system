@@ -30,3 +30,7 @@ Pinned revision inventory: 39 JSON files, 5,482,296 bytes. Full audit script fro
 | 15 min | 651 | 652 |
 
 No strict candidates lost; all 720 observed spans reach each landmark, not proof of active state. First BMS timestamp is not verified start, full-session finite guard retrospective, no receipt-time or compatible technical termination outcomes, no stable physical group IDs. No model or network-independence claim. No raw telemetry distributed. P0.8/P0.9 remain OPEN.
+
+## Jiaxing original release — registered 11 December 2026
+
+[Scientific Data article](https://doi.org/10.1038/s41597-025-04982-1) and its cited [Figshare v3](https://doi.org/10.6084/m9.figshare.28182251.v3), article 28182251, version 3. Reported 441,077 sessions, 13 stations; protocol-derived termination categories. Methods explicitly describe operational power, voltage and current sensor measurements and 5-minute reporting capability, but public transaction summaries are not evidence of released linked prefix telemetry or actual receipt cadence. Incomplete transactions were removed; selection and follow-up must be clarified. Corresponding author Qinran Hu, qhu@seu.edu.cn; no request sent. Inventory script fcc8c8a2307617f3367c13499f5189ab49a3be7c and workflow b5c4616acbe5d4e0aef7d52e967a68abcef7c04d verify Figshare version, publisher MD5, local SHA-256, ZIP CRC and CSV headers/row widths. Publisher code is not executed. Results pending. No mapping, model or network-independence claim.
