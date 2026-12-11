@@ -1,0 +1,69 @@
+{
+  "status": "THIRD_PARTY_PUBLISHER_DOWNLOAD_MANIFEST_CORROBORATION",
+  "manifest_url": "https://lemonergy.com/data/ageing/nasa-pcoe/manifest.json",
+  "manifest_claimed_retrieval_date": "2026-11-12",
+  "inspection_date": "2026-12-11",
+  "manifest_outer_zip_bytes": 209708670,
+  "manifest_outer_zip_sha256": "82302a7db4fc1b34e0b6676326610438d43b816bdf11a69d1d012a464ef2f92e",
+  "manifest_inner_zip_sha256": "f3a4fcd7c3434e06906f4222778445ce6ad42f49c5c78a785bdd676b7c223a2e",
+  "reference_receipt_git_blob": "3c95123efbb86aabaecaf142e1ba7528303cfa68",
+  "reference_receipt": "reports/battery_primary_capacity_audit_20261211/nasa_mirror_workflow_log_result.json",
+  "cells": [
+    {
+      "cell": "B0005",
+      "manifest_bytes": 15956874,
+      "manifest_sha256": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0",
+      "manifest_discharge_count": 168,
+      "observed_bytes": 15956874,
+      "observed_sha256": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0",
+      "observed_discharge_count": 168,
+      "match": true
+    },
+    {
+      "cell": "B0006",
+      "manifest_bytes": 16028159,
+      "manifest_sha256": "fa818ab4db5db8ab21e910b6dd6c3e20d3761bb9672089e1a4de8f96074616c5",
+      "manifest_discharge_count": 168,
+      "observed_bytes": 16028159,
+      "observed_sha256": "fa818ab4db5db8ab21e910b6dd6c3e20d3761bb9672089e1a4de8f96074616c5",
+      "observed_discharge_count": 168,
+      "match": true
+    },
+    {
+      "cell": "B0007",
+      "manifest_bytes": 16049460,
+      "manifest_sha256": "d022afa086efaf54ab5b63f05220f5be178c8027e2fa8d68589db0e85a441a3b",
+      "manifest_discharge_count": 168,
+      "observed_bytes": 16049460,
+      "observed_sha256": "d022afa086efaf54ab5b63f05220f5be178c8027e2fa8d68589db0e85a441a3b",
+      "observed_discharge_count": 168,
+      "match": true
+    },
+    {
+      "cell": "B0018",
+      "manifest_bytes": 8502218,
+      "manifest_sha256": "d1e6c923a43ea1c9666b3a90bbb521757a067fd60b4d17dbfaa49c50b179da69",
+      "manifest_discharge_count": 132,
+      "observed_bytes": 8502218,
+      "observed_sha256": "d1e6c923a43ea1c9666b3a90bbb521757a067fd60b4d17dbfaa49c50b179da69",
+      "observed_discharge_count": 132,
+      "match": true
+    }
+  ],
+  "all_four_match": true,
+  "publisher_retry_run": 48721504621,
+  "publisher_retry_job": 149768759282,
+  "observed_http_statuses": [
+    403,
+    403,
+    403,
+    403,
+    403
+  ],
+  "publisher_archive_downloaded": false,
+  "publisher_archive_identity_verified": false,
+  "manifest_is_third_party": true,
+  "manifest_claims_not_independently_verified": true,
+  "raw_current_integration_verified": false,
+  "scientific_acceptance": false
+}
