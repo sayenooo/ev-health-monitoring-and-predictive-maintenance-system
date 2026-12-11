@@ -1,0 +1,55 @@
+name: P0.1 Xie battery fault source acquisition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/xie-battery-source-acquisition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install archive reader
+        run: sudo apt-get update -qq && sudo apt-get install -y libarchive-tools
+      - name: Acquire public release, verify publisher checksum, inventory only
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/xie-p01"
+          mkdir -p "$base"
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 30 --max-time 480 --max-filesize 300000000 --output "$base/source.rar" 'https://zenodo.org/records/18328701/files/DataForPub.rar?download=1'
+          printf '%s  %s\n' '321f9cef9bba62d00a9092a40c089977' "$base/source.rar" | md5sum -c -
+          bsdtar -tf "$base/source.rar" > "$base/members.txt"
+          python - "$base" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path,PurePosixPath
+          root=Path(sys.argv[1]); archive=root/'source.rar'
+          names=(root/'members.txt').read_text().splitlines()
+          if any(PurePosixPath(x).is_absolute() or '..' in PurePosixPath(x).parts for x in names):
+              raise ValueError('unsafe member path')
+          csvs=[x for x in names if x.lower().endswith('.csv') and 'predefineddataset/data/' in x.lower()]
+          if len(csvs)!=len(set(csvs)): raise ValueError('duplicate member path')
+          h=hashlib.sha256()
+          with archive.open('rb') as f:
+              for chunk in iter(lambda:f.read(4*1024*1024),b''):h.update(chunk)
+          d=dict(source_doi='10.5281/zenodo.18328701',archive_bytes=archive.stat().st_size,
+                 publisher_md5_verified=True,sha256=h.hexdigest(),
+                 archive_members=len(names),raw_device_csv_count=len(csvs),
+                 raw_device_count_matches_curator=len(csvs)==271,
+                 labels_opened=False,physical_independence_adjudicated=False,
+                 confirmed_event_linkage_verified=False,passenger_ev_eligible=False,
+                 scope='swappable battery packs; auxiliary source acquisition, not P0.1 admission')
+          (root/'receipt.json').write_text(json.dumps(d,indent=2))
+          print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xie-battery-source-inventory
+          path: ${{ runner.temp }}/xie-p01/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/xie-p01"
