@@ -15,4 +15,17 @@ The TUM source identifies inverter-inlet coolant temperature, not a manufacturer
 - Metrics Brier, AP, ROC-AUC, confusion counts, recall/FPR, origin coverage per fold; undefined discrimination metrics reported null. Report results per vehicle, no pooled independent-observation confidence claim. Use 5% relative Brier improvement vs best probabilistic comparator descriptively, not as scientific acceptance.
 - Original temperature models, limits and acceptance flags unchanged. No vehicle safety recommendations, validated overheating diagnosis, RUL or deployed inference.
 
-Run: `python -m pytest -q tests/test_thermal_crossing_experiment.py`; `python scripts/thermal_crossing_experiment.py --output <new-file>`. Hosted execution pending.
+Run: `python -m pytest -q tests/test_thermal_crossing_experiment.py`; `python scripts/thermal_crossing_experiment.py --output <new-file>`. Hosted execution completed; see the result below.
+
+## Executed result — 11 December 2026
+
+[Actual JSON receipt](../components/thermal/evidence/reference_crossing_20261211.json) · [Run 48717618377](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48717618377). Five synthetic tests and the hosted experiment succeeded. Frozen grid SHA-256 matched.
+
+| Test vehicle | Fit-derived reference °C | At-risk origins | Evaluable | Unknown future | Positive evaluable origins |
+|---|---:|---:|---:|---:|---:|
+| CUP2 | 30.26 | 14,364 | 7,629 | 6,735 | 0 |
+| CUP3 | 30.09 | 3,906 | 2,193 | 1,713 | 0 |
+| CUP4 | 30.26 | 20,705 | 11,819 | 8,886 | 0 |
+| CUP5 | 30.52 | 15,416 | 8,927 | 6,489 | 0 |
+
+Total: 54,391 at-risk origins, 30,568 evaluable, 23,823 unknown future (43.8%), zero evaluable positives. Origins are correlated, not independent events. Three folds lack both fit classes and are not fitted. The remaining CUP3 fold has only two positive fit origins, no calibration positives and no test positives. Recall, AP and ROC-AUC are undefined; its very small Brier scores are not evidence of predictive usefulness. Fit prevalence beats both logistic candidates on this all-negative test subset. No model is promoted. No retrospective threshold tuning to manufacture positive events. Need compatible fully observed threshold-crossing outcomes and actual manufacturer guidance; unknown future remains unknown. Status: experiment executed, physical threshold and scientific gate OPEN.
