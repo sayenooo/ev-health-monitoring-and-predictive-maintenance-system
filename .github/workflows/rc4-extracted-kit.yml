@@ -1,0 +1,52 @@
+name: RC4 extracted kit acceptance
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rc4-extracted-kit.yml'
+      - 'scripts/verify_rc4_defense_kit.py'
+      - 'scripts/package_rc4_defense_kit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extracted-kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 255e71f1c5a6f496adb387e33d8495c25c266bb7
+          path: pinned-rc4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Package and independently verify exact frozen files
+        run: |
+          python scripts/package_rc4_defense_kit.py --pinned pinned-rc4 --output HealthCar-Defense-Kit.zip
+          python scripts/verify_rc4_defense_kit.py HealthCar-Defense-Kit.zip --extract extracted-kit
+      - name: Exercise actual extracted files with pinned browser harness
+        run: |
+          python - <<'PY'
+          import runpy
+          from pathlib import Path
+          harness = runpy.run_path("pinned-rc4/demo/bdapp/browser_acceptance.py")
+          run = harness["run"]
+          run.__globals__["DASH"] = Path("extracted-kit/RC4/demo/bdapp").resolve()
+          run(Path("extracted-screenshots"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HealthCar-Extracted-Verified-Kit
+          path: HealthCar-Defense-Kit.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Extracted-Kit-Browser-Screenshots
+          path: extracted-screenshots/
+          if-no-files-found: error
