@@ -1,0 +1,173 @@
+{
+  "run_id": 48721504621,
+  "revision": "b44d6df3e749f02ee28d27dd3ecf2afc9f2e7141",
+  "source": "decoded job logs; full artifact ZIP not independently verified",
+  "results": [
+    {
+      "job_id": 149768759598,
+      "receipt": {
+        "cell": 36,
+        "archive_sha256": "2e674f58bb6dc005c73bef10e87edbbd97afd041dde77a1d461a3c4ecac1b027",
+        "original_workbooks": 26,
+        "retained_workbooks": 26,
+        "original_rows": 269656,
+        "retained_rows": 269656,
+        "duplicate_groups": [],
+        "original_overlaps": [],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.25s"
+      ]
+    },
+    {
+      "job_id": 149768759657,
+      "receipt": {
+        "cell": 34,
+        "archive_sha256": "229dcdc836f140f746c26316569c357b346994fddd3be1223b1e457805c484b4",
+        "original_workbooks": 23,
+        "retained_workbooks": 23,
+        "original_rows": 312131,
+        "retained_rows": 312131,
+        "duplicate_groups": [],
+        "original_overlaps": [],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.40s"
+      ]
+    },
+    {
+      "job_id": 149768759662,
+      "receipt": {
+        "cell": 38,
+        "archive_sha256": "98787427c10478425efd4f54d823805724daff1d2fcbd822b3a2d7006a1051d8",
+        "original_workbooks": 28,
+        "retained_workbooks": 27,
+        "original_rows": 303295,
+        "retained_rows": 297743,
+        "duplicate_groups": [
+          [
+            "CS2_38/CS2_38_2_10_11.xlsx",
+            "CS2_38/CS2_38_2_4_11.xlsx"
+          ]
+        ],
+        "original_overlaps": [
+          [
+            "CS2_38/CS2_38_2_10_11.xlsx",
+            "CS2_38/CS2_38_2_4_11.xlsx"
+          ]
+        ],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.43s"
+      ]
+    },
+    {
+      "job_id": 149768759787,
+      "receipt": {
+        "cell": 37,
+        "archive_sha256": "8ed8aecbcbea2bcb17f455923a974be01ea21d7389210e1912d177de5b6af4a5",
+        "original_workbooks": 27,
+        "retained_workbooks": 27,
+        "original_rows": 290998,
+        "retained_rows": 290998,
+        "duplicate_groups": [],
+        "original_overlaps": [],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.46s"
+      ]
+    },
+    {
+      "job_id": 149768759794,
+      "receipt": {
+        "cell": 35,
+        "archive_sha256": "84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",
+        "original_workbooks": 25,
+        "retained_workbooks": 24,
+        "original_rows": 266914,
+        "retained_rows": 260931,
+        "duplicate_groups": [
+          [
+            "CS2_35/CS2_35_2_10_11.xlsx",
+            "CS2_35/CS2_35_2_4_11.xlsx"
+          ]
+        ],
+        "original_overlaps": [
+          [
+            "CS2_35/CS2_35_2_10_11.xlsx",
+            "CS2_35/CS2_35_2_4_11.xlsx"
+          ]
+        ],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.41s"
+      ]
+    },
+    {
+      "job_id": 149768759828,
+      "receipt": {
+        "cell": 33,
+        "archive_sha256": "ce375e3826e840ff0986ceade0d324ba6515f0446697c947353aca097f232505",
+        "original_workbooks": 23,
+        "retained_workbooks": 23,
+        "original_rows": 324534,
+        "retained_rows": 324534,
+        "duplicate_groups": [],
+        "original_overlaps": [],
+        "original_touches": [],
+        "retained_overlaps": [],
+        "retained_touches": [],
+        "timestamp_qc": [],
+        "retained_timestamp_order_pass": true,
+        "physical_identity_adjudicated": false,
+        "historical_csv_modified": false,
+        "scientific_acceptance": false
+      },
+      "tests": [
+        "9 passed in 0.37s"
+      ]
+    }
+  ],
+  "completed_cells": 6,
+  "all_six_timestamp_pass": true
+}
