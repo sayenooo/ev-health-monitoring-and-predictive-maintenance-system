@@ -26,3 +26,9 @@ Separate Motor A (condition), Motor B (longitudinal indicator), Inverter A (moni
 - OEM/fleet partner: whole traction inverter longitudinal traces with hardware/firmware identity, timestamps, operating context, sensor units and documented dated service outcomes, not only injected switch failures.
 
 No emails sent or access approvals obtained in this increment. Preserve candidate data outside GitHub and publish aggregate receipts only. Full Motor and Inverter scientific acceptance remains OPEN.
+
+## Executed acquisition and outreach update
+
+[Acquisition receipt](../reports/external_drive_source_screen_20261211/acquisition_receipt.json) · [Hosted run 48718137142](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48718137142). Zenodo bench archive: publisher MD5 and size matched, SHA-256 recorded, 55 file members and CRC checks passed. CORA API returned version 1.1, CC BY 4.0, six unrestricted file records including DUT1/2/3 MAT (300,891,796 bytes total including auxiliary files). Publisher metadata verified; CORA payload not yet downloaded in that run.
+
+On 11 December three academic access inquiries were sent with student authorization to the Smart ECU research team, AI-Hub and the KOREATECH research group. Sending was confirmed by the mail service, not delivery or response. No correspondence, personal identifiers, email tracking IDs or private data published here. Data approval and independent admission remain open.
