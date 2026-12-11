@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "scope": "clean_revision_bound_original_archive_replay",
+  "commit": "30ae0bc2707df3c5585aa3e0cc5f3a27d0b91078",
+  "tree": "037b5b56b2354f78e10a7321f3ab2be08957cc20",
+  "archives": {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+  },
+  "final_receipt_sha256": "af2f8fdeed54be7518491078c2623cd7c9291bd2faad8f1200ff2de48fb914ed",
+  "child_receipt_hashes": {
+    "workflow_sha256": "a9e99d4d71690af125cada3bc48934d67738b969064c552c6c70471cb49cecbb",
+    "bridge_sha256": "8dcc88b9a6b35c0b4872ea89fdb7f6892f33b7b76d7e84ade0452fd948dafbba",
+    "journal_sha256": "d41f1cbf700b544266313e4cddc4cb8f1f1ad4819548b2da401ddb3bf87928f9"
+  },
+  "source_streams": 18,
+  "journals": 22,
+  "python": "3.12.16",
+  "system": "Linux",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "26.0.0",
+    "joblib": "1.5.3"
+  },
+  "workers": 4,
+  "seconds": 119.41429811500001,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}

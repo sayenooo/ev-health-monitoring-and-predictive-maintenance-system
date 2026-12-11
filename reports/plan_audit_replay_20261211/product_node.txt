@@ -1,0 +1,195 @@
+✔ three saved states, no cross-report incident claim (22.938457ms)
+✔ vehicle isolation and empty reports (0.259111ms)
+✔ invalid reports and duplicate task references excluded (0.342156ms)
+✔ orphan task retained as separate count, no group (0.135754ms)
+✔ export excludes notes, internal report id and raw series (0.419753ms)
+✔ disabled and secret key rejected (5.628589ms)
+✔ summary strips raw and measurements (0.997234ms)
+✔ reject invalid counts and provenance (0.203016ms)
+✔ auth token only in authenticated request and report sanitized (1.109514ms)
+✔ 401 invalidates session (0.242977ms)
+✔ xray geometry has all five systems and translucent body (143.900142ms)
+✔ exterior hides internal systems (52.885763ms)
+✔ systems lifts selected component only (113.455434ms)
+✔ rotation changes projection and depth order (128.967421ms)
+✔ invalid camera or unknown system rejected (0.408757ms)
+✔ camera interpolation follows short arc and exact endpoint (0.760136ms)
+✔ body reveal interpolates opacity and preserves endpoints (67.511752ms)
+✔ inspection transition isolates selected mesh at completion (3.073065ms)
+✔ source-bound alert context matches retained timeline exactly (9.485797ms)
+✔ invalid series does not erase validated full-report review count (0.633946ms)
+✔ no cross vehicle groups and no report identifiers in exported context (0.521366ms)
+✔ isolates and centers each selected component for both renderers (50.854904ms)
+✔ different component and rotation change geometry (10.967481ms)
+✔ interpolated fastback geometry finite and bounded (22.595459ms)
+✔ arch clearance and independent rims (0.390289ms)
+✔ smooth vertex shade finite, five internal systems preserved (89.989753ms)
+✔ exterior contains detailed wheels without internal geometry (109.978522ms)
+✔ only latest sample; null omitted channels and no carry forward (6.480764ms)
+✔ local elapsed time and failed polling hide all measurements (0.414645ms)
+✔ reject invalid source, ordering and nonfinite data (0.394555ms)
+✔ technical map uses independent live readings and never report values (0.615548ms)
+✔ triangulates opaque and transparent geometry with finite vertices (184.692506ms)
+✔ exterior has only opaque triangles (119.305347ms)
+✔ projected component hit test and no-match (0.855971ms)
+✔ missing WebGL fails explicitly (0.551902ms)
+✔ five bounded, finite, multicolor component meshes (7.675005ms)
+✔ component materials visible in both renderers and selection isolated (39.829692ms)
+✔ exterior has no internal geometry; systems retain five groups (99.585936ms)
+✔ separate inventory and counts (3.068207ms)
+✔ latest invalid never falls back to older report (0.194414ms)
+✔ filter query/status/tasks (0.729951ms)
+✔ orphan tasks distinct from latest report (0.214563ms)
+✔ export excludes notes and vehicle IDs, no field validation (0.560235ms)
+✔ vehicle selection and persistence (2.575695ms)
+✔ report belongs to active vehicle (0.713486ms)
+✔ saved data can reopen after reload and raw removed (1.197426ms)
+✔ delete and clear (0.530801ms)
+✔ failed storage write is atomic (0.275966ms)
+✔ invalid data and report cap (4.307597ms)
+✔ task from recorded signal and deduplication (3.469293ms)
+✔ status, note and persistence (0.784844ms)
+✔ vehicle isolation and deletion (0.499804ms)
+✔ no task for zero breaches (0.228966ms)
+✔ report removal retains task snapshot and clear removes all (0.325501ms)
+✔ stale tab write rejected (0.623431ms)
+✔ legacy garage migrates without data loss (0.759305ms)
+✔ valid queue and linked task remain source-bound (2.424507ms)
+✔ missing latest retains earlier deviations (0.346533ms)
+✔ closed task excluded from queue, not erased from history (0.282416ms)
+✔ orphan and invalid reports retain only count references (0.23828ms)
+✔ selected report first, no cross-report merging, no notes or internal ids in export (0.557631ms)
+✔ exact displayed points, missing channels and limits (2.489645ms)
+✔ reject inconsistent timestamps or endpoint (0.388116ms)
+✔ downsampled series never claims all events (0.993689ms)
+✔ historical diagram uses selected point, not latest (0.371701ms)
+✔ local trend has no interval or trained inference (1.008481ms)
+✔ battery historical forecast retains scope and interval (1.095612ms)
+✔ reject unverified or mismatched historical scope (0.455807ms)
+✔ motor persistence uses same historical origin, not vehicle data (0.211599ms)
+✔ catalog source separation and finite metrics (0.268575ms)
+✔ derived counts and isolated tasks (1.572912ms)
+✔ reject another vehicle or missing report (0.307684ms)
+✔ missing latest does not carry forward (0.166641ms)
+✔ reject inconsistent counts, states, source or task (6.033299ms)
+✔ trend is not trained model and only valid saved horizon (0.243006ms)
+✔ five groups with explicit missing and no limits (5.943274ms)
+✔ missing latest with earlier breach remains review (0.551923ms)
+✔ preview source stays explicit without saved timestamp (0.508166ms)
+✔ reject missing and duplicate inventory (0.242316ms)
+✔ review cannot be converted to physical clearance (0.190768ms)
+✔ five nodes and distinct static relationship sets (1.393502ms)
+✔ source-bound labels never infer link flows (1.496326ms)
+{
+  "passed": 10,
+  "scope": "pure queue functions; no browser E2E"
+}
+✔ product/test_alert_queue_view.cjs (126.655263ms)
+{
+  "passed": 9,
+  "checks": [
+    "thermal local evidence",
+    "charging selection",
+    "battery clears previous evidence",
+    "motor link",
+    "unavailable model",
+    "missing catalog",
+    "duplicate record rejected",
+    "invalid proof rejected",
+    "invalid field claim rejected"
+  ],
+  "scope": "mock DOM; not browser E2E"
+}
+✔ product/test_cockpit_research.cjs (217.926119ms)
+{
+  "passed": 14,
+  "checks": [
+    "creation event recorded",
+    "status transition sequence",
+    "note-only edit adds no transition",
+    "history survives reload",
+    "legacy record loads without invented history",
+    "legacy history starts at next transition",
+    "retention cap and consistent chain",
+    "source and component filters",
+    "open first sort",
+    "time sort",
+    "invalid history rejected",
+    "task history survives report deletion",
+    "vehicle isolation",
+    "stale concurrent edit rejected"
+  ],
+  "scope": "mock storage; not browser E2E"
+}
+✔ product/test_maintenance_history.cjs (109.13489ms)
+{
+  "passed": 16,
+  "checks": [
+    "five channel inventory",
+    "latest delta",
+    "mean delta",
+    "completeness delta",
+    "identical limits normalize by available",
+    "different limits suppress rate",
+    "missing latest not zero",
+    "missing channel not zero",
+    "all missing channel completeness zero",
+    "actual zero retained; no configured rate",
+    "source separation",
+    "same report rejected",
+    "cross vehicle rejected",
+    "reverse direction",
+    "no field or ML claim",
+    "no report IDs or notes"
+  ],
+  "scope": "synthetic local reports; no browser E2E"
+}
+✔ product/test_report_comparison.cjs (106.527746ms)
+{
+  "passed": 19,
+  "checks": [
+    "saved report validates across garage and reports",
+    "report deviations become exactly one alert group",
+    "timeline tracks exact retained deviations",
+    "missing sample not interpolated",
+    "cockpit alert context matches reports",
+    "maintenance worklist starts unassigned",
+    "duplicate task prevented",
+    "alert links task",
+    "report and cockpit see same status",
+    "closed task removed from pending worklist",
+    "reload preserves task event chain",
+    "comparison handles missing latest and rate difference",
+    "local descriptive report cannot be promoted to trained inference",
+    "illustrative comparison rejected",
+    "alert source filter excludes illustrative",
+    "export omits notes and report IDs",
+    "orphan task persists, deleted alert disappears",
+    "deleted comparison blocked",
+    "vehicle isolation across report, alert and task"
+  ],
+  "scope": "synthetic reports; mock storage; not browser or field validation"
+}
+✔ product/test_workflow_integration.cjs (112.585553ms)
+✔ five components and isolated data (1.110144ms)
+✔ missing and unknown provenance fail closed (0.201204ms)
+✔ preserve gap and source (0.939647ms)
+✔ null latest never healthy (0.164077ms)
+✔ mesh covers exactly five selectable groups (3.34176ms)
+✔ camera rotation zoom and depth ordering (5.616145ms)
+✔ saved report counts stay separate and no aggregate score (2.948978ms)
+✔ preview never claims saved tasks (0.267393ms)
+✔ live and historical values never fall back to saved report (0.259802ms)
+✔ empty data and independently validated catalog (0.939647ms)
+✔ single vehicle context (0.966077ms)
+✔ missing and no selected vehicle (0.114562ms)
+✔ provenance must be accepted (0.123376ms)
+✔ no carry forward from older report (0.181233ms)
+ℹ tests 101
+ℹ suites 0
+ℹ pass 101
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 830.988056
