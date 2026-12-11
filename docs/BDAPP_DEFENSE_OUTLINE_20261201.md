@@ -1,6 +1,6 @@
 # HealthCar BDAPP — 10-minute defense outline (English)
 
-Updated 11 December 2026. Based on the course requirements provided by the student. Timing is a proposed allocation; confirm whether Q&A is inside the ten minutes. Existing PPTX has not been exported or updated by this outline.
+Updated 11 December 2026. Based on the course requirements provided by the student. Timing is a proposed allocation; confirm whether Q&A is inside the ten minutes. Local PPTX subsequently synchronized and rendered; repository binary remains historical.
 
 | Slide | Time (s) | Core message and evidence |
 |---|---:|---|
@@ -12,7 +12,7 @@ Updated 11 December 2026. Based on the course requirements provided by the stude
 | 6. Implementation and experimental setup | 60 | Five domains, multiple datasets; physical-group/time splits; tuning, calibration and test; 67/67 historical selection choices; exact source-preparation audit matrix |
 | 7. Monitoring results | 60 | BMW 1.420 vs 1.143 V; Paderborn vibration F1 0.748, regime holdout 0.647; Inverter/Thermal/Charging A below 5% |
 | 8. Predictive results and discussion | 75 | Thermal 17.2/25.9/34.1% MAE gains; INL 2.304 vs 4.200 Ah on four VINs; Charging Brier 0.08010 vs 0.09096; retrospective 19-post holdout 7.22% Brier skill; Motor negative; distinguish NASA drift |
-| 9. Demonstration and system verification | 100 | Show 18 isolated streams, unavailable results and original notifications; 138.59 s computation on 11 December (bridge and journal audit passed; total wall-clock unmeasured); 18/18 source hashes; 22/22 journal and rollback checks; separate NASA/Charging companions; scoped restart |
+| 9. Demonstration and system verification | 100 | 11 Dec cb3429b attested replay, exit 0, 106.50 s end-to-end; 18/18 source hashes, 22/22 journals, 5/5 original archives; public demo separate from offline run |
 | 10. Conclusion and future work | 70 | Five domains, 10 executed studies, scoped Linux acceptance; independent physical EV validation, missing outcomes and warning calibration; CORA lab candidate, prefix prototype and zero-positive Thermal crossing; address actual mid-term feedback when available |
 | Total | 600 | 10 minutes |
 
@@ -21,7 +21,7 @@ Updated 11 December 2026. Based on the course requirements provided by the stude
 1. 25 s: open [offline dashboard](../demo/bdapp/index.html), identify 10,957 archived source results and 228 unavailable.
 2. 25 s: filter component and inspect source identity, task, horizon and unavailable reason.
 3. 25 s: compare Thermal forecast with baseline and show original recommendation, not physical diagnosis.
-4. 25 s: show F07 archived receipt (approximately 110 s end-to-end), original 80 review flags / four notifications; distinguish the synthetic demonstration from 22/22 source-backed journal checks; local viewer does not authenticate a receipt.
+4. 25 s: show 11 December revision-attested receipt (106.50 s end-to-end), original 80 review flags / four notifications; distinguish the synthetic demonstration from 22/22 source-backed journal checks; local viewer does not authenticate a receipt.
 
 ## Evidence and caveats for speaker
 
@@ -48,7 +48,7 @@ The actual F07 process group was interrupted with SIGKILL during source replay a
 
 ## 11 December — speaker evidence update
 
-Use the [current 27-task ledger](BDAPP_P0_P3_STATUS_20261211.md) and [report Section 11](BDAPP_FINAL_RESEARCH_REPORT_20261201.md#11-subsequent-source-audits-and-engineering-evidence--11-december-2026). Raw source provenance and exact prepared-feature rechecks are not independent model performance. Paderborn duplicate sensitivity: vibration F1 0.747879 to 0.766187 on matched records, no promotion. Thermal crossing: 30,568 evaluable origins, no positive test events, not validated overheating prediction. Charging B exact feature recheck passed; prefix feature extraction is not a trained prefix model. CORA three lab device files verified; not whole EV inverter field acceptance. F07 historical full execution and current controlled CI are separate; 1,211 tests in each Python version at #169, not 2,422 unique tests. Seven failure scenarios plus four configuration checks and two additional process-crash tests; 11 December continuous computational archive replay PASS_SCOPED on d7b62c8; separate revision-bound wrapper run not performed. Keep original frozen result tables unchanged. No new presentation binary exported by this edit.
+Use the [current 27-task ledger](BDAPP_P0_P3_STATUS_20261211.md) and [report Section 11](BDAPP_FINAL_RESEARCH_REPORT_20261201.md#11-subsequent-source-audits-and-engineering-evidence--11-december-2026). Raw source provenance and exact prepared-feature rechecks are not independent model performance. Paderborn duplicate sensitivity: vibration F1 0.747879 to 0.766187 on matched records, no promotion. Thermal crossing: 30,568 evaluable origins, no positive test events, not validated overheating prediction. Charging B exact feature recheck passed; prefix feature extraction is not a trained prefix model. CORA three lab device files verified; not whole EV inverter field acceptance. F07 historical full execution and current controlled CI are separate; 1,211 tests in each Python version at #169, not 2,422 unique tests. Seven failure scenarios plus four configuration checks and two additional process-crash tests; 11 December continuous computational archive replay PASS_SCOPED on d7b62c8; a later clean-revision wrapper completed at cb3429b (106.50 s). Keep original frozen result tables unchanged. No new presentation binary exported by this edit.
 
 
 ## 11 December — external Battery evidence for slide 10 / questions
@@ -61,6 +61,13 @@ If asked about external validation: "We checked 473 original Cao labels, one doc
 [Current evidence snapshot](../reports/current_evidence_snapshot_20261211.json) consolidates nine retained receipts: 50 isolated estimator fit calls across five domains (including two Platt calibrator fits); Autosun 31,449 transactions and 31,448 in the duplicate sensitivity arm; Korean 72,856 rows; SFU 34,944 public session rows. The new charging sources do not provide an admitted compatible technical-termination cohort. These are receipt-level provenance and source-feasibility results, not new held-out scores, full historical fit attestation or independent field acceptance. Frozen research metrics remain unchanged. No new presentation binary exported by this text edit.
 
 
-## 11 December — latest verified continuous computational replay (P1.2)
+## 11 December — earlier continuous computational replay (P1.2)
 
 [Continuous replay evidence](../reports/p12_continuous_replay_20261211/README.md): PASS_SCOPED on source revision `d7b62c8`; five verified original ZIPs, 18/18 source streams (10,957 records, 228 unavailable, 80 review flags and four original notifications), NASA 1,784 archived forecasts and 7,136 policy rows (two output hashes), Charging A 238 trials and 404,488 records, Charging B 92 posts and 155,841 records (560,329 combined; exact historical digest), and 22 SQLite journals. Computational workflow: 138.59 s, excluding uninstrumented bridge/journal wall-clock duration. The final receipt was emitted in one uninterrupted invocation. Independent numeric exit code and separate revision-bound wrapper execution were not captured. Earlier timing results remain historical, not controlled performance comparisons. Full G5/G6 and independent field validation remain false; no new model training or physical fault claims. The presentation binary has not been updated by this documentation increment.
+
+
+## Latest defense evidence
+
+The original revision-attested runner completed in one uninterrupted invocation at clean Git commit `cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7`, exit 0, **106.50 s** total: 5/5 original archive hashes unchanged, 18/18 source streams, 7,136 NASA policy rows, 560,329 Charging A/B records, and 22 journals. [Revision-attested report](../reports/p12_cb3429b_attested_full_20261211.md). Scoped offline replay only, not live latency or independent scientific validation. This does not attest later commits; the observed environment lacked PyArrow and had Thrift below the declared range.
+
+[Local synchronized PPTX evidence and checksum](BDAPP_DEFENSE_SYNC_20261211.md). 600-second allocation unchanged. No invented midterm questions, no promotion or independent acceptance.

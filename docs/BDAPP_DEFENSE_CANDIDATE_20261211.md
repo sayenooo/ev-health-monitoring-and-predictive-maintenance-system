@@ -1,6 +1,6 @@
 # HealthCar BDAPP — PowerPoint candidate, 11 December 2026
 
-A new editable 16:9 PPTX was built and rendered locally with python-pptx. It uses a consistent navy/light palette and a single font family. All ten slides rendered successfully and the slide overflow test passed. The exact locally exported binary SHA-256 is `7f624459c69f3a735f042da613e396f23ac38be3c84325f736415724b6ca159e` (approximately 66 KiB). The binary was delivered separately in the conversation, not committed to GitHub; the connected GitHub text-file interface does not directly upload the local PPTX. Historical `HealthCar_BDAPP_RC1_Defense.pptx` is unchanged. This record is not a substitute for the actual binary.
+The earlier editable 16:9 candidate (SHA-256 `7f624459c69f3a735f042da613e396f23ac38be3c84325f736415724b6ca159e`) was updated locally while preserving its navy/light palette and layout. [Current synchronization record](BDAPP_DEFENSE_SYNC_20261211.md) records the replacement local binary SHA-256 `c2614cef1cbeb13b8abe148fb0178868ebd032af93cce0c928cb4d05d1c6158c`, 67,590 bytes, 10 rendered slides and passed overflow check. The repository historical binary remains unchanged.
 
 | Slide | Seconds | Evidence anchor |
 |---|---:|---|
@@ -12,7 +12,7 @@ A new editable 16:9 PPTX was built and rendered locally with python-pptx. It use
 | 6 | 60 | BMW, NASA/CALCE, INL, NC2023, Paderborn, PRONOSTIA, IGBT, TUM, charging data |
 | 7 | 60 | BMW MAE 1.420 vs 1.143 V, Motor F1 .748 / .647, inverter/thermal/charging A below 5% |
 | 8 | 75 | Thermal MAE reductions 17.2/25.9/34.1%; INL 2.304 vs 4.200 Ah; Charging Brier .08010 vs .09096, same-source 19-post 7.22% skill |
-| 9 | 100 | 11 December P1.2: 18/18 streams, 22/22 histories, separate 22/22 rollback audit, 138.59 s computational workflow only; public research demo |
+| 9 | 100 | Clean-revision cb3429b attestation: 18/18 streams, 22/22 journals, 5/5 archives, 106.50 s end-to-end, exit 0; separate public demo |
 | 10 | 70 | Established scoped evidence vs open physical-EV scientific gates |
 | Total | 600 | 10 min |
 
