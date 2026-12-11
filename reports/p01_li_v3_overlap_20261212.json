@@ -1,0 +1,55 @@
+{
+  "censuses": [
+    {
+      "component_count": 3407,
+      "cross_snapshot_shared_digests": 0,
+      "largest_component": 1,
+      "non_singleton_components": 0,
+      "shared_groups_with_different_binary_snapshot_labels": 0,
+      "shared_groups_with_different_label_vectors": 0,
+      "snapshots_in_shared_groups": 0,
+      "unique_window_digests": 3407,
+      "window_rows": 50
+    },
+    {
+      "component_count": 3407,
+      "cross_snapshot_shared_digests": 0,
+      "largest_component": 1,
+      "non_singleton_components": 0,
+      "shared_groups_with_different_binary_snapshot_labels": 0,
+      "shared_groups_with_different_label_vectors": 0,
+      "snapshots_in_shared_groups": 0,
+      "unique_window_digests": 88582,
+      "window_rows": 25
+    },
+    {
+      "component_count": 3407,
+      "cross_snapshot_shared_digests": 0,
+      "largest_component": 1,
+      "non_singleton_components": 0,
+      "shared_groups_with_different_binary_snapshot_labels": 0,
+      "shared_groups_with_different_label_vectors": 0,
+      "snapshots_in_shared_groups": 0,
+      "unique_window_digests": 139687,
+      "window_rows": 10
+    }
+  ],
+  "fault_onset_verified": false,
+  "field_cohort_admitted": false,
+  "model_trained": false,
+  "numeric_values": 2384900,
+  "physical_vehicle_identity_verified": false,
+  "raw_data_published": false,
+  "scope": "exact ordered multichannel fragment equality; not vehicle identification",
+  "selected_csv_members": 6814,
+  "snapshot_count": 3407,
+  "source_md5": "33d92788aa81eb78b5184a106140ad02",
+  "source_sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+  "synthetic_guards_passed": true,
+  "workflow": {
+    "run_id": 48816602180,
+    "job_id": 150093866958,
+    "source_revision": "d2a469478bce9adb4f4130daf4bd830419a31cbd",
+    "research_run_id": 48816601988
+  }
+}
