@@ -1,0 +1,43 @@
+name: PRONOSTIA raw mirror feature parity
+on:
+  push:
+    branches: [research/motor-primary-provenance-20261211]
+    paths: ['.github/workflows/pronostia-raw-parity.yml', 'scripts/audit_pronostia_raw_parity.py', 'tests/test_audit_pronostia_raw_parity.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raw-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 pytest==8.4.2
+      - run: python -m pytest -q tests/test_audit_pronostia_raw_parity.py
+      - name: Acquire pinned learning-set mirror with sparse checkout
+        run: |
+          set -euo pipefail
+          mirror="$RUNNER_TEMP/pronostia"
+          git init "$mirror"
+          git -C "$mirror" remote add origin https://github.com/wkzs111/phm-ieee-2012-data-challenge-dataset.git
+          git -C "$mirror" config remote.origin.promisor true
+          git -C "$mirror" config remote.origin.partialclonefilter blob:none
+          git -C "$mirror" fetch --depth=1 --filter=blob:none origin 577c77f1d8d284e2eadc8e17fe49d58907d7ad01
+          git -C "$mirror" sparse-checkout init --cone
+          git -C "$mirror" sparse-checkout set Learning_set
+          git -C "$mirror" checkout --detach FETCH_HEAD
+      - name: Verify all source blobs and reextract historical feature table
+        run: python scripts/audit_pronostia_raw_parity.py "$RUNNER_TEMP/pronostia" --output "$RUNNER_TEMP/pronostia-parity.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pronostia-raw-parity
+          path: ${{ runner.temp }}/pronostia-parity.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/pronostia"
