@@ -12,11 +12,13 @@ import zipfile
 import pandas as pd
 from audit_calce_primary_capacity import sha_file, MAX_WORKBOOK, MAX_TOTAL
 
-PIN="84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5"
+PINS={"CS2-35":("84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",25),
+      "CS2-38":("98787427c10478425efd4f54d823805724daff1d2fcbd822b3a2d7006a1051d8",28)}
 
-def audit(path):
-    if sha_file(path)!=PIN:
-        raise ValueError("CS2-35 source bytes changed")
+def audit(path,cell="CS2-35"):
+    pin,expected=PINS[cell]
+    if sha_file(path)!=pin:
+        raise ValueError("source bytes changed")
     rows=[]
     total=0
     with zipfile.ZipFile(path) as z:
@@ -44,7 +46,7 @@ def audit(path):
                  rows=len(d),cycle_count=int(cyc.nunique()),step7_rows=int((step==7).sum()),
                  minimum_test_time_s=float(t.min()) if t.notna().any() else None,
                  maximum_test_time_s=float(t.max()) if t.notna().any() else None))
-    if len(rows)!=25:
+    if len(rows)!=expected:
         raise ValueError("unexpected workbook inventory")
     tied=[r for r in rows if sum(x["first_valid_date"]==r["first_valid_date"] for x in rows)>1]
     pairs=[]
@@ -53,15 +55,16 @@ def audit(path):
             if a["first_valid_date"]!=b["first_valid_date"]:continue
             pairs.append(dict(left=a["workbook"],right=b["workbook"],
                 date_ranges_overlap=not(a["maximum_date"]<b["minimum_date"] or b["maximum_date"]<a["minimum_date"])))
-    return dict(status="CHRONOLOGY_DIAGNOSTIC_ONLY",archive_sha256=PIN,workbook_count=len(rows),
+    return dict(status="CHRONOLOGY_DIAGNOSTIC_ONLY",cell=cell,archive_sha256=pin,workbook_count=len(rows),
         tied_workbooks=tied,tied_pairs=pairs,all_workbooks=sorted(rows,key=lambda r:(r["first_valid_date"],r["workbook"])),
         chronology_gate_cleared=False,capacity_outcomes_used=False,scientific_acceptance=False)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
+    p.add_argument("--cell",choices=tuple(PINS),default="CS2-35")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
-    result=audit(a.archive)
+    result=audit(a.archive,a.cell)
     with a.output.open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2,allow_nan=False),flush=True)
