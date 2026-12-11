@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 import pandas as pd
+import numpy as np
+import pyarrow.parquet as pq
 
 ROOT=Path(__file__).resolve().parents[1]
 COMP=ROOT/"components/charging"
@@ -52,8 +54,21 @@ def run(task,output):
             df=pd.read_parquet(w/rel)
             causal=bool(((df.history_max_end_ns<df.start.astype("int64"))|df.history_max_end_ns.eq(-1)).all())
             unique=bool(not df.row_id.duplicated().any())
-            extra=dict(history_strictly_before_start=causal,unique_row_ids=unique)
-            extra_pass=causal and unique
+            sys.path.insert(0,str(w/"scripts"))
+            from prepare_session_risk import load
+            from verify_session_risk import reconstruct
+            raw=load()
+            raw=raw.loc[raw.start.notna() & raw.end.notna() & raw.duration_s.gt(0)]
+            rebuilt,cols=reconstruct(raw,df)
+            independently_checked={}
+            for col in cols:
+                x,y=df[col].to_numpy(),rebuilt[col].to_numpy()
+                independently_checked[col]=bool(np.array_equal(x,y) if col in ("history_max_end_ns","has_history","previous_session_technical") else np.allclose(x,y,rtol=0,atol=1e-12))
+            extra=dict(history_strictly_before_start=causal,unique_row_ids=unique,
+                       independently_reconstructed_history_rows=len(df),
+                       independent_history_feature_checks=independently_checked,
+                       parquet_writer=pq.ParquetFile(w/rel).metadata.created_by)
+            extra_pass=causal and unique and all(independently_checked.values())
         sources=[]
         for m in manifest:
             p=folder/m["name"]
