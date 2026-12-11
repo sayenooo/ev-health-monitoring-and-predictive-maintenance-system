@@ -163,6 +163,8 @@ def application(environ,start_response):
             return response(start_response, "200 OK", (ROOT/filename).read_bytes(), mime if mime.startswith("image/") else mime+"; charset=utf-8")
         if path == "/":
             return response(start_response,"200 OK",render_workspace(ROOT/"index.html","/"),"text/html; charset=utf-8")
+        if path == "/studio.css":
+            return response(start_response,"200 OK",(ROOT/"studio.css").read_bytes(),"text/css; charset=utf-8")
         if path == "/workspace.css":
             return response(start_response,"200 OK",(ROOT/"workspace.css").read_bytes(),"text/css; charset=utf-8")
         if path == "/workspace.js":
