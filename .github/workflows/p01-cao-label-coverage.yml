@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install xlrd==2.0.1
-      # Retry with first-row header handling and strict label coverage.
+      # Run label-only audit independently of optional telemetry samples.
       - run: python scripts/audit_cao_label_coverage.py --output "$RUNNER_TEMP/cao-label-coverage.json"
       - uses: actions/upload-artifact@v4
         with:
