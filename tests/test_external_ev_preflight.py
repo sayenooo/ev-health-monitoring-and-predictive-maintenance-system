@@ -242,3 +242,14 @@ def test_cli_rejects_ambiguous_json_without_report(tmp_path, bad_json):
                            "--output", str(output)], text=True, capture_output=True)
     assert proc.returncode == 1
     assert not output.exists()
+
+
+@pytest.mark.parametrize("number", [1, 2])
+def test_evbattery_public_candidates_remain_blocked(number):
+    path = ROOT / "examples" / "g6" / f"evbattery_dataset{number}_claims.json"
+    report = evaluate(json.loads(path.read_text(encoding="utf-8")))
+    assert report["public_partition"] == f"battery_dataset{number}"
+    assert report["status"] == "BLOCKED"
+    assert {"DEV_OVERLAP_NOT_EXCLUDED", "FAULT_EVENT_TIME_UNVERIFIED",
+            "FAULT_LABEL_NOT_ADJUDICATED", "PACK_IDENTITY_UNKNOWN"} <= codes(report)
+    assert report["independent_ev_acceptance"] is False
