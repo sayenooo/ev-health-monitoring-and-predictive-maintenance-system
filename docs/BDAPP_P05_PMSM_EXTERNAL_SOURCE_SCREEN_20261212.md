@@ -38,3 +38,19 @@ Publisher https://zenodo.org/records/13889418 describes a single special dual th
 ## Executed first MAT schema and predeclared descriptive features
 
 [Run 48835472564](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48835472564), job 150160921496: PASS_SCHEMA; 21 numeric vectors of 415001 samples, 8715021/8715021 finite; 56 MAT files, publisher inventory 1321803809 bytes. All six matched-load names and MD5s reconciled against this inventory. First schema was normal at 0 Nm only. Before opening fault features, fix nine actual speed bins [500,1000), ... [4500,5000), tracking error <=100 rpm, at least 10000 samples in each state/bin, exact 10 kHz grid tolerance 1e-7 s. Compute three-phase RMS mean per subsystem, normalized RMS range per subsystem, normalized subsystem RMS difference and phase-sum RMS. Report all comparable fault-minus-healthy deltas and counts, no spectral stationary assumption, no thresholds/model fitting. Nominal load and speed strata do not prove identical instantaneous operating conditions, independent repetitions or whole-vehicle performance. Synthetic sinusoid and tracking gate self-test; no raw waveform retention. P0.5 WAITING_ACCESS.
+
+## Executed matched-load and speed-stratified results
+
+[Matched schema run 48835844770](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48835844770), job 150162249247: six full original MAT payloads, publisher MD5 6/6, 52,290,126/52,290,126 finite numeric values, each 21 x 415001. [Feature run 48836226887](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48836226887), job 150163615254, PASS_DESCRIPTIVE. [Aggregate receipt](../reports/p05_pmsm_speed_stratified_20261212.json). Six recordings, 41.5 seconds each, observed 10 kHz time grid validated. 18/27 comparable speed/load bins; no missing feature values within retained pairs. Mean actual speed difference between states ranges approximately -11.82 to +8.24 rpm. Counts describe serial measurements, not independent observations.
+
+| Feature | Positive fault-minus-healthy | Negative |
+|---|---:|---:|
+| RMS subsystem 1 | 18 | 0 |
+| RMS subsystem 2 | 18 | 0 |
+| Imbalance subsystem 1 | 17 | 1 |
+| Imbalance subsystem 2 | 18 | 0 |
+| Subsystem RMS difference | 17 | 1 |
+| Phase sum RMS 1 | 0 | 18 |
+| Phase sum RMS 2 | 5 | 13 |
+
+Subsystem 2 imbalance differences range 0.024281 to 0.419926, depending on load/speed. Four features have consistent signs, not necessarily separable held-out distributions. No classifier, threshold, independent motor, causal fault inference or new acceptance. Research integrity and reviewed continuity passed on head 576d1d8; KAIST V1 range workflow failed as documented. P0.5 remains WAITING_ACCESS. Next exploratory comparison must be load-group-held-out on the six already exposed records, with all bins from each load kept together; no claim of independent confirmation or selection for deployment.
