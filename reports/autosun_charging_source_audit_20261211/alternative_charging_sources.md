@@ -58,3 +58,7 @@ Protocol frozen in 6aea43d558965c8894d8e9b378185fad4813defe; workflow 9d56bf0585
 | 15 | 322109 | 6270 | 811 | 78299 | 236729 |
 
 All strata reconcile. No prospective activity or receipt-clock evidence; end timestamp is not physical fault onset. No linked telemetry, target harmonization, model fit, or external validation. P0.8/P0.9 remain OPEN. No source rows published.
+
+### Jiaxing retrospective start-clock baseline — registered
+
+Frozen script c7e089607aa6fecd612019f2c50dc2d8ed6e907b, workflow 7b1e1ad2ecec1e8fd2d089fcb5d9098585a3c69b. Reverify the pinned original archive. Use only four start-time cyclic features (time of day and weekday sine/cosine), fixed L2 logistic regression C=1, chronological 60/20/20 split by unique start dates and 30-minute boundary purge. No identifiers, total energy, prices, session duration or outcome as predictors. Fit on first block, choose a conservative threshold on calibration negatives only for empirical FPR <=10%, evaluate once on final block. Compare with training prevalence constant, report AUC/AP, Brier/log loss, recall/FPR and confusion counts. For each landmark select recorded sessions ending after L; target is recorded end in three named fault families by minute 30. Other faults are competing events for this defined endpoint; test-only sensitivity excludes those occurring in the window. This is retrospective conditional risk, not confirmed active status; no physical group disjointness or validated HealthCar target, no prefix telemetry, no promotion. Results pending.
