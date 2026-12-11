@@ -1,0 +1,59 @@
+name: CALCE targeted acquisition and chronology
+on:
+  push:
+    branches: [research/battery-primary-capacity-audit-20261211]
+    paths: ['.github/workflows/calce-targeted-followup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retry-cs2-34:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2 openpyxl==3.1.5 xlrd==2.0.2
+      - run: python -m pytest -q tests/test_audit_calce_primary_capacity.py
+      - name: Retry publisher connection
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/calce34"
+          mkdir -p "$base"
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 60 --max-time 1200 --max-filesize 2147483648 --output "$base/source.zip" 'https://web.calce.umd.edu/batteries/data/CS2_34.zip'
+          curl --fail --location --silent --show-error --retry 1 --connect-timeout 30 --max-time 180 --output "$base/reference.csv" 'https://raw.githubusercontent.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/1b0ca73a27f967356c8f2e416500fe5756c7a92c/CALCE_CS2_cycle_level_dataset.csv'
+          python scripts/audit_calce_primary_capacity.py --archive "$base/source.zip" --reference "$base/reference.csv" --cell CS2-34 --output "$base/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-primary-CS2-34-retry
+          path: ${{ runner.temp }}/calce34/result.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/calce34"
+  chronology-cs2-35:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt openpyxl==3.1.5 xlrd==2.0.2
+      - name: Inspect chronology only
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 1 --connect-timeout 60 --max-time 600 --max-filesize 2147483648 --output "$RUNNER_TEMP/calce35.zip" 'https://web.calce.umd.edu/batteries/data/CS2_35.zip'
+          python scripts/audit_calce_cs2_35_chronology.py "$RUNNER_TEMP/calce35.zip" --output "$RUNNER_TEMP/calce35-chronology.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-CS2-35-chronology
+          path: ${{ runner.temp }}/calce35-chronology.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/calce35.zip"

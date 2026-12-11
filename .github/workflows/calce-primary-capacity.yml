@@ -1,0 +1,49 @@
+name: CALCE primary capacity parity
+on:
+  push:
+    branches: [research/battery-primary-capacity-audit-20261211]
+    paths: ['.github/workflows/calce-primary-capacity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  primary-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cell: [33,34,35,36,37,38]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2 openpyxl==3.1.5 xlrd==2.0.2
+      - run: python -m pytest -q tests/test_audit_calce_primary_capacity.py
+      - name: Retrieve historical CSV and publisher-linked archive
+        env:
+          CELL: ${{ matrix.cell }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/calce"
+          mkdir -p "$base"
+          curl --fail --location --silent --show-error --retry 1 --connect-timeout 30 --max-time 180 --output "$base/reference.csv" 'https://raw.githubusercontent.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/1b0ca73a27f967356c8f2e416500fe5756c7a92c/CALCE_CS2_cycle_level_dataset.csv'
+          printf '%s  %s\n' '1c3e223055a3a1b934d0c3403d7b65f257ad48d35fb9b312b8dbdd8bc2502245' "$base/reference.csv" | sha256sum -c -
+          curl --fail --location --silent --show-error --retry 1 --connect-timeout 30 --max-time 1200 --max-filesize 2147483648 --output "$base/source.zip" "https://web.calce.umd.edu/batteries/data/CS2_$CELL.zip"
+          sha256sum "$base/source.zip"
+      - name: Reconstruct discharge capacity and compare cycle keys
+        env:
+          CELL: ${{ matrix.cell }}
+        run: python scripts/audit_calce_primary_capacity.py --archive "$RUNNER_TEMP/calce/source.zip" --reference "$RUNNER_TEMP/calce/reference.csv" --cell "CS2-$CELL" --output "$RUNNER_TEMP/calce/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-primary-CS2-${{ matrix.cell }}
+          path: ${{ runner.temp }}/calce/result.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/calce"

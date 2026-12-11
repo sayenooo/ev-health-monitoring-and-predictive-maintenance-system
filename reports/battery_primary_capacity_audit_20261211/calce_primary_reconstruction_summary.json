@@ -1,0 +1,91 @@
+{
+  "status": "PRIMARY_CAPACITY_RECONSTRUCTION_WITH_DUPLICATE_CONTENT_LIMITATION",
+  "historical_rows": 5662,
+  "matched_rows": 5662,
+  "workbooks": 152,
+  "input_rows": 1767528,
+  "max_abs_difference_ah": 2.220446049250313e-16,
+  "scoped_parity_cells": [
+    "CS2-33",
+    "CS2-34",
+    "CS2-36",
+    "CS2-37"
+  ],
+  "chronology_blocked_cells": [
+    "CS2-35",
+    "CS2-38"
+  ],
+  "duplicate_screened_cells": [
+    "CS2-35",
+    "CS2-38"
+  ],
+  "duplicate_screened_workbooks": 53,
+  "excess_parsed_rows": 11535,
+  "excess_historical_extraction_records": 100,
+  "cells": [
+    {
+      "cell": "CS2-33",
+      "archive_sha256": "ce375e3826e840ff0986ceade0d324ba6515f0446697c947353aca097f232505",
+      "archive_bytes": 45345047,
+      "workbooks": 23,
+      "input_rows": 324534,
+      "historical_rows": 866,
+      "matched_rows": 866,
+      "scoped_parity": true
+    },
+    {
+      "cell": "CS2-34",
+      "archive_sha256": "229dcdc836f140f746c26316569c357b346994fddd3be1223b1e457805c484b4",
+      "archive_bytes": 43836986,
+      "workbooks": 23,
+      "input_rows": 312131,
+      "historical_rows": 775,
+      "matched_rows": 775,
+      "scoped_parity": true
+    },
+    {
+      "cell": "CS2-35",
+      "archive_sha256": "84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",
+      "archive_bytes": 37056519,
+      "workbooks": 25,
+      "input_rows": 266914,
+      "historical_rows": 932,
+      "matched_rows": 932,
+      "scoped_parity": false
+    },
+    {
+      "cell": "CS2-36",
+      "archive_sha256": "2e674f58bb6dc005c73bef10e87edbbd97afd041dde77a1d461a3c4ecac1b027",
+      "archive_bytes": 37881685,
+      "workbooks": 26,
+      "input_rows": 269656,
+      "historical_rows": 973,
+      "matched_rows": 973,
+      "scoped_parity": true
+    },
+    {
+      "cell": "CS2-37",
+      "archive_sha256": "8ed8aecbcbea2bcb17f455923a974be01ea21d7389210e1912d177de5b6af4a5",
+      "archive_bytes": 41513048,
+      "workbooks": 27,
+      "input_rows": 290998,
+      "historical_rows": 1038,
+      "matched_rows": 1038,
+      "scoped_parity": true
+    },
+    {
+      "cell": "CS2-38",
+      "archive_sha256": "98787427c10478425efd4f54d823805724daff1d2fcbd822b3a2d7006a1051d8",
+      "archive_bytes": 42811100,
+      "workbooks": 28,
+      "input_rows": 303295,
+      "historical_rows": 1078,
+      "matched_rows": 1078,
+      "scoped_parity": false
+    }
+  ],
+  "physical_pack_validation": false,
+  "scientific_acceptance": false,
+  "full_chronology_verified": false,
+  "historical_csv_modified": false
+}

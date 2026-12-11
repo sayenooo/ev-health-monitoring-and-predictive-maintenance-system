@@ -1,0 +1,35 @@
+name: NASA primary capacity parity
+on:
+  push:
+    branches: [research/battery-primary-capacity-audit-20261211]
+    paths: ['.github/workflows/nasa-primary-capacity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  primary-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2
+      - run: python -m pytest -q tests/test_audit_nasa_primary_capacity.py
+      - name: Acquire publisher-linked NASA ZIP
+        run: |
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 30 --max-time 900 --max-filesize 2147483648 --output "$RUNNER_TEMP/nasa-battery.zip" 'https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip'
+          sha256sum "$RUNNER_TEMP/nasa-battery.zip"
+      - name: Compare MAT discharge records with historical CSV
+        run: python scripts/audit_nasa_primary_capacity.py "$RUNNER_TEMP/nasa-battery.zip" --output "$RUNNER_TEMP/nasa-primary-parity.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nasa-primary-capacity-parity
+          path: ${{ runner.temp }}/nasa-primary-parity.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/nasa-battery.zip"
