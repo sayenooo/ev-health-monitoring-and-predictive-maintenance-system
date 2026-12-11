@@ -66,10 +66,30 @@
       "CS2-38"
     ],
     "git_blob_sha": "9941f8f388c16e2f67f8c7f0cb9f08ad04ac0dae",
-    "primary_xlsx_reextraction": false,
+    "primary_xlsx_reextraction": true,
     "capacity_column": "discharge_capacity_Ah",
     "soh_denominator": "first observed capacity per cell; third-party SOH field not used",
     "horizon": "subsequent recorded discharges; original cycle-number gaps retained",
-    "fault_labels": false
+    "fault_labels": false,
+    "primary_xlsx_reextraction_scope": "Historical capacity and cycle-key reconstruction, not corrected or independently validated physical chronology",
+    "primary_xlsx_capacity_parity": {
+      "status": "PASS_NUMERICAL_CHRONOLOGY_PARTIAL",
+      "cells": 6,
+      "matched_rows": 5662,
+      "workbooks": 152,
+      "input_rows": 1767528,
+      "max_abs_difference_ah": 2.220446049250313e-16,
+      "chronology_blocked_cells": [
+        "CS2-35",
+        "CS2-38"
+      ],
+      "duplicate_screened_cells": [
+        "CS2-35",
+        "CS2-38"
+      ],
+      "confirmed_excess_capacity_records": 100,
+      "full_chronology_verified": false,
+      "report": "reports/battery_primary_capacity_audit_20261211/calce_primary_reconstruction_summary.json"
+    }
   }
 ]
