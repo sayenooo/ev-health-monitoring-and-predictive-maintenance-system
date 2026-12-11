@@ -1,0 +1,158 @@
+{
+  "scope": "Transcribed aggregate from successful local execution of the pinned original private ZIP. Not complete role-level receipt; full local JSON hash recorded.",
+  "source_archive_sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+  "zip_crc_pass": true,
+  "executed_script_git_blob": "ce585ae0392921612662c5e05b35f112ffad077c",
+  "executed_script_sha256": "1a3b707af4640221a329152884cba4060d92ee4e4f0ccabced9a916d84c667c9",
+  "helper_git_blob": "edc7ec15c37c40e4d97d78ea4223839e93ad4e4a",
+  "full_local_receipt_sha256": "6d3d2ac7f360c5a34e7aa511efe595d66a68674edbfae2ccb1653c5f41ebac07",
+  "actual_fits": 8,
+  "baseline_runs": 4,
+  "calibration_rules_executed": 8,
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "historical_artifacts_replaced": false,
+  "artifacts_retained": false,
+  "heldout_scoring_executed": false,
+  "physical_identity_verified": false,
+  "scientific_acceptance": false,
+  "results": [
+    {
+      "run_id": "Inverter-A-1",
+      "model": "ridge",
+      "calibration_q90": 0.17650765323776785,
+      "tuning_prediction_sha256": "203c78140846730227704408ae40a68046cf32538fe5d520c2a5a68344f378a2",
+      "calibration_prediction_sha256": "f53359324b5e3c0f1478dd832c1dd0114e2e28207eeae10e5bd459491dbbef49",
+      "fits": [
+        {
+          "stage": "initial",
+          "rows": 95,
+          "ordered_keys_sha256": "2d8b9464f23715543f4b501d15cd965d181c4d419c7c65b8bfcf20e6c537320b",
+          "features_sha256": "3d9ffda3b766c399afc5940686ff573b51eff1e9b29bb1cbd0b8979bf10265b9",
+          "target_sha256": "ce39942ef6f1510981d9d81e560da82361c82c172aedc06798f1e45c5019533e",
+          "artifact_sha256": "cbdf10ec564000a083ab0ba205a20ee6a8d8050175a755a27693c9b1bdd70910"
+        },
+        {
+          "stage": "refit",
+          "rows": 330,
+          "ordered_keys_sha256": "85eb77bef711285992c93f19720a29b3d795db3e78ffcce22e09b9072f05329b",
+          "features_sha256": "cf0c67e125c1268cebd63dbd5b1419cf9ea9251780ea3864bc0199e2f2934344",
+          "target_sha256": "b461504dac53a84ac54e55ad0ee84d6f300acee67689d31bac8993711dc4a1e7",
+          "artifact_sha256": "2ff9bbfbb476184e5695f3f2d70be5184e03aa9d9a3ebee579cdf21b305eba49"
+        }
+      ]
+    },
+    {
+      "run_id": "Inverter-B-1",
+      "model": "persistence",
+      "calibration_q90": 0.4999999488000002,
+      "tuning_prediction_sha256": "24df4f0d504e7fc415a7a484f7bec1363a8238ec479ecccae52ab0b648086e9c",
+      "calibration_prediction_sha256": "b9d70016e3a2bd4ff49c203e2b7abb40635b738d0b1b118537ac7c65988835f4",
+      "fits": []
+    },
+    {
+      "run_id": "Inverter-A-2",
+      "model": "ridge",
+      "calibration_q90": 0.1473089072710856,
+      "tuning_prediction_sha256": "b459ca99b9bb48f70bd023ad5170dc1182204d4bc8ee6fedc9e8d49ddc98e5cf",
+      "calibration_prediction_sha256": "41a2c1621629c352b4ed5fd34cdf2eb1095beacdfb307bb68e7dc9d849e82677",
+      "fits": [
+        {
+          "stage": "initial",
+          "rows": 159,
+          "ordered_keys_sha256": "33bb8130fa1d9631e7d553a4bc8aa74b471d28c6d766d259719702764223b970",
+          "features_sha256": "276c0fcc5f8b2619155558b0486d49bc04d5fb9a8925153df30badbde8c2d877",
+          "target_sha256": "167bdbed8af224c8746c37cd4896d80acf10e9fe760c4acb572807e7abd18eab",
+          "artifact_sha256": "322fd9ba15f3c7227f3bf3dd90e2f9dd6d8e7020dd4f032639e81ef49bb2f1c4"
+        },
+        {
+          "stage": "refit",
+          "rows": 254,
+          "ordered_keys_sha256": "962981ec66fb1d0d751e4275e7a395e9bc731a4b9a2c3c0e502c63e563943041",
+          "features_sha256": "61f18ad87e0dcdf785acab6c46ac1355ac703023f8b99b2035546236c3a86c3b",
+          "target_sha256": "9b36a8e7f17d3226f7562d7a4e817c74dfce4af289621d558df4d68c0cd9a33a",
+          "artifact_sha256": "43d779363b90b7173982f3fb96687be342b6a5c5b64b87c219a6102c942cce4d"
+        }
+      ]
+    },
+    {
+      "run_id": "Inverter-B-2",
+      "model": "persistence",
+      "calibration_q90": 0.312499968,
+      "tuning_prediction_sha256": "ec6a121c1ed7338ea9d9de344bd0a5cdaabd3099ab20aa671cae7cebb621fd37",
+      "calibration_prediction_sha256": "24df4f0d504e7fc415a7a484f7bec1363a8238ec479ecccae52ab0b648086e9c",
+      "fits": []
+    },
+    {
+      "run_id": "Inverter-A-3",
+      "model": "random_forest",
+      "calibration_q90": 0.3044056566293565,
+      "tuning_prediction_sha256": "9f6dc0e36f0bff827d875cbfd76e9dd0b7079d511f4f873de7b3fb948e2ca918",
+      "calibration_prediction_sha256": "4324f22b8222cb06a100650189172055f88060ee5590e2cabe6230a959afa17e",
+      "fits": [
+        {
+          "stage": "initial",
+          "rows": 133,
+          "ordered_keys_sha256": "d7ffe281e9cdb60441fd33216b823de9b56d2152ee323d1b95855909c44da427",
+          "features_sha256": "2776f960b6529785e24854c31ef0e5b924c7c5bc426adcf3688534ce5934b928",
+          "target_sha256": "43c62ae8dd3b732a738f27bd82129591c959e2b245cc5b03ea0f0901408d2113",
+          "artifact_sha256": "812332093429d69498c1d0bd544be4969233be786872f6bc3ad914ce9476d84d"
+        },
+        {
+          "stage": "refit",
+          "rows": 292,
+          "ordered_keys_sha256": "e698d67ab89270ba23ff419c58da03e36613089781b8645dc81d3fe60aac8c8f",
+          "features_sha256": "fb5b495020b3ab7da0cccea76a042346057b8f197714c0a44e017cb07f13c0de",
+          "target_sha256": "33c7c4ad8f16a779393be91e2361753c3e87e09315e6797ae50920a08a08e0eb",
+          "artifact_sha256": "2e1b0fae89f421fd7a065bc40ca48399a38da6c4c3d798abe04dad178a46ea0b"
+        }
+      ]
+    },
+    {
+      "run_id": "Inverter-B-3",
+      "model": "persistence",
+      "calibration_q90": 0.468749952,
+      "tuning_prediction_sha256": "aa118a0465bcc062a50291e7e6b7c050cbe8c884146d72ee70f726ba094e1342",
+      "calibration_prediction_sha256": "ec6a121c1ed7338ea9d9de344bd0a5cdaabd3099ab20aa671cae7cebb621fd37",
+      "fits": []
+    },
+    {
+      "run_id": "Inverter-A-4",
+      "model": "ridge",
+      "calibration_q90": 0.30740582268235794,
+      "tuning_prediction_sha256": "c622b85d3aac4e98e674486805b5c8f6e2637cea9dc91a6713cdd822541ebb69",
+      "calibration_prediction_sha256": "049fa38840ec13bcaf95ff90dcd20820e85c9c266defe2e407a33d020c74e124",
+      "fits": [
+        {
+          "stage": "initial",
+          "rows": 235,
+          "ordered_keys_sha256": "e887f5eaf5743be61256533980f1ee21a8b01850afb45def2fb28fdcfe931b18",
+          "features_sha256": "8e0bf7712c4f1c45899f9889c7a5ae043e8c0b0dd098a261c583645192f15db8",
+          "target_sha256": "4e11544688c59671f4ed79aad03eae03165e814f5b09048a83227e3bc371bd61",
+          "artifact_sha256": "60ec55245728168e90e7c7203e895f77abf32b1c04b111db90b9801656e06658"
+        },
+        {
+          "stage": "refit",
+          "rows": 368,
+          "ordered_keys_sha256": "bd27fef7133bb1bd1fc0f71a6dd071e814ea101e09fde4b11e9e15eb792d810b",
+          "features_sha256": "9cb1d067aad480e95eabf26299b62c13ef959ef1ccf4d06b2af2df96e20d6e46",
+          "target_sha256": "187140318a843e74a18038e0e2ebc63426fbf22e7c7da3e01fd95f2cf4b62a44",
+          "artifact_sha256": "70e72168fae6a770093048378bfa1df346609eb290e490517f0041183f6b67d6"
+        }
+      ]
+    },
+    {
+      "run_id": "Inverter-B-4",
+      "model": "persistence",
+      "calibration_q90": 0.468749952,
+      "tuning_prediction_sha256": "b9d70016e3a2bd4ff49c203e2b7abb40635b738d0b1b118537ac7c65988835f4",
+      "calibration_prediction_sha256": "aa118a0465bcc062a50291e7e6b7c050cbe8c884146d72ee70f726ba094e1342",
+      "fits": []
+    }
+  ]
+}
