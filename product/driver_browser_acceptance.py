@@ -58,6 +58,17 @@ def run():
                 expect(page.locator("#error")).to_be_hidden()
                 assert not errors,errors
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                page.get_by_role("link",name="Research mode").click()
+                expect(page).to_have_url(base+"/cockpit")
+                page.get_by_role("link",name="Driver mode",exact=True).click()
+                expect(page).to_have_url(base+"/driver")
+                expect(page.locator("#headline")).to_have_text("Ready for a check")
+                page.goto(base+"/")
+                page.locator('#hc-navigation a[href="/driver"]').evaluate("(link) => { if (!link.getClientRects().length) document.getElementById('hc-nav-toggle').click(); }")
+                page.locator('#hc-navigation a[href="/driver"]').click()
+                expect(page).to_have_url(base+"/driver")
+                expect(page.locator("#headline")).to_have_text("Ready for a check")
+                assert not errors,errors
                 ctx.close()
                 print(f"PASS: Driver Mode sample, detail, CSV, limits, error reset, no overflow at {width}px")
             browser.close()

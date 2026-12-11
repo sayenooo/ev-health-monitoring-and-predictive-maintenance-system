@@ -12,6 +12,7 @@ class WorkspaceTests(unittest.TestCase):
                 body=self.get(p)
                 self.assertIn(b'class="hc-shell"',body)
                 self.assertIn(b'href="/workspace.css"',body)
+                self.assertIn(b'href="/driver"',body)
                 self.assertIn(b'src="/workspace.js"',body)
                 self.assertEqual(body.count(b'src="/garage.js"'),1)
                 self.assertIn(('href="'+p+'" aria-current="page"').encode(),body)

@@ -11,6 +11,8 @@ cd product
 python -c "from wsgiref.simple_server import make_server; from app import application; make_server('127.0.0.1', 8000, application).serve_forever()"
 ```
 
+Open [Driver Mode](http://127.0.0.1:8000/driver) for the new simple vehicle interface. The [Driver Mode guide](DRIVER_MODE.md) describes its scope. Switch to the research cockpit when technical details are needed; the cockpit and shared engineering navigation provide a return link. These are candidate local routes, not a claim about the current public deployment.
+
 Open [the local guide](http://127.0.0.1:8000/guide) to load a labeled sample, or open [the local cockpit](http://127.0.0.1:8000/cockpit) and start its six-step tour. To check the local service, use a second terminal at the repository root:
 
 ```bash
