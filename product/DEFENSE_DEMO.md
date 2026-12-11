@@ -1,6 +1,6 @@
 # HealthCar — guided defense demo
 
-[Open the public cockpit](https://healthcar-telemetry.onrender.com/cockpit) · [Offline RC4 kit and access instructions](../reports/defense_offline_kit_receipt_20261212.md) · [Full defense runbook](../docs/BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md)
+[Open the public cockpit](https://healthcar-telemetry.onrender.com/cockpit) · [Verified extracted RC4 kit](../reports/defense_extracted_kit_acceptance_20261212.md) · [Full defense runbook](../docs/BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md)
 
 ## Before presenting
 
