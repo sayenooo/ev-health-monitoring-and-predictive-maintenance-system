@@ -1,0 +1,36 @@
+name: CALCE cross-cell lineage
+on:
+  push:
+    branches: [research/calce-cross-cell-lineage-20261211]
+    paths: ['scripts/audit_calce_cross_cell_curves.py', '.github/workflows/calce-cross-cell-lineage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lineage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 openpyxl==3.1.5 xlrd==2.0.2
+      - name: Acquire publisher-linked archives
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/calce"
+          for cell in 33 34 35 36 37 38; do
+            curl --fail --location --silent --show-error --retry 2 --connect-timeout 45 --max-time 600 --max-filesize 2147483648 --output "$RUNNER_TEMP/calce/CS2_$cell.zip" "https://web.calce.umd.edu/batteries/data/CS2_$cell.zip"
+          done
+      - name: Audit pinned source data
+        run: python scripts/audit_calce_cross_cell_curves.py --archives "$RUNNER_TEMP/calce" --output "$RUNNER_TEMP/calce-cross-cell.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calce-cross-cell-aggregate
+          path: ${{ runner.temp }}/calce-cross-cell.json
+          if-no-files-found: warn
+          retention-days: 30
