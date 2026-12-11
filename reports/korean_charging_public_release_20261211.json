@@ -1,0 +1,88 @@
+{
+  "run": 48748555474,
+  "job": 149858260367,
+  "revision": "ff84c534f3e079f266b20314f035aa756b8ca0fe",
+  "result": {
+    "source": "Figshare 22495141 v1",
+    "doi": "10.6084/m9.figshare.22495141.v1",
+    "files": {
+      "ChargingRecords.csv": {
+        "bytes": 7605859,
+        "publisher_md5": "09522f5d04d44a18548ac82c2b993663",
+        "sha256": "d541259bed55e2a9bc3413756954e7a059b50f9c9031f1dfc6ec87cbf3afd358",
+        "publisher_md5_verified": true
+      },
+      "Code.zip": {
+        "bytes": 5914,
+        "publisher_md5": "3421656f0b8a583f196d75baa1f65552",
+        "sha256": "14ebed364fef7b9bcafbc923f73ab93965502c92ea1c8776db82775906fbb634",
+        "publisher_md5_verified": true,
+        "members": [
+          {
+            "name": "Code/1. dataset upload.R",
+            "bytes": 723
+          },
+          {
+            "name": "Code/2. Data ststistics (EV charging sessions).R",
+            "bytes": 2292
+          },
+          {
+            "name": "Code/3. Plotting charging probability profiles (EV charger).R",
+            "bytes": 4706
+          },
+          {
+            "name": "Code/4. Plotting charging probability profiles (EV user).R",
+            "bytes": 3148
+          },
+          {
+            "name": "Code/5. EV user statistics.R",
+            "bytes": 1851
+          },
+          {
+            "name": "Code/6. Data generation (departure time, arrival time).R",
+            "bytes": 1579
+          }
+        ]
+      }
+    },
+    "columns": [
+      "UserID",
+      "ChargerID",
+      "ChargerCompany",
+      "Location",
+      "ChargerType",
+      "StartDay",
+      "StartTime",
+      "EndDay",
+      "EndTime",
+      "StartDatetime",
+      "EndDatetime",
+      "Duration",
+      "Demand"
+    ],
+    "published_column_count": 16,
+    "actual_column_count": 13,
+    "column_count_matches_description": false,
+    "rows": 72856,
+    "published_row_count": 72856,
+    "published_row_count_matches": true,
+    "session_id_available": false,
+    "distinct_composite_session_keys": 72841,
+    "repeated_composite_key_instances": 15,
+    "exact_row_duplicate_instances": 13,
+    "distinct_charger_ids": 2119,
+    "distinct_company_charger_keys": 2119,
+    "distinct_user_codes": 2337,
+    "distinct_company_codes": 2,
+    "missing_cells": {},
+    "public_schema_has_technical_termination": false,
+    "public_schema_has_measured_prefix": false,
+    "schema_semantics_require_review": false,
+    "raw_ocpp_messages_acquired": false,
+    "code_executed": false,
+    "physical_identity_attested": false,
+    "model_fitted": false,
+    "independent_cohort_admitted": false,
+    "scientific_acceptance": false
+  }
+}
