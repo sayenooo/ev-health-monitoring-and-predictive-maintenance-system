@@ -145,3 +145,34 @@ body.hc-operations-module{color-scheme:light;--hc-bg:#f4f6f9;--hc-panel:#fff;--h
 .hc-operations-module .telemetry-cards svg{display:block;width:100%;height:auto;margin:9px 0}
 @media(max-width:760px){.hc-operations-module .telemetry-cards{grid-template-columns:1fr}.hc-operations-module .model-card{padding:14px}.hc-operations-module .kpi strong{font-size:24px}}
 }
+
+/* Research inference and vehicle inspection share the operations design. */
+@media screen{
+.hc-operations-module .inference-heading,.hc-operations-module .inspection-heading{display:flex;align-items:start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hc-operations-module .inference-nav{display:flex;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid #dce2ea;padding:12px;border-radius:7px;margin:18px 0}
+.hc-operations-module .inference-nav a{font-size:12px;font-weight:600;text-decoration:none;padding:8px 12px;background:#f4f6f9;border:1px solid #dce2ea;border-radius:5px}
+.hc-operations-module .inference-nav a:hover{background:#eaf2fc}
+.hc-operations-module .inference-panel{scroll-margin-top:16px;min-width:0}
+.hc-operations-module .inference-panel h2{margin:4px 0 10px}
+.hc-operations-module .inference-panel .grid{gap:10px}
+.hc-operations-module .inference-panel .grid>div{background:#f7f9fc;border:1px solid #e3e8ee;border-radius:5px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.hc-operations-module .inference-panel .grid>div p{font-size:12px;margin:0 0 5px}
+.hc-operations-module .inference-panel .metric{color:#25476e;font-size:25px;font-weight:650;font-variant-numeric:tabular-nums}
+.hc-operations-module .inference-panel label{font-size:13px;color:#41536a;font-weight:550}
+.hc-operations-module .inference-panel input[type=number]{margin-top:5px}
+.hc-operations-module .inference-panel input[type=checkbox]{accent-color:#244e7b}
+.hc-operations-module .inference-panel pre{background:#f4f6f9;border:1px solid #e3e8ee;border-radius:5px;padding:12px;font-size:12px;color:#34475c;overflow-wrap:anywhere}
+.hc-operations-module .inference-panel pre:empty{display:none}
+.hc-operations-module .inference-panel summary{cursor:pointer;color:#225a96}
+.hc-operations-module .inference-panel :is(select,input[type=number]){max-width:100%}
+.hc-operations-module .inspection-layout .stage{background:#f2f5f8;border-color:#dce2ea;border-radius:5px}
+.hc-operations-module .inspection-layout .summary div{border:1px solid #dce2ea;background:#f7f9fc;border-radius:5px}
+.hc-operations-module .inspection-layout button[aria-pressed=true]{background:#e5eef8;color:#244e7b;border-color:#7a9bc1}
+.hc-operations-module .inspection-layout input[type=range]{accent-color:#244e7b}
+.hc-operations-module .inspection-layout .metric{color:#17263b;font-weight:650;font-variant-numeric:tabular-nums}
+.hc-operations-module .inspection-layout .dot{display:none}
+.hc-operations-module .inspection-layout .ok{color:#25654d}
+.hc-operations-module .inspection-layout .buttons button{font-size:12px}
+.hc-operations-module .inspection-layout #chart{background:#f7f9fc;border:1px solid #dce2ea;border-radius:5px}
+@media(max-width:520px){.hc-operations-module .inference-panel .metric{font-size:20px}.hc-operations-module .inference-panel .grid>div{padding:9px}}
+}
