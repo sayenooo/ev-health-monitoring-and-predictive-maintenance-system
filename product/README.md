@@ -97,3 +97,7 @@ GPU triangle rasterization of the original procedural mesh with per-face illumin
 ## v2.4 candidate — detailed procedural fastback
 
 Original interpolated body and cabin sections, wheel-arch clearance, 32-segment tires, rim bands, brake discs and ten spokes per wheel, glass roof, light and trim surfaces. Shared-vertex illumination for WebGL and averaged face shading for SVG; five internal component meshes and view modes preserved. New geometry checks and exterior/X-ray screenshot coverage. No licensed external model or OEM CAD; stylized geometry rather than photorealism. Depends on v2.3 acceptance.
+
+## v2.5 candidate — component inspection
+
+Isolated, centered, automatically scaled conceptual component view (WebGL and SVG), with rotation, zoom and back-to-vehicle action. The selected component remains linked to saved measurement statistics and deterministic review guidance. Distinct research links explain target/source differences, no fusion of unrelated research outputs with vehicle measurements. No fault diagnosis, safety clearance, OEM internal design or service commands. Adds geometry and browser checks; depends on v2.4 acceptance.
