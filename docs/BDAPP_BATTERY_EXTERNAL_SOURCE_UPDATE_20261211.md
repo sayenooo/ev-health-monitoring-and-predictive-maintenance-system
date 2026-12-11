@@ -114,3 +114,6 @@ Cao public record https://zenodo.org/records/10656500 lists 38.1 GB across seven
 
 
 Cao label/sample run 48727045296 FAILED at DTI label workbook: multiple worksheets, whereas initial parser required exactly one. No completed label/sample receipt. Corrected parser follows published curator first-sheet convention, inventories all worksheets without revealing cells, and retains exact label-folder coverage requirement. Retry workflow revision 3fa53a61a4a528c0ea167ad0384764da23d915e3. No new cohort acceptance or model score.
+
+
+Cao follow-up: run 48727242401 failed on nonnumeric identifier format in the workbook. Run 48727481600 advanced past that issue but failed the predeclared telemetry-sample byte budget. No successful aggregate-label receipt in either run. Header handling now allows only a first-row textual header; exact binary label/folder coverage remains mandatory. Label-only and optional telemetry acquisition have been separated to avoid conflating evidence of labels with sample size limits. New revision e9ee2fd3b85008689553839b7789d81071d8dd67. Individual outcome dates and physical independence still require external evidence. AVILOO acknowledgement only; no substantive reply found on latest mailbox check.
