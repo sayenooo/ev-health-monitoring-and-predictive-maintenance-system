@@ -1,0 +1,56 @@
+{
+  "status": "TOLERANT_REFERENCE_CONTROL_ONLY",
+  "metrics": {
+    "narrow": {
+      "tolerances": [
+        0.5,
+        0.6,
+        0.003,
+        0.003
+      ],
+      "positive_pairs": 49,
+      "positive_any": 25,
+      "positive_at_least_3": 21,
+      "negative_pairs": 49,
+      "negative_any": 1,
+      "negative_at_least_3": 1,
+      "positive_matched_windows": 3387,
+      "negative_matched_windows": 3
+    },
+    "wide": {
+      "tolerances": [
+        2,
+        1,
+        0.01,
+        0.01
+      ],
+      "positive_pairs": 49,
+      "positive_any": 29,
+      "positive_at_least_3": 26,
+      "negative_pairs": 49,
+      "negative_any": 9,
+      "negative_at_least_3": 9,
+      "positive_matched_windows": 10474,
+      "negative_matched_windows": 1513
+    }
+  },
+  "source_snippets": [
+    176327,
+    194245
+  ],
+  "left_windows": 21754,
+  "right_windows": 22033,
+  "start_step": 7,
+  "stride": 3,
+  "frames": 8,
+  "repeated_windows_not_independent": true,
+  "reference_mapping_not_vin_proof": true,
+  "candidate_qas_accessed": false,
+  "labels_used": false,
+  "physical_independence_verified": false,
+  "model_scored": false,
+  "workflow_run_id": 48728791543,
+  "job_id": 149792781382,
+  "executed_commit": "47a3f4e89bc1add6d9b27fd5a1ddf6782913efb3",
+  "evidence_source": "actual hosted job stdout"
+}
