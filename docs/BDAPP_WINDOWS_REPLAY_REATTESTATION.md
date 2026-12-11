@@ -10,6 +10,14 @@ From the repository root, using the local Python 3.12 environment, point the ver
 python scripts/verify_g5_two_run_receipt.py --output-root "C:\path\to\HealthCar_g5_two_runs_009"
 ```
 
+If the original output used the historical Documents naming convention, the likely directory can be checked in one PowerShell invocation from the repository root (this is a candidate location, not a confirmed discovery):
+
+```powershell
+py -3.12 scripts/verify_g5_two_run_receipt.py --output-root (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'HealthCar_g5_two_runs_009')
+```
+
+Use the original saved directory if it is elsewhere. Do not reconstruct it from the November console transcript or rename a fresh replay to `_009`. Share only the aggregate JSON output and exit code, not private stream files or raw ZIPs. The [12 December Linux replay](../reports/source_archive_replay_20261212.md) is separate evidence and cannot satisfy P1.1.
+
 The CLI validates the root receipt first. It then uses the maintained [retained-tree verifier](../scripts/verify_g5_saved_receipt.py) to rehash the five saved component streams per run and compare their recorded provenance. Keep the originals on the local machine. The command only reads them and prints a scoped JSON result.
 
 | Exit | Meaning |
