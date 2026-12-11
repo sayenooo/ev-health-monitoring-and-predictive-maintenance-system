@@ -12,7 +12,7 @@ A new editable 16:9 PPTX was built and rendered locally with python-pptx. It use
 | 6 | 60 | BMW, NASA/CALCE, INL, NC2023, Paderborn, PRONOSTIA, IGBT, TUM, charging data |
 | 7 | 60 | BMW MAE 1.420 vs 1.143 V, Motor F1 .748 / .647, inverter/thermal/charging A below 5% |
 | 8 | 75 | Thermal MAE reductions 17.2/25.9/34.1%; INL 2.304 vs 4.200 Ah; Charging Brier .08010 vs .09096, same-source 19-post 7.22% skill |
-| 9 | 100 | Historical F07 18/18 streams, 22/22 histories and rollbacks, ~109.93 s end-to-end, public research demo |
+| 9 | 100 | 11 December P1.2: 18/18 streams, 22/22 histories, separate 22/22 rollback audit, 138.59 s computational workflow only; public research demo |
 | 10 | 70 | Established scoped evidence vs open physical-EV scientific gates |
 | Total | 600 | 10 min |
 
@@ -20,4 +20,13 @@ Slide 10 and speaker notes distinguish 473 original Cao labels, one documented T
 
 Sources: [final report](BDAPP_FINAL_RESEARCH_REPORT_20261201.md), [defense outline](BDAPP_DEFENSE_OUTLINE_20261201.md), [P0.1 decision](P01_EXTERNAL_COHORT_DECISION_20261211.md), [F07](../reports/f07_continuous_final_run_20261210/README.md).
 
-P2.4 PARTIAL: locally exported candidate and rendered QC complete; repository binary replacement and final approval open. P2.5 PARTIAL: evidence alignment for new candidate completed, independent full-artifact check and repository binary synchronization open.
+P2.4 and P2.5 remain PARTIAL: updated local binary and visual checks complete; repository binary publication and final approval remain open.
+
+
+## Later 11 December — verified evidence-aligned export
+
+The exact original candidate above was recovered from the student's file library and its SHA-256 matched before editing. The new editable file `HealthCar_BDAPP_Defense_20261211_Verified.pptx` has SHA-256 `a7a11ba6b4e0be8027c7e5d322933d6497d55e68b7b564ebce314c9cb47582e0`. Preserved original 10 slides, 16:9 layout, typography, and palette. Eight text blocks on slides 6–9 updated, notes on slides 6–10 updated. All ten rendered locally; slide overflow check passed, and re-opening the exported PPTX confirmed the changed text and 600-second planned allocation. Allocation is not a timed rehearsal. [Text patch and source anchors](../reports/p15_defense_alignment_20261211.json).
+
+The new slides state 10/10 headline task metrics cross-checked, 347 retrospective v14 scores rechecked with all 15 historical choices matching, and all four retained INL forecasts reconstructed. Latest 11 December replay timing 138.59 s is computational workflow only; total wall-clock uninstrumented. 22 rollback checks come from the separate journal audit. Previous 10 December time approximately 109.93 s remains historical. No new field validation, model promotion, or scientific acceptance. Actual student presentation, instructor feedback and Q&A timing remain open.
+
+The updated binary was delivered in the conversation; it is NOT committed to GitHub. The historical repository binary is unchanged. The text evidence and checksum do not substitute for binary publication.
