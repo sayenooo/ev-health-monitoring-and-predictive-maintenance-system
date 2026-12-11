@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "archive_rows": 155841,
+  "checked_rows": 2048,
+  "max_abs_probability_delta": 1.6653345369377348e-16,
+  "policy_mismatches": 0,
+  "tolerance": 1e-9,
+  "pass_scoped": true,
+  "reported_at_equals_end_assumed": true,
+  "field_validated": false
+}
