@@ -1,0 +1,28 @@
+name: P0.8 Autosun duplicate-clock sensitivity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_autosun_duplicate_clocks.py'
+      - '.github/workflows/autosun-duplicate-clocks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python scripts/audit_autosun_duplicate_clocks.py --output "$RUNNER_TEMP/autosun-duplicates.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autosun-duplicate-clock-aggregate
+          path: ${{ runner.temp }}/autosun-duplicates.json
+          retention-days: 7
