@@ -1,0 +1,46 @@
+{
+  "status": "EOL_SOURCE_METADATA_SCREEN",
+  "records": [
+    {
+      "record": 22311390,
+      "status": "METADATA_ACQUIRED",
+      "title": "Industrial End-of-Line Vibroacoustic Measurements of Electric Drive Units: Processed Braking-State-1 Spectra",
+      "doi": "10.5281/zenodo.22311390",
+      "version": "0.2.0",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "access_right": "restricted",
+      "files": [],
+      "total_bytes": 0
+    },
+    {
+      "record": 22659642,
+      "status": "METADATA_BLOCKED",
+      "error_type": "ValueError",
+      "http_code": null
+    },
+    {
+      "record": 22808711,
+      "status": "METADATA_ACQUIRED",
+      "title": "Reproducibility Dataset and Anonymized Gear Metrology for Paired Component-to-System Order Analysis of Electric-Drivetrain EOL NVH",
+      "doi": "10.5281/zenodo.22808711",
+      "version": "1.1.0",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "access_right": "restricted",
+      "files": [],
+      "total_bytes": 0
+    }
+  ],
+  "payload_downloaded": false,
+  "component_fault_outcomes_verified": false,
+  "physical_independence_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48735657913,
+  "job_id": 149815338570,
+  "executed_commit": "a4665a90ada6efb6e721f94eef9b256ce8a7d8f7",
+  "evidence_source": "actual hosted job stdout"
+}

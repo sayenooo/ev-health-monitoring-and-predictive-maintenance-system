@@ -1,0 +1,26 @@
+name: Motor EOL source probe
+on:
+  push:
+    branches: [research/motor-eol-source-audit-20261211]
+    paths: ['scripts/probe_motor_eol_source.py', '.github/workflows/motor-eol-source-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_motor_eol_source.py --output "$RUNNER_TEMP/motor-eol.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-eol-metadata
+          path: ${{ runner.temp }}/motor-eol.json
+          if-no-files-found: error
+          retention-days: 30
