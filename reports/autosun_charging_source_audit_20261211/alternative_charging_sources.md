@@ -46,3 +46,15 @@ Run 48748196030 failed at the Figshare download URL key; corrected in 250b0eb905
 ### Jiaxing recorded outcome landmarks — registered
 
 Protocol frozen in 6aea43d558965c8894d8e9b378185fad4813defe; workflow 9d56bf05852036978a8553482b07d7b8a1b1efef. Reverify original Dataset.zip MD5/SHA-256 and CRC, parse 441,077 rows, count original end causes and six publisher flags, validate exclusive flags and abnormal consistency, retain other fault separately. For each landmark L=5,10,15 min, distinguish recorded ends <=L, L<end<=30, and end>30, by recorded family. Reconcile all valid-clock records, count invalid/zero durations. Do not equate recorded session end to fault onset or verified live activity. Article Table 2 (https://doi.org/10.1038/s41597-025-04982-1) documents other faults may include improper user operation; no blanket technical mapping. Completed-session selection and absent telemetry persist. Results pending, no scoring or target admission.
+
+### Executed Jiaxing recorded outcome landmarks
+
+[Run 48748764177](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48748764177) SUCCESS; artifact 16501889912 downloaded and verified CRC and SHA-256 `9e2c79162e6f3a0e38bba65794b33999f1862d664e25b104786c3dccc7e9d191`; [aggregate JSON](jiaxing_outcome_landmark_receipt.json) transcribed from verified artifact. All 441,077 rows have parsed nonnegative durations; five zero durations. 15 recorded causes map to six mutually exclusive publisher families; 359,143 full/user stops and 81,934 abnormal ends (including 20,114 ambiguous other faults). Three-family candidate count is descriptive only, not the accepted HealthCar target.
+
+| Landmark | Recorded end > landmark | Three candidate fault families by 30 min | Other fault by 30 min | Full/user stop by 30 min | Recorded end >30 min |
+|---|---:|---:|---:|---:|---:|
+| 5 | 367248 | 12488 | 1882 | 116149 | 236729 |
+| 10 | 347162 | 8827 | 1208 | 100398 | 236729 |
+| 15 | 322109 | 6270 | 811 | 78299 | 236729 |
+
+All strata reconcile. No prospective activity or receipt-clock evidence; end timestamp is not physical fault onset. No linked telemetry, target harmonization, model fit, or external validation. P0.8/P0.9 remain OPEN. No source rows published.
