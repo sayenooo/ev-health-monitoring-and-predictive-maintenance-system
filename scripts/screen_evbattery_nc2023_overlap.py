@@ -48,10 +48,17 @@ def fingerprint(array):
     # Ignore transformed time and ambiguous average/pack voltage.
     return hashlib.sha256(np.ascontiguousarray(a[:, 1:7], dtype="<f8").tobytes()).digest()
 
+def is_snippet_member(member):
+    # NC2023 may use flat or nested pickle paths, unlike EVBattery.
+    parts = PurePosixPath(member.name).parts
+    return (member.isfile() and member.name.endswith(".pkl")
+            and parts[-1] != "column.pkl" and "label" not in parts)
+
+
 def snippets(path):
     with tarfile.open(path, "r|gz") as t:
         for m in t:
-            if not (m.isfile() and "data" in PurePosixPath(m.name).parts and m.name.endswith(".pkl") and not m.name.endswith("column.pkl")):
+            if not is_snippet_member(m):
                 continue
             if m.size > 1024 * 1024:
                 raise ValueError("unexpected member size")
@@ -76,8 +83,9 @@ def screen(candidates_dir, exposed_dir, candidate):
         candidate_count += 1
     expected_candidate_ids = {"battery_dataset1.tar.gz": 217, "battery_dataset2.tar.gz": 198}
     if len(candidate_ids) != expected_candidate_ids[candidate]:
-        raise ValueError("unexpected candidate ID count")
+        raise ValueError(f"unexpected candidate ID count: {len(candidate_ids)}; snippets={candidate_count}")
     exposed_counts = {"battery_brand1.tar.gz": 198, "battery_brand2.tar.gz": 49, "battery_brand3.tar.gz": 100}
+    expected_source_snippets = {"battery_brand1.tar.gz": 476739, "battery_brand2.tar.gz": 194245, "battery_brand3.tar.gz": 29598}
     results = []
     all_hits = set()
     for name in EXPOSED:
@@ -89,8 +97,8 @@ def screen(candidates_dir, exposed_dir, candidate):
             seen.add(car)
             for other in index.get(h, ()):
                 pairs[(car, other)] += 1
-        if len(seen) != exposed_counts[name]:
-            raise ValueError("unexpected NC2023 ID count: " + name)
+        if len(seen) != exposed_counts[name] or n != expected_source_snippets[name]:
+            raise ValueError(f"unexpected NC2023 inventory: {name}; IDs={len(seen)}/{exposed_counts[name]}; snippets={n}/{expected_source_snippets[name]}")
         hits = {b for a, b in pairs}
         all_hits.update(hits)
         results.append(dict(source=name, scanned_snippets=n, released_ids=len(seen),
