@@ -19,7 +19,7 @@ SOURCE_IDS = {
 }
 ALLOWED_PARTITIONS = {
     "cao_zenodo_10656500": {"DTI", "QAS", "GIS", "all"},
-    "evbattery_figshare_23301881": {"battery_dataset3", "all"},
+    "evbattery_figshare_23301881": {"battery_dataset1", "battery_dataset2", "battery_dataset3", "all"},
     "changan_ivst": {"one_ev_sample", "all"},
     "xie_zenodo_18328701": {"pilot", "all"},
     "other_public": {"other"},
