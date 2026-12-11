@@ -1,5 +1,7 @@
 """Bounded actual public Chromium checks; no account or persisted server writes."""
 import json
+import time
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 BASE = "https://healthcar-telemetry.onrender.com"
@@ -12,7 +14,7 @@ def run():
         try:
             for width in (1440, 390):
                 ctx = browser.new_context(viewport={"width": width, "height": 900}, locale="en-US")
-                errors, blocked, posts = [], [], []
+                errors, blocked, posts, responses, failures = [], [], [], [], []
 
                 def guard(route):
                     req = route.request
@@ -28,6 +30,8 @@ def run():
                 ctx.route("**/*", guard)
                 page = ctx.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.on("response", lambda res: responses.append({"status": res.status, "path": urlsplit(res.url).path}) if res.url == BASE + "/api/analyze" else None)
+                page.on("requestfailed", lambda req: failures.append({"path": urlsplit(req.url).path, "failure": req.failure}) if req.url == BASE + "/api/analyze" else None)
                 page.set_default_timeout(30000)
                 try:
                     response = page.goto(BASE + "/cockpit", wait_until="domcontentloaded", timeout=90000)
@@ -35,8 +39,13 @@ def run():
                     expect(page.locator("#source")).to_have_text("No measurements")
                     expect(page.locator("#components button")).to_have_count(5)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+                    started = time.monotonic()
                     page.locator("#tour-start").click()
-                    expect(page.locator("#tour-progress")).to_have_text("Step 1 / 6")
+                    # Public service is a network dependency. Bound the wait explicitly;
+                    # Playwright expect defaults to 5s, independent of page.set_default_timeout.
+                    expect(page.locator("#tour-progress")).to_have_text("Step 1 / 6", timeout=45000)
+                    startup_seconds = round(time.monotonic() - started, 3)
+                    assert responses == [{"status": 200, "path": "/api/analyze"}], responses
                     expect(page.locator("#source")).to_contain_text("Illustrative simulated sample")
                     expect(page.locator("#tour-next")).to_be_enabled()
                     page.locator("#tour-next").click()
@@ -72,7 +81,14 @@ def run():
                     assert len(posts) == 1, posts
                     assert not blocked, blocked
                     assert not errors, errors
-                    results.append({"width": width, "guided_steps": 6, "alert_order_controls": 3, "synthetic_analysis_requests": 1, "no_saved_reports": True, "page_errors": 0, "status": "PASS"})
+                    results.append({"width": width, "guided_steps": 6, "demo_startup_seconds": startup_seconds, "alert_order_controls": 3, "synthetic_analysis_requests": 1, "no_saved_reports": True, "page_errors": 0, "status": "PASS"})
+                except Exception:
+                    print(json.dumps({"public_browser": "FAIL", "width": width,
+                        "analysis_responses": responses, "analysis_failures": failures,
+                        "page_errors": errors, "blocked_methods": blocked,
+                        "tour_progress": page.locator("#tour-progress").text_content(timeout=2000),
+                        "data_status": page.locator("#data-status").text_content(timeout=2000)}, sort_keys=True), flush=True)
+                    raise
                 finally:
                     ctx.close()
         finally:

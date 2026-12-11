@@ -13,9 +13,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
-      - run: python product/defense_public_browser.py
+      - name: Execute actual public verification and retain receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Test checkout: %s\n' "$GITHUB_SHA" | tee defense-public-browser.txt
+          python product/defense_public_browser.py 2>&1 | tee -a defense-public-browser.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: defense-public-browser
+          path: defense-public-browser.txt
+          if-no-files-found: error

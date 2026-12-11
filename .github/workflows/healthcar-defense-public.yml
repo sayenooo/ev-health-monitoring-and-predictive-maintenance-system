@@ -19,4 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python product/defense_public_smoke.py
+      - name: Execute actual public verification and retain receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Test checkout: %s\n' "$GITHUB_SHA" | tee defense-public-http.txt
+          python product/defense_public_smoke.py | tee -a defense-public-http.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: defense-public-http
+          path: defense-public-http.txt
+          if-no-files-found: error
