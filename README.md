@@ -13,6 +13,8 @@ The product branch exposes a real HTTP research workspace with five-component mo
 
 ## Start here — research prototype · reviewed 11 December 2026
 
+**Scientific priority:** [P0.1–P0.10 acceptance and conservative baseline policy](docs/BDAPP_P0_SCIENTIFIC_ACCEPTANCE_20261211.md).
+
 **Current work:** [P0–P3 decision ledger](docs/BDAPP_P0_P3_STATUS_20261211.md) · [Primary-source audit matrix](docs/BDAPP_PRIMARY_SOURCE_AUDIT_MATRIX_20261211.md). Historical checkpoints below retain their original scope.
 
 | Deliverable | Link |
