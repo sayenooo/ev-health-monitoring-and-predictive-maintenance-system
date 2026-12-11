@@ -1,0 +1,45 @@
+{
+  "run": 48749088016,
+  "job": 149860034981,
+  "revision": "7b21eb4665e2f0e1bca018f5a2d7178d355b9e94",
+  "result": {
+    "source": "SFU-EVP public analysis snapshot",
+    "revision": "1d97623ffe53db86b75c218a8e0e185fb67f57d8",
+    "git_blob": "d71e205a68058f3500b745c749daf7afcec1073e",
+    "bytes": 6563112,
+    "sha256": "a0da7418e0d9899f5e1670d0656f1ecfe739d77ce8eb0ca4759f69750793ddfa",
+    "columns": [
+      "session_id",
+      "user_id",
+      "credential_id",
+      "station_id",
+      "port_no",
+      "start_ts",
+      "end_ts",
+      "start_dt",
+      "end_dt",
+      "energy",
+      "address"
+    ],
+    "counts": {
+      "rows": 34944,
+      "valid_positive_duration": 34944
+    },
+    "missing": {},
+    "distinct_session_ids": 34944,
+    "distinct_station_ids": 13,
+    "distinct_station_port_keys": 26,
+    "same_port_overlap_instances": 4,
+    "retrospective_duration_eligible": {
+      "5": 30563,
+      "10": 29999,
+      "15": 29519
+    },
+    "alarm_payload_acquired": false,
+    "termination_target_available": false,
+    "measured_prefix_available": false,
+    "physical_identity_attested": false,
+    "model_fitted": false,
+    "scientific_acceptance": false
+  }
+}
