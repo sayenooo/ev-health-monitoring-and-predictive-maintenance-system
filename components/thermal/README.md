@@ -15,3 +15,7 @@ Next: broader physical-EV holdouts, missing cooling channels and verified failur
 Use the [common offline runner](../../docs/COMPONENT_RUNNER.md) from the repository root. It verifies the five original archive hashes, creates isolated working copies and runs the repository implementations against their frozen artifacts. No model weights or large third-party data files are committed. The existing script entry points remain under `scripts/`; training/fetching is opt-in and is not invoked by the common runner.
 
 The [Thermal runtime](../../docs/THERMAL_RUNTIME.md) connects the frozen models to the common result API, with recording-segment history, timestamp/freshness checks and delayed monitoring assessment. This engineering boundary preserves the original research outcomes.
+
+## 11 December 2026 — executed raw source and causal grid audit
+
+[Executed JSON receipt](evidence/raw_grid_audit_20261211.json) · [Hosted run 48715727214](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48715727214). All four pinned TUM Parquet file hashes and sizes matched. Original preprocessing reproduced 12,979,804 raw rows, 90,579 ten-second grid rows, all 1,683 historical recording-segment boundaries, and the exact frozen grid Parquet SHA-256. Target-eligible counts match 169,208 (10/30/60/120 s: 51,709/46,704/40,227/30,568); 36 causal/identity checks passed. No raw third-party data published, model retraining or new fault-label validation. Original performance and limitations remain unchanged.
