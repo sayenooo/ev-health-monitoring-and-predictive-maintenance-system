@@ -64,3 +64,52 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;le
 @media(max-width:1000px){.hc-shell{grid-template-columns:184px minmax(0,1fr)}.hc-shell>main{padding:18px 22px 40px!important}}
 @media(max-width:760px){.hc-shell{grid-template-columns:1fr}.hc-sidebar{padding:12px 15px!important}.hc-brand{margin:0}.hc-shell>main{padding:16px!important}.hc-overview{grid-template-columns:1fr;padding:16px;gap:14px}.hc-context-panel{border-left:0;border-top:1px solid var(--hc-border);padding:12px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}.hc-kpis article,.hc-component-grid article{padding:12px}.hc-kpis strong{font-size:23px}}
 }
+
+/* Operations suite: scoped light theme, shared by reporting, alerts, tasks and inventory.
+   Keep cockpit, research pages, and print rendering independent. */
+@media screen{
+body.hc-operations-module{color-scheme:light;--hc-bg:#f4f6f9;--hc-panel:#fff;--hc-border:#dce2ea;--hc-text:#17263b;--hc-muted:#56667b;--hc-blue:#225a96;--bg:#f4f6f9;--panel:#fff;--line:#dce2ea;--muted:#56667b;--accent:#225a96;--fg:#17263b;--warn:#8d530b;--ok:#25654d;font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.hc-operations-module .hc-shell{grid-template-columns:218px minmax(0,1fr)}
+.hc-operations-module .hc-sidebar{background:#14243a;color:#e8edf5;border-color:#253953!important}
+.hc-operations-module .hc-brand{color:#fff;font-size:24px;letter-spacing:-.8px}
+.hc-operations-module .hc-brand-sub{color:#9eb0c6}
+.hc-operations-module .hc-nav-group a{color:#c6d2e2}
+.hc-operations-module .hc-nav-group a[aria-current=page]{background:#263d59;color:#fff;border-left-color:#9bc5ff}
+.hc-operations-module .hc-nav-group a:hover{background:#263d59}
+.hc-operations-module .hc-shell>main{max-width:1480px}
+.hc-operations-module .hc-context{margin-bottom:25px}
+.hc-operations-module main a{color:#225a96}
+.hc-operations-module main h1{font-size:clamp(25px,3vw,34px);font-weight:650;letter-spacing:-1px;line-height:1.2;margin:6px 0 10px}
+.hc-operations-module main h2{font-size:18px;font-weight:650}
+.hc-operations-module main p,.hc-operations-module main .muted,.hc-operations-module main .label,.hc-operations-module main .empty{color:#56667b}
+.hc-operations-module main :is(.panel,.report-panel,.task,.stat,.fleet-card,.comparison-tile){background:#fff!important;border:1px solid #dce2ea!important;border-radius:7px;box-shadow:none;min-width:0}
+.hc-operations-module main .hero{background:#fff!important;background-image:none!important}
+.hc-operations-module main .stats{gap:12px;margin:14px 0}
+.hc-operations-module main .stat strong{font-size:29px;letter-spacing:-.7px;color:#17263b;font-weight:650;font-variant-numeric:tabular-nums}
+.hc-operations-module main :is(button,input,select,textarea){background:#fff;color:#17263b;border:1px solid #cbd5e1;border-radius:6px;box-shadow:none;max-width:100%}
+.hc-operations-module main :is(button.primary,.primary){background:#244e7b;color:#fff;border:1px solid #244e7b;font-weight:600}
+.hc-operations-module main button:not(.primary):not(:disabled):hover{background:#eff4fa}
+.hc-operations-module main button:disabled{opacity:.5}
+.hc-operations-module main .notice{background:#edf3fa!important;color:#415873;border-left:3px solid #7a9bc1;border-radius:4px}
+.hc-operations-module main :is(.warning,.warn,.state,.sim,.status){color:#8d530b}
+.hc-operations-module main .good{color:#25654d}
+.hc-operations-module main .selected{color:#225a96}
+.hc-operations-module main table th{background:#f7f9fc;color:#56667b;font-weight:600}
+.hc-operations-module main :is(th,td,.channel-row){border-color:#e3e8ee}
+.hc-operations-module main th,.hc-operations-module main td{padding:11px 9px}
+.hc-operations-module main tr.report-highlight{background:#eaf2fc;outline:2px solid #225a96}
+.hc-operations-module main .comparison-bar{background:#dce2ea}
+.hc-operations-module main .comparison-bar span{background:#879aaf}
+.hc-operations-module main .comparison-bar.current span{background:#35699d}
+.hc-operations-module main .task-history{border-color:#dce2ea}
+.hc-operations-module main .task{margin:10px 0;padding:16px}
+.hc-operations-module main .fleet-card{padding:18px}
+.hc-operations-module main .fleet-grid{gap:12px}
+.hc-operations-module main .toolbar{gap:12px}
+.hc-operations-module main .toolbar label{font-size:12px;font-weight:600;color:#41536a}
+.hc-operations-module main .toolbar :is(select,input){font-size:14px;font-weight:400}
+.hc-operations-module main .task-filters label{font-weight:600}
+.hc-operations-module main .task-filters select{font-weight:400}
+@media(max-width:1100px){.hc-operations-module .hc-shell{grid-template-columns:184px minmax(0,1fr)}}
+@media(max-width:760px){.hc-operations-module .hc-shell{grid-template-columns:1fr}.hc-operations-module main .stats{gap:8px}.hc-operations-module main .stat{padding:12px}.hc-operations-module main .stat strong{font-size:24px}.hc-operations-module main .toolbar{gap:8px}}
+}
