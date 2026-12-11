@@ -1,0 +1,81 @@
+{
+  "status": "PASS_SCOPED",
+  "scope": "local PPTX text alignment and rendering; not repository binary publication or rehearsed timing",
+  "source_sha256": "7f624459c69f3a735f042da613e396f23ac38be3c84325f736415724b6ca159e",
+  "output_filename": "HealthCar_BDAPP_Defense_20261211_Verified.pptx",
+  "output_sha256": "a7a11ba6b4e0be8027c7e5d322933d6497d55e68b7b564ebce314c9cb47582e0",
+  "slides": 10,
+  "rendered": 10,
+  "overflow_test": "PASS",
+  "allocated_seconds": 600,
+  "rehearsal_completed": false,
+  "shape_index_base": 0,
+  "changes": [
+    {
+      "slide": 6,
+      "shape": 32,
+      "before": "67/67 historical model-selection decisions reviewed; negative comparisons retained.",
+      "after": "67/67 historical selections reviewed; 10/10 headline task metrics cross-checked."
+    },
+    {
+      "slide": 7,
+      "shape": 27,
+      "before": "Battery A v14 recall: 63.33 / 62.50 / 66.67% (all below 70%); no global promotion.",
+      "after": "Battery v14: 347 scores rechecked; recall 63.33 / 62.50 / 66.67% (all below 70%)."
+    },
+    {
+      "slide": 8,
+      "shape": 25,
+      "before": "2.304 Ah vs 4.200 Ah persistence; 4 VINs.",
+      "after": "2.304 vs 4.200 Ah; all 4 forecasts reproduced."
+    },
+    {
+      "slide": 9,
+      "shape": 3,
+      "before": "10 December • one uninterrupted offline invocation; not live vehicle latency.",
+      "after": "11 December • uninterrupted offline archive replay; not live vehicle latency."
+    },
+    {
+      "slide": 9,
+      "shape": 17,
+      "before": "109.93 s",
+      "after": "138.59 s"
+    },
+    {
+      "slide": 9,
+      "shape": 18,
+      "before": "Approx. end-to-end",
+      "after": "Compute workflow"
+    },
+    {
+      "slide": 9,
+      "shape": 21,
+      "before": "10,957 source results • 228 unavailable\n7,136 NASA policy rows • 560,329 Charging results\nEarly interruption + clean restart verified",
+      "after": "10,957 source results • 228 unavailable\n7,136 NASA policy rows • 560,329 Charging results\n10/10 task headline metrics reconciled"
+    },
+    {
+      "slide": 9,
+      "shape": 26,
+      "before": "F07 receipt: 105.83 s computational workflow; final revision replay still open.",
+      "after": "P1.2: scoped pass at d7b62c8; total wall time not measured. Separate wrapper run open."
+    }
+  ],
+  "speaker_notes": {
+    "6": "60 seconds. Name the sources and held-out units. NC2023 is exposed development evidence. Charging stations were previously seen in the original test. The 67 historical selection choices were audited earlier; the 11 December audit reconciles all ten headline task metrics with retained sources. Prediction-level and aggregate checks are not new independent field validation.",
+    "7": "60 seconds. BMW voltage estimation loses to electrical Ridge. Motor F1 is held-out laboratory bearing classification, not EV traction motor diagnosis. The 11 December v14 retrospective replay independently recalculated AUC, AP and confusion metrics from 347 in-memory outer scores; all 15 historical choices matched (120 inner and 15 final fits). Recall 63.33/62.50/66.67% still misses 70% in all profiles. PR #188 merged. No model promotion or new independent cohort.",
+    "8": "75 seconds. Thermal reductions 17.2/25.9/34.1% are equal-device MAE reductions on evaluable forecasts; +120 s evaluability is 56.20%. INL four retained capacity forecasts reconstructed from 12 recorded measurements and frozen half-local formula: 78/78 checks, MAE 2.304 vs 4.200 Ah; no new primary PDF verification. Charging B original Brier 0.08010044 vs 0.09096 baseline; AUC 0.804086, AP 0.455727, ECE10 0.007905 independently rescored from 155,841 retained probability/outcome rows. Technical termination at session start, not physical failure. 19-post holdout is same release. Motor B loses to persistence; Inverter B retains persistence. NASA ties or loses to drift despite beating persistence.",
+    "9": "100 seconds. Demonstrate source identity, horizon, unavailable reason, thermal forecast and review flag. On 11 December original runner completed all five archives, 18 source streams, 7,136 NASA policy rows, 560,329 Charging A+B records and 22 journals. 138.59 s is computational workflow only; bridge and journals passed but complete wall-clock time was not instrumented. Numeric process exit code not captured; separate revision-bound wrapper remains open. Earlier 10 December run was approximately 109.93 s end-to-end, with early interruption and restart verified. Separate 11 December split journal audit confirms 22/22 rollback checks. Prediction checks covered 1,479,740 Thermal/Charging A candidate rows (280 comparisons) plus 236,691 earlier evaluated prediction rows; repeated candidates and policies are not independent EVs. Show the public workspace as separate research-product evidence, not live vehicle latency or field acceptance.",
+    "10": "70 seconds. Explain that the engineering and prediction-level audits reproduce retained evidence; they do not prove physical field validation. Battery A v14 remains below recall gate; INL original eight-VIN plan remains incomplete. Cao 473 matched original labels, TUM one documented defective recording, Li 3,407 snapshots are not an admitted independent Battery A cohort. No validated fault diagnosis, independent EV cohort, or full G5/G6 scientific acceptance. Confirm actual midterm questions and rehearsal separately; do not invent instructor feedback."
+  },
+  "evidence": [
+    "reports/p12_continuous_replay_20261211/README.md",
+    "reports/p12_journal_split_full_20261211.json",
+    "reports/p15_primary_metric_crosscheck_20261211.md",
+    "reports/p15_prediction_level_audit_20261211.md",
+    "reports/p15_thermal_charging_a_prediction_audit_20261211.md",
+    "reports/p15_v14_prediction_replay_20261211.json",
+    "reports/p15_inl_prediction_reconstruction_20261211.json"
+  ],
+  "binary_committed": false,
+  "scientific_acceptance": false
+}
