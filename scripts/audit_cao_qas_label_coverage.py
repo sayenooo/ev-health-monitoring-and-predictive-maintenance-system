@@ -32,7 +32,10 @@ def label_coverage(data,groups):
         labels={}
         for i in range(sh.nrows):
             key=canonical_id(sh.cell_value(i,0)); value=sh.cell_value(i,1)
-            if type(value) not in (int,float) or value not in (0,1):raise ValueError("nonbinary label")
+            if isinstance(value,str) and value.strip() in ("0","1"):value=int(value.strip())
+            if type(value) not in (int,float) or value not in (0,1):
+                # Do not print private IDs or arbitrary workbook cell text.
+                raise ValueError(f"nonbinary label type={type(value).__name__}, row={i}, blank={value==''}")
             if key in labels:raise ValueError("duplicate label ID")
             labels[key]=int(value)
         known=set(groups)
