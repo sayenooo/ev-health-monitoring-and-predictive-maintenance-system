@@ -51,3 +51,12 @@ Publisher: [Mendeley v3](https://data.mendeley.com/datasets/c7gg94tmvz/3), DOI 1
 ## Autosun duplicate-clock sensitivity — registered
 
 [Audit script](../scripts/audit_autosun_duplicate_clocks.py) and [workflow](../.github/workflows/autosun-duplicate-clocks.yml) compare repeated sampling clocks within source-owner/transaction keys. The exploratory sensitivity arm may collapse rows only when every non-ID payload value agrees; any conflicting payload excludes the whole transaction. Strict cohort parity (24914 transactions, 20455/19470/18481 usable prefixes) required before reporting sensitivity counts. No source modification, replacement of the original strict cohort, target substitution or model training. Actual execution result pending. Duplicate-clock reconciliation cannot establish compatible technical termination, physical identity or true receipt clocks.
+
+
+## Autosun duplicate-clock sensitivity — executed
+
+[Run 48747973141](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48747973141) SUCCESS, [receipt](../reports/autosun_duplicate_clocks_20261211.json). All 267281 repeated-clock row instances match the first row's non-ID payload exactly; all 6534 affected transactions have only identical duplicate payloads. Strict cohort reproduced, sensitivity cohort 31448 of 31449 transactions. Usable 5/10/15-minute prefixes 25498/24208/22935, including 1726/1258/997 binary label-one sessions. This is a separate retrospective sensitivity arm, not an independently adjudicated fault cohort. No model trained or original data changed.
+
+## Korean commercial charging release — schema discrepancy
+
+Two acquisition runs (48748210325 and 48748293340) passed pinned publisher MD5 checks for the CSV and Code ZIP but failed initial schema assumptions. Actual CSV header contains 13 columns: UserID, ChargerID, ChargerCompany, Location, ChargerType, StartDay, StartTime, EndDay, EndTime, StartDatetime, EndDatetime, Duration, Demand. No explicit session ID, technical termination or measured prefix. Revised audit checks this exact header, counts composite keys and exact duplicate rows without equating composite keys with physical identity. New execution pending. A request for linked OCPP data is drafted, not sent. P0.8/P0.9 PARTIAL.
