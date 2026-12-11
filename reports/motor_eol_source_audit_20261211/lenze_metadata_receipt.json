@@ -1,0 +1,69 @@
+{
+  "status": "LENZE_LAB_BRIDGE_METADATA_AUDIT",
+  "record": 14762423,
+  "license": {
+    "id": "cc-by-nc-4.0"
+  },
+  "access_right": "open",
+  "files": [
+    {
+      "name": "Meta_Data.xlsx",
+      "size": 20595,
+      "checksum": "md5:5394bf733f35ad1405f58b832433be05"
+    },
+    {
+      "name": "Lenze_Motor_Bearing_Fault_Dataset_(Lenze-MB).pdf",
+      "size": 663467,
+      "checksum": "md5:3fddcea989d973ca552031094702794a"
+    },
+    {
+      "name": "Quick_Start_Script.ipynb",
+      "size": 256818,
+      "checksum": "md5:045dc28467b60f032485942471b595d4"
+    },
+    {
+      "name": "Data.zip",
+      "size": 3220660245,
+      "checksum": "md5:e9e37447032c2d433bba54ada35ac7ce"
+    }
+  ],
+  "verified_small_files": [
+    {
+      "name": "Meta_Data.xlsx",
+      "bytes": 20595,
+      "sha256": "a4ef1b937020b212c1a4c6bbccc379092993531410a5fde0634438de9ef8377c"
+    },
+    {
+      "name": "Quick_Start_Script.ipynb",
+      "bytes": 256818,
+      "sha256": "9645cfe8f938506a41da0666a6adc2da2d6d47619cb802009d8e928abf8bc715"
+    }
+  ],
+  "workbook_sheets": [
+    {
+      "sheet": "Tabelle1",
+      "rows": 113,
+      "columns": 7,
+      "first_nonempty_row": [
+        "ID",
+        "Condition",
+        "Motor Speed (RPM)",
+        "Belt_Tension (Nm)",
+        "Counter_Momentum (Nm)",
+        null,
+        null
+      ]
+    }
+  ],
+  "notebook_cells": 12,
+  "notebook_executed": false,
+  "signal_payload_downloaded": false,
+  "traction_ev_field_source": false,
+  "physical_independence_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48737050108,
+  "job_id": 149819922447,
+  "executed_commit": "1f79ab07c36a8ed330c912259731c8c9cb5903b5",
+  "evidence_source": "actual hosted job stdout"
+}
