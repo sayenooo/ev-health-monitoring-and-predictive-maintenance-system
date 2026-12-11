@@ -41,8 +41,15 @@ jobs:
               for line in z.read(manifest[0]).decode('utf-8').splitlines():
                   if not line.strip():continue
                   digest,name=line.split(maxsplit=1);name=name.lstrip('*').removeprefix('./')
-                  name=str(PurePosixPath(manifest[0].filename).parent/name)
-                  if name not in z.namelist():raise ValueError('manifest path not found')
+                  # Accept only a unique exact archive-root or manifest-relative path.
+                  if PurePosixPath(name).is_absolute() or '..' in PurePosixPath(name).parts:raise ValueError('unsafe manifest path')
+                  name=str(PurePosixPath(name))
+                  candidates={name,str(PurePosixPath(manifest[0].filename).parent/name)} & set(z.namelist())
+                  if len(candidates)!=1:
+                      print('Unresolved manifest entry:',repr(name),'manifest:',manifest[0].filename,'sample archive paths:',z.namelist()[:8],flush=True)
+                      raise ValueError('manifest path not uniquely resolved')
+                  name=candidates.pop()
+                  if name in verified:raise ValueError('duplicate manifest entry')
                   with z.open(name) as f:actual=hashlib.file_digest(f,'sha512').hexdigest()
                   if actual!=digest.lower():raise ValueError('SHA512 mismatch '+name)
                   verified.add(name)
