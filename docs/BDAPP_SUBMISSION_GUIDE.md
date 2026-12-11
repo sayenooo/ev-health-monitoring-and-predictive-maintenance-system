@@ -5,12 +5,14 @@
 | Deliverable | Start here |
 |---|---|
 | Public demonstration | [HealthCar v3.9.0](https://healthcar-telemetry.onrender.com/) |
+| Rehearsal draft | [Ten-minute English script and practice Q&A](BDAPP_DEFENSE_REHEARSAL_SCRIPT_20261211.md) |
 | Final editable slides | [PowerPoint — 10 slides](HealthCar_BDAPP_Defense_Final_20261211.pptx), [publication receipt](../reports/defense_binary_publication_20261211.json) |
 | English research report | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
 | Original plans | [Master and five component plans](../plans/README.md) |
 | Task traceability | [Six-plan audit](BDAPP_FULL_PLAN_AUDIT_20261211.md), [current decision ledger](BDAPP_P0_P3_STATUS_20261211.md) |
 | Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
 | Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md), [102.44 s source-kit replay](../reports/defense_source_kit_replay_20261211/README.md) |
+| Public browser acceptance | [Desktop/mobile actual interaction receipt](../reports/defense_public_browser_20261211.md) |
 | Product acceptance | [Current deployment and smoke receipt](../reports/defense_public_deployment_20261211.md) · [Earlier public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
 | Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) · [Historical research and remaining PR catalog](BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) |
 
