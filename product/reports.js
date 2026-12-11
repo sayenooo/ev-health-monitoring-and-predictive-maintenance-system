@@ -32,5 +32,26 @@ function build(vehicles,vehicleId,reportId){
  const recorded=channels.filter(c=>c.state!=="not_recorded"),missing=recorded.reduce((a,c)=>a+c.missing,0),available=recorded.reduce((a,c)=>a+c.available,0);
  return {schema:"healthcar.vehicle_measurement_report.v1",vehicle_alias:v.name,report_saved_at:new Date(e.savedAt).toISOString(),source:r.source,rows:r.rows,duration_s:r.duration_s,summary:{recorded_channels:recorded.length,latest_available_channels:recorded.filter(c=>c.latest!==null).length,available_channel_values:available,missing_channel_values:missing,channel_value_completeness_pct:100*available/(available+missing),limit_breach_measurements:recorded.reduce((a,c)=>a+c.breaches,0),channels_with_breaches:recorded.filter(c=>c.breaches>0).length,linked_open_tasks:tasks.filter(t=>t.status!=="closed").length},channels,tasks,field_validated:false,trained_model_inference:false,qualification:"Saved measurements and user-defined limits only. Breaches count channel measurements, not unique incidents. Trend is unvalidated extrapolation, not ML or physical failure prediction. Closing a task does not certify safety. Research models, live sessions, other reports and private notes excluded."};
 }
-return {build};
+function compare(vehicles,vehicleId,referenceId,currentId){
+ if(!referenceId||!currentId||referenceId===currentId)throw Error("Choose two distinct saved reports.");
+ const reference=build(vehicles,vehicleId,referenceId),current=build(vehicles,vehicleId,currentId);
+ if(reference.source!==current.source)throw Error("Choose reports with the same source type. Illustrative and uploaded measurements cannot be mixed.");
+ const difference=(a,b)=>finite(a)&&finite(b)&&finite(b-a)?b-a:null;
+ const fraction=(c,rows)=>c.available===null?null:100*c.available/rows;
+ const sameLimits=(a,b)=>a!==null&&b!==null&&Object.keys(a).length>0&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&a[k]===b[k]);
+ const channels=current.channels.map((b,i)=>{
+  const a=reference.channels[i],limits=sameLimits(a.thresholds,b.thresholds);
+  const rate=c=>c.available>0?100*c.breaches/c.available:null;
+  const x=fraction(a,reference.rows),y=fraction(b,current.rows);
+  return {key:b.key,name:b.name,unit:b.unit,reference_latest:a.latest,current_latest:b.latest,latest_delta:difference(a.latest,b.latest),
+   reference_mean:a.mean,current_mean:b.mean,mean_delta:difference(a.mean,b.mean),
+   reference_state:a.state,current_state:b.state,reference_completeness_pct:x,current_completeness_pct:y,completeness_delta_pp:difference(x,y),
+   identical_configured_limits:limits,reference_breach_rate_pct:limits?rate(a):null,current_breach_rate_pct:limits?rate(b):null,
+   breach_rate_delta_pp:limits?difference(rate(a),rate(b)):null};
+ });
+ const summary=r=>({saved_at:r.report_saved_at,rows:r.rows,duration_s:r.duration_s,recorded_channels:r.summary.recorded_channels});
+ return {schema:"healthcar.saved_report_comparison.v1",vehicle_alias:current.vehicle_alias,source:current.source,reference:summary(reference),current:summary(current),channels,field_validated:false,trained_model_inference:false,
+ qualification:"Descriptive differences: current minus reference, not chronological trends or fault probabilities. Save times are not acquisition times. Reports may overlap or have different driving conditions, durations and sensor sampling. Missing values stay null. Breach-rate differences require identical configured user limits and available values; not comparable safety outcomes. No raw CSV, report IDs or notes."};
+}
+return {build,compare};
 });

@@ -4,6 +4,13 @@
 
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
+
+## Current product release candidate — 11 December 2026
+
+**HealthCar v3.9.0 · [Public web application](https://healthcar-telemetry.onrender.com/) · [Release candidate and verification ledger](product/RELEASE_CANDIDATE_20261211.md)**
+
+The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE for the reviewed revision; public API response smoke and current browser E2E remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
+
 ## Start here — research prototype · reviewed 10 December 2026
 
 | Deliverable | Link |

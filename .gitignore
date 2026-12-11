@@ -12,3 +12,9 @@ results/telemetry_demo/
 *.log
 # Legacy intermediate omitted from the curated EV checkpoint.
 components/battery/ev_validation/data/processed/brand1_snippet_features.npz
+
+# Private original model exports: never add these to Git.
+/healthcar_private/
+/product/private_models/
+**/thermal_cup2_120.json
+**/charging_hgb.json

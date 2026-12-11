@@ -1,0 +1,26 @@
+{
+  "schema": "healthcar.hosting_review.v1",
+  "review_date": "2026-12-11",
+  "public_model_hosting_approved": false,
+  "components": {
+    "thermal": {
+      "source": "https://github.com/TUMFTM/electric-vehicle-uds-dataset/tree/6bac2936e280b2d7f45607e5cb624a18b41b3faa",
+      "source_license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "model_scope": "CUP2 +120 s",
+      "model_redistribution_approved": false,
+      "hosted_inference_approved": false,
+      "reason": "Noncommercial source terms; model rights, intended use and attribution review unresolved."
+    },
+    "charging": {
+      "source": "https://doi.org/10.6084/m9.figshare.28182251.v3",
+      "source_license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "model_scope": "Charging B, 30-minute technical termination code",
+      "model_redistribution_approved": false,
+      "hosted_inference_approved": false,
+      "reason": "Source manifest records CC BY 4.0; creator attribution and trained-artifact rights review not complete."
+    }
+  },
+  "field_validated": false
+}
