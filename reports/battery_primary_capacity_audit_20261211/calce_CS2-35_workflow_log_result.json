@@ -1,0 +1,39 @@
+{
+  "status": "CALCE_HISTORICAL_EXTRACTION_PARITY_AUDIT",
+  "cell": "CS2-35",
+  "archive_bytes": 37056519,
+  "archive_sha256": "84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",
+  "source_url": "https://web.calce.umd.edu/batteries/data/CS2_35.zip",
+  "publisher_hash_previously_pinned": false,
+  "reference_sha256": "1c3e223055a3a1b934d0c3403d7b65f257ad48d35fb9b312b8dbdd8bc2502245",
+  "tolerance_ah": 1e-9,
+  "workbooks_read": 25,
+  "workbook_inventory_complete": false,
+  "qc": {
+    "identical_workbook_byte_repeats": 0,
+    "same_start_date_workbooks": 1,
+    "input_rows": 266914,
+    "dropped_missing_key_rows": 0,
+    "local_cycles": 936,
+    "cycles_with_nonincreasing_raw_step_time": 0,
+    "cycles_with_positive_step7_current": 0,
+    "cycles_with_duplicate_step_time": 0,
+    "too_few_points": 4
+  },
+  "comparison": {
+    "reconstructed_rows": 932,
+    "historical_rows": 932,
+    "duplicate_reconstructed_keys": 0,
+    "matched_cycle_keys": 932,
+    "missing_historical_keys": 0,
+    "extra_reconstructed_keys": 0,
+    "matched_within_tolerance": 932,
+    "max_abs_difference_ah": 2.220446049250313e-16,
+    "mean_abs_difference_ah": 3.2282236016461096e-17,
+    "capacity_parity": true
+  },
+  "scoped_parity": false,
+  "model_retrained": false,
+  "physical_pack_validation": false,
+  "scientific_acceptance": false
+}
