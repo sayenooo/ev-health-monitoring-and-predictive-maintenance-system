@@ -305,3 +305,23 @@ body.hc-operations-home #monitoring .flex h2{margin:0}
 body.hc-operations-home #hc-save-feedback:not(:empty){background:#edf3ef;padding:10px;border:1px solid #d6dfdf;border-radius:5px}
 @media(max-width:760px){.hc-sidebar nav.hc-nav-open{display:grid;grid-template-columns:1fr;gap:3px}.hc-sidebar .hc-nav-group{display:block}.hc-sidebar .hc-nav-group>span{display:block}.hc-nav-more summary{padding:8px}.hc-next-step{padding:16px;gap:12px}.hc-next-actions{width:100%;flex-direction:row;flex-wrap:wrap}.hc-next-actions>*{flex:1 1 130px}}
 }
+
+/* Focused screens: one task at a time, full workspace remains opt-in. */
+@media screen{
+.hc-view-switch{display:flex;gap:5px;border-bottom:1px solid #e2e3e2;margin:0 0 26px;flex-wrap:wrap}
+body.hc-operations-home .hc-view-switch a{padding:10px 16px;border-bottom:2px solid transparent;text-decoration:none;color:#656969;font-weight:550}
+body.hc-operations-home .hc-view-switch a[aria-current=page]{color:#263d46;border-bottom-color:#263d46}
+.hc-screen-heading{margin:0 0 28px;max-width:820px}
+body.hc-operations-home .hc-screen-heading h1{font-size:clamp(34px,4vw,54px);margin:10px 0}
+.hc-screen-heading .hc-action,.hc-screen-heading .hc-secondary{margin-top:12px}
+.hc-check-context{display:inline-block;background:#eff2f1;border:1px solid #dce3e1;border-radius:5px;padding:8px 12px;color:#263d46}
+.hc-limit-disclosure{margin:16px 0;border-top:1px solid #e2e3e2;padding-top:12px}
+.hc-limit-disclosure summary{cursor:pointer;font-weight:600;color:#385d70;margin-bottom:8px}
+.hc-full-workspace-link{font-size:12px;text-decoration:underline}
+body.hc-operations-home [data-hc-screen]>.section{margin-top:16px}
+body.hc-operations-home [data-hc-screen="ingestion"] .split{align-items:start}
+body.hc-operations-home [data-hc-screen="monitoring"] .stats{margin:14px 0 22px}
+body.hc-operations-home #hc-result-source{overflow-wrap:anywhere}
+body.hc-operations-home [data-hc-screen][hidden]{display:none!important}
+@media(max-width:760px){.hc-view-switch{gap:0;margin-bottom:20px}.hc-view-switch a{flex:1;text-align:center;font-size:12px;padding:10px 5px!important}.hc-screen-heading{margin-bottom:18px}}
+}
