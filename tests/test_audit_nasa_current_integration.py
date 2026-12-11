@@ -30,3 +30,11 @@ def test_discrete_cutoff_requires_negative_current_and_strict_voltage():
     assert r["first_loaded_below_2p7v_net_ah"]==pytest.approx(40/3600)
     r=integrate([0,10],[-2,-2],[4,2.7])
     assert r["first_loaded_below_2p7v_net_ah"] is None
+
+def test_celltwin_style_ignores_charge_and_rest():
+    r=integrate([0,10,20,30],[-2,1,-0.0005,-2],[4,2.6,2.6,2.5])
+    assert r["celltwin_style_ah"]==pytest.approx(20.005/3600)
+    assert r["celltwin_cutoff_reached"]
+    r=integrate([0,10],[-2,-2],[4,3])
+    assert not r["celltwin_cutoff_reached"]
+    assert r["celltwin_style_ah"]==pytest.approx(20/3600)
