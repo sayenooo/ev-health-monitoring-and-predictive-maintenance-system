@@ -1,0 +1,944 @@
+{
+  "workflow_run_id": 48714787514,
+  "executed_commit": "56e8734aad3bf6f35975ba3de9531a81d8d80fe1",
+  "evidence_source": "actual job stdout; full member inventories in workflow artifacts",
+  "complete": false,
+  "expected_bearings": 12,
+  "completed_bearings": 9,
+  "source_records": 720,
+  "retained_records": 713,
+  "all_completed_features_match": true,
+  "cross_bearing_duplicates_checked": false,
+  "field_validated": false,
+  "bearings": [
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K001",
+      "archive_sha256": "0f119ebdb28fb2f4d9fac1beb1319429f63f7ae1256c23c872f280f3560918e5",
+      "archive_bytes": 173881721,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 80,
+      "excluded": [],
+      "complete_historical_member_manifest": false,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 8.881784197001252e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.994988777600744e-17,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.985502008591496e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.774082584956822e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.6710833785707e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 7.105427357601002e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746534885
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K002",
+      "archive_sha256": "1040da8b74d169c4e8c8545afa335d7a3a320bcaf36a471250c3e434bc4caffd",
+      "archive_bytes": 161981588,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 78,
+      "excluded": [
+        {
+          "source_member": "K002/N15_M07_F04_K002_16.mat",
+          "samples": {
+            "phase_current_1": 255996,
+            "phase_current_2": 255996,
+            "vibration_1": 255996
+          }
+        },
+        {
+          "source_member": "K002/N09_M07_F10_K002_6.mat",
+          "samples": {
+            "phase_current_1": 255999,
+            "phase_current_2": 255999,
+            "vibration_1": 255999
+          }
+        }
+      ],
+      "complete_historical_member_manifest": true,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 78
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 78
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 78
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 78
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.952975943416931e-17,
+          "matching_rows": 78
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.963817965141786e-17,
+          "matching_rows": 78
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 78
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 78
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 78
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 78
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.942133921692076e-17,
+          "matching_rows": 78
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.963817965141786e-17,
+          "matching_rows": 78
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 78
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 7.105427357601002e-15,
+          "matching_rows": 78
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 3.552713678800501e-15,
+          "matching_rows": 78
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 78
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 78
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 78
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535053
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K003",
+      "archive_sha256": "d7d1edf6047fac088efe118198abd0856c5280dd8653496fbac9a5d877180f1e",
+      "archive_bytes": 173194389,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 80,
+      "excluded": [],
+      "complete_historical_member_manifest": false,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.985502008591496e-17,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.974659986866641e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.400032835449323e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.475926987523309e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 7.105427357601002e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746534977
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K004",
+      "archive_sha256": "97242542046cf3ce286c13e12d8df11f618a53365efe592750e2047256345333",
+      "archive_bytes": 163337851,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 80,
+      "excluded": [],
+      "complete_historical_member_manifest": false,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.096456227153382e-17,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.790345617544105e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.497611030973019e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.963817965141786e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 7.105427357601002e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 0,
+          "matching_rows": 80
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535050
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K005",
+      "archive_sha256": "2faf0ee4ee66055bcc066e5b6d9ed9fc44638b2c1ea397a279261103aa83caaa",
+      "archive_bytes": 167366765,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 80,
+      "excluded": [],
+      "complete_historical_member_manifest": false,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.765951068663181e-17,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.974659986866641e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.681925400295555e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.90960785651751e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535216
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "K006",
+      "archive_sha256": "250b8e0ef18082163ae4003cd7f50e6daa3061b3a095e226378910da55b78b94",
+      "archive_bytes": 175997605,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 80,
+      "excluded": [],
+      "complete_historical_member_manifest": false,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.798477133837746e-17,
+          "matching_rows": 80
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.75781955236954e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 6.661338147750939e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.898765834792655e-17,
+          "matching_rows": 80
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.69276742202041e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 7.105427357601002e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 80
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 80
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 80
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535059
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "KA04",
+      "archive_sha256": "6fc317157e2cd4cb55bc54d6fac1b1753f8ab31abcccd1ac68cbfb78e5e8299d",
+      "archive_bytes": 180920703,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 79,
+      "excluded": [
+        {
+          "source_member": "KA04/N15_M01_F10_KA04_17.mat",
+          "samples": {
+            "phase_current_1": 255999,
+            "phase_current_2": 255999,
+            "vibration_1": 255999
+          }
+        }
+      ],
+      "complete_historical_member_manifest": true,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.985502008591496e-17,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.985502008591496e-17,
+          "matching_rows": 79
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.84455572616838e-17,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.93129189996722e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 8.881784197001252e-16,
+          "matching_rows": 79
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 79
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 79
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [
+        [
+          "KA04/N15_M07_F04_KA04_19.mat",
+          "KA04/N15_M07_F04_KA04_5.mat"
+        ],
+        [
+          "KA04/N15_M07_F04_KA04_6.mat",
+          "KA04/N15_M07_F04_KA04_15.mat",
+          "KA04/N15_M07_F04_KA04_20.mat"
+        ],
+        [
+          "KA04/N09_M07_F10_KA04_17.mat",
+          "KA04/N09_M07_F10_KA04_18.mat"
+        ]
+      ],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535078
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "KA15",
+      "archive_sha256": "2914d003a7a7a23425a825f03f09b2dede8e0f53c266e0b3ad90aa6b98958b7b",
+      "archive_bytes": 164268273,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 77,
+      "excluded": [
+        {
+          "source_member": "KA15/N15_M07_F10_KA15_16.mat",
+          "samples": {
+            "phase_current_1": 255996,
+            "phase_current_2": 255996,
+            "vibration_1": 255996
+          }
+        },
+        {
+          "source_member": "KA15/N09_M07_F10_KA15_8.mat",
+          "samples": {
+            "phase_current_1": 255999,
+            "phase_current_2": 255999,
+            "vibration_1": 255999
+          }
+        },
+        {
+          "source_member": "KA15/N15_M01_F10_KA15_13.mat",
+          "samples": {
+            "phase_current_1": 255997,
+            "phase_current_2": 255997,
+            "vibration_1": 255997
+          }
+        }
+      ],
+      "complete_historical_member_manifest": true,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 77
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 77
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 77
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 77
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.990923019453923e-17,
+          "matching_rows": 77
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.812029660993815e-17,
+          "matching_rows": 77
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 77
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 77
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 77
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 77
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.950265437985717e-17,
+          "matching_rows": 77
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.82287168271867e-17,
+          "matching_rows": 77
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 9.71445146547012e-17,
+          "matching_rows": 77
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 3.552713678800501e-15,
+          "matching_rows": 77
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 77
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 9.8879238130678e-17,
+          "matching_rows": 77
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 77
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 77
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535045
+    },
+    {
+      "status": "PADERBORN_RAW_FEATURE_PARITY",
+      "bearing": "KA16",
+      "archive_sha256": "3e300d2e3402b47a18ce9c75694d3146f6e4b5f86bcd1d159f4938221fb261b6",
+      "archive_bytes": 167165704,
+      "archive_identity_matches": true,
+      "source_records": 80,
+      "retained_rows": 79,
+      "excluded": [
+        {
+          "source_member": "KA16/N15_M07_F10_KA16_16.mat",
+          "samples": {
+            "phase_current_1": 255999,
+            "phase_current_2": 255999,
+            "vibration_1": 255999
+          }
+        }
+      ],
+      "complete_historical_member_manifest": true,
+      "feature_tolerances": {
+        "atol": 1e-10,
+        "rtol": 1e-9
+      },
+      "features": {
+        "phase_current_1_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_crest_factor": {
+          "max_abs_error": 4.440892098500626e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_1000_5000_fraction": {
+          "max_abs_error": 9.709030454607692e-17,
+          "matching_rows": 79
+        },
+        "phase_current_1_band_5000_20000_fraction": {
+          "max_abs_error": 9.627715291671279e-17,
+          "matching_rows": 79
+        },
+        "phase_current_2_centered_rms": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_kurtosis": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_crest_factor": {
+          "max_abs_error": 2.220446049250313e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_0_1000_fraction": {
+          "max_abs_error": 1.1102230246251565e-16,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_1000_5000_fraction": {
+          "max_abs_error": 9.676504389433127e-17,
+          "matching_rows": 79
+        },
+        "phase_current_2_band_5000_20000_fraction": {
+          "max_abs_error": 9.974659986866641e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_centered_rms": {
+          "max_abs_error": 5.551115123125783e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_kurtosis": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 79
+        },
+        "vibration_1_crest_factor": {
+          "max_abs_error": 1.7763568394002505e-15,
+          "matching_rows": 79
+        },
+        "vibration_1_band_0_1000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_band_1000_5000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        },
+        "vibration_1_band_5000_20000_fraction": {
+          "max_abs_error": 8.326672684688674e-17,
+          "matching_rows": 79
+        }
+      },
+      "all_features_match": true,
+      "exact_retained_window_duplicate_groups": [],
+      "physical_ev_transfer_verified": false,
+      "model_retrained": false,
+      "scientific_acceptance": false,
+      "job_id": 149746535013
+    }
+  ]
+}
