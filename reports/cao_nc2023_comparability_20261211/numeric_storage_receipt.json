@@ -1,0 +1,69 @@
+{
+  "status": "QAS_PINNED_NUMERIC_STORAGE_QC",
+  "member_sha256": "0393e2f3aab9302de638d560ecf399e562f46716e4e773b8faa2cf79d14e270c",
+  "member_crc_verified": true,
+  "dtype": "little-endian float64",
+  "range_bytes": 6432950,
+  "qc": {
+    "rows": 7548,
+    "columns": 225,
+    "candidate_voltage_positions": 110,
+    "signal_stats": {
+      "cell_voltages": {
+        "total": 830280,
+        "finite": 830280,
+        "minimum": 1.676,
+        "median": 3.3280000000000003,
+        "maximum": 3.6350000000000002
+      },
+      "temperature_scalar": {
+        "total": 7548,
+        "finite": 7548,
+        "minimum": 6,
+        "median": 22,
+        "maximum": 37
+      },
+      "soc_fraction": {
+        "total": 7548,
+        "finite": 7548,
+        "minimum": 0.43,
+        "median": 0.8,
+        "maximum": 1
+      },
+      "native_current": {
+        "total": 7548,
+        "finite": 7548,
+        "minimum": -36.799999999999955,
+        "median": 0,
+        "maximum": 159
+      }
+    },
+    "complete_voltage_rows": 7548,
+    "plausible_voltage_rows": 7546,
+    "current_valid_rows": 7548,
+    "soc_valid_rows": 7548,
+    "temperature_scalar_valid_rows": 7548,
+    "joint_candidate_rows": 7546,
+    "candidate_cell_spread": {
+      "total": 7546,
+      "finite": 7546,
+      "minimum": 0.0019999999999997797,
+      "median": 0.007000000000000117,
+      "maximum": 1.298
+    },
+    "excluded_model_derived_columns": 112,
+    "derived_values_nonfinite": 0,
+    "original_clock_available": false,
+    "temperature_extrema_available": false,
+    "mapping_independently_verified": false
+  },
+  "labels_opened": false,
+  "pickle_executed": false,
+  "physical_independence_verified": false,
+  "nc2023_overlap_tested": false,
+  "model_scored": false,
+  "workflow_run_id": 48726806722,
+  "job_id": 149786187843,
+  "executed_commit": "018cc8669c1c038cc9a6be4a30cdc5b0ba24f40f",
+  "evidence_source": "actual hosted job stdout"
+}
