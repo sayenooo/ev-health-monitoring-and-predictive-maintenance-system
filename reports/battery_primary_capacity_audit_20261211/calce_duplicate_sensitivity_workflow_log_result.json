@@ -1,0 +1,611 @@
+{
+  "status": "CALCE_DUPLICATE_SENSITIVITY_ONLY",
+  "historical_rows": 5662,
+  "deduplicated_rows": 5562,
+  "removed_rows": 100,
+  "exclusions": [
+    {
+      "cell": "CS2-35",
+      "groups": [
+        {
+          "kept": "CS2_35/CS2_35_2_10_11.xlsx",
+          "excluded": "CS2_35/CS2_35_2_4_11.xlsx",
+          "excluded_capacity_records": 50
+        }
+      ],
+      "excluded_historical_cycle_keys": [
+        887,
+        888,
+        889,
+        890,
+        891,
+        892,
+        893,
+        894,
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901,
+        902,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917,
+        918,
+        919,
+        920,
+        921,
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936
+      ]
+    },
+    {
+      "cell": "CS2-38",
+      "groups": [
+        {
+          "kept": "CS2_38/CS2_38_2_10_11.xlsx",
+          "excluded": "CS2_38/CS2_38_2_4_11.xlsx",
+          "excluded_capacity_records": 50
+        }
+      ],
+      "excluded_historical_cycle_keys": [
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040,
+        1041,
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082
+      ]
+    }
+  ],
+  "source_protocol_git_blob": "88c3e4ba96c2ef7f08b9fe962ee8aa34ff774a49",
+  "historical_metrics_reproduced": true,
+  "results": [
+    {
+      "horizon": 1,
+      "source_interval_width_pp": 2.5162619892822757,
+      "historical": {
+        "n": 5626,
+        "mae_pp": 1.1748618013386345,
+        "rmse_pp": 5.094073452894167,
+        "coverage": 0.910771418414504,
+        "persistence_mae_pp": 1.1796904122111949,
+        "persistence_coverage": 0.9194809811589051
+      },
+      "deduplicated": {
+        "n": 5526,
+        "mae_pp": 1.1711740074541683,
+        "rmse_pp": 5.119793791851837,
+        "coverage": 0.9116901918204849,
+        "persistence_mae_pp": 1.175468942726834,
+        "persistence_coverage": 0.9205573651827723
+      },
+      "paired_historical": {
+        "n": 5526,
+        "mae_pp": 1.1711740074541683,
+        "rmse_pp": 5.119793791851837,
+        "coverage": 0.9116901918204849,
+        "persistence_mae_pp": 1.175468942726834,
+        "persistence_coverage": 0.9205573651827723
+      },
+      "paired_deduplicated": {
+        "n": 5526,
+        "mae_pp": 1.1711740074541683,
+        "rmse_pp": 5.119793791851837,
+        "coverage": 0.9116901918204849,
+        "persistence_mae_pp": 1.175468942726834,
+        "persistence_coverage": 0.9205573651827723
+      }
+    },
+    {
+      "horizon": 5,
+      "source_interval_width_pp": 6.352890411756773,
+      "historical": {
+        "n": 5602,
+        "mae_pp": 1.655208961322159,
+        "rmse_pp": 5.30070134255293,
+        "coverage": 0.9189575151731525,
+        "persistence_mae_pp": 1.682129933953141,
+        "persistence_coverage": 0.9234202070689039
+      },
+      "deduplicated": {
+        "n": 5502,
+        "mae_pp": 1.6334068702156743,
+        "rmse_pp": 5.308908096194506,
+        "coverage": 0.9214830970556162,
+        "persistence_mae_pp": 1.6582530500728432,
+        "persistence_coverage": 0.926026899309342
+      },
+      "paired_historical": {
+        "n": 5502,
+        "mae_pp": 1.6334068702156743,
+        "rmse_pp": 5.308908096194506,
+        "coverage": 0.9214830970556162,
+        "persistence_mae_pp": 1.6582530500728432,
+        "persistence_coverage": 0.926026899309342
+      },
+      "paired_deduplicated": {
+        "n": 5502,
+        "mae_pp": 1.6334068702156743,
+        "rmse_pp": 5.308908096194506,
+        "coverage": 0.9214830970556162,
+        "persistence_mae_pp": 1.6582530500728432,
+        "persistence_coverage": 0.926026899309342
+      }
+    },
+    {
+      "horizon": 10,
+      "source_interval_width_pp": 8.61010386186869,
+      "historical": {
+        "n": 5572,
+        "mae_pp": 1.9754552201017002,
+        "rmse_pp": 5.5141060706117395,
+        "coverage": 0.9179827709978464,
+        "persistence_mae_pp": 2.069202278468482,
+        "persistence_coverage": 0.9210337401292176
+      },
+      "deduplicated": {
+        "n": 5472,
+        "mae_pp": 1.9330200100806851,
+        "rmse_pp": 5.501406705518093,
+        "coverage": 0.922514619883041,
+        "persistence_mae_pp": 2.0225285795244607,
+        "persistence_coverage": 0.9256213450292398
+      },
+      "paired_historical": {
+        "n": 5472,
+        "mae_pp": 1.9330200100806851,
+        "rmse_pp": 5.501406705518093,
+        "coverage": 0.922514619883041,
+        "persistence_mae_pp": 2.0225285795244607,
+        "persistence_coverage": 0.9256213450292398
+      },
+      "paired_deduplicated": {
+        "n": 5472,
+        "mae_pp": 1.9330200100806851,
+        "rmse_pp": 5.501406705518093,
+        "coverage": 0.922514619883041,
+        "persistence_mae_pp": 2.0225285795244607,
+        "persistence_coverage": 0.9256213450292398
+      }
+    }
+  ],
+  "per_cell": [
+    {
+      "horizon": 1,
+      "cell": "CS2-33",
+      "historical": {
+        "n": 860,
+        "mae_pp": 1.412990476490757,
+        "rmse_pp": 6.27295177106988,
+        "coverage": 0.9023255813953488,
+        "persistence_mae_pp": 1.4206206156233552,
+        "persistence_coverage": 0.9081395348837209
+      },
+      "deduplicated": {
+        "n": 860,
+        "mae_pp": 1.412990476490757,
+        "rmse_pp": 6.27295177106988,
+        "coverage": 0.9023255813953488,
+        "persistence_mae_pp": 1.4206206156233552,
+        "persistence_coverage": 0.9081395348837209
+      }
+    },
+    {
+      "horizon": 1,
+      "cell": "CS2-34",
+      "historical": {
+        "n": 769,
+        "mae_pp": 0.9787713941714717,
+        "rmse_pp": 4.1593056291743595,
+        "coverage": 0.9427828348504551,
+        "persistence_mae_pp": 0.9908640428001433,
+        "persistence_coverage": 0.9453836150845254
+      },
+      "deduplicated": {
+        "n": 769,
+        "mae_pp": 0.9787713941714717,
+        "rmse_pp": 4.1593056291743595,
+        "coverage": 0.9427828348504551,
+        "persistence_mae_pp": 0.9908640428001433,
+        "persistence_coverage": 0.9453836150845254
+      }
+    },
+    {
+      "horizon": 1,
+      "cell": "CS2-35",
+      "historical": {
+        "n": 926,
+        "mae_pp": 0.9971457513859403,
+        "rmse_pp": 2.831286309490485,
+        "coverage": 0.9136069114470843,
+        "persistence_mae_pp": 1.0039328061300838,
+        "persistence_coverage": 0.91792656587473
+      },
+      "deduplicated": {
+        "n": 876,
+        "mae_pp": 0.9503272461960087,
+        "rmse_pp": 2.7452415453473114,
+        "coverage": 0.9189497716894978,
+        "persistence_mae_pp": 0.9555319513645211,
+        "persistence_coverage": 0.9235159817351598
+      }
+    },
+    {
+      "horizon": 1,
+      "cell": "CS2-36",
+      "historical": {
+        "n": 967,
+        "mae_pp": 1.2655385095987706,
+        "rmse_pp": 6.19406482050969,
+        "coverage": 0.890382626680455,
+        "persistence_mae_pp": 1.2670234575981418,
+        "persistence_coverage": 0.9079627714581179
+      },
+      "deduplicated": {
+        "n": 967,
+        "mae_pp": 1.2655385095987706,
+        "rmse_pp": 6.19406482050969,
+        "coverage": 0.890382626680455,
+        "persistence_mae_pp": 1.2670234575981418,
+        "persistence_coverage": 0.9079627714581179
+      }
+    },
+    {
+      "horizon": 1,
+      "cell": "CS2-37",
+      "historical": {
+        "n": 1032,
+        "mae_pp": 1.0627480648887797,
+        "rmse_pp": 4.566409953193845,
+        "coverage": 0.9147286821705426,
+        "persistence_mae_pp": 1.0644948881665823,
+        "persistence_coverage": 0.9253875968992248
+      },
+      "deduplicated": {
+        "n": 1032,
+        "mae_pp": 1.0627480648887797,
+        "rmse_pp": 4.566409953193845,
+        "coverage": 0.9147286821705426,
+        "persistence_mae_pp": 1.0644948881665823,
+        "persistence_coverage": 0.9253875968992248
+      }
+    },
+    {
+      "horizon": 1,
+      "cell": "CS2-38",
+      "historical": {
+        "n": 1072,
+        "mae_pp": 1.3041387825565605,
+        "rmse_pp": 5.5318923171918675,
+        "coverage": 0.9067164179104478,
+        "persistence_mae_pp": 1.3058002744300492,
+        "persistence_coverage": 0.9160447761194029
+      },
+      "deduplicated": {
+        "n": 1022,
+        "mae_pp": 1.3219590448893213,
+        "rmse_pp": 5.6377128762069395,
+        "coverage": 0.9070450097847358,
+        "persistence_mae_pp": 1.3220320955757854,
+        "persistence_coverage": 0.9168297455968689
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-33",
+      "historical": {
+        "n": 856,
+        "mae_pp": 1.8450669149017136,
+        "rmse_pp": 6.58324724262178,
+        "coverage": 0.8995327102803738,
+        "persistence_mae_pp": 1.9123164200507656,
+        "persistence_coverage": 0.9018691588785047
+      },
+      "deduplicated": {
+        "n": 856,
+        "mae_pp": 1.8450669149017136,
+        "rmse_pp": 6.58324724262178,
+        "coverage": 0.8995327102803738,
+        "persistence_mae_pp": 1.9123164200507656,
+        "persistence_coverage": 0.9018691588785047
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-34",
+      "historical": {
+        "n": 765,
+        "mae_pp": 1.3011124610820368,
+        "rmse_pp": 4.282971034462704,
+        "coverage": 0.9450980392156862,
+        "persistence_mae_pp": 1.3836387771464833,
+        "persistence_coverage": 0.9490196078431372
+      },
+      "deduplicated": {
+        "n": 765,
+        "mae_pp": 1.3011124610820368,
+        "rmse_pp": 4.282971034462704,
+        "coverage": 0.9450980392156862,
+        "persistence_mae_pp": 1.3836387771464833,
+        "persistence_coverage": 0.9490196078431372
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-35",
+      "historical": {
+        "n": 922,
+        "mae_pp": 1.5394073059195497,
+        "rmse_pp": 3.1224889113647913,
+        "coverage": 0.9078091106290672,
+        "persistence_mae_pp": 1.5676575007416886,
+        "persistence_coverage": 0.9154013015184381
+      },
+      "deduplicated": {
+        "n": 872,
+        "mae_pp": 1.4371179352146066,
+        "rmse_pp": 2.927103427295262,
+        "coverage": 0.9174311926605505,
+        "persistence_mae_pp": 1.4570364433643965,
+        "persistence_coverage": 0.9254587155963303
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-36",
+      "historical": {
+        "n": 963,
+        "mae_pp": 1.8309360782693072,
+        "rmse_pp": 6.465593023732704,
+        "coverage": 0.9190031152647975,
+        "persistence_mae_pp": 1.8373168092801944,
+        "persistence_coverage": 0.9262720664589823
+      },
+      "deduplicated": {
+        "n": 963,
+        "mae_pp": 1.8309360782693072,
+        "rmse_pp": 6.465593023732704,
+        "coverage": 0.9190031152647975,
+        "persistence_mae_pp": 1.8373168092801944,
+        "persistence_coverage": 0.9262720664589823
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-37",
+      "historical": {
+        "n": 1028,
+        "mae_pp": 1.5459381703404778,
+        "rmse_pp": 4.782748925455922,
+        "coverage": 0.9280155642023347,
+        "persistence_mae_pp": 1.5458761400887986,
+        "persistence_coverage": 0.9309338521400778
+      },
+      "deduplicated": {
+        "n": 1028,
+        "mae_pp": 1.5459381703404778,
+        "rmse_pp": 4.782748925455922,
+        "coverage": 0.9280155642023347,
+        "persistence_mae_pp": 1.5458761400887986,
+        "persistence_coverage": 0.9309338521400778
+      }
+    },
+    {
+      "horizon": 5,
+      "cell": "CS2-38",
+      "historical": {
+        "n": 1068,
+        "mae_pp": 1.8033734746272767,
+        "rmse_pp": 5.601357012993806,
+        "coverage": 0.9166666666666666,
+        "persistence_mae_pp": 1.801487261135798,
+        "persistence_coverage": 0.9194756554307116
+      },
+      "deduplicated": {
+        "n": 1018,
+        "mae_pp": 1.7747481002480598,
+        "rmse_pp": 5.667284115822514,
+        "coverage": 0.9214145383104125,
+        "persistence_mae_pp": 1.7674353865013774,
+        "persistence_coverage": 0.9243614931237721
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-33",
+      "historical": {
+        "n": 851,
+        "mae_pp": 2.2792890891732127,
+        "rmse_pp": 6.879981446845517,
+        "coverage": 0.900117508813161,
+        "persistence_mae_pp": 2.4214137936550513,
+        "persistence_coverage": 0.8907168037602821
+      },
+      "deduplicated": {
+        "n": 851,
+        "mae_pp": 2.2792890891732127,
+        "rmse_pp": 6.879981446845517,
+        "coverage": 0.900117508813161,
+        "persistence_mae_pp": 2.4214137936550513,
+        "persistence_coverage": 0.8907168037602821
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-34",
+      "historical": {
+        "n": 760,
+        "mae_pp": 1.5769888655137807,
+        "rmse_pp": 4.395077449303095,
+        "coverage": 0.9552631578947368,
+        "persistence_mae_pp": 1.7242814789538152,
+        "persistence_coverage": 0.9578947368421052
+      },
+      "deduplicated": {
+        "n": 760,
+        "mae_pp": 1.5769888655137807,
+        "rmse_pp": 4.395077449303095,
+        "coverage": 0.9552631578947368,
+        "persistence_mae_pp": 1.7242814789538152,
+        "persistence_coverage": 0.9578947368421052
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-35",
+      "historical": {
+        "n": 917,
+        "mae_pp": 1.9929443013904278,
+        "rmse_pp": 3.4958605125048487,
+        "coverage": 0.8920392584514721,
+        "persistence_mae_pp": 2.0824105671345206,
+        "persistence_coverage": 0.906215921483097
+      },
+      "deduplicated": {
+        "n": 867,
+        "mae_pp": 1.812311455681423,
+        "rmse_pp": 3.1841859933314565,
+        "coverage": 0.908881199538639,
+        "persistence_mae_pp": 1.890370681171093,
+        "persistence_coverage": 0.9238754325259516
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-36",
+      "historical": {
+        "n": 958,
+        "mae_pp": 2.1091432914340573,
+        "rmse_pp": 6.608448418842111,
+        "coverage": 0.9237995824634656,
+        "persistence_mae_pp": 2.1959849167733,
+        "persistence_coverage": 0.9227557411273486
+      },
+      "deduplicated": {
+        "n": 958,
+        "mae_pp": 2.1091432914340573,
+        "rmse_pp": 6.608448418842111,
+        "coverage": 0.9237995824634656,
+        "persistence_mae_pp": 2.1959849167733,
+        "persistence_coverage": 0.9227557411273486
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-37",
+      "historical": {
+        "n": 1023,
+        "mae_pp": 1.801383270826483,
+        "rmse_pp": 4.989137015532718,
+        "coverage": 0.9237536656891495,
+        "persistence_mae_pp": 1.8550109754865431,
+        "persistence_coverage": 0.9286412512218963
+      },
+      "deduplicated": {
+        "n": 1023,
+        "mae_pp": 1.801383270826483,
+        "rmse_pp": 4.989137015532718,
+        "coverage": 0.9237536656891495,
+        "persistence_mae_pp": 1.8550109754865431,
+        "persistence_coverage": 0.9286412512218963
+      }
+    },
+    {
+      "horizon": 10,
+      "cell": "CS2-38",
+      "historical": {
+        "n": 1063,
+        "mae_pp": 2.0490551741349514,
+        "rmse_pp": 5.815327819938846,
+        "coverage": 0.9172154280338665,
+        "persistence_mae_pp": 2.114315865444141,
+        "persistence_coverage": 0.922859830667921
+      },
+      "deduplicated": {
+        "n": 1013,
+        "mae_pp": 1.9789245322403934,
+        "rmse_pp": 5.8408225318103035,
+        "coverage": 0.9259624876604146,
+        "persistence_mae_pp": 2.0294355044280428,
+        "persistence_coverage": 0.9318854886475815
+      }
+    }
+  ],
+  "model_refit": false,
+  "threshold_recalibrated": false,
+  "historical_csv_modified": false,
+  "independent_validation": false,
+  "scientific_acceptance": false
+}
