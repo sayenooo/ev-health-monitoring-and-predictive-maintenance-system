@@ -1,0 +1,29 @@
+name: P0.5 PMSM condition-aware scoring
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_p05_pmsm_condition_aware.py'
+      - 'reports/p05_pmsm_speed_stratified_20261212.json'
+      - '.github/workflows/p05-pmsm-condition-aware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  condition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scikit-learn==1.8.0
+      - run: python scripts/audit_p05_pmsm_condition_aware.py reports/p05_pmsm_speed_stratified_20261212.json p05_pmsm_condition_aware.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p05-pmsm-condition-aware
+          path: p05_pmsm_condition_aware.json
+          if-no-files-found: error
+          retention-days: 7
