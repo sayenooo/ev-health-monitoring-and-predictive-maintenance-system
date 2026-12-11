@@ -50,3 +50,12 @@ def test_order_and_values_are_bound():
 def test_source_tampering(tmp_path):
     r,a,s=fit(tmp_path);s.write_bytes(b"other")
     with pytest.raises(ValueError,match="source hash"):verify_artifact(r,a,s)
+
+
+def test_tuning_partition_guard(tmp_path):
+    source=tmp_path/"source";source.write_bytes(b"source")
+    kw=dict(features=["x"],target="y",key_columns=["group","origin"],group_column="group",artifact_path=tmp_path/"m.joblib",source_path=source,run_id="four-role")
+    with pytest.raises(ValueError,match="group overlap"):
+        fit_with_receipt(Ridge(),frame("a"),frame("b"),frame("c"),tuning=frame("b"),**kw)
+    r=fit_with_receipt(Ridge(),frame("a"),frame("b"),frame("c"),tuning=frame("d"),**kw)
+    assert r["roles"]["tuning"]["groups"]==["d"]
