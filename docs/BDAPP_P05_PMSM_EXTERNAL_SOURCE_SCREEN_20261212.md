@@ -18,3 +18,9 @@ Next: publisher metadata-only probe, no payload transfer. Verify license, exact 
 ## First bounded archive inventory attempt
 
 [Run 48834075078](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48834075078), job 150155974175, failed: all three archives returned BadZipFile; zero central directories inspected. This does not prove publisher archives are corrupt: zipfile may mask transport errors. Retain failure evidence (artifact 16549972037), add explicit bounded header/tail HTTP diagnostics, reject full-body responses without reading their payloads. No raw measurements, physical identity or new evaluation verified.
+
+## Range diagnosis and alternate primary sources
+
+[Run 48834308137](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48834308137), job 150156769449: six HTTP 403 responses (head and tail for each V1 archive), zero ZIP directories or signal payloads read. The original BadZipFile is consistent with transport failure, not demonstrated corruption. Preserve the failed receipt and do not bypass access restrictions.
+
+The peer-reviewed KAIST Data in Brief article (https://pmc.ncbi.nlm.nih.gov/articles/PMC9957734/) points to version 5 (https://doi.org/10.17632/rgn5brrgrn.5), three motors and seeded winding faults. V5 metadata must be read independently; never assume V1 pins carry over. Another open auxiliary record, https://zenodo.org/records/13889418, describes measurements on a special dual three-phase PMSM under emulated interturn shorts. The publisher lists a 21.9 MB normal-condition MAT file and MD5 68c12378db1a4c1f8b9599a3d370a4bd. New bounded acquisition workflow verifies that exact MD5 and size and computes SHA-256; no signal parsing, model training or data retention in GitHub. Single special motor, no field EV or independent Motor A admission. This increment does not claim successful acquisition until execution receipt.
