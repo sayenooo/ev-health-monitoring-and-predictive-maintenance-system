@@ -125,3 +125,7 @@ Quick labeled synthetic preview and source chooser from cockpit header; explicit
 ## v3.1 candidate — visual refinement
 
 Refined navy/graphite design, original inline vector component icons, numerical camera readouts, three explicit camera presets, renderer-independent view labels, structured stage background, compact controls, and shorter landscape viewport layout. No external assets, no new model claims. Added camera preset interaction and 1280×600 landscape screenshot/overflow checks. Visual inspection on physical displays remains unverified; await CI.
+
+## v3.2 candidate — cinematic transitions
+
+460 ms eased camera presets, shortest-arc yaw, animated body opacity, selected-system lift and isolated component framing. Manual controls interrupt motion. Motion toggle, OS reduced-motion preference, top view and SVG fallback use instant transitions. No external assets or new diagnostics. Geometry interpolation and browser interaction tests; actual frame rate and appearance on physical displays not measured. Await CI.
