@@ -83,3 +83,13 @@ The original ten A/B studies and five source packages are described in the root 
 ## Release decision
 
 Ready for a scoped research product demonstration after operator checks. Do not label the candidate fully accepted until the public smoke and browser scenarios pass at the intended deployment revision. Keep the current product branch separate from main until reviewed. No automatic merge or model publication authorized by this document.
+
+## CI follow-up — 11 December, 04:24 UTC
+
+The earlier product CI failed because the standalone private browser script imported optional Playwright at discovery time and the catalog test still expected v3.8.0. Both were fixed, and all five recent JavaScript test scripts were added to the existing workflow.
+
+- [Product checks run 48712826079](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712826079) at `8a2e6a3dfb8fd1237335ac4d233f1b4fca884443`: SUCCESS. Python discovered 129 tests, 97 passed, 32 skipped; Node runner 101/101 passed (includes the recent scripts; do not add their internal assertion counts as additional independent tests). No failures or errors. Private pinned model tests are not exercised in public CI.
+- [Public smoke run 48712843885](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712843885) at workflow revision `ff1db26ea0ac7053c8de9f7e72df172efb0a23bc`: SUCCESS. Actual public service v3.9.0, 13 routes, analysis, model and replay PASS, cloud disabled; optional live session NOT_RUN. This supersedes the earlier public API OPEN status for the tested deployment, not all future deployments.
+- [Earlier Chromium run 48712375247](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712375247) at `f7f55dc6e8dd72b127aa26ec68a94e2e3094cd21`: SUCCESS for the existing browser scenario. [Latest Chromium rerun 48712826090](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712826090) still in progress at this observation. Explicit browser coverage of every new feature has not been demonstrated.
+
+Field validation and private model hosting permissions remain open. No production, scientific or instructor acceptance is implied.
