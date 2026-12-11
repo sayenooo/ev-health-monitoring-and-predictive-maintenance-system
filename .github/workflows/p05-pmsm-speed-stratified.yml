@@ -1,0 +1,29 @@
+name: P0.5 PMSM speed-stratified features
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_p05_pmsm_speed_stratified.py'
+      - '.github/workflows/p05-pmsm-speed-stratified.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  descriptive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.4.6 scipy==1.17.1
+      - run: python scripts/audit_p05_pmsm_speed_stratified.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-pmsm-speed-stratified-aggregate
+          path: p05_pmsm_speed_stratified.json
+          if-no-files-found: error
+          retention-days: 7
