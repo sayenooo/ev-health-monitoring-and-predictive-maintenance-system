@@ -27,3 +27,7 @@ After a safe numeric reader is validated, isolate measured voltage positions, cu
 P0.1 remains BLOCKED_EXTERNAL_EVIDENCE. Follow issue #175; not a claim of newly executed numerical overlap tests.
 
 Initial run 48725431293 failed because at least one QAS archive had no member meeting the full-member read budget. The revised probe reads a 64 KiB prefix of the smallest member where needed; prefix SHA-256 and format are not full-member hash or CRC verification. No payload decoding or numerical matching yet.
+
+## Publisher transport retry
+
+Run 48725590392 failed while reading a ZIP64 central directory because the publisher returned HTTP 500; Python raised BadZipFile as a consequence. This is not evidence of a corrupt source archive. Revision 6f56891796f353df8451c64f6257be613484ad58 retries each archive up to three attempts and preserves per-archive network/ZIP failures in the aggregate receipt. Also corrects the ZIP prefix magic check to actual byte values. [Run 48725800018](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48725800018) initiated; no result claimed until inspected. The source article confirms 30-s frames and confidential manufacturer aliases; its physical fault labels are assigned retrospectively by engineers after pack disassembly. Neither article supplies the cross-release vehicle identity attestation or dated onset needed here. A transport retry is not an overlap result.
