@@ -1,13 +1,19 @@
-# HealthCar — 100-second defense demo (research release 1.0)
+# HealthCar — guided defense demo
 
-Preparation: use a fresh browser profile; open the public URL and /api/health, create a Demo EV alias and save the illustrative 48-row report, open the EV explorer and research replay in separate tabs. Do not clear an existing user's data. Check the model and replay APIs. Keep a local copy of the application available; run from repository root with `python -m pip install -r product/requirements.txt` and `gunicorn --chdir product app:application --bind 127.0.0.1:8000` (Linux/macOS; on Windows use `cd product` and `python -c "from wsgiref.simple_server import make_server; from app import application; make_server('127.0.0.1',8000,application).serve_forever()"`).
+[Open the public cockpit](https://healthcar-telemetry.onrender.com/cockpit) · [Offline RC4 kit and access instructions](../reports/defense_offline_kit_receipt_20261212.md) · [Full defense runbook](../docs/BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md)
 
-| Time | Screen | Narration |
-|---|---|---|
-| 0–20 s | Overview and saved report | HealthCar unifies five EV component measurement channels. This example is explicitly simulated; the backend performs actual computations. |
-| 20–40 s | EV explorer | The generic 3D schematic links to one saved report. Selecting thermal reveals measurements and review-limit breaches, not a diagnosed fault. |
-| 40–55 s | Maintenance | Create a review task from a recorded breach. Tasks are local workflow records, not certified maintenance decisions. |
-| 55–80 s | Research replay | Show the archived battery result and charging technical session termination probability. Sources, clocks, model versions and scope remain separate. |
-| 80–100 s | Laboratory ML | Show actual Ridge inference, held-out lab cell comparison (0.02481 vs 0.03497 Ah MAE), not an EV pack forecast. |
+## Before presenting
 
-Optional after the timed demo: start and delete an illustrative live session. The public API accepts compatible external measurements but physical hardware and cloud auth are not connected. Never say that synthetic sample is real or that passing software tests establishes field scientific acceptance. The experimental lab model is separate from original archived research models.
+Open the cockpit in a fresh browser window. Try **Guided demo** once, finish it and confirm the cockpit returns to **No measurements**. Keep the offline dashboard open in a second window. Use the [local web quickstart](README.md) if you want to rehearse against a local server.
+
+## Slide 9 · 60-second walkthrough
+
+| Elapsed | Action | Spoken cue |
+| --- | --- | --- |
+| 0–20 s | Select **Guided demo** and point to the source label. | “The cockpit uses explicitly simulated measurements. The dashboard processes this sample and keeps its source visible.” |
+| 20–40 s | Use **Next** to move through Thermal, System Check and the timeline. | “The thermal view shows the measured channel, its configured review limit and the observed deviation over time.” |
+| 40–60 s | Show prediction and maintenance, then select **Finish**. | “The prediction view points to its own research dataset. This preview creates no saved maintenance records.” |
+
+If the demo stays on **Preparing** for about five seconds during the presentation, switch to the pre-opened offline dashboard. Select **Thermal → Prediction**, show the 120-second baseline comparison, then show an archived result or an unavailable state. The offline dashboard displays retained research evidence and marks its illustrative warnings.
+
+[Earlier 100-second workflow demo](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/21065535cbcaf574f21614fc3d8b0d4e352a4f34/product/DEFENSE_DEMO.md) · [Public browser verification scope](../reports/defense_public_recheck_20261212.md)
