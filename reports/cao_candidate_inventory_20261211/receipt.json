@@ -1,0 +1,112 @@
+{
+  "status": "CAO_CANDIDATE_ARCHIVE_INVENTORY",
+  "record": 10656500,
+  "results": {
+    "GIS.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 389438075,
+      "publisher_md5": "2b4d5f9d0d045bbe5bb0318ea84f7e7e",
+      "member_count": 123,
+      "file_types": {
+        ".pkl": 123
+      },
+      "label_workbook_counts": {},
+      "generic_vin_block_groups": {
+        "123": 41
+      },
+      "range_bytes_read": 15791,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    },
+    "QAS_1.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 6822055228,
+      "publisher_md5": "a3d3a182c7c82df26073a53f698148c8",
+      "member_count": 243,
+      "file_types": {
+        ".pkl": 243
+      },
+      "label_workbook_counts": {},
+      "generic_vin_block_groups": {
+        "123": 81
+      },
+      "range_bytes_read": 31081,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    },
+    "QAS_2.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 6927601162,
+      "publisher_md5": "9183ff01f6cf3e187716ca3a2d7f6b53",
+      "member_count": 240,
+      "file_types": {
+        ".pkl": 240
+      },
+      "label_workbook_counts": {},
+      "generic_vin_block_groups": {
+        "123": 80
+      },
+      "range_bytes_read": 31202,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    },
+    "QAS_3.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 6990430806,
+      "publisher_md5": "7cb6410cac2c44890eaccd9d594887bf",
+      "member_count": 240,
+      "file_types": {
+        ".pkl": 240
+      },
+      "label_workbook_counts": {},
+      "generic_vin_block_groups": {
+        "123": 80
+      },
+      "range_bytes_read": 31314,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    },
+    "QAS_4.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 5949401675,
+      "publisher_md5": "d138ef98e2fb77c12afc88a6043e3be8",
+      "member_count": 210,
+      "file_types": {
+        ".pkl": 210
+      },
+      "label_workbook_counts": {},
+      "generic_vin_block_groups": {
+        "123": 70
+      },
+      "range_bytes_read": 26932,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    },
+    "QAS_5.zip": {
+      "status": "CENTRAL_DIRECTORY_READ",
+      "publisher_size": 8338767634,
+      "publisher_md5": "f420b38bab7aca514ab834cbfa0010b8",
+      "member_count": 247,
+      "file_types": {
+        ".pkl": 246,
+        ".xls": 1
+      },
+      "label_workbook_counts": {
+        "labels.xls": 1
+      },
+      "generic_vin_block_groups": {
+        "123": 82
+      },
+      "range_bytes_read": 32556,
+      "full_payload_hash_verified": false,
+      "member_contents_read": false
+    }
+  },
+  "labels_opened": false,
+  "pickle_deserialized": false,
+  "independent_cohort_admitted": false,
+  "workflow_run_id": 48721636186,
+  "job_id": 149769193938,
+  "executed_commit": "d41ab0aa4bb842b5c9e29c55d7a4afe210018d3b",
+  "evidence_source": "actual hosted job stdout"
+}
