@@ -37,7 +37,7 @@ jobs:
             n=$((n+1))
             echo "Candidate $n $url"
             if curl --fail --location --silent --show-error --connect-timeout 25 --max-time 180 --max-filesize 2147483648 --output "$base/candidate.zip" --write-out 'HTTP %{http_code} bytes %{size_download}\n' "$url"; then
-              if python scripts/audit_nasa_primary_capacity.py "$base/candidate.zip" --origin publisher_download --output "$base/result-$n.json"; then
+              if python scripts/audit_nasa_primary_capacity.py "$base/candidate.zip" --origin publisher_download --output "$base/result-$n.json" && python -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["all_cells_match_at_historical_precision"])' "$base/result-$n.json"; then
                 echo "Parsed publisher-linked S3 candidate $n; identity still requires independent publisher checksum."
                 exit 0
               fi
@@ -69,7 +69,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2 openpyxl==3.1.5 xlrd==2.0.2
-      - run: python -m pytest -q tests/test_audit_calce_primary_capacity.py tests/test_audit_calce_duplicate_content.py
+      - run: python -m pytest -q tests/test_audit_calce_primary_capacity.py tests/test_audit_calce_duplicate_content.py tests/test_audit_calce_full_chronology.py
       - name: Audit full timestamp ranges and exact repeated tables
         env:
           CELL: ${{ matrix.cell }}
