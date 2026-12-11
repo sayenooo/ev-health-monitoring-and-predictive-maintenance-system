@@ -1,0 +1,1021 @@
+{
+  "archive_sha256": "74885cc1c90f0f8e49b15ad317b59037826418c5f32defaa8bb3527e44cb67e1",
+  "doi": "10.5683/SP3/THZTJC",
+  "independent_field_validation": false,
+  "model_promoted": false,
+  "numeric_forecast": "unchanged ridge peak",
+  "oem_threshold_verified": false,
+  "physical_fault_events_verified": false,
+  "policies": {
+    "both": {
+      "at_risk": 3405,
+      "detected_first_crossing_count": 3,
+      "earliest_warning_lead_seconds": [
+        42,
+        45,
+        89
+      ],
+      "fn": 20,
+      "fp": 2,
+      "fpr": 0.0005936479667557139,
+      "observed_first_crossing_count": 3,
+      "positive": 36,
+      "precision": 0.8888888888888888,
+      "recall": 0.4444444444444444,
+      "tn": 3367,
+      "tp": 16
+    },
+    "either": {
+      "at_risk": 3405,
+      "detected_first_crossing_count": 3,
+      "earliest_warning_lead_seconds": [
+        95,
+        112,
+        119
+      ],
+      "fn": 3,
+      "fp": 30,
+      "fpr": 0.008904719501335707,
+      "observed_first_crossing_count": 3,
+      "positive": 36,
+      "precision": 0.5238095238095238,
+      "recall": 0.9166666666666666,
+      "tn": 3339,
+      "tp": 33
+    },
+    "ridge": {
+      "at_risk": 3405,
+      "detected_first_crossing_count": 3,
+      "earliest_warning_lead_seconds": [
+        42,
+        45,
+        89
+      ],
+      "fn": 17,
+      "fp": 2,
+      "fpr": 0.0005936479667557139,
+      "observed_first_crossing_count": 3,
+      "positive": 36,
+      "precision": 0.9047619047619048,
+      "recall": 0.5277777777777778,
+      "tn": 3367,
+      "tp": 19
+    },
+    "trend": {
+      "at_risk": 3405,
+      "detected_first_crossing_count": 3,
+      "earliest_warning_lead_seconds": [
+        95,
+        112,
+        119
+      ],
+      "fn": 6,
+      "fp": 30,
+      "fpr": 0.008904719501335707,
+      "observed_first_crossing_count": 3,
+      "positive": 36,
+      "precision": 0.5,
+      "recall": 0.8333333333333334,
+      "tn": 3339,
+      "tp": 30
+    }
+  },
+  "policy_selected": false,
+  "prior_parity": true,
+  "runs": [
+    {
+      "family": "Fanoffon",
+      "origins": 1101,
+      "policies": {
+        "both": {
+          "at_risk": 927,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            45
+          ],
+          "fn": 7,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "tn": 915,
+          "tp": 5
+        },
+        "either": {
+          "at_risk": 927,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            95
+          ],
+          "fn": 2,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "tn": 915,
+          "tp": 10
+        },
+        "ridge": {
+          "at_risk": 927,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            45
+          ],
+          "fn": 7,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "tn": 915,
+          "tp": 5
+        },
+        "trend": {
+          "at_risk": 927,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            95
+          ],
+          "fn": 2,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "tn": 915,
+          "tp": 10
+        }
+      },
+      "reference_c": 36,
+      "run": "Drive Cycle Data/Fanoffon_15C_Long_with_TEM_data.mat"
+    },
+    {
+      "family": "HWCUST",
+      "origins": 58,
+      "policies": {
+        "both": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 58,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 58,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 58,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 58,
+          "tp": 0
+        }
+      },
+      "reference_c": 37,
+      "run": "Drive Cycle Data/HWCUST_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "HWCUST",
+      "origins": 66,
+      "policies": {
+        "both": {
+          "at_risk": 64,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            42
+          ],
+          "fn": 7,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "tn": 52,
+          "tp": 5
+        },
+        "either": {
+          "at_risk": 64,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            112
+          ],
+          "fn": 1,
+          "fp": 2,
+          "fpr": 0.038461538461538464,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "tn": 50,
+          "tp": 11
+        },
+        "ridge": {
+          "at_risk": 64,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            42
+          ],
+          "fn": 7,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "tn": 52,
+          "tp": 5
+        },
+        "trend": {
+          "at_risk": 64,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            112
+          ],
+          "fn": 1,
+          "fp": 2,
+          "fpr": 0.038461538461538464,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "tn": 50,
+          "tp": 11
+        }
+      },
+      "reference_c": 37,
+      "run": "Drive Cycle Data/HWCUST_25C_with_TEM_data.mat"
+    },
+    {
+      "family": "HWFET",
+      "origins": 406,
+      "policies": {
+        "both": {
+          "at_risk": 406,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 406,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 406,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 10,
+          "fpr": 0.024630541871921183,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 396,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 406,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 406,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 406,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 10,
+          "fpr": 0.024630541871921183,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 396,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/HWFET_15C_ModuleBlocked_Long_with_TEM_data.mat"
+    },
+    {
+      "family": "HWFET",
+      "origins": 110,
+      "policies": {
+        "both": {
+          "at_risk": 110,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 110,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 110,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 110,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 110,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 110,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 110,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 110,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/HWFET_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "HWFET",
+      "origins": 132,
+      "policies": {
+        "both": {
+          "at_risk": 132,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 2,
+          "fpr": 0.015151515151515152,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 130,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 132,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 9,
+          "fpr": 0.06818181818181818,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 123,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 132,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 2,
+          "fpr": 0.015151515151515152,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 130,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 132,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 9,
+          "fpr": 0.06818181818181818,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": 0,
+          "recall": null,
+          "tn": 123,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/HWFET_25C_with_TEM_data.mat"
+    },
+    {
+      "family": "LA92",
+      "origins": 208,
+      "policies": {
+        "both": {
+          "at_risk": 208,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 208,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 208,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 208,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 208,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 208,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 208,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 208,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/LA92_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "LA92",
+      "origins": 214,
+      "policies": {
+        "both": {
+          "at_risk": 214,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 214,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 214,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 214,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 214,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 214,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 214,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 214,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/LA92_25C_with_TEM_data.mat"
+    },
+    {
+      "family": "LA92",
+      "origins": 184,
+      "policies": {
+        "both": {
+          "at_risk": 184,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 184,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 184,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 184,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 184,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 184,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 184,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 184,
+          "tp": 0
+        }
+      },
+      "reference_c": 38,
+      "run": "Drive Cycle Data/LA92_HighFan_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "UDDS",
+      "origins": 298,
+      "policies": {
+        "both": {
+          "at_risk": 298,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 298,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 298,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 298,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 298,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 298,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 298,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 298,
+          "tp": 0
+        }
+      },
+      "reference_c": 39,
+      "run": "Drive Cycle Data/UDDS_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "UDDS",
+      "origins": 371,
+      "policies": {
+        "both": {
+          "at_risk": 371,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 371,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 371,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 371,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 371,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 371,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 371,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 371,
+          "tp": 0
+        }
+      },
+      "reference_c": 39,
+      "run": "Drive Cycle Data/UDDS_25C_with_TEM_data.mat"
+    },
+    {
+      "family": "UDDS",
+      "origins": 285,
+      "policies": {
+        "both": {
+          "at_risk": 285,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 285,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 285,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 285,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 285,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 285,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 285,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 285,
+          "tp": 0
+        }
+      },
+      "reference_c": 39,
+      "run": "Drive Cycle Data/UDDS_Blocked_25C_with_TEM.mat"
+    },
+    {
+      "family": "US06",
+      "origins": 90,
+      "policies": {
+        "both": {
+          "at_risk": 90,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 90,
+          "tp": 0
+        },
+        "either": {
+          "at_risk": 90,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 90,
+          "tp": 0
+        },
+        "ridge": {
+          "at_risk": 90,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 90,
+          "tp": 0
+        },
+        "trend": {
+          "at_risk": 90,
+          "detected_first_crossing_count": 0,
+          "earliest_warning_lead_seconds": [],
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 0,
+          "positive": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 90,
+          "tp": 0
+        }
+      },
+      "reference_c": 37,
+      "run": "Drive Cycle Data/US06_15C_with_TEM_data.mat"
+    },
+    {
+      "family": "US06",
+      "origins": 109,
+      "policies": {
+        "both": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            89
+          ],
+          "fn": 6,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.5,
+          "tn": 46,
+          "tp": 6
+        },
+        "either": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            119
+          ],
+          "fn": 0,
+          "fp": 9,
+          "fpr": 0.1956521739130435,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 0.5714285714285714,
+          "recall": 1,
+          "tn": 37,
+          "tp": 12
+        },
+        "ridge": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            89
+          ],
+          "fn": 3,
+          "fp": 0,
+          "fpr": 0,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 1,
+          "recall": 0.75,
+          "tn": 46,
+          "tp": 9
+        },
+        "trend": {
+          "at_risk": 58,
+          "detected_first_crossing_count": 1,
+          "earliest_warning_lead_seconds": [
+            119
+          ],
+          "fn": 3,
+          "fp": 9,
+          "fpr": 0.1956521739130435,
+          "observed_first_crossing_count": 1,
+          "positive": 12,
+          "precision": 0.5,
+          "recall": 0.75,
+          "tn": 37,
+          "tp": 9
+        }
+      },
+      "reference_c": 37,
+      "run": "Drive Cycle Data/US06_25C_with_TEM_data.mat"
+    }
+  ],
+  "scope": "previously exposed same-pack descriptive policy replay",
+  "workflow": {
+    "run_id": 48815047063,
+    "job_id": 150088368071,
+    "source_revision": "c9b3947b9cf4d278ae516cd1ce5be19eed84b124",
+    "observed_at_utc": "2026-12-11T15:34:48.3218793Z"
+  },
+  "audit": {
+    "aggregate_counts_reconciled": true,
+    "lead_times_in_horizon": true,
+    "test_origins": 3632,
+    "distinct_attributable_crossings": 3
+  },
+  "disposition": "DESCRIPTIVE_ONLY_NO_PROMOTION"
+}
