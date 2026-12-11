@@ -397,12 +397,12 @@ def run(work_dir, output_dir, *, require_stream_binding=False):
                 if g["component"] != component:
                     continue
                 lines += [
-                    f"- \`{g['task']}\` — {g['prediction_kind']}, "
+                    f"- \\`{g['task']}\\` — {g['prediction_kind']}, "
                     f"horizon {g['horizon']} {g['horizon_unit']}; "
                     f"available {g['counts'].get('available', 0):,}, "
                     f"unavailable {g['counts'].get('unavailable', 0):,}, "
                     f"notifications {g['counts'].get('notifications', 0):,}; "
-                    f"asset type \`{g['asset_type']}\`; clock \`{g['source_clock']}\`.",
+                    f"asset type \\`{g['asset_type']}\\`; clock \\`{g['source_clock']}\\`.",
                 ]
             lines.append("")
         lines += [
