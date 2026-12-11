@@ -22,3 +22,13 @@ Do not count folders, snapshots, cells, or recording windows as independent EVs.
 Outreach: author and industry requests already sent; AVILOO automatic acknowledgement only at last mailbox inspection. Further TUM and Li corresponding-author inquiries prepared as drafts, not sent. Li paper https://doi.org/10.1016/j.ensm.2026.105638; author contact published by Fraunhofer https://www.digitale-energie.fraunhofer.de/de/ueber-uns/unser-team/weihan-li.html. No private correspondence included.
 
 No repeated inventory run is necessary absent new evidence. No eligible independent cohort, no P0.1 PASS, no new model score.
+
+
+## Additional source screening
+
+- Zheng, Mendeley DOI 10.17632/r98g7g6k5t.1 (3 June 2026): maintenance records collected 2020–2023, discrete fault events and vehicle metadata. No original continuous BMS cohort established. Third-party analysis https://github.com/CuteDuct/vehicle-faults-analysis reports incompatible vehicle-ID formats across the event and fleet tables. Joining by model_id cannot establish same-vehicle outcomes; no cross-dataset join attempted. Not admitted.
+- Scania CV AB / KTH, Ayman Osman Abubaker, 30 January 2025, https://kth.diva-portal.org/smash/record.jsf?pid=diva2:1950529: real battery-electric-vehicle signals and DTC-based prediction, not the previously used conventional SCANIA truck component dataset. Study reports dated DTC events with chassis/pack IDs, but explicitly treats DTC as a proxy outcome rather than root-cause confirmation. Original data access not established; heavy-vehicle domain requires separate acceptance scope and documented physical repair outcomes. Research collaboration route: https://www.scania.com/group/en/home/innovation/research/collaborations.html. No new request sent.
+- Zhou et al. Nature Energy DOI 10.1038/s41560-026-02131-5: 116 cars and 17 buses; author README https://github.com/Rico-dicp/Ev-battery-cell-to-cell-inconsistency describes external links for 60 Parquet parts and analyses of cell inconsistency/aging. No individual adjudicated fault/service outcome established, source license and physical overlap unresolved. Not admitted; no raw acquisition attempted.
+- Delaware dissertation https://udspace.udel.edu/items/54c70d5d-3dd7-439f-91c7-b90261d17d08 reports 380 cross-checked ISC cases among >10000 EVs. Previously contacted research group; no original data or substantive reply confirmed.
+
+Current conversation attachments only include inverter and older GitHub artifact entries, not a newly identifiable battery cohort. Mailbox check returned AVILOO automatic acknowledgement only. TUM and Li drafts remain unsent. No new independent cohort or model score. P0.1 remains PARTIAL; prioritize owner permission and evidence instead of repeat inventories.
