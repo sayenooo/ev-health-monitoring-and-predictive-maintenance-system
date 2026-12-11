@@ -15,8 +15,8 @@ def reason_family(v):
     if v in ("Local","Remote","EVDisconnected","UnlockCommand","DeAuthorized"):return "competing_candidate_unmapped"
     if v in ("HardReset","SoftReset","Reboot","Other"):return "ambiguous"
     return "missing_or_unknown"
-def parse(lines):
-    """Input one capture only. Never links across captures; returns aggregates only."""
+def parse(lines, *, synthetic_session_sink=None):
+    """Input one capture only. Never links across captures; optional internal synthetic session sink."""
     qc=collections.Counter(); calls={}; replies={}; bad_chargers=set()
     for line in lines:
         qc["lines"]+=1
@@ -76,7 +76,7 @@ def parse(lines):
                         if unit=="kW":x*=1000
                         if name in sig and sig[name]!=x:conflict=True
                         sig[name]=x
-                    meters[k].append((ts,c,tuple(sorted(sig.items())),conflict))
+                    meters[k].append((ts,c,tuple(sorted(sig.items())),conflict,mid))
         except (ValueError,TypeError,KeyError,AttributeError,OverflowError):
             qc["invalid_relevant_calls"]+=1;bad_chargers.add(charger)
     categories=collections.Counter()
@@ -89,9 +89,11 @@ def parse(lines):
         if not a or not b:qc["incomplete_lifecycle"]+=1;continue
         start,c=a[0];end,reason,ack=b[0]
         if end<=start or not ack:qc["invalid_or_unacked_end"]+=1;continue
-        if any(cc!=c or ts<start or ts>end for ts,cc,_,_ in v):qc["inconsistent_meter_link"]+=1;continue
+        if any(cc!=c or ts<start or ts>end for ts,cc,_,_,_ in v):qc["inconsistent_meter_link"]+=1;continue
         qc["complete_recorded_lifecycle"]+=1
         fam=reason_family(reason);categories[fam]+=1
+        if synthetic_session_sink is not None:
+            synthetic_session_sink.append(dict(charger=key[0],transaction=key[1],connector=c,start=start,end=end,reason=reason,samples=tuple(v)))
         seconds=(end-start).total_seconds()
         for m,d in landmarks.items():
             issue=int(m)*60
@@ -101,7 +103,7 @@ def parse(lines):
             else:d["recorded_end_after_30"]+=1
             p={}
             invalid=False
-            for ts,_,sig,conf in v:
+            for ts,_,sig,conf,_ in v:
                 t=(ts-start).total_seconds()
                 if t>issue:continue
                 if conf or (t in p and p[t]!=sig):invalid=True
