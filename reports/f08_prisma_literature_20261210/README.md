@@ -57,3 +57,7 @@ The selected records illustrate heterogeneous data and outcome definitions: labo
 [Recovery record](RECOVERY_20261211.md): 9 article texts accessed, 3 primary catalogues, 3 abstract-only, 2 indexed-description-only. Earlier access counts historical; original 40/25/17 flow unchanged. [Capped Crossref discovery run](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48760419233) launched separately; screening and integration not yet established.
 
 Crossref run 48760419233 SUCCESS: 75 captured metadata records, 73 unique DOIs, 2 duplicate occurrences within this new pool. [Actual run-log receipt](crossref_discovery_receipt_20261211.json). All eligibility decisions pending; not yet deduplicated against initial evidence map. Raw response artifact not independently verified. Do not combine the two flow denominators.
+
+## Supplementary title screening
+
+[Screening report](CROSSREF_SCREENING_20261211.md): 73/73 unique DOI titles/types screened, 52 excluded and 21 retained for abstract review. Six targeted follow-ups, 15 pending. Original response archive independently verified. No combined flow or new full-text inclusion count.
