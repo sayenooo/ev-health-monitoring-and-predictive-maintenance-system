@@ -1,0 +1,67 @@
+{
+  "status": "PASS_SCOPED",
+  "scope": "new retrospective replay; independent arithmetic on in-memory outer scores; not historical row-byte attestation",
+  "original_receipt_sha256": "69ee6c5afceca3d2d9a6a98e1ba00f5aa12137ac1f63433cc7c36e226434e922",
+  "original_code_sha256": "f9b8daf867dc3f8ae770fd63c47792b3463cb7449f21bca2924b58344cc0be04",
+  "protocol_sha256": "6577f01b2659c0678c00d998fd35afd709780523da401f8e90dcd9cf52ffa121",
+  "outer_rows": 347,
+  "outer_folds": 15,
+  "inner_fits": 120,
+  "final_fits": 15,
+  "results": [
+    {
+      "evs": 198,
+      "TN": 155,
+      "FP": 13,
+      "FN": 11,
+      "TP": 19,
+      "auc": 0.8353174603174603,
+      "AP": 0.6197770719404683,
+      "recall": 0.6333333333333333,
+      "fpr": 0.07738095238095238,
+      "prevalence": 0.15151515151515152,
+      "brand": "brand1"
+    },
+    {
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 6,
+      "TP": 10,
+      "auc": 0.7736742424242424,
+      "AP": 0.6881286661005867,
+      "recall": 0.625,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "brand": "brand2"
+    },
+    {
+      "evs": 100,
+      "TN": 83,
+      "FP": 8,
+      "FN": 3,
+      "TP": 6,
+      "auc": 0.945054945054945,
+      "AP": 0.49923605805958743,
+      "recall": 0.6666666666666666,
+      "fpr": 0.08791208791208792,
+      "prevalence": 0.09,
+      "brand": "brand3"
+    }
+  ],
+  "all_historical_choices_match": true,
+  "independent_field_validation": false,
+  "promotion_allowed": false,
+  "individual_scores_persisted": false,
+  "evidence": {
+    "source": "GitHub Actions job log JSON, parsed directly",
+    "run_id": 48757704207,
+    "job_id": 149889310178,
+    "head_sha": "fe6c8b82b75bdcbb977b45f082ffc4f817099ea2",
+    "artifact_id": 16506658013,
+    "artifact_reported_zip_sha256": "1815289dae4f5ce75e0933ed90d606924630da8fad69c17d388e260214209b81",
+    "artifact_zip_independently_rehashed": false,
+    "research_ci_run_id": 48757703921,
+    "research_ci_conclusion": "success"
+  }
+}
