@@ -1,0 +1,259 @@
+{
+  "scope": "independent retained-table reconciliation and exact numeric window screen, not original raw-byte/model-fit or physical identity proof",
+  "source_git_blobs": {
+    "components/battery/data/processed/bmw_battery_10s.csv": "5badb573a585d202b0be6acef9264f30bf348e3b",
+    "components/battery/data/processed/nasa_capacity.csv": "adbecc26dd2b695e14d1f705d69e01b83c205395",
+    "components/battery/results/monitoring_roles.json": "491d8e2bf212342a7a5d2a3260711e133de91f44",
+    "components/battery/results/monitoring_by_trip.csv": "7cdb4d6f227e8a09df585a8834d2f57a9c3058e9",
+    "components/battery/results/bmw_primary_data_audit.csv": "0bcef10f70eae89915ef9280bbeacc7350fac18f",
+    "components/battery/results/nasa_unseen_cells/protocol.json": "46c89d6de7a59e5f434c79d02e2952977d60880d",
+    "components/battery/results/nasa_unseen_cells/heldout_cell_metrics.csv": "ffadf191a723e3775109b1c2a405dde90feedc9a",
+    "components/battery/results/nasa_unseen_cells/inner_validation_comparison.csv": "0b603a7eabcada5c5ecec03176b39ac8ad69cf6a"
+  },
+  "bmw": {
+    "rows": 555,
+    "raw_rows_recorded": 55843,
+    "asset_labels": [
+      "BMW_I3_SOURCE_VEHICLE_UNVERIFIED_ID"
+    ],
+    "folds": [
+      {
+        "heldout_trip": "TripA01",
+        "test_windows": 99,
+        "fit_windows": 309,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA03",
+        "test_windows": 66,
+        "fit_windows": 342,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA04",
+        "test_windows": 40,
+        "fit_windows": 368,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA13",
+        "test_windows": 70,
+        "fit_windows": 338,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA14",
+        "test_windows": 68,
+        "fit_windows": 340,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA17",
+        "test_windows": 65,
+        "fit_windows": 343,
+        "tuning_windows": 87,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA18",
+        "test_windows": 87,
+        "fit_windows": 343,
+        "tuning_windows": 65,
+        "calibration_windows": 52,
+        "declared_overlap": 0
+      },
+      {
+        "heldout_trip": "TripA24",
+        "test_windows": 52,
+        "fit_windows": 343,
+        "tuning_windows": 65,
+        "calibration_windows": 87,
+        "declared_overlap": 0
+      }
+    ],
+    "scored_windows": 547,
+    "feature_target_values_screened": 3885,
+    "window_screens": [
+      {
+        "length": 1,
+        "total": 555,
+        "unique_patterns": 555,
+        "exact_cross_group_patterns": 0
+      },
+      {
+        "length": 3,
+        "total": 539,
+        "unique_patterns": 539,
+        "exact_cross_group_patterns": 0
+      },
+      {
+        "length": 6,
+        "total": 515,
+        "unique_patterns": 515,
+        "exact_cross_group_patterns": 0
+      }
+    ]
+  },
+  "nasa": {
+    "rows": 636,
+    "folds": [
+      {
+        "horizon": 1,
+        "heldout_cell": "B0005",
+        "test_n": 162,
+        "calibration_n": 162,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 0,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 1,
+        "heldout_cell": "B0006",
+        "test_n": 162,
+        "calibration_n": 162,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 0,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 1,
+        "heldout_cell": "B0007",
+        "test_n": 162,
+        "calibration_n": 126,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 0,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 1,
+        "heldout_cell": "B0018",
+        "test_n": 126,
+        "calibration_n": 162,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 0,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 5,
+        "heldout_cell": "B0005",
+        "test_n": 158,
+        "calibration_n": 158,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 8,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 5,
+        "heldout_cell": "B0006",
+        "test_n": 158,
+        "calibration_n": 158,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 8,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 5,
+        "heldout_cell": "B0007",
+        "test_n": 158,
+        "calibration_n": 122,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 8,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 5,
+        "heldout_cell": "B0018",
+        "test_n": 122,
+        "calibration_n": 158,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 8,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 10,
+        "heldout_cell": "B0005",
+        "test_n": 153,
+        "calibration_n": 153,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 18,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 10,
+        "heldout_cell": "B0006",
+        "test_n": 153,
+        "calibration_n": 153,
+        "legacy_tuning_n": 75,
+        "issuance_boundary_rows": 18,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 10,
+        "heldout_cell": "B0007",
+        "test_n": 153,
+        "calibration_n": 117,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 18,
+        "declared_cell_overlap": 0
+      },
+      {
+        "horizon": 10,
+        "heldout_cell": "B0018",
+        "test_n": 117,
+        "calibration_n": 153,
+        "legacy_tuning_n": 84,
+        "issuance_boundary_rows": 18,
+        "declared_cell_overlap": 0
+      }
+    ],
+    "test_origins": 1784,
+    "legacy_boundary_rows_by_horizon": {
+      "1": 0,
+      "5": 32,
+      "10": 72
+    },
+    "window_screens": [
+      {
+        "length": 1,
+        "total": 636,
+        "unique_patterns": 635,
+        "exact_cross_group_patterns": 1
+      },
+      {
+        "length": 3,
+        "total": 628,
+        "unique_patterns": 628,
+        "exact_cross_group_patterns": 0
+      },
+      {
+        "length": 5,
+        "total": 620,
+        "unique_patterns": 620,
+        "exact_cross_group_patterns": 0
+      },
+      {
+        "length": 10,
+        "total": 600,
+        "unique_patterns": 600,
+        "exact_cross_group_patterns": 0
+      }
+    ],
+    "prior_issuance_purge_document": "docs/BDAPP_F01_F02_ML_ACCEPTANCE_20261210.md"
+  },
+  "actual_fitted_membership_attested": false,
+  "physical_identity_verified": false,
+  "nc2023_new_independent_validation": false,
+  "scientific_acceptance": false,
+  "models_retrained": false
+}
