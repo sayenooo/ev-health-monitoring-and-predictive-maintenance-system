@@ -25,9 +25,9 @@ jobs:
       - name: Research tests (Python 3.11)
         if: matrix.python-version == '3.11'
         run: python -m pytest -q
-      - name: Research tests with timedelta deprecation guard (Python 3.12)
+      - name: Research tests with warning guards (Python 3.12)
         if: matrix.python-version == '3.12'
-        run: python -m pytest -q -W "error:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning"
+        run: python -m pytest -q -W error::SyntaxWarning -W "error:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning"
       # Source-only kit for reproducing an original-archive check OFF GitHub.
       # Never upload private datasets, model binaries or actual run outputs.
       - name: Export source-only BMW G5 execution kit
