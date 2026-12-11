@@ -18,3 +18,15 @@ No dataset admission, model score, source modification, cross-network validation
 ## Bolite full census protocol — registered
 
 Pinned revision inventory: 39 JSON files, 5,482,296 bytes. Full audit script frozen at d3a9ae55a613dc3ab4de6ee8761d5b9bf6aa1445 and workflow d896c5b5861d66c4e5246d10d86edac7c3f569b8. Recompute Git blob hashes and SHA-256 for each download, verify 720 records and field schemas, parse and align four arrays, measure duplicate/reversed sample clocks and conflicting same-clock values. Compare strict and exact-match collapsed prefix coverage at 5/10/15 min using first BMS timestamp as an unverified anchor, at least three distinct samples and <=120 s gap/staleness. Full-session finite guard is retrospective; results are descriptive feasibility, not causal deployment evidence. No raw data redistribution, labels, source modifications, or model fitting. Results pending.
+
+## Executed full Bolite census — 11 December 2026
+
+[Run 48747770754](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48747770754) SUCCESS, seven synthetic guards passed; 39/39 Git blob hashes verified at pinned revision, 5,482,296 bytes; 720/720 records with identical 34-field schema, all arrays parsed, aligned and finite, 132,546 samples. Downloaded artifact 16502476782 ZIP CRC passed and SHA-256 matched Actions metadata `df62f83b0b4b43512ff5272abe6f07c064b61360d2e8fe23478499202bec5491`. [Aggregate receipt](bolite_aggregate_receipt.json) transcribed from actual JSON; full per-file hashes retained in the run artifact (30-day retention). 569 strictly increasing sessions, 151 with repeated timestamps, 146 with conflicting values; 1,548 extra same-clock samples, 1,444 differing from first value at that clock, zero adjacent reversals. Do NOT transfer Autosun identical-duplicate assumption.
+
+| First-BMS-relative landmark | Strict | Exact collapse |
+|---|---:|---:|
+| 5 min | 684 | 685 |
+| 10 min | 668 | 669 |
+| 15 min | 651 | 652 |
+
+No strict candidates lost; all 720 observed spans reach each landmark, not proof of active state. First BMS timestamp is not verified start, full-session finite guard retrospective, no receipt-time or compatible technical termination outcomes, no stable physical group IDs. No model or network-independence claim. No raw telemetry distributed. P0.8/P0.9 remain OPEN.
