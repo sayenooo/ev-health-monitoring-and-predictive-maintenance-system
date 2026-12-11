@@ -1,0 +1,237 @@
+{
+  "run": 48722416745,
+  "job": 149771804937,
+  "revision": "89bb34dd94b50c66859416f66ce73000031e85a2",
+  "source": "decoded job log summary",
+  "tests": [
+    "11 passed in 0.72s"
+  ],
+  "result": {
+    "source": "revision-pinned mirror MAT; third-party manifest corroborated",
+    "method": "negative signed trapezoidal measured current, no sorting, clipping or extrapolation",
+    "cutoff_method": "secondary diagnostic: first measured crossing of 2.7 V, linear interpolation",
+    "discrete_method": "first sample with voltage strictly below 2.7 V and measured current negative; include the entire interval, no interpolation; hypothesis from https://pypi.org/project/celltwin/",
+    "thresholds": "1 and 10 mAh and 20 ppm descriptive only; not instrument accuracy or acceptance criteria",
+    "expected": 636,
+    "valid": 636,
+    "invalid": 0,
+    "full": {
+      "n": 636,
+      "median_abs_relative": 0.008766842651968556,
+      "max_abs_relative": 0.017220268223435985,
+      "within_20ppm": 6,
+      "bias_ah": 0.013017490405325212,
+      "mae_ah": 0.013017490405325216,
+      "rmse_ah": 0.01499247764621501,
+      "max_abs_ah": 0.028021506584299694,
+      "within_1mAh": 6,
+      "within_10mAh": 212
+    },
+    "cutoff_2p7v": {
+      "n": 636,
+      "median_abs_relative": 0.0020538226185433236,
+      "max_abs_relative": 0.0059757416469913074,
+      "within_20ppm": 2,
+      "bias_ah": -0.0034315737133071072,
+      "mae_ah": 0.0034315737133071072,
+      "rmse_ah": 0.004128727357964507,
+      "max_abs_ah": 0.011198054700617854,
+      "within_1mAh": 95,
+      "within_10mAh": 624
+    },
+    "discrete_loaded_2p7v": {
+      "n": 636,
+      "median_abs_relative": 1.3855975677176921e-16,
+      "max_abs_relative": 0.00004284077160208913,
+      "within_20ppm": 635,
+      "bias_ah": -0.0000012504756720406995,
+      "mae_ah": 0.0000012504756721475324,
+      "rmse_ah": 0.000004297488026376283,
+      "max_abs_ah": 0.00006906608157675187,
+      "within_1mAh": 636,
+      "within_10mAh": 636
+    },
+    "cells": [
+      {
+        "cell": "B0005",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "median_abs_relative": 0.0019932867952034213,
+          "max_abs_relative": 0.0031722839793445552,
+          "within_20ppm": 0,
+          "bias_ah": 0.003321803000680165,
+          "mae_ah": 0.003321803000680165,
+          "rmse_ah": 0.00349387711305005,
+          "max_abs_ah": 0.005704645946193354,
+          "within_1mAh": 0,
+          "within_10mAh": 168
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "median_abs_relative": 0.0019679295430151565,
+          "max_abs_relative": 0.0059757416469913074,
+          "within_20ppm": 1,
+          "bias_ah": -0.0033007875794335154,
+          "mae_ah": 0.0033007875794335154,
+          "rmse_ah": 0.004095535148509503,
+          "max_abs_ah": 0.010772933332301005,
+          "within_1mAh": 32,
+          "within_10mAh": 164
+        },
+        "discrete_loaded_2p7v": {
+          "n": 168,
+          "median_abs_relative": 1.4099334379509434e-16,
+          "max_abs_relative": 0.000012219580802095087,
+          "within_20ppm": 168,
+          "bias_ah": -0.000001386877049010183,
+          "mae_ah": 0.0000013868770490921278,
+          "rmse_ah": 0.0000037403198938028937,
+          "max_abs_ah": 0.00002230212363985018,
+          "within_1mAh": 168,
+          "within_10mAh": 168
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 1228
+      },
+      {
+        "cell": "B0006",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "median_abs_relative": 0.00913913711385344,
+          "max_abs_relative": 0.016281764048799954,
+          "within_20ppm": 6,
+          "bias_ah": 0.013816460368341256,
+          "mae_ah": 0.013816460368341266,
+          "rmse_ah": 0.014336927566328957,
+          "max_abs_ah": 0.018885433762610093,
+          "within_1mAh": 6,
+          "within_10mAh": 10
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "median_abs_relative": 0.002029639295794747,
+          "max_abs_relative": 0.005892363814578649,
+          "within_20ppm": 0,
+          "bias_ah": -0.003463672673697638,
+          "mae_ah": 0.003463672673697638,
+          "rmse_ah": 0.0042272802410422295,
+          "max_abs_ah": 0.011198054700617854,
+          "within_1mAh": 23,
+          "within_10mAh": 163
+        },
+        "discrete_loaded_2p7v": {
+          "n": 168,
+          "median_abs_relative": 1.255572896183837e-16,
+          "max_abs_relative": 0.000005687526539382365,
+          "within_20ppm": 168,
+          "bias_ah": -2.421840666476713e-7,
+          "mae_ah": 2.421840668036312e-7,
+          "rmse_ah": 0.000001150597137032629,
+          "max_abs_ah": 0.000007871617192289904,
+          "within_1mAh": 168,
+          "within_10mAh": 168
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 474
+      },
+      {
+        "cell": "B0007",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "median_abs_relative": 0.014814329785182288,
+          "max_abs_relative": 0.017220268223435985,
+          "within_20ppm": 0,
+          "bias_ah": 0.02147553869814052,
+          "mae_ah": 0.02147553869814052,
+          "rmse_ah": 0.021869922563386664,
+          "max_abs_ah": 0.028021506584299694,
+          "within_1mAh": 0,
+          "within_10mAh": 0
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "median_abs_relative": 0.0021033567985938653,
+          "max_abs_relative": 0.005772263449756267,
+          "within_20ppm": 1,
+          "bias_ah": -0.003495560152140597,
+          "mae_ah": 0.003495560152140597,
+          "rmse_ah": 0.004170848239392338,
+          "max_abs_ah": 0.010731591971255616,
+          "within_1mAh": 21,
+          "within_10mAh": 165
+        },
+        "discrete_loaded_2p7v": {
+          "n": 168,
+          "median_abs_relative": 1.1998245754257535e-16,
+          "max_abs_relative": 0.000007415219166414645,
+          "within_20ppm": 168,
+          "bias_ah": -3.8299678413654193e-7,
+          "mae_ah": 3.8299678424492086e-7,
+          "rmse_ah": 0.0000015168059017340611,
+          "max_abs_ah": 0.000010878205616959846,
+          "within_1mAh": 168,
+          "within_10mAh": 168
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 298
+      },
+      {
+        "cell": "B0018",
+        "expected": 132,
+        "valid": 132,
+        "invalid": 0,
+        "full": {
+          "n": 132,
+          "median_abs_relative": 0.008213082098088818,
+          "max_abs_relative": 0.014462843968960842,
+          "within_20ppm": 0,
+          "bias_ah": 0.01357579659472447,
+          "mae_ah": 0.01357579659472447,
+          "rmse_ah": 0.014040098112207647,
+          "max_abs_ah": 0.019395417740333487,
+          "within_1mAh": 0,
+          "within_10mAh": 34
+        },
+        "cutoff_2p7v": {
+          "n": 132,
+          "median_abs_relative": 0.0021338597016918857,
+          "max_abs_relative": 0.0054863292321023814,
+          "within_20ppm": 0,
+          "bias_ah": -0.003475738284679286,
+          "mae_ah": 0.003475738284679286,
+          "rmse_ah": 0.003987579678988395,
+          "max_abs_ah": 0.007416774292194006,
+          "within_1mAh": 19,
+          "within_10mAh": 132
+        },
+        "discrete_loaded_2p7v": {
+          "n": 132,
+          "median_abs_relative": 1.8545415435876283e-7,
+          "max_abs_relative": 0.00004284077160208913,
+          "within_20ppm": 131,
+          "bias_ah": -0.0000034642181837305026,
+          "mae_ah": 0.0000034642181838045176,
+          "rmse_ah": 0.000008158773533761452,
+          "max_abs_ah": 0.00006906608157675187,
+          "within_1mAh": 132,
+          "within_10mAh": 132
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 1358
+      }
+    ],
+    "publisher_zip_verified": false,
+    "historical_csv_modified": false,
+    "model_retrained": false,
+    "scientific_acceptance": false
+  }
+}
