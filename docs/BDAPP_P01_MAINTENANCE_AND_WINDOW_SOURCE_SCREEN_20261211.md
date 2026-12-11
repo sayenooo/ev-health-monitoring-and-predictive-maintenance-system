@@ -1,0 +1,10 @@
+# P0.1 additional source triage — 11 December 2026
+
+No new source admitted or model scored.
+
+- [Guo, Anomaly Data of Lithium-ion Batteries](https://doi.org/10.17632/zdjymzjz6n.1): published 2022, CC BY 4.0, 256x8 windows. Training metadata has binary segment labels and mileage; test metadata has mileage only. Published schema does not attest stable physical vehicle identity, independently dated fault onset or adequate pre-event history. No unsafe pickle deserialization; no data downloaded in this screen.
+- [Zheng, Chinese Vehicle Fleet Fault Association Dataset](https://doi.org/10.17632/r98g7g6k5t.1): publisher describes 2020–2023 repair facility records, CC BY 4.0, discrete fault events and separate fleet metadata. [Third-party analysis](https://github.com/CuteDuct/vehicle-faults-analysis/tree/8c01bc91750d172a5e5525614826cf86f83ae616) reports incompatible vehicle ID formats, a model-ID join and 936 fleet records. Model ID is not physical vehicle identity. Event-time sensor fields are not necessarily pre-fault time-series. Primary CSV linkage audit queued via CI, with aggregate output only; no raw CSV retention or automatic admission.
+- [EV Lithium Ion Battery Fault Diagnosis](https://doi.org/10.17632/t42ynjk936.2): associated earlier release is MATLAB-model-generated, as described by the [NLM dataset catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002926429) and [2026 paper](https://www.mdpi.com/1996-1073/19/23/5755). Do not count the simulation as a measured independent fleet; version 2 primary page inaccessible in this screen.
+- [Field-data fault-label audit](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a/docs/descriptor/TABLE3_faults.md) corroborates previously identified onset/identity limitations and EVBattery/NC2023 overlap. Its reported 49 shared vehicles are not new HealthCar observations. The repair-dated Aitio source concerns lead-acid batteries, not passenger EV traction packs.
+
+No eligible independent cohort identified. The frozen v14 candidate and thresholds remain unchanged.
