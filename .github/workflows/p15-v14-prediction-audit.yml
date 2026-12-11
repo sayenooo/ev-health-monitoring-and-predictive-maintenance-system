@@ -1,0 +1,27 @@
+name: P15 v14 prediction metric audit
+on:
+  push:
+    branches: ['audit/p15-v14-row-metrics']
+  pull_request:
+    paths:
+      - 'components/battery/ev_validation/scripts/audit_v14_prediction_metrics.py'
+      - '.github/workflows/p15-v14-prediction-audit.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: components/battery/ev_validation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/audit_v14_prediction_metrics.py --output "$RUNNER_TEMP/v14-prediction-metric-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p15-v14-aggregate-only
+          path: ${{ runner.temp }}/v14-prediction-metric-audit.json
+          if-no-files-found: error
+          retention-days: 7
