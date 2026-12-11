@@ -89,3 +89,7 @@ Source/input epochs invalidate analysis and laboratory ML output on changes; inv
 ## v2.2 candidate — procedural 3D vehicle cockpit
 
 Original depth-sorted SVG projection with shaded body/cabin, wheels, X-ray, exterior, separated systems and retained top view. Drag or keyboard sliders for rotation/tilt/zoom, reset and expanded focus layout. Selected component stays bound to existing report inspector. No OEM CAD, no WebGL or calibrated digital twin, no physical vehicle connection or service commands. Added geometry and browser interaction tests. Await CI.
+
+## v2.3 candidate — WebGL cockpit
+
+GPU triangle rasterization of the original procedural mesh with per-face illumination, opaque depth test and separate translucent draw pass. On-demand redraw, fixed 1200x675 framebuffer, component picking, user-selectable SVG compatibility mode and automatic fallback on WebGL context loss. Software WebGL browser CI is not proof of physical GPU performance. No photorealistic CAD asset or actual vehicle integration. Depends on the v2.2 SVG visibility fix; await both sets of acceptance checks.
