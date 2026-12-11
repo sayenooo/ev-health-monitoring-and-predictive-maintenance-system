@@ -1,0 +1,332 @@
+{
+  "run": 48737870859,
+  "job": 149822622860,
+  "revision": "00639711e8e79613053a904f8d543a56f46e3cf7",
+  "result": {
+    "grid_rows": 90579,
+    "sessions": 1683,
+    "source_values_checked": {
+      "temp": 87746,
+      "stator": 89930,
+      "speed": 65984,
+      "ambient": 89292,
+      "aux": 90212
+    },
+    "eligible_by_horizon": {
+      "10": 51709,
+      "30": 46704,
+      "60": 40227,
+      "120": 30568
+    },
+    "folds": [
+      {
+        "test": "CUP2",
+        "horizon_s": 10,
+        "fit": [
+          "CUP4",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP3",
+        "counts": {
+          "fit": 34393,
+          "selection": 1909,
+          "calibration": 1784,
+          "test": 13623
+        },
+        "selection_sessions": 54,
+        "calibration_sessions": 53,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP3",
+        "horizon_s": 10,
+        "fit": [
+          "CUP2",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP4",
+        "counts": {
+          "fit": 28317,
+          "selection": 8974,
+          "calibration": 10725,
+          "test": 3693
+        },
+        "selection_sessions": 213,
+        "calibration_sessions": 212,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP4",
+        "horizon_s": 10,
+        "fit": [
+          "CUP2",
+          "CUP3"
+        ],
+        "selection_calibration_asset": "CUP5",
+        "counts": {
+          "fit": 17316,
+          "selection": 7106,
+          "calibration": 7588,
+          "test": 19699
+        },
+        "selection_sessions": 168,
+        "calibration_sessions": 167,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP5",
+        "horizon_s": 10,
+        "fit": [
+          "CUP3",
+          "CUP4"
+        ],
+        "selection_calibration_asset": "CUP2",
+        "counts": {
+          "fit": 23392,
+          "selection": 6490,
+          "calibration": 7133,
+          "test": 14694
+        },
+        "selection_sessions": 183,
+        "calibration_sessions": 183,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP2",
+        "horizon_s": 30,
+        "fit": [
+          "CUP4",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP3",
+        "counts": {
+          "fit": 31157,
+          "selection": 1729,
+          "calibration": 1579,
+          "test": 12239
+        },
+        "selection_sessions": 50,
+        "calibration_sessions": 49,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP3",
+        "horizon_s": 30,
+        "fit": [
+          "CUP2",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP4",
+        "counts": {
+          "fit": 25583,
+          "selection": 8727,
+          "calibration": 9086,
+          "test": 3308
+        },
+        "selection_sessions": 205,
+        "calibration_sessions": 204,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP4",
+        "horizon_s": 30,
+        "fit": [
+          "CUP2",
+          "CUP3"
+        ],
+        "selection_calibration_asset": "CUP5",
+        "counts": {
+          "fit": 15547,
+          "selection": 7043,
+          "calibration": 6301,
+          "test": 17813
+        },
+        "selection_sessions": 160,
+        "calibration_sessions": 160,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP5",
+        "horizon_s": 30,
+        "fit": [
+          "CUP3",
+          "CUP4"
+        ],
+        "selection_calibration_asset": "CUP2",
+        "counts": {
+          "fit": 21121,
+          "selection": 6674,
+          "calibration": 5565,
+          "test": 13344
+        },
+        "selection_sessions": 177,
+        "calibration_sessions": 176,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP2",
+        "horizon_s": 60,
+        "fit": [
+          "CUP4",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP3",
+        "counts": {
+          "fit": 26963,
+          "selection": 1354,
+          "calibration": 1495,
+          "test": 10415
+        },
+        "selection_sessions": 43,
+        "calibration_sessions": 43,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP3",
+        "horizon_s": 60,
+        "fit": [
+          "CUP2",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP4",
+        "counts": {
+          "fit": 22016,
+          "selection": 7337,
+          "calibration": 8025,
+          "test": 2849
+        },
+        "selection_sessions": 184,
+        "calibration_sessions": 184,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP4",
+        "horizon_s": 60,
+        "fit": [
+          "CUP2",
+          "CUP3"
+        ],
+        "selection_calibration_asset": "CUP5",
+        "counts": {
+          "fit": 13264,
+          "selection": 6390,
+          "calibration": 5211,
+          "test": 15362
+        },
+        "selection_sessions": 146,
+        "calibration_sessions": 146,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP5",
+        "horizon_s": 60,
+        "fit": [
+          "CUP3",
+          "CUP4"
+        ],
+        "selection_calibration_asset": "CUP2",
+        "counts": {
+          "fit": 18211,
+          "selection": 5726,
+          "calibration": 4689,
+          "test": 11601
+        },
+        "selection_sessions": 162,
+        "calibration_sessions": 162,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP2",
+        "horizon_s": 120,
+        "fit": [
+          "CUP4",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP3",
+        "counts": {
+          "fit": 20746,
+          "selection": 1076,
+          "calibration": 1117,
+          "test": 7629
+        },
+        "selection_sessions": 35,
+        "calibration_sessions": 34,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP3",
+        "horizon_s": 120,
+        "fit": [
+          "CUP2",
+          "CUP5"
+        ],
+        "selection_calibration_asset": "CUP4",
+        "counts": {
+          "fit": 16556,
+          "selection": 5857,
+          "calibration": 5962,
+          "test": 2193
+        },
+        "selection_sessions": 155,
+        "calibration_sessions": 155,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP4",
+        "horizon_s": 120,
+        "fit": [
+          "CUP2",
+          "CUP3"
+        ],
+        "selection_calibration_asset": "CUP5",
+        "counts": {
+          "fit": 9822,
+          "selection": 4805,
+          "calibration": 4122,
+          "test": 11819
+        },
+        "selection_sessions": 128,
+        "calibration_sessions": 127,
+        "role_overlap": 0
+      },
+      {
+        "test": "CUP5",
+        "horizon_s": 120,
+        "fit": [
+          "CUP3",
+          "CUP4"
+        ],
+        "selection_calibration_asset": "CUP2",
+        "counts": {
+          "fit": 14012,
+          "selection": 3454,
+          "calibration": 4175,
+          "test": 8927
+        },
+        "selection_sessions": 138,
+        "calibration_sessions": 137,
+        "role_overlap": 0
+      }
+    ],
+    "complete_feature_origins": 54394,
+    "exact_12_snapshot_windows": 35376,
+    "distinct_windows": 35376,
+    "cross_asset_exact_window_patterns": 0,
+    "cross_asset_pairs": {
+      "CUP2_CUP3": 0,
+      "CUP2_CUP4": 0,
+      "CUP2_CUP5": 0,
+      "CUP3_CUP4": 0,
+      "CUP3_CUP5": 0,
+      "CUP4_CUP5": 0
+    },
+    "actual_fitted_membership_attested": false,
+    "archived_role_table_verified": false,
+    "physical_identity_verified": false,
+    "report_receipt_clocks_verified": false,
+    "scientific_acceptance": false,
+    "source_grid_sha256": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+    "raw_files_verified": 4,
+    "scope": "reconstructed declared roles and exact complete 12-snapshot windows; not original fitted membership or physical independence"
+  }
+}
