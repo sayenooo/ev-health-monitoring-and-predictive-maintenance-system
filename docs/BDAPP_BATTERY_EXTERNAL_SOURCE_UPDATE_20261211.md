@@ -148,3 +148,8 @@ Cao small-table scan run 48729247627 FAILED: Europe PMC read timeout, Springer D
 ## Executed Li V3 source acquisition
 
 [Li V3 original acquisition](../reports/p01_li_v3_acquisition_20261211.json) SUCCESS: 20779637 bytes, publisher MD5 verified, 3407/3407 paired snapshot and label filenames. No physical vehicle IDs or full Battery A input contract verified; auxiliary only. Full paired CSV aggregate schema scan [run 48731037688](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48731037688) in_progress at inspection. No raw data retained in repository. No independent cohort admitted. Third-party schema reports voltage snapshots only; no vehicle identifiers, timestamps, current or temperatures. Actual new scan will validate paired shapes, finite cell voltages and aggregate labels without disclosing individual outcomes or scoring a model. AVILOO acknowledgement only on latest Gmail check. P0.1 PARTIAL.
+
+
+## Completed Li V3 paired CSV audit
+
+[Li V3 full paired CSV audit](../reports/p01_li_v3_schema_20261211.json) SUCCESS, run 48731037688: 3407 snapshots of shape 50x14, 170350 rows, 2384900 finite voltage measurements, 47698 cell-snapshot labels, 2896 nonzero labels in 2236 snapshots. All 6814 selected CSV members streamed. No physical IDs, calendar time, current, temperature or SOC in released CSV. Publisher README mentions 99 vehicles and 3408 segments, but actual files number 3407. No independent physical-vehicle count or onset established; no model scoring, no raw retention. Excluded from original Battery A field acceptance; auxiliary voltage-only study possible under separately declared protocol.
