@@ -55,7 +55,3 @@ Detailed source-ingestion tools remain under `scripts/` and require separately o
 - Source information and exact reference commits/hashes are retained in `reference/`, `results/motor_dataset_passports.json` and `README_RU.md`.
 
 No verified in-car failures, prospective breakdown labels or OEM thresholds are introduced by these experiments.
-
-## 11 December 2026 — Paderborn primary archive re-verification
-
-[Full executed receipt](results/paderborn_full_raw_parity_20261211.json) · [Hosted run 48714787514](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48714787514). All 12 historical archive SHA-256 identities, 960 source MAT records, eight historical short-window exclusions and all 18 features of 952 retained records were reproduced. Maximum absolute difference 7.105427357601002e-15. Five historical manifests have complete per-member inventories; the other seven rely on exact archive identity plus retained member hashes. Three within-bearing exact retained three-channel waveform duplicate groups were discovered in KA04 (seven records, four excess copies). No cross-bearing waveform duplication check was performed by this run. Preserve original historical results; duplicate sensitivity and cross-bearing checks remain open. No new model training or EV validation.
