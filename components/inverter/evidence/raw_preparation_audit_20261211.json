@@ -1,0 +1,262 @@
+{
+  "status": "INVERTER_RAW_PREPARATION_AUDIT",
+  "source_url": "https://data.nasa.gov/docs/legacy/IGBTAgingData_04022009.zip",
+  "acquisition_failures": [
+    {
+      "url": "https://phm-datasets.s3.amazonaws.com/NASA/8.+IGBT+Accelerated+Aging.zip",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://phm-datasets.s3.amazonaws.com/NASA/8.%20IGBT%20Accelerated%20Aging.zip",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "outer_sha256": null,
+  "outer_archive_identity_matches": false,
+  "inner_sha256": "77cc930c68d7674e694b4aa4f33b94e854bb66b147deb170d0131662f176c2e0",
+  "outer_inventory_entries": null,
+  "inner_inventory_entries": 258,
+  "archive_identity_matches": true,
+  "observed_counts": {
+    "transients": 694,
+    "cohort_rows": 622,
+    "causal_feature_rows": 574,
+    "future_target_pairs": 526
+  },
+  "expected_counts": {
+    "transients": 694,
+    "cohort_rows": 622,
+    "causal_feature_rows": 574,
+    "future_target_pairs": 526
+  },
+  "counts_match": true,
+  "audit_summary": {
+    "status": "AUDITED_NOT_MODEL_VALIDATED",
+    "archive_sha256": "77cc930c68d7674e694b4aa4f33b94e854bb66b147deb170d0131662f176c2e0",
+    "physical_devices": [
+      "Device2",
+      "Device3",
+      "Device4",
+      "Device5"
+    ],
+    "sessions": 10,
+    "transients": 694,
+    "usable_waveforms": 694,
+    "switching_captures": 690,
+    "on_indicator_captures": 690,
+    "invalid_transients": 0,
+    "warnings": [
+      "Collector-current drift ~600mA according to source Readme.",
+      "Steady-state signals are unscaled; their temperatures are recorded context only, not calibrated truth.",
+      "Missing switching edges prohibit a universal turn-off-peak target.",
+      "a/b/check files are sessions of four devices, never independent device labels.",
+      "A high gate threshold >5 source volts identifies waveform regions, not a certified switching-state classifier.",
+      "Monitoring alerts cannot be labelled true/false faults from these data alone.",
+      "No inverter-level validation; no assigned failure probability or RUL."
+    ]
+  },
+  "preparation_summary": {
+    "audit_only": true,
+    "models_trained": false,
+    "cohort_rows": 622,
+    "causal_feature_rows": 574,
+    "future_target_pairs": 526,
+    "exclusions": {
+      "missing_or_stale_context_or_no_switching": 44,
+      "ambiguous_repeated_epoch": 22,
+      "short_check_session_not_aging": 6
+    },
+    "devices": [
+      "Device2",
+      "Device3",
+      "Device4",
+      "Device5"
+    ],
+    "cohort_by_device": {
+      "Device2": 159,
+      "Device3": 133,
+      "Device4": 235,
+      "Device5": 95
+    },
+    "task_cards_sha256": "29373899e79fcc7d5493ef7242e52bd531f46866904d4edf5fb2e859994c04ca"
+  },
+  "source_members": [
+    {
+      "device_id": "Device2",
+      "session_id": "Device2  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2  1.mat",
+      "sha256": "df4c97c340bc5af3946628bdbd1753c3390946d3ad16ed042ee81933acbba20a",
+      "bytes": 24372269,
+      "transient_records": 110,
+      "invalid_transients": 0,
+      "steady_records": 10977,
+      "controller_records": 151
+    },
+    {
+      "device_id": "Device2",
+      "session_id": "Device2b  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2b  1.mat",
+      "sha256": "eee38544fdac159df8ff595435f7e07219f92ff7fc2a902eb1c69d630f50afd1",
+      "bytes": 14491707,
+      "transient_records": 65,
+      "invalid_transients": 0,
+      "steady_records": 6434,
+      "controller_records": 103
+    },
+    {
+      "device_id": "Device2",
+      "session_id": "Device2check  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2check  1.mat",
+      "sha256": "d309ee7140c779fd8ba543f8871cd7903aae12608853840a1839fbd7e97d53fd",
+      "bytes": 1090971,
+      "transient_records": 2,
+      "invalid_transients": 0,
+      "steady_records": 116,
+      "controller_records": 3
+    },
+    {
+      "device_id": "Device3",
+      "session_id": "Device3  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3  1.mat",
+      "sha256": "9dc97d62bfdbc53231ea6300a6d64952f0b6c3247ed1810d1df20202011635d6",
+      "bytes": 22096794,
+      "transient_records": 99,
+      "invalid_transients": 0,
+      "steady_records": 9836,
+      "controller_records": 138
+    },
+    {
+      "device_id": "Device3",
+      "session_id": "Device3b  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3b  1.mat",
+      "sha256": "b32c63f99c36692baee304752df79d314e0442572149590adce74c004cc76bb6",
+      "bytes": 12345183,
+      "transient_records": 53,
+      "invalid_transients": 0,
+      "steady_records": 5238,
+      "controller_records": 88
+    },
+    {
+      "device_id": "Device3",
+      "session_id": "Device3check  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3check  1.mat",
+      "sha256": "bcbdf684691a1ccb80ebb6f7791abb95a06a347e7eaf5eeb748d0a7d337e4570",
+      "bytes": 776144,
+      "transient_records": 2,
+      "invalid_transients": 0,
+      "steady_records": 112,
+      "controller_records": 3
+    },
+    {
+      "device_id": "Device4",
+      "session_id": "Device4  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 4/Device4  1.mat",
+      "sha256": "f2da9a8d8d506187d181165ded2778270f6e4475b3f387a7b272143b35191474",
+      "bytes": 24579749,
+      "transient_records": 108,
+      "invalid_transients": 0,
+      "steady_records": 10770,
+      "controller_records": 175
+    },
+    {
+      "device_id": "Device4",
+      "session_id": "Device4b  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 4/Device4b  1.mat",
+      "sha256": "bfc755e535074c36346c8230274929f36755a1778e2e0b1c394c16f5af34d1fd",
+      "bytes": 32352265,
+      "transient_records": 147,
+      "invalid_transients": 0,
+      "steady_records": 14607,
+      "controller_records": 241
+    },
+    {
+      "device_id": "Device5",
+      "session_id": "Device5  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 5/Device5  1.mat",
+      "sha256": "06eca258d19829e1b7b84b4a7fb47d4efbcb6c0f8b2de0af0c3fb02f1c175b81",
+      "bytes": 23445332,
+      "transient_records": 106,
+      "invalid_transients": 0,
+      "steady_records": 10510,
+      "controller_records": 148
+    },
+    {
+      "device_id": "Device5",
+      "session_id": "Device5check  1",
+      "member": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 5/Device5check  1.mat",
+      "sha256": "bbcf24f9b46ebd68a2861233694787f14217ef4eaa22f821a294d9433caa4040",
+      "bytes": 703281,
+      "transient_records": 2,
+      "invalid_transients": 0,
+      "steady_records": 161,
+      "controller_records": 2
+    }
+  ],
+  "historical_file_hashes": {
+    "results/modeling_cohort.csv": {
+      "actual": "29714916e1a61e63839ba940e7a1fa989197c65493cb992209ed209d2dfe7d34",
+      "expected": "29714916e1a61e63839ba940e7a1fa989197c65493cb992209ed209d2dfe7d34",
+      "byte_match": true
+    },
+    "results/inverter_task_cards.json": {
+      "actual": "29373899e79fcc7d5493ef7242e52bd531f46866904d4edf5fb2e859994c04ca",
+      "expected": "29373899e79fcc7d5493ef7242e52bd531f46866904d4edf5fb2e859994c04ca",
+      "byte_match": true
+    }
+  },
+  "session_start_epochs_match": true,
+  "actual_sessions": [
+    {
+      "device_id": "Device2",
+      "session_id": "Device2  1",
+      "records": 98,
+      "start_epoch": 3312986387
+    },
+    {
+      "device_id": "Device2",
+      "session_id": "Device2b  1",
+      "records": 61,
+      "start_epoch": 3312989078
+    },
+    {
+      "device_id": "Device3",
+      "session_id": "Device3  1",
+      "records": 82,
+      "start_epoch": 3313004636
+    },
+    {
+      "device_id": "Device3",
+      "session_id": "Device3b  1",
+      "records": 51,
+      "start_epoch": 3313006945
+    },
+    {
+      "device_id": "Device4",
+      "session_id": "Device4  1",
+      "records": 99,
+      "start_epoch": 3313008919
+    },
+    {
+      "device_id": "Device4",
+      "session_id": "Device4b  1",
+      "records": 136,
+      "start_epoch": 3313012241
+    },
+    {
+      "device_id": "Device5",
+      "session_id": "Device5  1",
+      "records": 95,
+      "start_epoch": 3312994434
+    }
+  ],
+  "horizon_check": true,
+  "publisher_byte_identity_independently_verified": false,
+  "physical_ev_validation": false,
+  "models_retrained": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48715197406,
+  "job_id": 149747888733,
+  "executed_commit": "90ee84db95d7c4be7c3f1f384dfbafe8f7ce180a",
+  "evidence_source": "actual hosted job stdout",
+  "workflow_conclusion": "success"
+}
