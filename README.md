@@ -1,5 +1,7 @@
 # HealthCar
 
+![Project overview — HealthCar](docs/portfolio-cover.svg)
+
 **EV Health Monitoring and Predictive Maintenance · Big Data Analysis & Prediction Project**
 
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
