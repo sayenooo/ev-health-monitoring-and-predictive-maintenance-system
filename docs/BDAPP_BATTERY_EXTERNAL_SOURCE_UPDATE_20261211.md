@@ -38,3 +38,15 @@ python -m pytest -q tests/test_acquire_evbattery.py
 The new script queries the pinned publisher article version, selects only archives 1/2, requires publisher byte size and MD5, computes SHA-256, and leaves all data private. It neither extracts archives nor reads labels/pickles. The receipt attests downloaded archive integrity only. If the publisher metadata schema or filename differs, stop rather than silently substituting another release. Interrupted downloads retain .partial files; inspect/delete them before retry. Existing valid completed archives can be reused prior to receipt publication.
 
 Actual download attempt in the current execution container failed DNS resolution for api.figshare.com. The publisher web record was also inaccessible via the browsing tool. No archives were acquired and no live API validation was performed. Unit tests are synthetic and await hosted CI. No raw dataset committed. Source acquisition, overlap adjudication, compatible frozen model and independent scientific evaluation remain OPEN.
+
+## User-supplied EVBattery archives — 11 December
+
+Google Drive metadata returned the following aggregate file inventory. These are provider-reported hashes, not independently computed local hashes or matched publisher checksums.
+
+| Archive | Bytes | SHA-256 reported by Drive | Disposition |
+|---|---:|---|---|
+| battery_dataset1.tar.gz | 812110847 | `bf56f38ef1f0c96bb184f085f261f72092d16366c5efb7264df55e68fba16be5` | Candidate; transfer rejected HTTP 413 |
+| battery_dataset2.tar.gz | 418251471 | `265e3a7b6cedcd8a6c1844c20c9e69f0de7dcdee07f10816c29479791366107f` | Candidate; working-copy transfer reported success, runtime unavailable for readback |
+| battery_dataset3.tar.gz | 177847087 | `0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad` | Excluded known overlapping cohort; not transferred |
+
+No raw records or outcomes inspected, no local checksum computed, no publisher checksum comparison, no new model scores. No private Drive IDs/links or source bytes published. External acceptance remains open. Next: obtain archive 1 in bounded parts or execute the local audit; rehash both complete files before inspecting archive structure.
