@@ -1,0 +1,57 @@
+{
+  "status": "QAS_393_GROUP_COMBINED_NUMERIC_COVERAGE",
+  "receipts": [
+    "full_qas1_receipt.json",
+    "full_qas2_receipt.json",
+    "full_qas3_receipt.json",
+    "full_qas4_receipt.json",
+    "full_qas5_partial_receipt.json",
+    "qas5_oversize_member_receipt.json"
+  ],
+  "full_archive_hashes_verified": 5,
+  "full_archive_bytes": 35028256505,
+  "decoded_groups": 393,
+  "aggregate_qc": {
+    "rows": 14319036,
+    "finite_cell_rows": 14319036,
+    "voltage_screen_rows": 14318461,
+    "below_2V_rows": 575,
+    "current_screen_rows": 12543968,
+    "soc_screen_rows": 14319036,
+    "temp_screen_rows": 14319036,
+    "joint_descriptive_rows": 12543393
+  },
+  "signals": {
+    "voltage": {
+      "values": 1575093960,
+      "finite": 1575093960,
+      "minimum": 0,
+      "maximum": 3.649
+    },
+    "temperature_scalar": {
+      "values": 14319036,
+      "finite": 14319036,
+      "minimum": -1,
+      "maximum": 64
+    },
+    "soc_fraction": {
+      "values": 14319036,
+      "finite": 14319036,
+      "minimum": 0.01,
+      "maximum": 1
+    },
+    "current_native": {
+      "values": 14319036,
+      "finite": 14319036,
+      "minimum": -1008.3,
+      "maximum": 300
+    }
+  },
+  "scope": "392 members from five full archive MD5-verified downloads; one oversized member recovered by separate range read with publisher metadata pin and CRC. Not cryptographic re-verification of entire QAS5 in followup.",
+  "all_groups_numeric_coverage": true,
+  "labels_opened": false,
+  "physical_independence_verified": false,
+  "compatible_source_mapping_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false
+}
