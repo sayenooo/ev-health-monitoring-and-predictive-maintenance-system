@@ -6,4 +6,4 @@ Seven failure cases: archive verification, source bridge, journal audit, invalid
 
 Existing F07 actual-source evidence includes early SIGKILL and fresh restart, and existing older orchestration tests exercise child process exit/timeout. This increment complements that evidence; it is not an actual-source failure test at every internal adapter, in-place resume, disk/power-loss proof or full G5/G6 acceptance.
 
-Reproduce: `python -m pytest -q tests/test_final_stage_failure_matrix.py`. Hosted CI pending.
+Reproduce: `python -m pytest -q tests/test_final_stage_failure_matrix.py`. [Hosted CI 48719014762](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48719014762) succeeded on Python 3.11 and 3.12, plus the Battery checkpoint. Both root suites include the new 11 controlled tests. This does not attest new archive execution.
