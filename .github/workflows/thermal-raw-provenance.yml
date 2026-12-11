@@ -1,0 +1,28 @@
+name: Thermal raw source provenance
+on:
+  push:
+    branches: [research/thermal-raw-provenance-20261211]
+    paths: ['scripts/audit_thermal_raw_provenance.py', '.github/workflows/thermal-raw-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raw-provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 joblib==1.5.3 pyarrow==26.0.0
+      - run: python scripts/audit_thermal_raw_provenance.py --output "$RUNNER_TEMP/thermal-raw-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thermal-raw-provenance-receipt
+          path: ${{ runner.temp }}/thermal-raw-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
