@@ -22,7 +22,7 @@ jobs:
           from pathlib import Path,PurePosixPath
           from openpyxl import load_workbook
           root=Path(os.environ['RUNNER_TEMP']); p=root/'source.zip'; errors=[]
-          urls=['https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-025-56832-8/MediaObjects/41467_2025_56832_MOESM3_ESM.zip','https://pmc.ncbi.nlm.nih.gov/articles/instance/11829048/bin/41467_2025_56832_MOESM3_ESM.zip']
+          urls=['https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11829048/supplementaryFiles','https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs41467-025-56832-8/MediaObjects/41467_2025_56832_MOESM3_ESM.zip','https://pmc.ncbi.nlm.nih.gov/articles/instance/11829048/bin/41467_2025_56832_MOESM3_ESM.zip']
           for url in urls:
               try:
                   size=0;h=hashlib.sha256()
@@ -35,6 +35,16 @@ jobs:
                   break
               except Exception as e:errors.append(dict(url=url,error=str(e)[:300]))
           else:raise RuntimeError(str(errors))
+          transport_sha=h.hexdigest()
+          if 'supplementaryFiles' in url:
+              with zipfile.ZipFile(p) as outer:
+                  hits=[x for x in outer.infolist() if PurePosixPath(x.filename).name=='41467_2025_56832_MOESM3_ESM.zip']
+                  if len(hits)!=1 or hits[0].file_size>450*1024**2:raise ValueError('exact source supplement absent or oversized')
+                  target=root/'figure-source.zip'
+                  with outer.open(hits[0]) as src,target.open('wb') as out:
+                      h=hashlib.sha256()
+                      while chunk:=src.read(4*1024*1024):h.update(chunk);out.write(chunk)
+                  p=target;size=p.stat().st_size
           with zipfile.ZipFile(p) as z:
               files=[x for x in z.infolist() if not x.is_dir()]
               assert len({x.filename for x in files})==len(files)
@@ -49,7 +59,7 @@ jobs:
                       item['sheet_shapes']=[dict(name=s.title,rows=s.max_row,columns=s.max_column) for s in wb]
                       wb.close()
                   entries.append(item)
-          result=dict(source_url=url,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
+          result=dict(source_url=url,transport_sha256=transport_sha,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
           (root/'receipt.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
           PY
       - uses: actions/upload-artifact@v4
