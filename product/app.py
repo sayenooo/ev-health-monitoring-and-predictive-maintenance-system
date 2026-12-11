@@ -169,6 +169,8 @@ def application(environ,start_response):
             return response(start_response,"200 OK",(ROOT/"maintenance_assistant.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/system_check.js":
             return response(start_response,"200 OK",(ROOT/"system_check.js").read_bytes(),"application/javascript; charset=utf-8")
+        if path == "/monitoring_timeline.js":
+            return response(start_response,"200 OK",(ROOT/"monitoring_timeline.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/cockpit_live.js":
             return response(start_response,"200 OK",(ROOT/"cockpit_live.js").read_bytes(),"application/javascript; charset=utf-8")
         if path == "/technical_map.js":

@@ -141,3 +141,7 @@ Switch between the existing 3D scene and static conceptual electrical/thermal re
 ## v3.5 candidate — live cockpit integration
 
 Separate temporary telemetry mode in cockpit, illustrative stream creation and read-only attachment to an existing session. In-memory keys, bounded request timeout, two-second polling and local age watchdog hide latest values and plots after >10 seconds or request failure. Live labels and technical diagrams read only the latest sample, no carry-forward, no report conversion, tasks, limits or model inference; report/check/prediction/maintenance context disabled while streaming. Owned sessions explicitly delete; attached sessions detach without mutation. Creation/deletion ambiguity remains bounded by server expiry. Unit/browser acceptance includes missing/stale data, owned deletion and reader detach. Await CI.
+
+## v3.6 candidate — intelligent monitoring
+
+Validated, aligned saved-report display series (up to 401 points, potentially downsampled), exact point scrub/play/step and next displayed deviation; five component values and technical diagrams synchronize to selected timestamp. No interpolation, no full-event reconstruction; explicit display/full report counts. Playback is fixed 600 ms per displayed point, not original time. Source reset and navigation stop playback; tasks and live mixing prevented. Unit/browser tests; await CI.
