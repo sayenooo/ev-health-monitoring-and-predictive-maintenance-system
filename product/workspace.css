@@ -282,3 +282,26 @@ body.hc-operations-module main .stat strong,body.hc-operations-module main .kpi 
 @media(max-width:760px){body:is(.hc-operations-home,.hc-operations-module) .hc-shell{grid-template-columns:1fr}body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar{padding:14px 15px!important}body:is(.hc-operations-home,.hc-operations-module) .hc-shell>main{padding:18px!important}body:is(.hc-operations-home,.hc-operations-module) #hc-nav-toggle{background:#fff;color:#202323;border-color:#d6d9d8}body:is(.hc-operations-home,.hc-operations-module) .hc-nav-group a{gap:6px}body.hc-operations-home .hc-kpis{gap:8px}body.hc-operations-home .hc-kpis article{padding:13px 11px}body.hc-operations-home .hc-kpis strong{font-size:32px}body.hc-operations-home .hc-kpis article>span{font-size:9px;letter-spacing:.7px} .hc-kpi-icon{right:9px;top:12px;width:18px;height:18px}body.hc-operations-home .hc-work-links{grid-template-columns:1fr}body.hc-operations-home .hc-measurements th,body.hc-operations-home .hc-measurements td{padding:10px 4px}.hc-measurement-icon{width:16px;height:16px;margin-right:4px}}
 @media(max-width:370px){.hc-measurement-icon{display:none}}
 }
+
+/* Driver-first information architecture: primary tasks, optional specialist tools. */
+@media screen{
+body:is(.hc-operations-home,.hc-operations-module) .hc-nav-more{border-top:1px solid #e2e3e2;margin:8px 0;padding:7px 0}
+.hc-nav-more summary{cursor:pointer;color:#555b5b;font-size:12px;font-weight:600;padding:8px 9px;list-style:revert}
+.hc-nav-more summary:focus-visible{outline:2px solid #385d70;outline-offset:2px}
+.hc-next-step{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid #d6dfdf;background:#f2f6f5;padding:23px 24px;border-radius:6px;margin:0 0 23px}
+.hc-next-step>div:first-child{flex:1 1 360px;min-width:0}
+.hc-next-step .hc-next-eyebrow{display:block;color:#42666a;font-size:11px;font-weight:650;letter-spacing:1px;text-transform:uppercase}
+body.hc-operations-home .hc-next-step h2{margin:6px 0;font-size:27px}
+.hc-next-step p{margin:5px 0;max-width:68ch}
+.hc-next-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hc-next-actions a{text-align:center}
+.hc-research-disclosure{margin-top:35px;border-top:1px solid #e2e3e2;padding:17px 0}
+.hc-research-disclosure>summary,.hc-danger-zone summary{cursor:pointer;font-size:14px;font-weight:600;color:#385d70}
+.hc-danger-zone{margin:12px 0}
+.hc-danger-zone button{margin:8px 0}
+body.hc-operations-home #garage,body.hc-operations-home #ingestion,body.hc-operations-home #monitoring{scroll-margin-top:20px;margin-top:34px}
+body.hc-operations-home #garage .panel h3,body.hc-operations-home #ingestion .panel h3{color:#202323;font-weight:650}
+body.hc-operations-home #monitoring .flex h2{margin:0}
+body.hc-operations-home #hc-save-feedback:not(:empty){background:#edf3ef;padding:10px;border:1px solid #d6dfdf;border-radius:5px}
+@media(max-width:760px){.hc-sidebar nav.hc-nav-open{display:grid;grid-template-columns:1fr;gap:3px}.hc-sidebar .hc-nav-group{display:block}.hc-sidebar .hc-nav-group>span{display:block}.hc-nav-more summary{padding:8px}.hc-next-step{padding:16px;gap:12px}.hc-next-actions{width:100%;flex-direction:row;flex-wrap:wrap}.hc-next-actions>*{flex:1 1 130px}}
+}
