@@ -11,9 +11,9 @@ def integer(v):
     if type(v) is not int or v<0:raise ValueError("integer")
     return v
 def reason_family(v):
-    if v in ("PowerLoss","EmergencyStop"):return "technical_candidate_unmapped"
+    if v=="PowerLoss":return "technical_candidate_unmapped"
     if v in ("Local","Remote","EVDisconnected","UnlockCommand","DeAuthorized"):return "competing_candidate_unmapped"
-    if v in ("HardReset","SoftReset","Reboot","Other"):return "ambiguous"
+    if v in ("EmergencyStop","HardReset","SoftReset","Reboot","Other"):return "ambiguous"
     return "missing_or_unknown"
 def parse(lines, *, synthetic_session_sink=None):
     """Input one capture only. Never links across captures; optional internal synthetic session sink."""
@@ -154,6 +154,7 @@ def self_test():
     check("wrong_connector",parse([a[2].replace('"connectorId": 1','"connectorId": 2')]+a[:2]+a[3:])["qc"]["inconsistent_meter_link"]==1)
     check("reused_transaction",parse(a+[a[0].replace('"start"','"start2"'),a[1].replace('"start"','"start2"')])["qc"]["ambiguous_reuse"]==1)
     check("malformed_quarantine",not parse(a+["broken"])["capture_quality_clear"])
+    check("emergency_stop_not_technical",parse(fixture(reason="EmergencyStop"))["reason_families"]["ambiguous"]==1)
     check("no_receipt_claim",not r["receipt_clock_verified"] and not r["scientific_acceptance"])
     return dict(status="OCPP_SYNTHETIC_GUARDS",passed=len(checks),checks=checks,real_payload_read=False,
         real_sessions_scored=0,scientific_acceptance=False)
