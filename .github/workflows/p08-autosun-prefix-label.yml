@@ -1,0 +1,19 @@
+name: P0.8 Autosun exploratory measured-prefix label study
+on:
+  pull_request:
+    paths:
+      - 'scripts/experiment_autosun_measured_prefix_label.py'
+      - '.github/workflows/p08-autosun-prefix-label.yml'
+permissions:
+  contents: read
+jobs:
+  exploratory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 numpy==2.2.6 scikit-learn==1.6.1
+      - run: python scripts/experiment_autosun_measured_prefix_label.py
