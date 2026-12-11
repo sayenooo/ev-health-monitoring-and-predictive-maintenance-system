@@ -13,7 +13,7 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 | P0.5 | Independent traction motor data | WAITING_ACCESS | [External source screen](BDAPP_MOTOR_INVERTER_EXTERNAL_SOURCE_SCREEN_20261211.md); three academic requests sent for Motor/AI-Hub/Inverter, no access approval established. |
 | P0.6 | Longitudinal whole EV inverter data | WAITING_ACCESS | Official NASA module archive verified; CORA v1.1 all four downloaded payload checks passed in run 48719127804; raw inventory PR #170 final CI pending. Neither is a whole field EV inverter. |
 | P0.7 | Temperature thresholds and crossing | PARTIAL | [Thermal experiment](BDAPP_THERMAL_THRESHOLD_CROSSING_20261211.md), 30568 complete future spans, zero positive test origins. OEM threshold and scientific acceptance open. |
-| P0.8 | Charging B prefix prediction | PARTIAL | [Causal prefix features](BDAPP_CHARGING_PREFIX_PROTOCOL_20261211.md) merged; no trained model or compatible labeled series. |
+| P0.8 | Charging B prefix prediction | PARTIAL | [Causal prefix features](BDAPP_CHARGING_PREFIX_PROTOCOL_20261211.md) merged; new separate landmark target constructor and focused feature/target CI [48734171565](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48734171565) SUCCESS on synthetic inputs. No trained model or compatible labeled series. |
 | P0.9 | Independent charging network | PARTIAL | Retrospective 19-post holdout, 7.22% Brier skill, same release; independent network not admitted. |
 | P0.10 | Baseline decision review | DONE_REVIEW | [67/67 historical selection decisions](../reports/f03_selection_calibration_20261210/README.md); negative utility retained. |
 
