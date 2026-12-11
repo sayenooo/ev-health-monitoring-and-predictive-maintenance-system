@@ -96,3 +96,18 @@ History provides exploratory discrimination gains, but all horizons miss AUC 0.7
 Frozen script 918713ffd84567f0f17a99cc1a9afc01aaf5452f and workflow f97a8caae4d27dc2cebcd8021639091ddb0f1253. Compare fixed LightGBM (200 trees, depth 5, 15 leaves, learning rate 0.05, minimum child count 200, L2 1) with original ten history/calendar features versus 36 total features; prior logistic results retained. Added 1/7/14/30/90-day completed-history counts, smoothed rates and capped mean duration, 30-day category rates, rate contrasts, last 3/5/10 completed-record rates and lifetime statistics. Strict end-time cutoff before start minus assumed 24h delay. Exact previously exposed temporal cohort and positive-count parity; calibration-only threshold. No new independent test, hyperparameter search, confirmed receipt clock or physical post identity. Results pending; no model promotion or scientific acceptance.
 
 **Post-history artifact verification follow-up:** downloaded artifact 16502564681; local ZIP SHA-256 recomputed as `0ed2c5a77507192bb281b85b9b4264fdd8b7b8fe70c34d39317d1be64dfe0760`, matches Actions metadata. ZIP CRC test returned no bad member. Parsed jiaxing-history.json status and source row count, 5-minute history AUC 0.7287868094367125 match retained log receipt. Earlier note about unverified ZIP is superseded for this artifact only.
+
+### Executed fixed LightGBM history ablation
+
+[Run 48749950865](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48749950865) SUCCESS; [aggregate receipt](jiaxing_lightgbm_receipt.json) extracted directly from the successful job's RECEIPT_JSON log and reconciled split sizes and confusion counts. Artifact 16502762462 listed with Actions SHA-256 `66ef78a9545a90767aec563436caeef8de011d3a4879c6628509b9580624a4de`; no independent archive-byte verification performed in this step.
+
+| Landmark | Model | AUC | Recall | FPR | Brier improvement vs constant |
+|---|---|---:|---:|---:|---:|
+| 5 | lgbm_original_history | 0.6999 | 25.54% | 8.61% | 0.645% |
+| 5 | lgbm_expanded_history | 0.7076 | 27.60% | 9.57% | -0.564% |
+| 10 | lgbm_original_history | 0.6953 | 20.33% | 7.49% | 0.036% |
+| 10 | lgbm_expanded_history | 0.6868 | 25.13% | 9.38% | -2.010% |
+| 15 | lgbm_original_history | 0.6985 | 20.27% | 7.64% | 0.222% |
+| 15 | lgbm_expanded_history | 0.6850 | 22.19% | 8.75% | -0.922% |
+
+All six configurations satisfy test FPR <=10%, but none reaches AUC >=0.75 or recall >=70%; none reaches 5% Brier improvement. The historical LR remains descriptively stronger in AUC and recall on every horizon (at a higher FPR); expanded LightGBM has worse Brier score than the constant prior at all horizons. Thresholds differ by model, so the observed recall comparison is not an equal-FPR comparison. Same exposed test and assumed 24-hour reporting lag; no independent validation. Fixed LightGBM variants rejected for promotion. Further tuning on this holdout is not a route to acceptance. Prioritize confirmed linked data and a genuinely fresh evaluation cohort. No P0.8/P0.9 closure.
