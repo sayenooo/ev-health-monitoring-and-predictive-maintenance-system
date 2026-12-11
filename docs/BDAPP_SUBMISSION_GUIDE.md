@@ -5,6 +5,7 @@
 | Deliverable | Start here |
 |---|---|
 | Public demonstration | [HealthCar v3.9.0](https://healthcar-telemetry.onrender.com/) |
+| Later research Q&A | [12 December evidence addendum](BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) (auxiliary only; original deck unchanged) |
 | Rehearsal draft | [Ten-minute English script and practice Q&A](BDAPP_DEFENSE_REHEARSAL_SCRIPT_20261211.md) |
 | Final editable slides | [PowerPoint — 10 slides](HealthCar_BDAPP_Defense_Final_20261211.pptx), [publication receipt](../reports/defense_binary_publication_20261211.json) |
 | English research report | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
