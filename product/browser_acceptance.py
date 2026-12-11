@@ -95,6 +95,23 @@ def run():
                 expect(page.locator("#hc-reports")).to_have_text("1")
                 expect(page.locator("#hc-report-context")).to_contain_text("Illustrative")
                 snap("01-dashboard")
+                response=page.goto(base+"/cockpit")
+                assert response.status==200
+                expect(page.locator("#vehicle-name")).to_have_text("Synthetic acceptance EV")
+                expect(page.locator("#source")).to_contain_text("Illustrative")
+                page.locator("#components").get_by_role("button",name="Thermal").click()
+                expect(page.locator("#value")).to_contain_text("°C")
+                expect(page.locator("#create-task")).to_be_enabled()
+                page.locator("#theme").click()
+                expect(page.locator("html")).to_have_attribute("data-theme","light")
+                page.locator("#theme").click()
+                page.locator("#sample").click()
+                expect(page.locator("#source")).to_contain_text("Illustrative simulated sample")
+                expect(page.locator("#create-task")).to_be_disabled()
+                expect(page.locator("#data-status")).to_contain_text("not stored")
+                page.locator("#return-saved").click()
+                expect(page.locator("#vehicle-name")).to_have_text("Synthetic acceptance EV")
+                snap("12-cockpit")
                 go("/vehicle")
                 expect(page.locator("#source")).to_contain_text("Illustrative")
                 expect(page.locator("#mesh polygon").first).to_be_visible()
@@ -240,6 +257,12 @@ def run():
                     for route in ("/","/vehicle","/maintenance","/ml","/replay","/live","/account","/guide","/models","/reports","/alerts","/fleet"):
                         go(route)
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,route)
+                    response=page.goto(base+"/cockpit")
+                    assert response.status==200
+                    expect(page.locator("#components button")).to_have_count(5)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,"/cockpit")
+                    if width==390:
+                        snap("13-cockpit-mobile")
                     if width==390:
                         go("/")
                         expect(page.locator("#hc-nav-toggle")).to_be_visible()
@@ -256,7 +279,7 @@ def run():
                 assert not errors,errors
                 ctx.close()
                 browser.close()
-                print("PRODUCT BROWSER ACCEPTANCE PASS: twelve routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
+                print("PRODUCT BROWSER ACCEPTANCE PASS: thirteen routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
         finally:
             server.shutdown()
             server.server_close()

@@ -4,7 +4,7 @@ from original_motor import metadata as motor, MotorUnavailable
 from original_inverter import metadata as inverter, InverterUnavailable
 from original_thermal import metadata as thermal, ThermalUnavailable
 from original_charging import metadata as charging, ChargingUnavailable
-VERSION="2.0.0"
+VERSION="2.1.0"
 # Each record describes a research task group, not a count of individual estimators.
 SPECS=(
  ("battery","Battery","NASA secondary laboratory-cell data","Iteration 15 · selected Ridge folds","SOH at +5/+10 cycles","/ml#battery-research","/api/ml/original","Laboratory cell only; no EV pack inference."),
