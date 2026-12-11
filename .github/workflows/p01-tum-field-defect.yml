@@ -40,9 +40,9 @@ jobs:
               verified=set()
               for line in z.read(manifest[0]).decode('utf-8').splitlines():
                   if not line.strip():continue
-                  digest,name=line.split(maxsplit=1);name=name.lstrip('*').removeprefix('./')
+                  digest,name=line.split(maxsplit=1);name=name.lstrip('*').replace(chr(92),'/').removeprefix('./')
                   # Accept only a unique exact archive-root or manifest-relative path.
-                  if PurePosixPath(name).is_absolute() or '..' in PurePosixPath(name).parts:raise ValueError('unsafe manifest path')
+                  if PurePosixPath(name).is_absolute() or '..' in PurePosixPath(name).parts or ':' in name:raise ValueError('unsafe manifest path')
                   name=str(PurePosixPath(name))
                   candidates={name,str(PurePosixPath(manifest[0].filename).parent/name)} & set(z.namelist())
                   if len(candidates)!=1:
