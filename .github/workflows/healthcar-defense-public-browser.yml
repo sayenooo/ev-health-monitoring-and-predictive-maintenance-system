@@ -25,8 +25,9 @@ jobs:
         run: |
           set -euo pipefail
           printf 'Test checkout: %s\n' "$GITHUB_SHA" | tee defense-public-browser.txt
-          python product/defense_public_browser.py | tee -a defense-public-browser.txt
+          python product/defense_public_browser.py 2>&1 | tee -a defense-public-browser.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: defense-public-browser
           path: defense-public-browser.txt
