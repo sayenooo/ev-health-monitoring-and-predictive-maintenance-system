@@ -1,0 +1,383 @@
+{
+  "run": 48741078133,
+  "job": 149833211036,
+  "revision": "7092c47b39a4e4eaa132f35fa056957b4132493b",
+  "result": {
+    "scope": "new isolated fit-receipt pilot on previously exposed laboratory data; no model promotion or new accuracy claims",
+    "receipts": [
+      {
+        "schema": "healthcar.fit-receipt.v1",
+        "run_id": "NASA-B0005-h5",
+        "source_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+        "estimator_class": "sklearn.pipeline.Pipeline",
+        "roles": {
+          "fit": {
+            "rows": 280,
+            "groups": [
+              "B0007",
+              "B0018"
+            ],
+            "ordered_keys_sha256": "f3e6df8cda144271289974cebca563a107e65e38a755eeb4ec2a2e233d3ac1fb",
+            "features_sha256": "2b46a544adf54dc1729e0a8e89936682a4934d80e004458e83fca6f47d9169c5",
+            "target_sha256": "b8e0fb54d2ad4acc7ff53fcecd7407010090b23504af62ec8c067bcc2ec80209",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "calibration": {
+            "rows": 158,
+            "groups": [
+              "B0006"
+            ],
+            "ordered_keys_sha256": "929f446f372bf94d22722176040ceb55e8a65204f3ed0f6011cb144ce5b1be5f",
+            "features_sha256": "3580977314334318504dcdd5314f444854e6815799857304e24bddbabfeab41a",
+            "target_sha256": "df7dadfb8653d301506fbdb0856362cd90290b1b598068501e3c192af1e12efb",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "test": {
+            "rows": 158,
+            "groups": [
+              "B0005"
+            ],
+            "ordered_keys_sha256": "cd5c00c345599c5092bd41dc5f3ccad322482e5c36361fcd77696e2da88aa211",
+            "features_sha256": "f245b6b32cc741d2ed07354bc143e59306638ac8862f0348471c4caf9e53dfbb",
+            "target_sha256": "fca54c8adf626ca30a71efb162fafa9df041279a4d384cd93ae89ad0985adef9",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          }
+        },
+        "group_overlap": false,
+        "model_artifact_sha256": "7553789974fd92dde6227900b056db3cc7767efe15544752c63b8278225c9fa8",
+        "actual_fit_invoked": true,
+        "historical_fit_attested": false,
+        "physical_identity_verified": false,
+        "scientific_acceptance": false,
+        "deployment_authorized": false,
+        "artifact_verified_in_execution": true
+      },
+      {
+        "schema": "healthcar.fit-receipt.v1",
+        "run_id": "NASA-B0006-h5",
+        "source_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+        "estimator_class": "sklearn.pipeline.Pipeline",
+        "roles": {
+          "fit": {
+            "rows": 280,
+            "groups": [
+              "B0005",
+              "B0018"
+            ],
+            "ordered_keys_sha256": "55133a3b0099e484a7d1d1af33d6eb9bbc9ba55023deaba97dd9ae3820db58be",
+            "features_sha256": "f5942f2c2eb0d81f15be5d7102c9860bf9983eaadf78679b7c34450338ec3d97",
+            "target_sha256": "f8c305d6ef6a2ba7888b37704cdbb58cfb84ab5b598d53c86aeacb9150e65748",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "calibration": {
+            "rows": 158,
+            "groups": [
+              "B0007"
+            ],
+            "ordered_keys_sha256": "2eaf54a9528848a21420a302f5ab5436cc2f63d800b2b67bc70cf217d3a9feb4",
+            "features_sha256": "ef26d1b1bca7f3a0a31c062d9eca66ec704e49907d44bb97c126156ff70310b9",
+            "target_sha256": "f601b343c5c2ea371d3a49e9a039498fc92e98244670ce5218c6d49c42d5daba",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "test": {
+            "rows": 158,
+            "groups": [
+              "B0006"
+            ],
+            "ordered_keys_sha256": "929f446f372bf94d22722176040ceb55e8a65204f3ed0f6011cb144ce5b1be5f",
+            "features_sha256": "3580977314334318504dcdd5314f444854e6815799857304e24bddbabfeab41a",
+            "target_sha256": "df7dadfb8653d301506fbdb0856362cd90290b1b598068501e3c192af1e12efb",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          }
+        },
+        "group_overlap": false,
+        "model_artifact_sha256": "34cca2964a243d11fd27f7faca61aa065325d55c177874d627f3722912cf5a7b",
+        "actual_fit_invoked": true,
+        "historical_fit_attested": false,
+        "physical_identity_verified": false,
+        "scientific_acceptance": false,
+        "deployment_authorized": false,
+        "artifact_verified_in_execution": true
+      },
+      {
+        "schema": "healthcar.fit-receipt.v1",
+        "run_id": "NASA-B0005-h10",
+        "source_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+        "estimator_class": "sklearn.pipeline.Pipeline",
+        "roles": {
+          "fit": {
+            "rows": 270,
+            "groups": [
+              "B0007",
+              "B0018"
+            ],
+            "ordered_keys_sha256": "e3516f9753ccbc0c80e9ff6517c41658bdcc0b1428155e7346c23d695b23f517",
+            "features_sha256": "5acac7a7e4f543fcfa40e0828fd63f996a43c1645d65dabacf5a780232dd46d1",
+            "target_sha256": "e1b50aa805ce287107016bd83b41f2338f686bd23f293e8974cb5ae4f1462751",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "calibration": {
+            "rows": 153,
+            "groups": [
+              "B0006"
+            ],
+            "ordered_keys_sha256": "ce73686d854de19537e329bb94e5aab9227f66e27a022fd18b1e22f5183154fe",
+            "features_sha256": "b10ef8dd1d45578e9a3e43bde4e07a9136440f28ffd847138658ab53b0719012",
+            "target_sha256": "fa75a49041f48e92351c22de823dd4f16561708c977a09921efea9235da129df",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "test": {
+            "rows": 153,
+            "groups": [
+              "B0005"
+            ],
+            "ordered_keys_sha256": "cf0e5c259c1ba306f0d395cc503d1226c37ea2aa4504528f000ca343c86bc11b",
+            "features_sha256": "e6b14fe600ec43a8bb4ba5b38f1570c7b3de2a9df0236e1bcbb1cf7d3b06d753",
+            "target_sha256": "b89d02fe4a51648b46d246c78711f853c0331774ff812f882e9c8f0158132157",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          }
+        },
+        "group_overlap": false,
+        "model_artifact_sha256": "470eb60501c8a70014dc26e5a51023a647cfb4d2d8cbc5ce082bf65e8492f5a3",
+        "actual_fit_invoked": true,
+        "historical_fit_attested": false,
+        "physical_identity_verified": false,
+        "scientific_acceptance": false,
+        "deployment_authorized": false,
+        "artifact_verified_in_execution": true
+      },
+      {
+        "schema": "healthcar.fit-receipt.v1",
+        "run_id": "NASA-B0006-h10",
+        "source_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+        "estimator_class": "sklearn.pipeline.Pipeline",
+        "roles": {
+          "fit": {
+            "rows": 270,
+            "groups": [
+              "B0005",
+              "B0018"
+            ],
+            "ordered_keys_sha256": "31855bfdda560a3e07555d503a9b154556444b337c8a6621962ce7d13aea2d6e",
+            "features_sha256": "1ff19c0d5e6ee0be27d19634c7f274953fbf82ed06aabd28a09af6f49c834114",
+            "target_sha256": "f9e00bbf2752527da77b10fbebbf25cdcc14c86b28e883af318985c744a82158",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "calibration": {
+            "rows": 153,
+            "groups": [
+              "B0007"
+            ],
+            "ordered_keys_sha256": "67f5a312e058d1d074c775bde617a1046722eb74ce6e1327401d54a89c66bd16",
+            "features_sha256": "c570fbee008a0e28985080824d8358f375dde24fa10d6bd7614426a26beceea2",
+            "target_sha256": "c321d39a63fd51a9f6ef76cd52f3405ca2ab0cb898698dc50830f574fdef52d5",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          },
+          "test": {
+            "rows": 153,
+            "groups": [
+              "B0006"
+            ],
+            "ordered_keys_sha256": "ce73686d854de19537e329bb94e5aab9227f66e27a022fd18b1e22f5183154fe",
+            "features_sha256": "b10ef8dd1d45578e9a3e43bde4e07a9136440f28ffd847138658ab53b0719012",
+            "target_sha256": "fa75a49041f48e92351c22de823dd4f16561708c977a09921efea9235da129df",
+            "feature_columns": [
+              "soh_now",
+              "soh_lag_1",
+              "soh_lag_3",
+              "change_1",
+              "trailing_slope_5",
+              "trailing_std_5",
+              "cycle_idx"
+            ],
+            "target_column": "future_soh",
+            "key_columns": [
+              "battery_id",
+              "discharge_index",
+              "target_cycle"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major"
+          }
+        },
+        "group_overlap": false,
+        "model_artifact_sha256": "e7a16440fe73c9f03f3565ea2d551339c0d641c8d92fffd38edf44a9c81d6729",
+        "actual_fit_invoked": true,
+        "historical_fit_attested": false,
+        "physical_identity_verified": false,
+        "scientific_acceptance": false,
+        "deployment_authorized": false,
+        "artifact_verified_in_execution": true
+      }
+    ],
+    "protocol_sha256": "708133f17eb7666cd97a5b8ebc13a414cc25151137007c885e9925d2b753fa71",
+    "historical_selection_sha256": "5a9fe1e5b2461aa65a9a6a410c50b010a8bcae07b2e4a512cbe8acfbf42810d1",
+    "historical_artifacts_replaced": false,
+    "artifacts_retained": false,
+    "scientific_acceptance": false
+  }
+}
