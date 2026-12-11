@@ -50,3 +50,19 @@ Google Drive metadata returned the following aggregate file inventory. These are
 | battery_dataset3.tar.gz | 177847087 | `0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad` | Excluded known overlapping cohort; not transferred |
 
 No raw records or outcomes inspected, no local checksum computed, no publisher checksum comparison, no new model scores. No private Drive IDs/links or source bytes published. External acceptance remains open. Next: obtain archive 1 in bounded parts or execute the local audit; rehash both complete files before inspecting archive structure.
+
+
+## P0.1 focused acquisition follow-up
+
+Do not treat the previous P0.4 work as progress toward obtaining an independent battery fault cohort. The following sources were screened on 11 Dec:
+
+| Candidate | Evidence | Admission decision |
+|---|---|---|
+| Cao DTI/QAS/GIS, DOI 10.5281/zenodo.10656500 | 515 passenger EVs, author paper https://www.nature.com/articles/s41467-025-56832-8 reports engineer failure characterization after pack disassembly. Battery Data Commons bdc_000241 is this same source, not a new cohort. | Priority author linkage and original channel/clock request; direct frozen transfer remains blocked. |
+| Xie, DOI 10.5281/zenodo.18328701 | Open CC BY 4.0 RAR; real swapping-service packs; authors report lab validation on recalled packs. Third-party schema https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/xie_SCHEMA.md reports 271 raw device CSVs (83 fault-coded, 188 normal), labels from engineering expertise OR recalled-pack testing, not all independently confirmed. | Auxiliary physical-pack source only. No passenger EV identity, SOC/pack voltage absent per curator, dated event-to-telemetry linkage unverified. Do not count as independent EV acceptance. |
+| Shenzhen charging, DOI 10.17632/c7gg94tmvz.3 | Curator schema reports 31,449 distinct sessions, 5,680 labelled faulty, mixed engineering reports and station temperature disconnects. No vehicle IDs, cell voltages or battery temperature; repeated sheets. | Session-level research only; cannot demonstrate physical EV independence or confirmed battery failure. |
+| Wang/Fan HAC-DBAT, DOI 10.3390/batteries12110441 | 88 distinct vehicles/packs per authors, provider annotations, seven fault records in test; original telemetry confidential, no verified onset times. | Not open, insufficient outcome adjudication and access; not admitted. |
+| Mendeley 10.17632/t42ynjk936.2 | Author explicitly describes MATLAB-modeled inputs. | Synthetic, not physical validation. |
+| AI-Hub 71347 | OBD cell voltage/deviation, classification thresholds and three models; underlying confirmed repair/teardown outcomes not established. | Not admitted as confirmed battery-fault cohort. |
+
+Existing academic requests to Cao, EVBattery, AITO and internal-short-circuit study contacts confirmed sent from the mailbox; no replies located in sender-specific search at inspection. Do not publish private messages. Local Xie archive download failed DNS resolution; hosted acquisition workflow [48724553689](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48724553689) in progress at inspection. Checks publisher MD5, SHA-256 and RAR inventory only; labels are not opened and no raw files uploaded. No new independent passenger-EV cohort admitted, no new model scores. P0.1 remains PARTIAL.
