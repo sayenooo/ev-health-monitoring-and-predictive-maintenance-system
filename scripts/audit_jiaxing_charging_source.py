@@ -11,14 +11,25 @@ def request(url):
     return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"HealthCar-academic-audit"}),timeout=90)
 
 def inspect_csv(stream):
-    r=csv.reader(io.TextIOWrapper(stream,encoding="utf-8-sig",newline=""))
+    # Strict decoding of the complete payload; never replace or ignore bytes.
+    raw=stream.read(LIMIT+1)
+    if len(raw)>LIMIT:raise ValueError("CSV expansion limit")
+    errors=[]
+    for encoding in ("utf-8-sig","gb18030"):
+        try:text=raw.decode(encoding,errors="strict")
+        except UnicodeDecodeError as exc:
+            errors.append(str(exc));continue
+        if "\x00" in text:raise ValueError("unexpected NUL in decoded CSV")
+        break
+    else:raise ValueError("unsupported CSV encoding: "+"; ".join(errors))
+    r=csv.reader(io.StringIO(text,newline=""),strict=True)
     header=next(r)
     if len(set(header))!=len(header):raise ValueError("duplicate column names")
     n=bad=0
     for row in r:
         if not row:continue
         n+=1;bad+=int(len(row)!=len(header))
-    return dict(columns=header,rows=n,width_mismatches=bad)
+    return dict(columns=header,rows=n,width_mismatches=bad,encoding=encoding)
 
 def run():
     with request(f"https://api.figshare.com/v2/articles/{ARTICLE}/versions/{VERSION}") as f:
@@ -60,6 +71,9 @@ def run():
       prospective_prefix_telemetry_verified=False,scientific_acceptance=False)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+    for enc in ("utf-8-sig","gb18030"):
+        test=inspect_csv(io.BytesIO("a,原因\n1,正常\n".encode(enc)))
+        assert test["columns"]==["a","原因"] and test["rows"]==1 and test["encoding"]==enc
     z=run()
     with a.output.open("x") as f:json.dump(z,f,indent=2,allow_nan=False)
     print(json.dumps(z,indent=2),flush=True)
