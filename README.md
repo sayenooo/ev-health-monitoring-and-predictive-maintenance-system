@@ -9,7 +9,7 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 [Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Historical research catalog](docs/BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
 
-Latest full original-archive replay: **92.58 s**, on exact published commit `019371a`, exit 0; [retained evidence](reports/plan_audit_replay_20261211/README.md). The slides show a separate earlier 164.24 s run. Historical reports remain tied to their own revisions. No field scientific acceptance.
+Latest exact-checkout original-archive replay: **92.58 s end-to-end**, on commit `019371a`, exit 0; [retained evidence](reports/plan_audit_replay_20261211/README.md). A subsequent [CI source-kit replay](reports/defense_source_kit_replay_20261211/README.md) at kit head `b4d79ec` passed in **102.44 s computational workflow time** (wrapper time unmeasured), not a full Git checkout. The published slides retain the separate 164.24 s end-to-end run at `8fb6d4a`. Historical reports remain tied to their own revisions. No field scientific acceptance.
 
 ## Current product release candidate — 11 December 2026
 
@@ -19,7 +19,7 @@ The product branch exposes a real HTTP research workspace with five-component mo
 
 ## Verified final PowerPoint published — 11 December 2026
 
-[Download the final editable deck](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx). Exact previously reviewed export, 10 slides and 600 seconds planned; [byte and content verification](reports/defense_binary_publication_20261211.json). The deck retains the historical `8fb6d4a` replay snapshot; the newer current-main replay is documented separately. Binary publication is complete; rehearsal and instructor approval remain open. Later historical sections retain their original publication status.
+[Download the final editable deck](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx). Exact previously reviewed export, 10 slides and 600 seconds planned; [byte and content verification](reports/defense_binary_publication_20261211.json). The deck retains the historical `8fb6d4a` replay snapshot; the later exact-checkout and CI source-kit replays are documented separately. Binary publication is complete; rehearsal and instructor approval remain open. Later historical sections retain their original publication status.
 
 ## Direct six-plan audit follow-up — 11 December 2026
 
