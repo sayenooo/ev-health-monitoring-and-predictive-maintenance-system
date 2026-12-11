@@ -1,0 +1,18 @@
+name: P0.5 CORA grouped exploratory classifier
+on:
+  pull_request:
+    paths:
+      - 'scripts/experiment_cora_grouped_classifier.cjs'
+      - '.github/workflows/p05-cora-grouped-classifier.yml'
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/experiment_cora_grouped_classifier.cjs
