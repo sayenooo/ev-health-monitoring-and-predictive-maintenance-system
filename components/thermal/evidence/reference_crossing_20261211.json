@@ -1,0 +1,207 @@
+{
+  "status": "THERMAL_EXPLORATORY_REFERENCE_CROSSING",
+  "horizon_seconds": 120,
+  "threshold_policy": "fit vehicles only empirical 95th percentile; not OEM limit",
+  "grid_hash": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+  "outcome": "any sampled temperature >= reference in next 120s; origin below reference; complete future spans only",
+  "folds": [
+    {
+      "test_vehicle": "CUP2",
+      "fit_vehicles": [
+        "CUP4",
+        "CUP5"
+      ],
+      "calibration_vehicle": "CUP3",
+      "reference_level_c": 30.26,
+      "counts": {
+        "fit": {
+          "at_risk_origins": 36121,
+          "evaluable": 20746,
+          "positive": 0,
+          "unknown_future": 15375
+        },
+        "calibration": {
+          "at_risk_origins": 3907,
+          "evaluable": 2193,
+          "positive": 0,
+          "unknown_future": 1714
+        },
+        "test": {
+          "at_risk_origins": 14364,
+          "evaluable": 7629,
+          "positive": 0,
+          "unknown_future": 6735
+        }
+      },
+      "models": {},
+      "status": "insufficient_fit_or_evaluation"
+    },
+    {
+      "test_vehicle": "CUP3",
+      "fit_vehicles": [
+        "CUP2",
+        "CUP5"
+      ],
+      "calibration_vehicle": "CUP4",
+      "reference_level_c": 30.09,
+      "counts": {
+        "fit": {
+          "at_risk_origins": 29779,
+          "evaluable": 16556,
+          "positive": 2,
+          "unknown_future": 13223
+        },
+        "calibration": {
+          "at_risk_origins": 20705,
+          "evaluable": 11819,
+          "positive": 0,
+          "unknown_future": 8886
+        },
+        "test": {
+          "at_risk_origins": 3906,
+          "evaluable": 2193,
+          "positive": 0,
+          "unknown_future": 1713
+        }
+      },
+      "models": {
+        "fit_prevalence": {
+          "n": 2193,
+          "positives": 0,
+          "brier": 1.459315367448964e-8,
+          "average_precision": null,
+          "roc_auc": null,
+          "calibration_alert_threshold": 0.00012080212611741968,
+          "calibration_alert_fraction": 0,
+          "test_alert_fraction": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2193,
+          "recall": null,
+          "fpr": 0
+        },
+        "linear_crossing_heuristic": {
+          "n": 2193,
+          "positives": 0,
+          "brier": 0.0009119927040583675,
+          "average_precision": null,
+          "roc_auc": null,
+          "calibration_alert_threshold": 1.0000000000000002,
+          "calibration_alert_fraction": 0,
+          "test_alert_fraction": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2193,
+          "recall": null,
+          "fpr": 0
+        },
+        "temperature_slope_logistic": {
+          "n": 2193,
+          "positives": 0,
+          "brier": 5.4393590178829155e-8,
+          "average_precision": null,
+          "roc_auc": null,
+          "calibration_alert_threshold": 0.014398235344241528,
+          "calibration_alert_fraction": 0,
+          "test_alert_fraction": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2193,
+          "recall": null,
+          "fpr": 0
+        },
+        "full_context_logistic": {
+          "n": 2193,
+          "positives": 0,
+          "brier": 1.8162297943089203e-7,
+          "average_precision": null,
+          "roc_auc": null,
+          "calibration_alert_threshold": 0.03584689622888356,
+          "calibration_alert_fraction": 0,
+          "test_alert_fraction": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2193,
+          "recall": null,
+          "fpr": 0
+        }
+      },
+      "status": "evaluated"
+    },
+    {
+      "test_vehicle": "CUP4",
+      "fit_vehicles": [
+        "CUP2",
+        "CUP3"
+      ],
+      "calibration_vehicle": "CUP5",
+      "reference_level_c": 30.26,
+      "counts": {
+        "fit": {
+          "at_risk_origins": 18271,
+          "evaluable": 9822,
+          "positive": 0,
+          "unknown_future": 8449
+        },
+        "calibration": {
+          "at_risk_origins": 15416,
+          "evaluable": 8927,
+          "positive": 0,
+          "unknown_future": 6489
+        },
+        "test": {
+          "at_risk_origins": 20705,
+          "evaluable": 11819,
+          "positive": 0,
+          "unknown_future": 8886
+        }
+      },
+      "models": {},
+      "status": "insufficient_fit_or_evaluation"
+    },
+    {
+      "test_vehicle": "CUP5",
+      "fit_vehicles": [
+        "CUP3",
+        "CUP4"
+      ],
+      "calibration_vehicle": "CUP2",
+      "reference_level_c": 30.52,
+      "counts": {
+        "fit": {
+          "at_risk_origins": 24612,
+          "evaluable": 14012,
+          "positive": 0,
+          "unknown_future": 10600
+        },
+        "calibration": {
+          "at_risk_origins": 14366,
+          "evaluable": 7629,
+          "positive": 0,
+          "unknown_future": 6737
+        },
+        "test": {
+          "at_risk_origins": 15416,
+          "evaluable": 8927,
+          "positive": 0,
+          "unknown_future": 6489
+        }
+      },
+      "models": {},
+      "status": "insufficient_fit_or_evaluation"
+    }
+  ],
+  "physical_oem_threshold_verified": false,
+  "field_fault_validation": false,
+  "original_models_replaced": false,
+  "scientific_acceptance": false,
+  "raw_records_published": false,
+  "workflow_run_id": 48717618377,
+  "job_id": 149755909691,
+  "executed_commit": "526e6b804a857d1d155396da50ff853041f7aa6b",
+  "evidence_source": "actual hosted job stdout"
+}
