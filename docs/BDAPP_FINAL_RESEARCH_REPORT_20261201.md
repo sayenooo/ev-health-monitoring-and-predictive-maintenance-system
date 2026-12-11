@@ -1,11 +1,11 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — final academic report candidate, revised 10 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 11 December 2026**
 
 ## Abstract
 
-Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. A subsequent uninterrupted archive replay reproduced all 18 source hashes, both NASA adaptation tables and 560,329 Charging runtime outputs in 96.83 seconds. On 10 December, all 18 source streams were regenerated in separate invocations, and a local harness using the committed journal modules verified 22 durable SQLite histories against the resulting 10,957 records. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
+Electric vehicle (EV) monitoring involves heterogeneous measurements, distinct physical assets and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — in ten monitoring and predictive-maintenance research studies. Source-specific models are compared with baselines and normalized into a common result contract without merging unrelated assets into a fictitious vehicle. Thermal forecasting reduced 120-second coolant-temperature MAE by 34.1% among evaluable outcomes; INL reference-capacity forecasting achieved MAE 2.304 Ah versus 4.200 Ah persistence on four VINs. Other candidates failed prespecified usefulness or calibration gates, including all three Battery A v14 development recall profiles. A five-archive continuous Linux execution reproduced 18 source stream hashes, 10,957 source results, separate NASA and Charging companion outputs, and 22 SQLite histories with rollback checks. Subsequent primary-source audits reconstructed 636 NASA mirror discharge records and 5,662 CALCE capacity records, with unresolved official NASA archive identity and CALCE chronology. A public HTTP research product integrates source-labeled descriptive monitoring, historical inference, reports and maintenance review workflows; combined research, product and Chromium CI passed before and after integration into main. The evidence establishes a reproducible research prototype, not independent physical-EV fault validation or production certification.
 
-**Release scope:** the subsequent F07 continuous runner and controlled restart evidence supersede the earlier separate-invocation checkpoint in the abstract. The external evaluation utilities were implemented and tested after these archive experiments; they have not produced new independent model scores.
+**Release scope:** no new scientific model is promoted by this revision. Original archive runs, local parity receipts, hosted CI and public smoke are distinct evidence types. The latest six-plan reconciliation is [available here](BDAPP_MASTER_PLAN_RECONCILIATION_20261211.md).
 
 ## 1. Introduction and research objectives
 
@@ -151,6 +151,20 @@ The F04 group sensitivity analysis uses equal-group MAE rather than pooled row M
 
 Sources: [F01/F02](BDAPP_F01_F02_ML_ACCEPTANCE_20261210.md), [Thermal and NC2023 audit](../reports/f02_thermal_nc2023_20261210/README.md), [selection audit](../reports/f03_selection_calibration_20261210/README.md), [F04](../reports/f04_group_robustness_20261210/README.md).
 
+### 4.6 Primary-source provenance and external-cohort follow-up (11 December)
+
+The official NASA publisher-linked ZIP was not retrieved. Four revision-pinned mirror MAT files matched all 636 historical discharge records in sequence and capacity to six decimal places; maximum absolute difference 4.9984e-7 Ah. This establishes mirror field parity, not publisher-byte identity or integration from raw current. CALCE six official-linked archives yielded 152 workbooks and 1,767,528 input rows. All 5,662 historical cycle keys and capacities matched within 1e-9 Ah (maximum discrepancy 2.22e-16 Ah). Four cells passed the preregistered scoped guard; CS2-35 and CS2-38 failed the chronology guard. Exact parsed Channel-table comparison identified two duplicated content groups (11,535 excess rows, 100 capacity records). Original data and model decisions were retained.
+
+| Fixed CALCE drift policy | Original MAE (pp) | Deduplicated sensitivity MAE (pp) | Original / sensitivity coverage |
+|---|---:|---:|---:|
+| +1 cycle | 1.174862 | 1.171174 | 91.0771% / 91.1690% |
+| +5 cycles | 1.655209 | 1.633407 | 91.8958% / 92.1483% |
+| +10 cycles | 1.975455 | 1.933020 | 91.7983% / 92.2515% |
+
+The sensitivity subset has 5,562 records. All matched origin/target forecasts are unchanged: pooled changes reflect cohort composition, not improved model predictions. No refitting or recalibration on CALCE. Full physical chronology remains unverified. [Primary capacity audit and log receipts](../reports/battery_primary_capacity_audit_20261211/README.md).
+
+EVBattery dataset1 overlap screening retained 14 suspect pairs against NC2023; targeted recheck found at least one matching released session in 12 and at least three in nine. A curator reference recovered 49/49 pairs with at least one session; cyclic negative reference controls yielded 0/49. This is not VIN confirmation or exhaustive independence screening. All 14 remain suspect; dataset2 has one published positive and unresolved physical independence; dataset3 is excluded for known overlap. No EVBattery cohort has been admitted or scored. The shared-channel NC2023 ablation (0/12 numeric passes) and conditional-response study (0/6) are development-only negative evidence. No new model is promoted. SCANIA is a separate truck-component benchmark candidate, not a substitute for physical Battery A validation. [Targeted overlap recheck](../reports/evbattery_targeted_recheck_20261211/README.md) · [Conditional response](../reports/nc2023_shared_conditional_response_20261211/README.md).
+
 ## 5. System implementation
 
 The BDAPP prototype implements an offline processing path:
@@ -162,6 +176,14 @@ The integrated archive entry point additionally executes frozen source adapters 
 The opt-in v2 saved-result contract separates Thermal monitoring assessments of a previous forecast from current input-quality events at the same source timestamp. It preserves v1 compatibility, rejects true duplicate or reversed role/time pairs, and carries the role through warning and report processing. The replay supports a sparse mode that preserves original flags without inferring episodes. An illustrative contiguous mode groups reviews, suspends episodes when observations are unavailable and closes after two consecutive available non-review records. This chosen demonstration parameter is not a calibrated physical hysteresis or duration threshold. It is not used to derive episodes from sparse archived records.
 
 The Python exporter recomputes a completed sparse replay and compares the summary and normalized/warning files before publishing a report. The browser displays the bundled report without requiring a backend or network. Optional local imports receive structural checks only. The dashboard offers component/module filters, baseline comparisons, original evidence examples, the explicitly synthetic warning demonstration and the verified report.
+
+### 5.1 Public research product (v3.9.0)
+
+The web product is a separate HTTP research workspace from the full offline archive execution. Python WSGI/Gunicorn serves the dashboard, conceptual EV cockpit, five-component Model Center, historical inference, Alerts, Maintenance, Reports, Fleet and temporary telemetry. Browser-local garage state stores explicitly saved report summaries and review tasks, not raw CSV or a synchronized cloud account. Uploaded CSV analysis calculates descriptive statistics, user-configured limit breaches and a labeled unvalidated local trend; it is not trained-model fault inference. The UI keeps illustrative data, user measurements, historical laboratory inference and archived metrics separate. Review tasks are workflow records, not certified maintenance decisions.
+
+Model Center exposes two historical inference groups (selected NASA Battery and PRONOSTIA Motor folds) and three archive-only groups on the unprovisioned public configuration. Inverter inference requires a verified private bundle; Thermal and Charging fitted models are not publicly provisioned. Local numeric-model receipts reproduce 7,629 CUP2 +120 s predictions (maximum discrepancy 7.11e-15 °C on prepared archived features) and 155,841 Charging B probabilities (maximum discrepancy 2.22e-16, zero policy mismatches under reported_at=end). These are archived numerical parity results, not independent field tests or public server inference. The separate private loopback tools and hosting gate preserve data/model rights restrictions.
+
+[Public application](https://healthcar-telemetry.onrender.com/) · [Product architecture and reproduction](../product/RELEASE_CANDIDATE_20261211.md) · [Thermal receipt](../product/THERMAL_FULL_HELDOUT_20261211.json) · [Charging receipt](../product/CHARGING_FULL_HELDOUT_20261211.json) · [Hosting review](../product/MODEL_HOSTING_REVIEW.json).
 
 ## 6. System evaluation and reproducibility
 
@@ -250,6 +272,20 @@ A separate single-stream, gap-aware episode journal preserves original review an
 
 Fourteen regular-grid histories produced 50 review openings and 49 review closures under the uncalibrated grouping policy; eight sparse histories do not infer episodes. Local journal processing took 3.5902 seconds, excluding inference. The initial local checks were separate; a subsequent continuous F07 invocation on 10 December completed all archive, companion, bridge and journal stages. The historical 96.83-second combined replay is separate. [Actual local evidence](../reports/f07_local_original_source_evidence_20261210/README.md) · [Unified audit](../reports/f05_unified_journal_20261210/README.md) · [Reproduction guide](BDAPP_FINAL_RUN_GUIDE_20261210.md).
 
+### 6.8 Product and merged-repository acceptance (11 December)
+
+| Verification | Observed result | Scope |
+|---|---|---|
+| Product regression CI | 97 Python passed, 32 skipped; 101/101 Node passed | Earlier product revision; private model tests excluded from public CI |
+| Research CI | 1,172 passed on each of Python 3.11 and 3.12 | Earlier combined revision; same suite, not 2,344 unique tests |
+| Extended Chromium | PASS | 13 routes, three widths, report comparison, exact navigation, task history and temporary local HTTP streams |
+| Public smoke | PASS, v3.9.0, 13 routes | Analysis, historical models, replay; optional public live probe not run |
+| PR #158 and post-merge CI | Product, Research, Chromium SUCCESS | Combined repository at merge commit bf2d7465a2961398e5be50726ad1f1f4dea1d13f; merge tree matched tested tree |
+
+[Product regression](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712826079) · [Public smoke](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48712843885) · [Combined PR](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/158) · [Post-merge Product](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48714956938) · [Post-merge Research](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48714956982) · [Post-merge Chromium](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48714956926).
+
+The website is hosted separately on Render; merge to main does not by itself establish a new public deployment. These are software checks using scoped historical or synthetic inputs, not evidence of physical vehicle performance, independent EV acceptance, or production security certification.
+
 ## 7. Discussion and limitations
 
 The positive results support further task-specific investigation of EV telemetry and maintenance indicators, while the negative comparisons establish where candidate modeling does not improve a baseline. Neither outcome proves a general physical fault predictor. Source-separated evidence prevents an artificial single-vehicle history and protects interpretation of event probabilities and uncertainty.
@@ -309,3 +345,8 @@ Battery A v14 development recall: 63.33/62.50/66.67%, below the 70% gate in all 
 F11–F15 merged: retained-tree verification (#102), external admission (#103), frozen-score evaluation (#105) and descriptive uncertainty (#106). F13 outreach requests sent for AITO and Caltrans; no eligible independent data or new scores established. The new utilities cannot prove source independence or scientific acceptance. Legacy _009 retained-tree reattestation remains unexecuted. No full G5/G6 or deployment acceptance is claimed.
 
 See the [F16 release matrix](BDAPP_F16_ACADEMIC_RELEASE_20261210.md) and [F15 review](BDAPP_F15_SCIENTIFIC_REVIEW_20261210.md). The existing PowerPoint binary and confirmed course-specific midterm feedback remain separate delivery work.
+
+
+## 11 December — final delivery status
+
+The research work and integrated web product are documented in the [current Master Plan reconciliation](BDAPP_MASTER_PLAN_RECONCILIATION_20261211.md). The updated academic report preserves all original comparisons, including negative outcomes, and keeps the new provenance audits and software acceptance separate. Final PowerPoint, confirmed midterm questions and accurate student contribution statement remain delivery tasks. No unsupported authorship or new model training claim is introduced. Full scientific G5/G6, independent physical EV validation, model hosting approval and instructor acceptance remain open.
