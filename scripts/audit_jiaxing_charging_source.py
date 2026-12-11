@@ -33,7 +33,8 @@ def run():
         if size>LIMIT or not expected:raise ValueError("source size or digest")
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"payload";md5=hashlib.md5();sha=hashlib.sha256();n=0
-            with request(x["downloadUrl"]) as f,p.open("xb") as w:
+            url=x.get("downloadUrl") or x.get("download_url") or f"https://api.figshare.com/v2/file/download/{int(x['id'])}"
+            with request(url) as f,p.open("xb") as w:
                 while block:=f.read(1024**2):
                     n+=len(block)
                     if n>size:raise ValueError("size overrun")
