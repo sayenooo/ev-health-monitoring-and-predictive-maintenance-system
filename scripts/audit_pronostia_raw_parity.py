@@ -42,8 +42,12 @@ def parse(raw):
     sep=";" if first.count(";")>first.count(",") else ","
     a=pd.read_csv(io.BytesIO(raw),sep=sep,header=None).to_numpy(float)
     if a.shape!=(2560,6) or not np.isfinite(a).all():raise ValueError("source CSV schema")
+    # The pinned Bearing3_2 source contains a rounded 1e6 microsecond
+    # boundary inside a waveform. Preserve bytes; do not normalize clocks.
+    # First-row clocks remain strict because they define the frozen origin.
     if not ((a[:,:4]==np.floor(a[:,:4])).all() and
-            ((a[:,:4]>=0)&(a[:,:4]<np.array([24,60,60,1000000]))).all()):
+            ((a[:,:3]>=0)&(a[:,:3]<np.array([24,60,60]))).all() and
+            ((a[:,3]>=0)&(a[:,3]<=1000000)).all() and a[0,3]<1000000):
         raise ValueError("invalid clock fields")
     return a
 
@@ -74,13 +78,16 @@ def audit(mirror):
                 items.append((int(name[4:-4]),name,blob))
         items.sort()
         if len(items)!=n or [x[0] for x in items]!=list(range(1,n+1)):raise ValueError("record sequence mismatch")
-        local=[];max_abs_peak=0.;above20=0
+        local=[];max_abs_peak=0.;above20=0;rounded_clock_boundaries=[]
         for idx,name,blob in items:
             p=mirror/prefix/name
             if not p.is_file() or p.is_symlink() or p.stat().st_size>1024**2:raise ValueError("invalid CSV")
             b=p.read_bytes()
             if hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()!=blob:raise ValueError("Git blob mismatch")
-            a=parse(b)
+            try:a=parse(b)
+            except ValueError as e:raise ValueError(f"{bearing}/{name}: {e}") from e
+            boundary_rows=np.flatnonzero(a[:,3]==1000000)
+            if len(boundary_rows):rounded_clock_boundaries.append(dict(record_index=idx,source_blob_sha=blob,one_based_rows=(boundary_rows+1).tolist()))
             signals[hashlib.sha256(np.asarray(a[:,4:],dtype="<f8").tobytes()).hexdigest()].append((bearing,idx))
             blobs[blob].append((bearing,idx))
             peak=float(np.abs(a[:,4:]).max());max_abs_peak=max(max_abs_peak,peak);above20+=int(peak>20)
@@ -94,7 +101,8 @@ def audit(mirror):
             if ok:rows.append(row)
             else:excluded.append(row)
         receipts.append(dict(bearing=bearing,records=n,verified_blobs=n,valid_time_records=int(valid.sum()),
-            max_absolute_signal_value=max_abs_peak,records_peak_over_20_in_source_units=above20))
+            max_absolute_signal_value=max_abs_peak,records_peak_over_20_in_source_units=above20,
+            rounded_microsecond_boundary_records=rounded_clock_boundaries,rounded_microsecond_boundary_rows=sum(len(x["one_based_rows"]) for x in rounded_clock_boundaries)))
         print("verified",bearing,n,flush=True)
     if {(x["bearing_id"],x["record_index"]) for x in excluded}!=QUARANTINE:raise ValueError("quarantine mismatch")
     result=pd.DataFrame(rows)
