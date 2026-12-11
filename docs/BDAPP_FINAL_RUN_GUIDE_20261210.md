@@ -8,7 +8,7 @@ Use the five exact original ZIP filenames and SHA-256 values in [the package reg
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/run_healthcar_final.py --packages-dir /path/to/original-zips --output-dir /path/to/new-run --workers 4
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python scripts/run_healthcar_final.py --packages-dir /path/to/original-zips --output-dir /path/to/new-run --workers 4
 ```
 
 - `workflow/workflows.json`: pinned archive verification (18 streams, NASA, Charging A/B).
@@ -31,3 +31,8 @@ The committed final runner completed in one uninterrupted invocation on all five
 ## 10 December — controlled interruption and recovery
 
 The actual F07 process group was interrupted with SIGKILL during source replay after the first verified stream (exit -9). No final or workflow receipt was published, no non-zombie process in the group remained, and reusing the incomplete directory was rejected (exit 1). A fresh invocation of the unchanged CLI on the original five ZIPs completed in 105.18 seconds (exit 0), with identical source/companion evidence and 22/22 matching per-journal digests. [Recovery evidence](../reports/f07_interruption_recovery_20261210/README.md). PASS_SCOPED for this early-interruption and fresh-restart scenario; not an in-place resume, exhaustive stage-failure test, or power-loss test. Full scientific G5/G6 and independent field EV validation remain false.
+
+
+## 11 December — latest verified continuous computational replay (P1.2)
+
+[Continuous replay evidence](../reports/p12_continuous_replay_20261211/README.md): PASS_SCOPED on source revision `d7b62c8`; five verified original ZIPs, 18/18 source streams (10,957 records, 228 unavailable, 80 review flags and four original notifications), NASA 1,784 archived forecasts and 7,136 policy rows (two output hashes), Charging A 238 trials and 404,488 records, Charging B 92 posts and 155,841 records (560,329 combined; exact historical digest), and 22 SQLite journals. Computational workflow: 138.59 s, excluding uninstrumented bridge/journal wall-clock duration. The final receipt was emitted in one uninterrupted invocation. Independent numeric exit code and separate revision-bound wrapper execution were not captured. Earlier timing results remain historical, not controlled performance comparisons. Full G5/G6 and independent field validation remain false; no new model training or physical fault claims. The presentation binary has not been updated by this documentation increment.
