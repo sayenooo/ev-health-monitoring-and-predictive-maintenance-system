@@ -22,12 +22,7 @@ FIELDS = {"schema_version", "target", "horizon_seconds", "score_kind",
           "profiles", "source_sha256", "review_sha256", "preprocessing_sha256"}
 PROFILE_FIELDS = {"threshold", "model_sha256", "calibration_sha256", "baseline_sha256"}
 
-def evaluate_frozen(plan_raw, predictions_raw, outcomes_raw, *,
-                    expected_plan_sha256, expected_predictions_sha256):
-    need(digest(expected_plan_sha256) and sha(plan_raw) == expected_plan_sha256,
-         "frozen plan digest mismatch")
-    need(digest(expected_predictions_sha256) and sha(predictions_raw) == expected_predictions_sha256,
-         "issued prediction digest mismatch")
+def read_frozen_plan(plan_raw):
     plan = json.loads(plan_raw, object_pairs_hook=unique_pairs, parse_constant=reject_constant)
     need(isinstance(plan, dict) and set(plan) == FIELDS, "invalid plan")
     need(plan["schema_version"] == "healthcar.battery_a_frozen_evaluation.v1"
@@ -43,6 +38,16 @@ def evaluate_frozen(plan_raw, predictions_raw, outcomes_raw, *,
         need(type(p["threshold"]) is float and p["threshold"] == threshold, "threshold drift")
         need(p["model_sha256"] == model, "model drift")
         need(all(digest(p[k]) for k in ("calibration_sha256","baseline_sha256")), "invalid profile digest")
+    return plan
+
+def evaluate_frozen(plan_raw, predictions_raw, outcomes_raw, *,
+                    expected_plan_sha256, expected_predictions_sha256):
+    need(digest(expected_plan_sha256) and sha(plan_raw) == expected_plan_sha256,
+         "frozen plan digest mismatch")
+    need(digest(expected_predictions_sha256) and sha(predictions_raw) == expected_predictions_sha256,
+         "issued prediction digest mismatch")
+    plan = read_frozen_plan(plan_raw)
+    profiles = plan["profiles"]
     pred = read_csv(predictions_raw, PRED_COLUMNS)
     labels = read_csv(outcomes_raw, LABEL_COLUMNS)
     need(set(pred) == set(labels), "prediction/outcome inventory mismatch")
