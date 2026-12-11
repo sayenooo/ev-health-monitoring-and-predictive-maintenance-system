@@ -37,6 +37,8 @@ def census(rows,horizon_seconds):
             groups["ev"][ev].add(role);groups["pack"][pack].add(role)
             if role=="exposed":
                 qc["exposed_rows"]+=1
+                if not row["identity_linked"]:
+                    qc["exposed_identity_unconfirmed"]+=1
                 continue
             external_ev[ev]+=1;external_pack[pack]+=1
             if row["outcome"] not in OUTCOMES or row["evidence"] not in EVIDENCE:raise ValueError("outcome")
@@ -64,7 +66,11 @@ def census(rows,horizon_seconds):
             qc["invalid_rows"]+=1
     overlaps={k:sum(v==ROLES for v in g.values()) for k,g in groups.items()}
     counts=Counter(); reasons=Counter()
+    # Unparseable rows or unresolved exposed identities can hide overlaps.
+    # Quarantine otherwise eligible summaries until the whole private inventory is reviewed.
+    inventory_clean=not (qc["invalid_rows"] or qc["exposed_identity_unconfirmed"])
     for ev,pack,outcome,blockers in candidates:
+        if not inventory_clean:blockers.add("inventory_integrity_unresolved")
         if external_ev[ev]!=1 or external_pack[pack]!=1:blockers.add("nonunique_external_asset")
         if groups["ev"][ev]==ROLES or groups["pack"][pack]==ROLES:blockers.add("exposed_asset_overlap")
         counts["candidate_rows"]+=1
@@ -77,6 +83,7 @@ def census(rows,horizon_seconds):
         "qc":dict(qc),"counts":{k:counts[k] for k in ("candidate_rows","blocked_rows","ready_fault","ready_control")},
         "blocker_counts":dict(reasons),"known_role_overlap_counts":overlaps,
         "historical_sample_floor_overall_only":sample_floor,
+        "private_inventory_structurally_clean":inventory_clean,
         "requires_manual_review":True,"raw_rows_emitted":False,"model_scored":False,
         "actual_permission_verified":False,"physical_identity_verified":False,
         "adjudication_verified":False,"feature_mapping_verified":False,
@@ -103,7 +110,18 @@ def self_test():
     assert census([{**a,"prior_comparison_complete":False}],h)["counts"]["ready_fault"]==0
     assert census([{**a,"issue":"2025-01-01T00:10:00"}],h)["qc"]["invalid_rows"]==1
     assert all(not z[k] for k in ("raw_rows_emitted","model_scored","actual_permission_verified","physical_identity_verified","scientific_acceptance"))
-    return {"status":"SYNTHETIC_GUARDS_PASS","real_owner_data_read":False,"scientific_acceptance":False,"checks":10}
+    bad={**fixture("e9","p9",role="exposed"),"pack":None}
+    z=census([a,b,bad],h)
+    assert z["counts"]["ready_fault"]==z["counts"]["ready_control"]==0 and z["blocker_counts"]["inventory_integrity_unresolved"]==2
+    bad={**fixture("e9","p9",role="exposed"),"identity_linked":False}
+    z=census([a,b,bad],h)
+    assert not z["private_inventory_structurally_clean"] and z["counts"]["blocked_rows"]==2
+    bad={**a,"issue":"invalid"}
+    z=census([b,bad],h)
+    assert z["counts"]["ready_control"]==0 and z["qc"]["invalid_rows"]==1
+    rows=[fixture("ef"+str(i),"pf"+str(i)) for i in range(3)]+[fixture("ec"+str(i),"pc"+str(i),"control") for i in range(10)]
+    assert census(rows,h)["historical_sample_floor_overall_only"] and not census(rows+[bad],h)["historical_sample_floor_overall_only"]
+    return {"status":"SYNTHETIC_GUARDS_PASS","real_owner_data_read":False,"scientific_acceptance":False,"checks":14}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path);p.add_argument("--horizon-seconds",type=int)

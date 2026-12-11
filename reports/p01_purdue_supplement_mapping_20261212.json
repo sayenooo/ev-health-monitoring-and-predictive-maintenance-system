@@ -1,0 +1,43 @@
+{
+  "doi": "10.1038/s41598-026-83391-9",
+  "supplement_sha256": "f3699c2a98f02e9273cc01837e7c565721b095feda97586bde0b1a9ed45b1756",
+  "paragraph_count": 2352,
+  "workflow": {
+    "run_id": 48817961571,
+    "job_id": 150098706686,
+    "source_revision": "55cef6935148e42aa3a2781e3c9b2197cf01960f",
+    "observed_at_utc": "2026-12-11T15:50:21.1986915Z"
+  },
+  "corpora": [
+    {
+      "name": "Tsinghua/Zhang",
+      "doi": "10.6084/m9.figshare.23659323",
+      "vehicles": 347,
+      "faulty": 55,
+      "windows": 700582
+    },
+    {
+      "name": "EVBattery",
+      "doi": "10.6084/m9.figshare.23301881",
+      "vehicles": 464,
+      "faulty": 48,
+      "windows": 1278277
+    }
+  ],
+  "context_paragraphs": [
+    10,
+    11,
+    12,
+    14,
+    2337,
+    2339,
+    2340,
+    2341,
+    2342
+  ],
+  "prior_source_families": true,
+  "physical_identity_verified": false,
+  "new_independent_cohort_admitted": false,
+  "raw_telemetry_acquired": false,
+  "scientific_acceptance": false
+}
