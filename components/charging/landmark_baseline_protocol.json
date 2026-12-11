@@ -1,0 +1,21 @@
+{
+  "version": "retrospective-landmark-prevalence-v1",
+  "declared_on": "2026-12-11",
+  "prior_exposure": "Jiaxing release and historical test outcomes already exposed; retrospective development only",
+  "source_sha256": "a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181",
+  "train_end_exclusive": "2021-01-01",
+  "test_start_inclusive": "2021-07-01",
+  "test_end_exclusive": "2022-01-01",
+  "landmarks_minutes": [5, 10, 15],
+  "horizon_from_start_minutes": 30,
+  "model": "unsmoothed training prevalence conditional on end strictly after landmark",
+  "target": "technical termination strictly after landmark and at or before start+30 minutes",
+  "positive_flags": ["is_nonsystem_fault", "is_system_issue", "is_EV_fault"],
+  "training_ascertainment": "entire completed record ends strictly before train boundary; actual receipt clock unknown",
+  "eligibility": "positive duration; retrospective duration>landmark; start+30<=source maximum end",
+  "comparison": "training session-start prevalence on the identical landmark test rows and targets",
+  "selection": "none; report all three fixed landmarks; no alert threshold, calibration or tuning",
+  "missing": ["prospective activity confirmation", "receipt/report clocks", "in-session telemetry", "independent network", "physical fault adjudication"],
+  "deployment_authorized": false,
+  "scientific_acceptance": false
+}

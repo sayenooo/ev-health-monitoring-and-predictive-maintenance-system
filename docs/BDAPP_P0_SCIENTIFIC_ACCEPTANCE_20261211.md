@@ -34,3 +34,22 @@ Source: [capability registry](../plans/capability_registry.csv), [F03](../report
 [Receipt](../reports/p08_jiaxing_landmark_feasibility_20261211.json), run 48734573471 SUCCESS, original 14,901,412-byte Figshare ZIP SHA-256 and CRC verified. 441,077 raw / 441,072 valid transactions. At 5/10/15 min respectively, 367,248/347,162/322,109 retrospectively eligible sessions, and 12,488/8,827/6,270 technical-coded terminations by minute 30. Historical test calendar counts 128,698/121,231/112,705 eligible; positives 4,350/3,163/2,348. Same previously exposed network and known end clocks, not prospective active status. No linked prefix signals or report receipt clocks established; no model fit. Counts are not disjoint across landmarks and must not be summed as unique sessions.
 
 [Current ledger](BDAPP_P0_P3_STATUS_20261211.md). P0 scientific completion: P0.10 decision review only. No new independent cohort or scientific PASS in this increment.
+
+## Executable baseline follow-up
+
+[Five-task disposition](BDAPP_BASELINE_DISPOSITION_20261211.md) and
+[machine-readable freeze](../plans/baseline_disposition_20261211.json) now pin eight
+historical code/protocol/report files. `python scripts/verify_baseline_disposition.py`
+verifies preservation; it does not recompute archived metrics or switch a runtime.
+
+[Executed Charging landmark baseline](BDAPP_CHARGING_LANDMARK_BASELINE_20261211.md)
+adds conditional training-prevalence estimates for the remaining horizon. This
+supersedes “no model fit” only for that simple retrospective benchmark; a measured
+prefix model, independent network and all other P0 scientific gates remain open.
+
+On 11 December, the relevant incoming-mail search found no substantive access
+response; correspondence was not published and no additional inquiry was sent.
+The official NASA download endpoint again returned HTTP 403. A direct fetch of
+the CUPRA November 2022 owner manual also returned HTTP 403; the official indexed
+material did not establish an applicable numeric inlet threshold. These access
+observations are not proof that the underlying data or threshold do not exist.
