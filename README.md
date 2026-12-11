@@ -11,6 +11,10 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE for the reviewed revision; public smoke subsequently passed for v3.9 (13 routes); final defense rehearsal and deployment-specific browser coverage remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
 
+## Direct six-plan audit follow-up — 11 December 2026
+
+[Detailed audit in Russian](docs/BDAPP_DIRECT_PLAN_AUDIT_20261211_RU.md) covers G1–G6, all ten A/B tasks and each component’s C1–C6 packages. [Recovered and current-revision execution evidence](reports/plan_audit_replay_20261211/README.md) preserves exact receipts, scope and remaining gates. The UTC fix is already merged through PR #192; no new model promotion or scientific acceptance.
+
 ## Start here — research prototype · reviewed 11 December 2026
 
 **Scientific priority:** [P0.1–P0.10 acceptance and conservative baseline policy](docs/BDAPP_P0_SCIENTIFIC_ACCEPTANCE_20261211.md).

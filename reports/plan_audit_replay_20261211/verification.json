@@ -1,0 +1,56 @@
+{
+  "base_commit": "ffb3f31",
+  "tested_commit": "30ae0bc2707df3c5585aa3e0cc5f3a27d0b91078",
+  "runner_exit_code": 0,
+  "root_pytest": {
+    "passed": 1271,
+    "warnings": 1,
+    "seconds": 34.7
+  },
+  "baseline_root_pytest": {
+    "passed": 1263,
+    "warnings": 6,
+    "seconds": 31.38
+  },
+  "focused_prefix_tests": 28,
+  "iteration19_frozen_files_checked": 8,
+  "attached_plan_matches": [
+    {
+      "attachment": "00_HealthCar_Master_Plan_RU(9).pdf",
+      "repository_path": "plans/00_master_plan.pdf",
+      "sha256": "c90276580ff9cc5eef6cb0400d769dae36c8ff4dd85c02102855972bd04e24aa",
+      "byte_equal": true
+    },
+    {
+      "attachment": "01_HealthCar_Battery_Subplan_RU(8).pdf",
+      "repository_path": "plans/01_battery_subplan.pdf",
+      "sha256": "9dd54d6b9ac5b8a36ab00d32f54346dc1b2c041c032b6db0a8a5e7797e0d403c",
+      "byte_equal": true
+    },
+    {
+      "attachment": "02_HealthCar_Motor_Subplan_RU(8).pdf",
+      "repository_path": "plans/02_motor_subplan.pdf",
+      "sha256": "d0b5180e010e04ef266f4ee706877ffc5cbb568f4c4bba5199844ef0ee0e34c7",
+      "byte_equal": true
+    },
+    {
+      "attachment": "03_HealthCar_Inverter_Subplan_RU(8).pdf",
+      "repository_path": "plans/03_inverter_subplan.pdf",
+      "sha256": "b1347b766a7c7e69300c4269fae41238699e55a496d58ff794d40d2708544a39",
+      "byte_equal": true
+    },
+    {
+      "attachment": "04_HealthCar_Thermal_Subplan_RU(8).pdf",
+      "repository_path": "plans/04_thermal_subplan.pdf",
+      "sha256": "1af856c9242e3b3713eeef85753556946455c223e5ec5f390b7b544f5a72fcb8",
+      "byte_equal": true
+    },
+    {
+      "attachment": "05_HealthCar_Charging_Subplan_RU(8).pdf",
+      "repository_path": "plans/05_charging_subplan.pdf",
+      "sha256": "62722ebba35117b30a358333710b9307bd0e39d5115dba08b76e416dd6634872",
+      "byte_equal": true
+    }
+  ],
+  "scientific_acceptance": false
+}

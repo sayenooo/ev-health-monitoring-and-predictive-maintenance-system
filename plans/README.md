@@ -12,3 +12,5 @@ These six PDFs are the original **v2.0 plans dated 19 October 2026**. Their hist
 | [05 Charging](05_charging_subplan.pdf) | Selected response and session-risk research executed |
 
 Use [capability_registry.csv](capability_registry.csv) for the ten A/B tasks and [NEXT_RESEARCH_GATES.md](NEXT_RESEARCH_GATES.md) for next work. An executed study can retain a failed improvement criterion; source-domain evidence does not automatically establish complete EV-component validity.
+
+Latest direct PDF audit: [G1–G6 and five C1–C6 subplans](../docs/BDAPP_DIRECT_PLAN_AUDIT_20261211_RU.md), with a new revision-bound archive execution and explicit remaining gates.
