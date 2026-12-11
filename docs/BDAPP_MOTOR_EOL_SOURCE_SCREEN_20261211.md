@@ -23,3 +23,7 @@ Metadata run 48737050108 SUCCESS, [receipt](../reports/motor_eol_source_audit_20
 ## Zhu et al. production-motor inquiry
 
 [Engineering Research Express 8 (2026), 195403](https://doi.org/10.1088/2631-8695/aeaac5), [publisher issue](https://iopscience.iop.org/issue/2631-8695/8/19), reports 1000 production NEV drive motors and motor-disjoint splits. Corresponding author Yibo Hu identified in accepted manuscript title-page search result. Source access, original signal bandwidth, measured load/force, component-specific fault adjudication, identity non-overlap and rights remain unverified. An academic access inquiry is prepared as a private draft, not sent. No scoring or independent acceptance. Prior inquiries remain outstanding. QAS5 and Lenze archive runs still in progress at this inspection.
+
+### Production-motor inquiry sent
+
+On 11 December 2026 the prepared Zhu/Hu academic inquiry was sent with student authorization. Mail service confirms SENT only; no delivery, reply, access approval or dataset admission established. No private correspondence or personal identifiers published. QAS5 and Lenze archive jobs remain in progress at this checkpoint. P0.5 OPEN.
