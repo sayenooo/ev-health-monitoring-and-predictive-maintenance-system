@@ -11,7 +11,7 @@
 | Task traceability | [Six-plan audit](BDAPP_FULL_PLAN_AUDIT_20261211.md), [current decision ledger](BDAPP_P0_P3_STATUS_20261211.md) |
 | Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
 | Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md), [102.44 s source-kit replay](../reports/defense_source_kit_replay_20261211/README.md) |
-| Product acceptance | [Public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
+| Product acceptance | [Current deployment and smoke receipt](../reports/defense_public_deployment_20261211.md) · [Earlier public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
 | Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) · [Historical research and remaining PR catalog](BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) |
 
 Ten research tasks were executed. Battery A remains below the recall gate, and measured-prefix Charging B and independent physical-EV validation remain open. Report negative baseline comparisons transparently. The published deck preserves the earlier verified 164.24-second run; 92.58 seconds is a later exact-checkout end-to-end run; 102.44 seconds is a later source-kit computational workflow, without wrapper timing or full Git checkout. These are separate offline checks, not speed or live latency comparisons. Public cloud accounts and private Thermal/Charging model hosting remain gated.
