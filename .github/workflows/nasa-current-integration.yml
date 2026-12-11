@@ -1,0 +1,53 @@
+name: NASA independent current integration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nasa-current-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mirror-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2
+      - run: python -m pytest -q tests/test_audit_nasa_primary_capacity.py tests/test_audit_nasa_current_integration.py
+      - name: Retrieve and verify revision-pinned third-party MAT copies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nasa-mirror"
+          python - <<'PY'
+          import hashlib, pathlib, urllib.request, zipfile, os
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"nasa-mirror"
+          revision="955ba1638603223b2698054d95a02ef19d0404d4"
+          pins={"B0005":(15956874,"8ecf6c78caf437a36fec60cf02470510b46e9162"),
+                "B0006":(16028159,"8867cf00c30a521848d83b2d31be3e162710e7ad"),
+                "B0007":(16049460,"d6289aa0c6b3126d98cfe7fdecfaec4a78d5eaad"),
+                "B0018":(8502218,"13ef3ffda5be655edc2ed08a52073aedf73b548b")}
+          with zipfile.ZipFile(root/"mirror.zip","x") as z:
+              for cell,(size,blob) in pins.items():
+                  url=f"https://raw.githubusercontent.com/Mo-Kanya/NN4SOH/{revision}/dataset/ARC-FY/{cell}.mat"
+                  with urllib.request.urlopen(url,timeout=60) as f:
+                      data=f.read(size+1)
+                  got=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                  if len(data)!=size or got!=blob:raise ValueError("mirror blob mismatch "+cell)
+                  print(cell,len(data),got,hashlib.sha256(data).hexdigest(),flush=True)
+                  z.writestr(cell+".mat",data)
+          PY
+      - name: Integrate raw measured current and compare published capacity
+        run: python scripts/audit_nasa_current_integration.py "$RUNNER_TEMP/nasa-mirror/mirror.zip" --output "$RUNNER_TEMP/nasa-current-integration.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nasa-current-integration
+          path: ${{ runner.temp }}/nasa-current-integration.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/nasa-mirror"
