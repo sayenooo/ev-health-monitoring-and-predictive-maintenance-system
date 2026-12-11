@@ -25,3 +25,5 @@ jobs:
           path: ${{ runner.temp }}/qas-full-static.json
           if-no-files-found: warn
           retention-days: 7
+
+# Explicit trigger after source evidence commit.
