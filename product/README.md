@@ -117,3 +117,7 @@ Local-vehicle worklist of validated saved-report deviations, linked status and t
 ## v2.9 candidate — cockpit UX redesign
 
 Five dedicated in-page views with sticky touch navigation, shared vehicle/report/source context, enlarged 3D area, compact component measurement badges, separate predictions, check, worklist and data panels. Review-to-component links return to Vehicle without reloading; engineering tools remain in the dock. Responsive checks exercise all five views at three widths. Existing source separation and limitations unchanged. Await CI; visual quality and usability on real automotive displays have not been validated.
+
+## v3.0 candidate — integrated demonstration release
+
+Quick labeled synthetic preview and source chooser from cockpit header; explicit preview exit; no stale local worklist after invalid garage reload; no-data task explanation; shorter landscape viewport navigation and focus affordance. Browser acceptance covers first-use preview, exit, delayed analysis response after cancellation, invalid storage and all five views. Existing research boundaries and disabled cloud unchanged. No actual vehicle connection. Await CI and independent public smoke before declaring release accepted.
