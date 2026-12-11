@@ -1,0 +1,23 @@
+# Charging B — prospective prefix protocol candidate
+
+11 December 2026. Existing session-start model and original 30-minute target remain unchanged. This extension is not a trained model or a validated prediction capability.
+
+## Admission
+
+| Source | Observed publisher metadata | Decision |
+|---|---|---|
+| [Jiaxing Figshare v3](https://doi.org/10.6084/m9.figshare.28182251.v3) | Verified original transaction ZIP; start/end and technical end codes, no linked current-session measured time series in the existing feature pipeline | Session-start reference only. Request synchronized current/voltage/power/SOC samples, per-sample receipt clocks, activity state, end code and report clocks. |
+| [Autosun / PolyU Mendeley v3](https://data.mendeley.com/datasets/c7gg94tmvz/3), [paper](https://doi.org/10.1038/s41467-025-67703-7) | 30 stations, nominal one-minute current/voltage/power and SOC, provider binary mixed battery-fault/thermal-disconnection labels. Long-session subset 21,175 sequences / 1,547,432 samples; processed release downsamples normal data. No confirmed exact technical termination event time, station/vehicle identity linkage or receipt timestamps in published column list. Long-session subset excludes early completed sessions by construction. | Candidate for separate retrospective charging-side fault screening; NOT_ADMITTED for existing 30-minute technical termination target or frozen Battery A. No bytes downloaded, labels inspected or scoring. |
+| [ACN-Data](https://ev.caltech.edu/dataset) | Measured current and pilot signal series; technical end-code outcome not established | NOT_ADMITTED for target; possible separate telemetry schema evaluation. |
+
+Do not join distinct providers by row position, fabricate report timestamps, treat binary battery label as technical termination or estimate population risk from downsampled controls without adjudication. Metadata access is not independent network validation.
+
+## Candidate prospective design (freeze before outcomes)
+
+- Landmark at 5, 10, 15 minutes after reported start; eligible only if the session is independently known to be active at that instant. Target remains a reported compatible technical-code termination strictly after landmark and at or before start +30 minutes. Remaining horizon 25/20/15 minutes; do not reinterpret it as rolling 30 minutes.
+- Positive/competing outcomes and complete observation through start+30 must be independently documented. Exclude unknown ascertainment from scoring, report coverage and exclusions; do not label missing as negative.
+- Input measured_at <= received_at <= issue, source-local session identity, explicit timezone, current A, voltage V, power kW, SOC %, maximum age/gap 120 s, minimum three observations. Abstain if insufficient, no interpolation or future outcome features. Code returns features only, no probability.
+- Predeclare network/physical post and session grouping and forward time split, freeze outcome dictionary, fit/selection/calibration on development only. Compare prevalence conditional on landmark, a session-start baseline recalibrated on the same eligible development population, and prefix logistic/boosting. Do not compare unmatched test populations. Evaluate Brier, AP, ROC-AUC, recall, FPR, warning burden, lead time and coverage by landmark; retain 5% relative Brier usefulness criterion, no model promotion from exposed test outcomes. Separate cold-start and warm-history cases.
+- Real model fitting, independent network evaluation and physical fault interpretation remain blocked until admission. The prefix implementation and tests use only synthetic inputs.
+
+Reproduce synthetic tests: `python -m pytest -q tests/test_charging_prefix_features.py`.
