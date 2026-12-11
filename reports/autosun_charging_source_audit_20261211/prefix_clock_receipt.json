@@ -1,0 +1,57 @@
+{
+  "source_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+  "status": "AUTOSUN_SAMPLE_CLOCK_PREFIX_FEASIBILITY",
+  "transactions": 31448,
+  "qc": {
+    "rows": 1556000,
+    "naive_clock_rows": 1555999,
+    "duration_compared": 1555999,
+    "duration_within_60s": 1038242,
+    "negative_or_invalid_elapsed": 1,
+    "transactions_duplicate_sample_time": 6534,
+    "transactions_start_conflict": 0
+  },
+  "owner_count_distribution": {
+    "1": 31448
+  },
+  "landmarks": {
+    "5": {
+      "transactions": 31448,
+      "duplicate_prefix_clock": 5633,
+      "fewer_than_three": 4089,
+      "sample_time_only_candidate": 21255,
+      "last_sample_exactly_at_landmark": 388,
+      "stale_or_gap": 286,
+      "no_observed_prefix": 185
+    },
+    "10": {
+      "transactions": 31448,
+      "duplicate_prefix_clock": 5667,
+      "fewer_than_three": 4060,
+      "stale_or_gap": 1543,
+      "sample_time_only_candidate": 20055,
+      "last_sample_exactly_at_landmark": 364,
+      "no_observed_prefix": 123
+    },
+    "15": {
+      "transactions": 31448,
+      "duplicate_prefix_clock": 5687,
+      "fewer_than_three": 4046,
+      "stale_or_gap": 2520,
+      "sample_time_only_candidate": 19109,
+      "last_sample_exactly_at_landmark": 348,
+      "no_observed_prefix": 86
+    }
+  },
+  "label_read_for_scoring": false,
+  "receipt_clock_verified": false,
+  "activity_confirmed": false,
+  "measurement_units_verified": false,
+  "compatible_termination_target_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48745236748,
+  "job_id": 149847099444,
+  "executed_commit": "37d83dab96afdbad2029917b4af0ffbf18107e20",
+  "evidence_source": "actual hosted job stdout"
+}

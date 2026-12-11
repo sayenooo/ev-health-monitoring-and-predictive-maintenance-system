@@ -1,0 +1,30 @@
+name: Jiaxing retrospective start-clock baseline
+on:
+  push:
+    branches: [research/charging-autosun-source-audit-20261211]
+    paths: ['scripts/audit_jiaxing_start_clock_baseline.py', '.github/workflows/jiaxing-start-clock-baseline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 joblib==1.5.1 threadpoolctl==3.6.0
+      - run: python scripts/audit_jiaxing_start_clock_baseline.py --output "$RUNNER_TEMP/jiaxing-baseline.json"
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jiaxing-start-clock-baseline
+          path: ${{ runner.temp }}/jiaxing-baseline.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,27 @@
+name: Jiaxing charging source inventory
+on:
+  push:
+    branches: [research/charging-autosun-source-audit-20261211]
+    paths: ['scripts/audit_jiaxing_charging_source.py', '.github/workflows/jiaxing-charging-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/audit_jiaxing_charging_source.py
+      - run: python scripts/audit_jiaxing_charging_source.py --output "$RUNNER_TEMP/jiaxing-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jiaxing-charging-source
+          path: ${{ runner.temp }}/jiaxing-receipt.json
+          if-no-files-found: error
+          retention-days: 30

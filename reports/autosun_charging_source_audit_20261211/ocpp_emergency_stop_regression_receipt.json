@@ -1,0 +1,73 @@
+{
+  "status": "OCPP_SYNTHETIC_E2E",
+  "passed": 15,
+  "checks": [
+    "regression_suites",
+    "raw_messages_to_two_lifecycles",
+    "three_landmarks_two_candidates",
+    "unmapped_outcomes_not_labels",
+    "permission_missing",
+    "receipt_missing",
+    "late_receipt",
+    "activity_missing",
+    "wrong_activity_connector",
+    "identity_missing",
+    "cross_capture_duplicate",
+    "cross_capture_block",
+    "malformed_capture_blocks",
+    "incomplete_capture_blocks",
+    "no_real_authorization"
+  ],
+  "previous_guard_checks": 38,
+  "synthetic_example": {
+    "qc": {
+      "lines": 26,
+      "transaction_keys": 2,
+      "complete_recorded_lifecycle": 2
+    },
+    "overlap": {
+      "missing_identity_records": 0,
+      "exact_session_cross_capture_groups": 0,
+      "shared_physical_post_groups": 0,
+      "shared_physical_vehicle_groups": 0,
+      "shared_network_groups": 0,
+      "cross_capture_interval_overlap_events": 0
+    },
+    "capture_quality_clear": true,
+    "landmarks": {
+      "5": {
+        "counts": {
+          "recorded_end_after_landmark": 2,
+          "technical_candidate_unmapped": 1,
+          "structural_review_candidate": 2,
+          "competing_candidate_unmapped": 1
+        },
+        "blockers": {}
+      },
+      "10": {
+        "counts": {
+          "recorded_end_after_landmark": 2,
+          "technical_candidate_unmapped": 1,
+          "structural_review_candidate": 2,
+          "competing_candidate_unmapped": 1
+        },
+        "blockers": {}
+      },
+      "15": {
+        "counts": {
+          "recorded_end_after_landmark": 2,
+          "technical_candidate_unmapped": 1,
+          "structural_review_candidate": 2,
+          "competing_candidate_unmapped": 1
+        },
+        "blockers": {}
+      }
+    },
+    "real_source_authorized": false,
+    "training_labels_created": 0,
+    "scientific_acceptance": false
+  },
+  "real_payload_read": false,
+  "real_sessions_scored": 0,
+  "scientific_acceptance": false
+}

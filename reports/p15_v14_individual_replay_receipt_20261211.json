@@ -1,0 +1,132 @@
+{
+  "status": "V14_DEVELOPMENT_REPLAY",
+  "replay_matches_historical": true,
+  "score_rows": 347,
+  "independent_auc_ap_confusion_checks": 21,
+  "comparisons": [
+    {
+      "brand": "brand1",
+      "matches_all": true,
+      "delta": {
+        "evs": 0,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "auc": 0,
+        "AP": 0,
+        "partial_auc_fpr010": 0
+      },
+      "actual": {
+        "brand": "brand1",
+        "evs": 198,
+        "TN": 155,
+        "FP": 13,
+        "FN": 11,
+        "TP": 19,
+        "auc": 0.8353174603174605,
+        "AP": 0.6197770719404684,
+        "partial_auc_fpr010": 0.7538638262322472,
+        "recall": 0.6333333333333333,
+        "fpr": 0.07738095238095238,
+        "prevalence": 0.15151515151515152,
+        "recall_ci95": [
+          0.43855984901195755,
+          0.8007013749879655
+        ],
+        "fpr_ci95": [
+          0.04184445176190326,
+          0.12868880045643227
+        ],
+        "numeric_gates_met": false
+      }
+    },
+    {
+      "brand": "brand2",
+      "matches_all": true,
+      "delta": {
+        "evs": 0,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "auc": 0,
+        "AP": 0,
+        "partial_auc_fpr010": 0
+      },
+      "actual": {
+        "brand": "brand2",
+        "evs": 49,
+        "TN": 31,
+        "FP": 2,
+        "FN": 6,
+        "TP": 10,
+        "auc": 0.7736742424242424,
+        "AP": 0.6881286661005865,
+        "partial_auc_fpr010": 0.7031000797448166,
+        "recall": 0.625,
+        "fpr": 0.06060606060606061,
+        "prevalence": 0.32653061224489793,
+        "recall_ci95": [
+          0.35434609430207814,
+          0.8480163249188779
+        ],
+        "fpr_ci95": [
+          0.0074258377422598025,
+          0.20226431252635502
+        ],
+        "numeric_gates_met": false
+      }
+    },
+    {
+      "brand": "brand3",
+      "matches_all": true,
+      "delta": {
+        "evs": 0,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "TP": 0,
+        "auc": 0,
+        "AP": 0,
+        "partial_auc_fpr010": 0
+      },
+      "actual": {
+        "brand": "brand3",
+        "evs": 100,
+        "TN": 83,
+        "FP": 8,
+        "FN": 3,
+        "TP": 6,
+        "auc": 0.945054945054945,
+        "AP": 0.4992360580595875,
+        "partial_auc_fpr010": 0.7230335454019665,
+        "recall": 0.6666666666666666,
+        "fpr": 0.08791208791208792,
+        "prevalence": 0.09,
+        "recall_ci95": [
+          0.29929505620854036,
+          0.9251453685803082
+        ],
+        "fpr_ci95": [
+          0.03872150228570739,
+          0.16589170174739576
+        ],
+        "numeric_gates_met": false
+      }
+    }
+  ],
+  "inner_fits": 120,
+  "final_fits": 15,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "historical_artifact_member_sha256": "69ee6c5afceca3d2d9a6a98e1ba00f5aa12137ac1f63433cc7c36e226434e922",
+  "per_vehicle_scores_published": false,
+  "independent_final_test": false,
+  "promotion_allowed": false,
+  "scientific_acceptance": false
+}

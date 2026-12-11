@@ -1,0 +1,24 @@
+{
+  "status": "OCPP_SYNTHETIC_GUARDS",
+  "passed": 15,
+  "checks": [
+    "complete_lifecycle",
+    "all_three_prefixes",
+    "same_id_different_charger",
+    "missing_stop",
+    "unacked_stop",
+    "unknown_reason_not_control",
+    "competing_reason",
+    "duplicate_exact_message",
+    "conflicting_message",
+    "future_sample_not_prefix",
+    "same_clock_conflict",
+    "wrong_connector",
+    "reused_transaction",
+    "malformed_quarantine",
+    "no_receipt_claim"
+  ],
+  "real_payload_read": false,
+  "real_sessions_scored": 0,
+  "scientific_acceptance": false
+}
