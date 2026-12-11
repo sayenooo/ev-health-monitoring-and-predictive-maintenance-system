@@ -29,6 +29,9 @@ EXPOSED = {
     "battery_brand3.tar.gz": (55469605, "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0"),
 }
 
+EXPECTED_SOURCE_SNIPPETS = {"battery_brand1.tar.gz": 476739, "battery_brand2.tar.gz": 194245, "battery_brand3.tar.gz": 29598}
+
+
 def verify(path, expected):
     size, sha = expected
     if path.stat().st_size != size:
@@ -85,7 +88,6 @@ def screen(candidates_dir, exposed_dir, candidate):
     if len(candidate_ids) != expected_candidate_ids[candidate]:
         raise ValueError(f"unexpected candidate ID count: {len(candidate_ids)}; snippets={candidate_count}")
     exposed_counts = {"battery_brand1.tar.gz": 198, "battery_brand2.tar.gz": 49, "battery_brand3.tar.gz": 100}
-    expected_source_snippets = {"battery_brand1.tar.gz": 476739, "battery_brand2.tar.gz": 194245, "battery_brand3.tar.gz": 29598}
     results = []
     all_hits = set()
     for name in EXPOSED:
@@ -97,8 +99,8 @@ def screen(candidates_dir, exposed_dir, candidate):
             seen.add(car)
             for other in index.get(h, ()):
                 pairs[(car, other)] += 1
-        if len(seen) != exposed_counts[name] or n != expected_source_snippets[name]:
-            raise ValueError(f"unexpected NC2023 inventory: {name}; IDs={len(seen)}/{exposed_counts[name]}; snippets={n}/{expected_source_snippets[name]}")
+        if len(seen) != exposed_counts[name] or n != EXPECTED_SOURCE_SNIPPETS[name]:
+            raise ValueError(f"unexpected NC2023 inventory: {name}; IDs={len(seen)}/{exposed_counts[name]}; snippets={n}/{EXPECTED_SOURCE_SNIPPETS[name]}")
         hits = {b for a, b in pairs}
         all_hits.update(hits)
         results.append(dict(source=name, scanned_snippets=n, released_ids=len(seen),
