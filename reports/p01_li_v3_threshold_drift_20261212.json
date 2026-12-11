@@ -1,0 +1,2261 @@
+{
+  "fault_onset_verified": false,
+  "independent_vehicle_validation": false,
+  "model_promoted": false,
+  "physical_vehicle_identity_verified": false,
+  "prior_confusion_parity": true,
+  "raw_data_published": false,
+  "scope": "secondary retrospective release-order distribution shift",
+  "score_results": {
+    "abs_residual_change_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.07135874877810362,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 38,
+            "median": 8,
+            "min": 2,
+            "q25": 6,
+            "q75": 11,
+            "q90": 14,
+            "q95": 16
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.32867132867132864,
+            "2": 0.9583333333333334,
+            "3": 0.8671875,
+            "4": 0.7468354430379747
+          },
+          "normal_ks_distance": 0.3611199175715305,
+          "normal_wasserstein_distance": 2.7297825684922463,
+          "normal_wasserstein_over_calibration_iqr": 0.5459565136984492,
+          "test_fpr": 0.12162162162162163,
+          "test_minus_calibration_fpr": 0.050262872843518006,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 48,
+            "median": 11,
+            "min": 3,
+            "q25": 9,
+            "q75": 13,
+            "q90": 15,
+            "q95": 16.650000000000006
+          },
+          "test_normal_tie_fraction": 0.06756756756756757,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 70,
+            "median": 12,
+            "min": 2,
+            "q25": 7,
+            "q75": 20,
+            "q90": 23,
+            "q95": 25
+          },
+          "test_recall": 0.4307116104868914,
+          "threshold": 14
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.09567198177676538,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 48,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 12,
+            "q90": 14,
+            "q95": 17
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.20072992700729927,
+            "2": 0.7021276595744681,
+            "3": 0.7272727272727273,
+            "4": 0.07692307692307693
+          },
+          "normal_ks_distance": 0.16537740909762336,
+          "normal_wasserstein_distance": 1.119617187682213,
+          "normal_wasserstein_over_calibration_iqr": 0.18660286461370215,
+          "test_fpr": 0.023890784982935155,
+          "test_minus_calibration_fpr": -0.07178119679383022,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 33,
+            "median": 8,
+            "min": 2,
+            "q25": 6,
+            "q75": 10,
+            "q90": 12,
+            "q95": 13.399999999999977
+          },
+          "test_normal_tie_fraction": 0.027303754266211604,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 74,
+            "median": 10,
+            "min": 2,
+            "q25": 8,
+            "q75": 15,
+            "q90": 18,
+            "q95": 20
+          },
+          "test_recall": 0.2596401028277635,
+          "threshold": 14
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.07738095238095238,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 48,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 12,
+            "q90": 14,
+            "q95": 16
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.11470588235294117,
+            "2": 0.8969072164948454,
+            "3": 0.9285714285714286,
+            "4": 0.3173076923076923
+          },
+          "normal_ks_distance": 0.08200652449118707,
+          "normal_wasserstein_distance": 0.8291216282013832,
+          "normal_wasserstein_over_calibration_iqr": 0.13818693803356388,
+          "test_fpr": 0.07975460122699386,
+          "test_minus_calibration_fpr": 0.002373648846041479,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 31,
+            "median": 9,
+            "min": 3,
+            "q25": 7,
+            "q75": 11,
+            "q90": 13,
+            "q95": 18.900000000000006
+          },
+          "test_normal_tie_fraction": 0.018404907975460124,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 54,
+            "median": 11,
+            "min": 2,
+            "q25": 7,
+            "q75": 17,
+            "q90": 21,
+            "q95": 25
+          },
+          "test_recall": 0.2972972972972973,
+          "threshold": 14
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.1,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 48,
+            "median": 8,
+            "min": 2,
+            "q25": 6,
+            "q75": 11,
+            "q90": 13.100000000000023,
+            "q95": 15
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.2375,
+            "2": 0.8561643835616438,
+            "3": 1,
+            "4": 0.05263157894736842
+          },
+          "normal_ks_distance": 0.15553559915262044,
+          "normal_wasserstein_distance": 1.2212489638021555,
+          "normal_wasserstein_over_calibration_iqr": 0.2442497927604311,
+          "test_fpr": 0.22077922077922077,
+          "test_minus_calibration_fpr": 0.12077922077922076,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 38,
+            "median": 10,
+            "min": 2,
+            "q25": 6,
+            "q75": 13,
+            "q90": 15,
+            "q95": 17
+          },
+          "test_normal_tie_fraction": 0.04329004329004329,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 92,
+            "median": 17,
+            "min": 5,
+            "q25": 12,
+            "q75": 21,
+            "q90": 29,
+            "q95": 34
+          },
+          "test_recall": 0.6444444444444445,
+          "threshold": 13
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.08622754491017964,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 48,
+            "median": 9,
+            "min": 2,
+            "q25": 7,
+            "q75": 12,
+            "q90": 14,
+            "q95": 16
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.042328042328042326,
+            "2": 0.8545454545454545,
+            "3": 0.9405940594059405,
+            "4": 0
+          },
+          "normal_ks_distance": 0.23192543484459652,
+          "normal_wasserstein_distance": 1.3062731679498152,
+          "normal_wasserstein_over_calibration_iqr": 0.26125463358996304,
+          "test_fpr": 0.05654761904761905,
+          "test_minus_calibration_fpr": -0.029679925862560595,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 38,
+            "median": 7,
+            "min": 3,
+            "q25": 6,
+            "q75": 10,
+            "q90": 14,
+            "q95": 15
+          },
+          "test_normal_tie_fraction": 0.047619047619047616,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 74,
+            "median": 12,
+            "min": 3,
+            "q25": 8,
+            "q75": 20,
+            "q90": 22,
+            "q95": 25
+          },
+          "test_recall": 0.43478260869565216,
+          "threshold": 14
+        }
+      ],
+      "max_fpr_increase": 0.12077922077922076,
+      "max_normal_ks_distance": 0.3611199175715305,
+      "max_test_fpr": 0.22077922077922077,
+      "min_test_recall": 0.2596401028277635,
+      "threshold_max": 14,
+      "threshold_min": 13
+    },
+    "fraction_unique_peer_extreme": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.26,
+            "q25": 0.82,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.15265118490924942,
+          "normal_wasserstein_distance": 0.04575440543182478,
+          "normal_wasserstein_over_calibration_iqr": 0.25419114128791537,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": 0,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.24,
+            "q25": 0.98,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_normal_tie_fraction": 0.6959459459459459,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.5,
+            "q25": 1,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_recall": 0,
+          "threshold": 1
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.24,
+            "q25": 0.84,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.04197796730079999,
+          "normal_wasserstein_distance": 0.014806844597168555,
+          "normal_wasserstein_over_calibration_iqr": 0.09254277873230346,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": 0,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.38,
+            "q25": 0.82,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_normal_tie_fraction": 0.5767918088737202,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.5,
+            "q25": 1,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_recall": 0,
+          "threshold": 1
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.24,
+            "q25": 0.82,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.13492672119972735,
+          "normal_wasserstein_distance": 0.054099352419904566,
+          "normal_wasserstein_over_calibration_iqr": 0.30055195788835865,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": 0,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.42,
+            "q25": 0.96,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_normal_tie_fraction": 0.6748466257668712,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.44,
+            "q25": 1,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_recall": 0,
+          "threshold": 1
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.24,
+            "q25": 0.92,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.3576402321083172,
+          "normal_wasserstein_distance": 0.1039017223910841,
+          "normal_wasserstein_over_calibration_iqr": 1.2987715298885518,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": 0,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 1,
+            "median": 0.86,
+            "min": 0.26,
+            "q25": 0.63,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_normal_tie_fraction": 0.2987012987012987,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.48,
+            "q25": 0.96,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_recall": 0,
+          "threshold": 1
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.24,
+            "q25": 0.8,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.14756914741944682,
+          "normal_wasserstein_distance": 0.047677644710578844,
+          "normal_wasserstein_over_calibration_iqr": 0.23838822355289427,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": 0,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.5,
+            "q25": 0.96,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_normal_tie_fraction": 0.6517857142857143,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 1,
+            "median": 1,
+            "min": 0.5,
+            "q25": 0.98,
+            "q75": 1,
+            "q90": 1,
+            "q95": 1
+          },
+          "test_recall": 0,
+          "threshold": 1
+        }
+      ],
+      "max_fpr_increase": 0,
+      "max_normal_ks_distance": 0.3576402321083172,
+      "max_test_fpr": 0,
+      "min_test_recall": 0,
+      "threshold_max": 1,
+      "threshold_min": 1
+    },
+    "max_abs_residual_step_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09872922776148582,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 76,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 12,
+            "q90": 17,
+            "q95": 22.899999999999977
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.2634032634032634,
+            "2": 0.6944444444444444,
+            "3": 0.625,
+            "4": 0.6329113924050633
+          },
+          "normal_ks_distance": 0.314060394705556,
+          "normal_wasserstein_distance": 3.0727787905207267,
+          "normal_wasserstein_over_calibration_iqr": 0.5121297984201211,
+          "test_fpr": 0.14864864864864866,
+          "test_minus_calibration_fpr": 0.049919420887162835,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 51,
+            "median": 11,
+            "min": 4,
+            "q25": 9,
+            "q75": 14,
+            "q90": 21,
+            "q95": 27
+          },
+          "test_normal_tie_fraction": 0.013513513513513514,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 92,
+            "median": 13,
+            "min": 3,
+            "q25": 8,
+            "q75": 19,
+            "q90": 26,
+            "q95": 34.349999999999966
+          },
+          "test_recall": 0.3258426966292135,
+          "threshold": 17
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.08769931662870159,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 76,
+            "median": 10,
+            "min": 2,
+            "q25": 7,
+            "q75": 13,
+            "q90": 19,
+            "q95": 24
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.09854014598540146,
+            "2": 0.3191489361702128,
+            "3": 0.2727272727272727,
+            "4": 0.06153846153846154
+          },
+          "normal_ks_distance": 0.16894975393968606,
+          "normal_wasserstein_distance": 1.6134559618120625,
+          "normal_wasserstein_over_calibration_iqr": 0.2689093269686771,
+          "test_fpr": 0.06825938566552901,
+          "test_minus_calibration_fpr": -0.019439930963172578,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 41,
+            "median": 8,
+            "min": 2,
+            "q25": 6,
+            "q75": 11,
+            "q90": 15.600000000000023,
+            "q95": 21
+          },
+          "test_normal_tie_fraction": 0.0034129692832764505,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 82,
+            "median": 10,
+            "min": 2,
+            "q25": 7,
+            "q75": 15,
+            "q90": 20,
+            "q95": 24.599999999999966
+          },
+          "test_recall": 0.11311053984575835,
+          "threshold": 19
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.09424603174603174,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 76,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 13,
+            "q90": 17,
+            "q95": 23
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.1264705882352941,
+            "2": 0.6288659793814433,
+            "3": 0.42857142857142855,
+            "4": 0.23076923076923078
+          },
+          "normal_ks_distance": 0.21209465381244522,
+          "normal_wasserstein_distance": 1.4682539682539681,
+          "normal_wasserstein_over_calibration_iqr": 0.20975056689342403,
+          "test_fpr": 0.17177914110429449,
+          "test_minus_calibration_fpr": 0.07753310935826274,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 47,
+            "median": 9,
+            "min": 5,
+            "q25": 8,
+            "q75": 13,
+            "q90": 20,
+            "q95": 24.900000000000006
+          },
+          "test_normal_tie_fraction": 0.006134969325153374,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 97,
+            "median": 10,
+            "min": 3,
+            "q25": 7,
+            "q75": 17,
+            "q90": 22,
+            "q95": 27
+          },
+          "test_recall": 0.20463320463320464,
+          "threshold": 17
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.09680851063829787,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 51,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 12,
+            "q90": 18,
+            "q95": 23.049999999999955
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.0625,
+            "2": 0.5,
+            "3": 0.7039473684210527,
+            "4": 0
+          },
+          "normal_ks_distance": 0.09770194344662429,
+          "normal_wasserstein_distance": 0.9804550059869198,
+          "normal_wasserstein_over_calibration_iqr": 0.16340916766448663,
+          "test_fpr": 0.08225108225108226,
+          "test_minus_calibration_fpr": -0.014557428387215618,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 76,
+            "median": 9,
+            "min": 2,
+            "q25": 6,
+            "q75": 14,
+            "q90": 17,
+            "q95": 21.5
+          },
+          "test_normal_tie_fraction": 0.008658008658008658,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 128,
+            "median": 17,
+            "min": 4,
+            "q25": 11,
+            "q75": 23,
+            "q90": 34.10000000000002,
+            "q95": 46.549999999999955
+          },
+          "test_recall": 0.4111111111111111,
+          "threshold": 18
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09700598802395209,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 76,
+            "median": 9,
+            "min": 2,
+            "q25": 7,
+            "q75": 13,
+            "q90": 18,
+            "q95": 23
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.047619047619047616,
+            "2": 0.38181818181818183,
+            "3": 0.5544554455445545,
+            "4": 0
+          },
+          "normal_ks_distance": 0.18748574280011407,
+          "normal_wasserstein_distance": 1.0996685201026526,
+          "normal_wasserstein_over_calibration_iqr": 0.18327808668377543,
+          "test_fpr": 0.08630952380952381,
+          "test_minus_calibration_fpr": -0.010696464214428283,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 43,
+            "median": 8,
+            "min": 2,
+            "q25": 5,
+            "q75": 12,
+            "q90": 17,
+            "q95": 23
+          },
+          "test_normal_tie_fraction": 0.005952380952380952,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 66,
+            "median": 12,
+            "min": 3,
+            "q25": 9,
+            "q75": 18,
+            "q90": 24,
+            "q95": 33.80000000000001
+          },
+          "test_recall": 0.2492753623188406,
+          "threshold": 18
+        }
+      ],
+      "max_fpr_increase": 0.07753310935826274,
+      "max_normal_ks_distance": 0.314060394705556,
+      "max_test_fpr": 0.17177914110429449,
+      "min_test_recall": 0.11311053984575835,
+      "threshold_max": 19,
+      "threshold_min": 17
+    },
+    "mean_abs_peer_residual_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09775171065493646,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 27.02,
+            "median": 13.62,
+            "min": 3.52,
+            "q25": 9.72,
+            "q75": 18.47,
+            "q90": 21.236,
+            "q95": 22.598
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.9627039627039627,
+            "2": 0.8472222222222222,
+            "3": 0.5390625,
+            "4": 1
+          },
+          "normal_ks_distance": 0.1579350611608676,
+          "normal_wasserstein_distance": 1.5524610974610975,
+          "normal_wasserstein_over_calibration_iqr": 0.17742412542412547,
+          "test_fpr": 0.0945945945945946,
+          "test_minus_calibration_fpr": -0.003157116060341858,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 23.02,
+            "median": 16.229999999999997,
+            "min": 5.06,
+            "q25": 11.4,
+            "q75": 19.835,
+            "q90": 21.192,
+            "q95": 21.945
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 595.54,
+            "median": 27.86,
+            "min": 8.58,
+            "q25": 23.055,
+            "q75": 40.75,
+            "q90": 123.14999999999996,
+            "q95": 265.2539999999996
+          },
+          "test_recall": 0.848314606741573,
+          "threshold": 21.24
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.09908883826879271,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 27.02,
+            "median": 15.42,
+            "min": 3.9,
+            "q25": 10.02,
+            "q75": 19.11,
+            "q90": 21.838000000000005,
+            "q95": 22.8
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.9452554744525548,
+            "2": 0.9148936170212766,
+            "3": 0.22727272727272727,
+            "4": 1
+          },
+          "normal_ks_distance": 0.2713893661517411,
+          "normal_wasserstein_distance": 2.4087759957085217,
+          "normal_wasserstein_over_calibration_iqr": 0.26499185871380876,
+          "test_fpr": 0.017064846416382253,
+          "test_minus_calibration_fpr": -0.08202399185241045,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 23.4,
+            "median": 11.2,
+            "min": 3.52,
+            "q25": 9.7,
+            "q75": 16.2,
+            "q90": 19.072,
+            "q95": 20.584
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 198.76,
+            "median": 28,
+            "min": 6.82,
+            "q25": 22.98,
+            "q75": 83.02,
+            "q90": 115.91999999999999,
+            "q95": 153.40399999999997
+          },
+          "test_recall": 0.8226221079691517,
+          "threshold": 21.88
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.09821428571428571,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 27.02,
+            "median": 13.5,
+            "min": 3.52,
+            "q25": 9.594999999999999,
+            "q75": 18.465,
+            "q90": 21.086000000000002,
+            "q95": 22.34
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.9970588235294118,
+            "2": 0.9072164948453608,
+            "3": 0.16071428571428573,
+            "4": 1
+          },
+          "normal_ks_distance": 0.19711632096601422,
+          "normal_wasserstein_distance": 1.766767455448437,
+          "normal_wasserstein_over_calibration_iqr": 0.19918460602575386,
+          "test_fpr": 0.13496932515337423,
+          "test_minus_calibration_fpr": 0.03675503943908852,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 24.88,
+            "median": 15.96,
+            "min": 4.08,
+            "q25": 12.35,
+            "q75": 19.32,
+            "q90": 22.868000000000002,
+            "q95": 23.552
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 341.92,
+            "median": 30.68,
+            "min": 7.38,
+            "q25": 25.895,
+            "q75": 72.86,
+            "q90": 170.482,
+            "q95": 226.13599999999997
+          },
+          "test_recall": 0.88996138996139,
+          "threshold": 21.1
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.09893617021276596,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 24.88,
+            "median": 15,
+            "min": 3.52,
+            "q25": 10.42,
+            "q75": 18.8,
+            "q90": 20.98,
+            "q95": 22.180999999999997
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.9875,
+            "2": 0.7328767123287672,
+            "3": 0.3092105263157895,
+            "4": 1
+          },
+          "normal_ks_distance": 0.28242608455374413,
+          "normal_wasserstein_distance": 2.460564152159897,
+          "normal_wasserstein_over_calibration_iqr": 0.2936234071789853,
+          "test_fpr": 0.14285714285714285,
+          "test_minus_calibration_fpr": 0.04392097264437689,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 27.02,
+            "median": 10.26,
+            "min": 3.92,
+            "q25": 7.88,
+            "q75": 17.71,
+            "q90": 22.46,
+            "q95": 24.310000000000002
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 215.8,
+            "median": 25.02,
+            "min": 7.1,
+            "q25": 17.244999999999997,
+            "q75": 29.36,
+            "q90": 32.62400000000001,
+            "q95": 41.06399999999994
+          },
+          "test_recall": 0.6777777777777778,
+          "threshold": 20.98
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09940119760479042,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 27.02,
+            "median": 13.08,
+            "min": 3.52,
+            "q25": 9.33,
+            "q75": 18.11,
+            "q90": 21.024,
+            "q95": 22.786
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.9841269841269841,
+            "2": 0.8545454545454545,
+            "3": 0,
+            "4": 1
+          },
+          "normal_ks_distance": 0.18830196749358427,
+          "normal_wasserstein_distance": 1.6838767465069862,
+          "normal_wasserstein_over_calibration_iqr": 0.19178550643587544,
+          "test_fpr": 0.12202380952380952,
+          "test_minus_calibration_fpr": 0.022622611919019098,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 23.38,
+            "median": 16.5,
+            "min": 3.9,
+            "q25": 11.620000000000001,
+            "q75": 19.130000000000003,
+            "q90": 21.43,
+            "q95": 22.225
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 91.64,
+            "median": 25.14,
+            "min": 7.84,
+            "q25": 16.54,
+            "q75": 31.8,
+            "q90": 40.204,
+            "q95": 43.400000000000006
+          },
+          "test_recall": 0.6782608695652174,
+          "threshold": 21.04
+        }
+      ],
+      "max_fpr_increase": 0.04392097264437689,
+      "max_normal_ks_distance": 0.28242608455374413,
+      "max_test_fpr": 0.14285714285714285,
+      "min_test_recall": 0.6777777777777778,
+      "threshold_max": 21.88,
+      "threshold_min": 20.98
+    },
+    "p95_abs_peer_residual_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09970674486803519,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 48,
+            "median": 18,
+            "min": 5,
+            "q25": 13,
+            "q75": 22,
+            "q90": 25.089999999999993,
+            "q95": 28.089999999999993
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.8601398601398601,
+            "2": 1,
+            "3": 0.5546875,
+            "4": 1
+          },
+          "normal_ks_distance": 0.10565110565110565,
+          "normal_wasserstein_distance": 0.8894943330427209,
+          "normal_wasserstein_over_calibration_iqr": 0.09883270367141343,
+          "test_fpr": 0.12162162162162163,
+          "test_minus_calibration_fpr": 0.021914876753586443,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 51.64999999999999,
+            "median": 19,
+            "min": 6,
+            "q25": 13,
+            "q75": 22.025,
+            "q90": 26.964999999999982,
+            "q95": 28.650000000000006
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 600.1,
+            "median": 31,
+            "min": 10,
+            "q25": 27.025,
+            "q75": 45.412499999999994,
+            "q90": 133.79999999999995,
+            "q95": 268.5574999999996
+          },
+          "test_recall": 0.7921348314606742,
+          "threshold": 25.099999999999994
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.0979498861047836,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 51.64999999999999,
+            "median": 19,
+            "min": 5,
+            "q25": 14,
+            "q75": 23,
+            "q90": 26,
+            "q95": 29
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.8029197080291971,
+            "2": 0.851063829787234,
+            "3": 0.22727272727272727,
+            "4": 1
+          },
+          "normal_ks_distance": 0.2837468027708024,
+          "normal_wasserstein_distance": 2.9951994915530955,
+          "normal_wasserstein_over_calibration_iqr": 0.3327999435058995,
+          "test_fpr": 0.034129692832764506,
+          "test_minus_calibration_fpr": -0.0638201932720191,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 35,
+            "median": 16,
+            "min": 5,
+            "q25": 13,
+            "q75": 19,
+            "q90": 21.46,
+            "q95": 23.249999999999968
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 205,
+            "median": 33,
+            "min": 8.549999999999997,
+            "q25": 26,
+            "q75": 85,
+            "q90": 118.79999999999995,
+            "q95": 160.32999999999998
+          },
+          "test_recall": 0.7352185089974294,
+          "threshold": 26
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.08531746031746032,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 51.64999999999999,
+            "median": 18,
+            "min": 5,
+            "q25": 13,
+            "q75": 21,
+            "q90": 24.894999999999996,
+            "q95": 28.16499999999999
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.9764705882352941,
+            "2": 0.9484536082474226,
+            "3": 0.35714285714285715,
+            "4": 1
+          },
+          "normal_ks_distance": 0.30131341902814296,
+          "normal_wasserstein_distance": 3.1749147920927054,
+          "normal_wasserstein_over_calibration_iqr": 0.3968643490115882,
+          "test_fpr": 0.22085889570552147,
+          "test_minus_calibration_fpr": 0.13554143538806115,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 38.949999999999974,
+            "median": 22,
+            "min": 5.549999999999997,
+            "q25": 17,
+            "q75": 24.92499999999999,
+            "q90": 27,
+            "q95": 27.975
+          },
+          "test_normal_tie_fraction": 0.03067484662576687,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 346.55,
+            "median": 37,
+            "min": 10,
+            "q25": 30,
+            "q75": 76.05,
+            "q90": 173.3,
+            "q95": 229.38249999999994
+          },
+          "test_recall": 0.9073359073359073,
+          "threshold": 25
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.09042553191489362,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 51.64999999999999,
+            "median": 18,
+            "min": 5,
+            "q25": 14.074999999999996,
+            "q75": 21.662499999999998,
+            "q90": 25,
+            "q95": 27
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.98125,
+            "2": 0.7808219178082192,
+            "3": 0.2631578947368421,
+            "4": 1
+          },
+          "normal_ks_distance": 0.2823109514598876,
+          "normal_wasserstein_distance": 2.6255904025052965,
+          "normal_wasserstein_over_calibration_iqr": 0.34604156869921526,
+          "test_fpr": 0.16017316017316016,
+          "test_minus_calibration_fpr": 0.06974762825826654,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 46,
+            "median": 15,
+            "min": 8,
+            "q25": 10,
+            "q75": 23,
+            "q90": 29,
+            "q95": 30
+          },
+          "test_normal_tie_fraction": 0.012987012987012988,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 219,
+            "median": 33.775,
+            "min": 10,
+            "q25": 23.549999999999997,
+            "q75": 38.55,
+            "q90": 47.56,
+            "q95": 77.26999999999956
+          },
+          "test_recall": 0.6755555555555556,
+          "threshold": 25
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09940119760479042,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 51.64999999999999,
+            "median": 17.099999999999994,
+            "min": 5,
+            "q25": 13,
+            "q75": 22,
+            "q90": 26,
+            "q95": 29
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.8518518518518519,
+            "2": 0.9636363636363636,
+            "3": 0.13861386138613863,
+            "4": 1
+          },
+          "normal_ks_distance": 0.18005774165953806,
+          "normal_wasserstein_distance": 1.8009586184773316,
+          "normal_wasserstein_over_calibration_iqr": 0.20010651316414796,
+          "test_fpr": 0.03869047619047619,
+          "test_minus_calibration_fpr": -0.06071072141431423,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 48,
+            "median": 19,
+            "min": 5,
+            "q25": 16,
+            "q75": 21,
+            "q90": 24.275,
+            "q95": 25.574999999999996
+          },
+          "test_normal_tie_fraction": 0.005952380952380952,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 94.55,
+            "median": 31.549999999999997,
+            "min": 9,
+            "q25": 22,
+            "q75": 39.55,
+            "q90": 49,
+            "q95": 52.910000000000004
+          },
+          "test_recall": 0.663768115942029,
+          "threshold": 26
+        }
+      ],
+      "max_fpr_increase": 0.13554143538806115,
+      "max_normal_ks_distance": 0.30131341902814296,
+      "max_test_fpr": 0.22085889570552147,
+      "min_test_recall": 0.663768115942029,
+      "threshold_max": 26,
+      "threshold_min": 25
+    },
+    "residual_sd_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09970674486803519,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 14.751759217123901,
+            "median": 4.333543584642943,
+            "min": 1.446236495183274,
+            "q25": 3.2480748946596814,
+            "q75": 5.866067896667606,
+            "q90": 7.502508963517302,
+            "q95": 8.346709231695314
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.34265734265734266,
+            "2": 1,
+            "3": 0.9296875,
+            "4": 0.759493670886076
+          },
+          "normal_ks_distance": 0.4881443026604317,
+          "normal_wasserstein_distance": 1.4123906772021344,
+          "normal_wasserstein_over_calibration_iqr": 0.5394936793638759,
+          "test_fpr": 0.16891891891891891,
+          "test_minus_calibration_fpr": 0.06921217405088373,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 13.976108185042072,
+            "median": 5.950276544023014,
+            "min": 2.1339165869358623,
+            "q25": 5.275341045597852,
+            "q75": 6.81935579681344,
+            "q90": 7.95223478248812,
+            "q95": 9.923171215110004
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 26.785675276162074,
+            "median": 6.668240899770506,
+            "min": 1.5979987484350542,
+            "q25": 3.9808162162677694,
+            "q75": 10.091816037068847,
+            "q90": 12.308797848709439,
+            "q95": 13.708353315692806
+          },
+          "test_recall": 0.45131086142322097,
+          "threshold": 7.507969099563478
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.09908883826879271,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 14.751759217123901,
+            "median": 4.708290449904718,
+            "min": 1.446236495183274,
+            "q25": 3.4017158389236255,
+            "q75": 6.256171581387262,
+            "q90": 7.774374820312202,
+            "q95": 8.56708944112718
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.1897810218978102,
+            "2": 0.7021276595744681,
+            "3": 0.7272727272727273,
+            "4": 0.03076923076923077
+          },
+          "normal_ks_distance": 0.20986651325149464,
+          "normal_wasserstein_distance": 0.62685767636905,
+          "normal_wasserstein_over_calibration_iqr": 0.21960672468791506,
+          "test_fpr": 0.05460750853242321,
+          "test_minus_calibration_fpr": -0.0444813297363695,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 11.337089573607505,
+            "median": 4.161922632630261,
+            "min": 1.9734234213670416,
+            "q25": 3.298241955951686,
+            "q75": 5.084289527554465,
+            "q90": 6.409810193049513,
+            "q95": 7.912648499151165
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 28.62192166853931,
+            "median": 5.224404272259183,
+            "min": 2.2026347858871205,
+            "q25": 3.8758740949623225,
+            "q75": 7.720207251104078,
+            "q90": 9.12217924559881,
+            "q95": 10.434282307783553
+          },
+          "test_recall": 0.2416452442159383,
+          "threshold": 7.780514121830254
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.0992063492063492,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 14.751759217123901,
+            "median": 4.4496516703415505,
+            "min": 1.446236495183274,
+            "q25": 3.258817109362335,
+            "q75": 6.154905653623452,
+            "q90": 7.6468730868759085,
+            "q95": 8.344845556224394
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.12352941176470589,
+            "2": 0.8865979381443299,
+            "3": 0.9821428571428571,
+            "4": 0.2403846153846154
+          },
+          "normal_ks_distance": 0.16854732690622262,
+          "normal_wasserstein_distance": 0.482631700259603,
+          "normal_wasserstein_over_calibration_iqr": 0.16664949737672385,
+          "test_fpr": 0.09202453987730061,
+          "test_minus_calibration_fpr": -0.007181809329048591,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 13.889564428015735,
+            "median": 4.7001702096839,
+            "min": 2.56,
+            "q25": 3.8913231391720897,
+            "q75": 5.494815738222636,
+            "q90": 7.240824724697726,
+            "q95": 8.820731790521934
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 36.7853231601953,
+            "median": 5.196116783190016,
+            "min": 1.902524638473836,
+            "q25": 4.129810368003377,
+            "q75": 8.7621456909456,
+            "q90": 10.985630778775228,
+            "q95": 12.935139718278043
+          },
+          "test_recall": 0.29922779922779924,
+          "threshold": 7.652163092877727
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.1,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 14.751759217123901,
+            "median": 4.447650860862037,
+            "min": 1.446236495183274,
+            "q25": 3.372728813757109,
+            "q75": 6.019474907044383,
+            "q90": 7.31218130601464,
+            "q95": 8.532130455241937
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.16875,
+            "2": 0.8356164383561644,
+            "3": 0.9868421052631579,
+            "4": 0
+          },
+          "normal_ks_distance": 0.13373399649995393,
+          "normal_wasserstein_distance": 0.5445841329886364,
+          "normal_wasserstein_over_calibration_iqr": 0.20575609211998863,
+          "test_fpr": 0.21212121212121213,
+          "test_minus_calibration_fpr": 0.11212121212121212,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 12.524551888191448,
+            "median": 4.686832619157633,
+            "min": 1.5374004032782094,
+            "q25": 3.101205049851673,
+            "q75": 6.873560349965828,
+            "q90": 7.955501241279522,
+            "q95": 8.275251457905007
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 43.40472324528749,
+            "median": 8.557434747719178,
+            "min": 2.981543224573476,
+            "q25": 5.615166246819241,
+            "q75": 11.378867710961366,
+            "q90": 15.101968529666161,
+            "q95": 17.629273878655496
+          },
+          "test_recall": 0.6177777777777778,
+          "threshold": 7.311470440342353
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09940119760479042,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 13.976108185042072,
+            "median": 4.683631070013948,
+            "min": 1.5374004032782094,
+            "q25": 3.7424590708766505,
+            "q75": 6.197563558669943,
+            "q90": 7.752067850643277,
+            "q95": 8.571258819565463
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.031746031746031744,
+            "2": 0.8727272727272727,
+            "3": 0.9801980198019802,
+            "4": 0
+          },
+          "normal_ks_distance": 0.2069788993441688,
+          "normal_wasserstein_distance": 0.5333392520762741,
+          "normal_wasserstein_over_calibration_iqr": 0.2172368853252565,
+          "test_fpr": 0.06845238095238096,
+          "test_minus_calibration_fpr": -0.030948816652409464,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 14.751759217123901,
+            "median": 4.061157466817856,
+            "min": 1.446236495183274,
+            "q25": 3.026200256699515,
+            "q75": 6.0054922799790225,
+            "q90": 6.954779610215185,
+            "q95": 8.202445659927104
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 24.447527482344714,
+            "median": 6.5124189054451955,
+            "min": 1.7408044117591157,
+            "q25": 4.227339588914049,
+            "q75": 9.396509990416655,
+            "q90": 11.146077333561793,
+            "q95": 13.426835118000758
+          },
+          "test_recall": 0.4434782608695652,
+          "threshold": 7.753708789992051
+        }
+      ],
+      "max_fpr_increase": 0.11212121212121212,
+      "max_normal_ks_distance": 0.4881443026604317,
+      "max_test_fpr": 0.21212121212121213,
+      "min_test_recall": 0.2416452442159383,
+      "threshold_max": 7.780514121830254,
+      "threshold_min": 7.311470440342353
+    },
+    "signed_mean_peer_residual_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09970674486803519,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 25.82,
+            "median": 8.04,
+            "min": 0.6,
+            "q25": 5.96,
+            "q75": 11.71,
+            "q90": 17.204000000000004,
+            "q95": 19.76
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "normal_ks_distance": 0.1362315394573459,
+          "normal_wasserstein_distance": 1.121838788935563,
+          "normal_wasserstein_over_calibration_iqr": 0.19510239807575006,
+          "test_fpr": 0.02027027027027027,
+          "test_minus_calibration_fpr": -0.07943647459776491,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 17.84,
+            "median": 8.040000000000001,
+            "min": 0.86,
+            "q25": 5.38,
+            "q75": 10.350000000000001,
+            "q90": 15.132000000000003,
+            "q95": 15.984
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 16.58,
+            "median": 5.54,
+            "min": 0.64,
+            "q25": 3.88,
+            "q75": 8.02,
+            "q90": 10.16,
+            "q95": 11.541999999999982
+          },
+          "test_recall": 0,
+          "threshold": 17.22
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.09908883826879271,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 25.82,
+            "median": 7.96,
+            "min": 0.6,
+            "q25": 5.805,
+            "q75": 12.4,
+            "q90": 17.76,
+            "q95": 21.343
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.010948905109489052,
+            "2": 0.06382978723404255,
+            "3": 0,
+            "4": 0.046153846153846156
+          },
+          "normal_ks_distance": 0.2256369191538324,
+          "normal_wasserstein_distance": 2.283124927114836,
+          "normal_wasserstein_over_calibration_iqr": 0.3461902846269652,
+          "test_fpr": 0,
+          "test_minus_calibration_fpr": -0.09908883826879271,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 14.64,
+            "median": 8.1,
+            "min": 1.3,
+            "q25": 6.66,
+            "q75": 9.14,
+            "q90": 11.120000000000001,
+            "q95": 12.787999999999997
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 23.2,
+            "median": 5.64,
+            "min": 1.06,
+            "q25": 3.86,
+            "q75": 7.12,
+            "q90": 8.2,
+            "q95": 8.415999999999999
+          },
+          "test_recall": 0.007712082262210797,
+          "threshold": 17.76
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.0992063492063492,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 25.82,
+            "median": 8.04,
+            "min": 0.6,
+            "q25": 5.9750000000000005,
+            "q75": 11.29,
+            "q90": 17.164000000000005,
+            "q95": 20.26699999999998
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.09117647058823529,
+            "2": 0.020618556701030927,
+            "3": 0.16071428571428573,
+            "4": 0.028846153846153848
+          },
+          "normal_ks_distance": 0.11332043042165742,
+          "normal_wasserstein_distance": 0.902553680981595,
+          "normal_wasserstein_over_calibration_iqr": 0.16981254581027191,
+          "test_fpr": 0.03067484662576687,
+          "test_minus_calibration_fpr": -0.06853150258058233,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 17.94,
+            "median": 8.12,
+            "min": 1.42,
+            "q25": 5.82,
+            "q75": 12.01,
+            "q90": 15.956000000000001,
+            "q95": 16.652
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 33.4,
+            "median": 6.5,
+            "min": 0.84,
+            "q25": 4.67,
+            "q75": 10.56,
+            "q90": 16.218,
+            "q95": 26.508999999999997
+          },
+          "test_recall": 0.07142857142857142,
+          "threshold": 17.22
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.09893617021276596,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 23.24,
+            "median": 8.26,
+            "min": 0.6,
+            "q25": 6.08,
+            "q75": 11.705,
+            "q90": 16.46,
+            "q95": 18.862999999999996
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.025,
+            "2": 0.0410958904109589,
+            "3": 0.375,
+            "4": 0.10526315789473684
+          },
+          "normal_ks_distance": 0.22652666482453718,
+          "normal_wasserstein_distance": 1.0567420097632867,
+          "normal_wasserstein_over_calibration_iqr": 0.18786524618013986,
+          "test_fpr": 0.12987012987012986,
+          "test_minus_calibration_fpr": 0.030933959657363896,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 25.82,
+            "median": 6.78,
+            "min": 1.64,
+            "q25": 5.529999999999999,
+            "q75": 10.08,
+            "q90": 17.78,
+            "q95": 20.54
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 33.42,
+            "median": 7.95,
+            "min": 1.08,
+            "q25": 4.805,
+            "q75": 11.370000000000001,
+            "q90": 17.561999999999998,
+            "q95": 22.304
+          },
+          "test_recall": 0.15333333333333332,
+          "threshold": 16.46
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09940119760479042,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 25.82,
+            "median": 7.82,
+            "min": 0.86,
+            "q25": 5.86,
+            "q75": 10.01,
+            "q90": 13.404000000000002,
+            "q95": 16.801999999999996
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.031746031746031744,
+            "2": 0.01818181818181818,
+            "3": 0.21782178217821782,
+            "4": 0
+          },
+          "normal_ks_distance": 0.23953877958368977,
+          "normal_wasserstein_distance": 2.6027165668662673,
+          "normal_wasserstein_over_calibration_iqr": 0.6271606185219922,
+          "test_fpr": 0.30357142857142855,
+          "test_minus_calibration_fpr": 0.2041702309666381,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 23.24,
+            "median": 9.600000000000001,
+            "min": 0.6,
+            "q25": 6.175,
+            "q75": 16,
+            "q90": 21.29,
+            "q95": 22.155
+          },
+          "test_normal_tie_fraction": 0.002976190476190476,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 22.6,
+            "median": 5.48,
+            "min": 0.8,
+            "q25": 4.46,
+            "q75": 9.24,
+            "q90": 12.08,
+            "q95": 16.324
+          },
+          "test_recall": 0.08115942028985507,
+          "threshold": 13.42
+        }
+      ],
+      "max_fpr_increase": 0.2041702309666381,
+      "max_normal_ks_distance": 0.23953877958368977,
+      "max_test_fpr": 0.30357142857142855,
+      "min_test_recall": 0,
+      "threshold_max": 17.76,
+      "threshold_min": 13.42
+    },
+    "voltage_range_mv": {
+      "blocks": [
+        {
+          "block": 1,
+          "calibration_fpr": 0.09970674486803519,
+          "calibration_normal_count": 1023,
+          "calibration_normal_distribution": {
+            "max": 175,
+            "median": 43,
+            "min": 30,
+            "q25": 39,
+            "q75": 56,
+            "q90": 93,
+            "q95": 107
+          },
+          "code_present_counts": {
+            "1": 429,
+            "2": 72,
+            "3": 128,
+            "4": 79
+          },
+          "code_present_recall": {
+            "1": 0.08391608391608392,
+            "2": 0.09722222222222222,
+            "3": 0.296875,
+            "4": 0.11392405063291139
+          },
+          "normal_ks_distance": 0.2620802620802621,
+          "normal_wasserstein_distance": 4.91169321814483,
+          "normal_wasserstein_over_calibration_iqr": 0.2889231304791076,
+          "test_fpr": 0.14189189189189189,
+          "test_minus_calibration_fpr": 0.0421851470238567,
+          "test_normal_count": 148,
+          "test_normal_distribution": {
+            "max": 182,
+            "median": 45,
+            "min": 31,
+            "q25": 42,
+            "q75": 60.25,
+            "q90": 100.20000000000005,
+            "q95": 125.10000000000008
+          },
+          "test_normal_tie_fraction": 0,
+          "test_positive_count": 534,
+          "test_positive_distribution": {
+            "max": 208,
+            "median": 47,
+            "min": 33,
+            "q25": 41,
+            "q75": 54,
+            "q90": 103,
+            "q95": 122.69999999999993
+          },
+          "test_recall": 0.12359550561797752,
+          "threshold": 93
+        },
+        {
+          "block": 2,
+          "calibration_fpr": 0.09908883826879271,
+          "calibration_normal_count": 878,
+          "calibration_normal_distribution": {
+            "max": 182,
+            "median": 44,
+            "min": 30,
+            "q25": 39,
+            "q75": 58,
+            "q90": 95,
+            "q95": 109
+          },
+          "code_present_counts": {
+            "1": 274,
+            "2": 47,
+            "3": 66,
+            "4": 65
+          },
+          "code_present_recall": {
+            "1": 0.072992700729927,
+            "2": 0.10638297872340426,
+            "3": 0.19696969696969696,
+            "4": 0.06153846153846154
+          },
+          "normal_ks_distance": 0.07323890007541185,
+          "normal_wasserstein_distance": 3.5428681381047538,
+          "normal_wasserstein_over_calibration_iqr": 0.18646674411077652,
+          "test_fpr": 0.07508532423208192,
+          "test_minus_calibration_fpr": -0.02400351403671079,
+          "test_normal_count": 293,
+          "test_normal_distribution": {
+            "max": 135,
+            "median": 43,
+            "min": 30,
+            "q25": 39,
+            "q75": 51,
+            "q90": 85.80000000000001,
+            "q95": 102.79999999999995
+          },
+          "test_normal_tie_fraction": 0.010238907849829351,
+          "test_positive_count": 389,
+          "test_positive_distribution": {
+            "max": 173,
+            "median": 43,
+            "min": 30,
+            "q25": 38,
+            "q75": 51,
+            "q90": 85.39999999999998,
+            "q95": 112.19999999999993
+          },
+          "test_recall": 0.08226221079691516,
+          "threshold": 95
+        },
+        {
+          "block": 3,
+          "calibration_fpr": 0.09821428571428571,
+          "calibration_normal_count": 1008,
+          "calibration_normal_distribution": {
+            "max": 182,
+            "median": 44,
+            "min": 30,
+            "q25": 39,
+            "q75": 53,
+            "q90": 93.30000000000007,
+            "q95": 107
+          },
+          "code_present_counts": {
+            "1": 340,
+            "2": 97,
+            "3": 56,
+            "4": 104
+          },
+          "code_present_recall": {
+            "1": 0.061764705882352944,
+            "2": 0.1134020618556701,
+            "3": 0.25,
+            "4": 0.10576923076923077
+          },
+          "normal_ks_distance": 0.10475703573863084,
+          "normal_wasserstein_distance": 5.04593314831045,
+          "normal_wasserstein_over_calibration_iqr": 0.3604237963078893,
+          "test_fpr": 0.12269938650306748,
+          "test_minus_calibration_fpr": 0.024485100788781772,
+          "test_normal_count": 163,
+          "test_normal_distribution": {
+            "max": 156,
+            "median": 42,
+            "min": 31,
+            "q25": 38.5,
+            "q75": 72.5,
+            "q90": 99.60000000000002,
+            "q95": 110.80000000000001
+          },
+          "test_normal_tie_fraction": 0.012269938650306749,
+          "test_positive_count": 518,
+          "test_positive_distribution": {
+            "max": 249,
+            "median": 43,
+            "min": 32,
+            "q25": 39,
+            "q75": 51,
+            "q90": 87.90000000000003,
+            "q95": 118
+          },
+          "test_recall": 0.09652509652509653,
+          "threshold": 94
+        },
+        {
+          "block": 4,
+          "calibration_fpr": 0.09361702127659574,
+          "calibration_normal_count": 940,
+          "calibration_normal_distribution": {
+            "max": 182,
+            "median": 43,
+            "min": 30,
+            "q25": 39,
+            "q75": 57,
+            "q90": 95,
+            "q95": 109.04999999999995
+          },
+          "code_present_counts": {
+            "1": 160,
+            "2": 146,
+            "3": 152,
+            "4": 19
+          },
+          "code_present_recall": {
+            "1": 0.04375,
+            "2": 0.11643835616438356,
+            "3": 0.23684210526315788,
+            "4": 0
+          },
+          "normal_ks_distance": 0.07483190568296952,
+          "normal_wasserstein_distance": 1.626651008565902,
+          "normal_wasserstein_over_calibration_iqr": 0.09036950047588345,
+          "test_fpr": 0.09090909090909091,
+          "test_minus_calibration_fpr": -0.0027079303675048294,
+          "test_normal_count": 231,
+          "test_normal_distribution": {
+            "max": 175,
+            "median": 44,
+            "min": 30,
+            "q25": 39,
+            "q75": 55,
+            "q90": 92,
+            "q95": 101.5
+          },
+          "test_normal_tie_fraction": 0.004329004329004329,
+          "test_positive_count": 450,
+          "test_positive_distribution": {
+            "max": 239,
+            "median": 49,
+            "min": 34,
+            "q25": 43,
+            "q75": 59,
+            "q90": 111.20000000000005,
+            "q95": 139.0999999999999
+          },
+          "test_recall": 0.12444444444444444,
+          "threshold": 95
+        },
+        {
+          "block": 5,
+          "calibration_fpr": 0.09580838323353294,
+          "calibration_normal_count": 835,
+          "calibration_normal_distribution": {
+            "max": 182,
+            "median": 44,
+            "min": 30,
+            "q25": 39,
+            "q75": 56,
+            "q90": 95,
+            "q95": 107.29999999999995
+          },
+          "code_present_counts": {
+            "1": 189,
+            "2": 55,
+            "3": 101,
+            "4": 3
+          },
+          "code_present_recall": {
+            "1": 0.05291005291005291,
+            "2": 0.16363636363636364,
+            "3": 0.18811881188118812,
+            "4": 0
+          },
+          "normal_ks_distance": 0.08449173082406615,
+          "normal_wasserstein_distance": 1.5417415169660678,
+          "normal_wasserstein_over_calibration_iqr": 0.09069067746859222,
+          "test_fpr": 0.08630952380952381,
+          "test_minus_calibration_fpr": -0.009498859424009132,
+          "test_normal_count": 336,
+          "test_normal_distribution": {
+            "max": 156,
+            "median": 43,
+            "min": 32,
+            "q25": 38,
+            "q75": 56.25,
+            "q90": 93,
+            "q95": 109
+          },
+          "test_normal_tie_fraction": 0.008928571428571428,
+          "test_positive_count": 345,
+          "test_positive_distribution": {
+            "max": 219,
+            "median": 47,
+            "min": 34,
+            "q25": 41,
+            "q75": 58,
+            "q90": 103.20000000000005,
+            "q95": 125
+          },
+          "test_recall": 0.11014492753623188,
+          "threshold": 95
+        }
+      ],
+      "max_fpr_increase": 0.0421851470238567,
+      "max_normal_ks_distance": 0.2620802620802621,
+      "max_test_fpr": 0.14189189189189189,
+      "min_test_recall": 0.08226221079691516,
+      "threshold_max": 95,
+      "threshold_min": 93
+    }
+  },
+  "snapshot_count": 3407,
+  "source_sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+  "threshold_retuned": false,
+  "workflow": {
+    "run_id": 48822706519,
+    "job_id": 150115598383,
+    "source_revision": "f05c2817648396a47d3c8e94339e1630b392d80d",
+    "research_run_id": 48822706433,
+    "continuity_run_id": 48822706362
+  }
+}
