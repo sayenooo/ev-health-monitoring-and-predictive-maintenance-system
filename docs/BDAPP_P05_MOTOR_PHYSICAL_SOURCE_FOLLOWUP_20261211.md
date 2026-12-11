@@ -13,3 +13,7 @@ No independent EV admission or score.
 Hosted primary metadata and bounded four-file signal audit prepared. Exact planned matching conditions are healthy/bearing-defect, F50 transient, repetition 1, Vx and C1. Publisher size and checksum required before numeric inventory; missing/restricted/oversize files reported without fallback to arbitrary selections. Only aggregate receipts; no raw data retained, no training or score. Scope is laboratory bridge feasibility, not Motor A field acceptance or Motor B degradation forecasting.
 
 P0.5 remains WAITING_ACCESS. Existing Smart ECU, AI-Hub and prior EOL requests are not duplicated.
+
+## First hosted attempt and format correction
+
+[Run 48800666214](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48800666214), job 150037500643, exact head `692837ab8e82fc3297f6f6d98c9b8beeae8d3658`: publisher v3.0, CC BY 4.0, 2,109 file records, 48,632,069,777 declared bytes, zero restricted records. Distribution: 1,966 TAB, 31 CSV, 36 MAT, 72 JPG, four TXT. All four exact CSV stems returned zero matches; **zero payloads verified**. [Initial aggregate receipt](../reports/p05_cora_motor_metadata_initial_20261211.json). The second attempt checks normalized filename and original filename aliases for CSV/TAB, verifies publisher default-access bytes and parses TAB delimiters. Bounded candidate metadata aids diagnosis without arbitrary file substitution. No raw signal admission until a matching checksum-verified payload is obtained. No model or field acceptance.

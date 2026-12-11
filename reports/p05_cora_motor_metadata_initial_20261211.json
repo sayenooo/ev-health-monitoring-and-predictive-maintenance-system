@@ -1,0 +1,46 @@
+{
+  "doi": "10.34810/data2500",
+  "file_count": 2109,
+  "file_types": {
+    "csv": 31,
+    "jpg": 72,
+    "mat": 36,
+    "tab": 1966,
+    "txt": 4
+  },
+  "independent_ev_validation": false,
+  "license": {
+    "iconUri": "https://licensebuttons.net/l/by/4.0/88x31.png",
+    "name": "CC BY 4.0",
+    "uri": "http://creativecommons.org/licenses/by/4.0"
+  },
+  "model_scored": false,
+  "physical_ev_identity_verified": false,
+  "raw_payload_retained": false,
+  "restricted_count": 0,
+  "samples": {
+    "BD_F50_T_C1_1": {
+      "matches": 0,
+      "status": "MISSING_OR_AMBIGUOUS"
+    },
+    "BD_F50_T_VX_1": {
+      "matches": 0,
+      "status": "MISSING_OR_AMBIGUOUS"
+    },
+    "H_F50_T_C1_1": {
+      "matches": 0,
+      "status": "MISSING_OR_AMBIGUOUS"
+    },
+    "H_F50_T_VX_1": {
+      "matches": 0,
+      "status": "MISSING_OR_AMBIGUOUS"
+    }
+  },
+  "source_domain": "laboratory induced faults",
+  "total_declared_bytes": 48632069777,
+  "verified_sample_count": 0,
+  "version": "3.0",
+  "run_id": 48800666214,
+  "job_id": 150037500643,
+  "source_revision": "692837ab8e82fc3297f6f6d98c9b8beeae8d3658"
+}
