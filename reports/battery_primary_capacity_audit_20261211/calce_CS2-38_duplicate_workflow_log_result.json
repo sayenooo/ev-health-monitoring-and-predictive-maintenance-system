@@ -1,0 +1,39 @@
+{
+  "status": "CALCE_CHANNEL_DUPLICATE_CONTENT_DIAGNOSTIC",
+  "cell": "CS2-38",
+  "archive_sha256": "98787427c10478425efd4f54d823805724daff1d2fcbd822b3a2d7006a1051d8",
+  "workbook_count": 28,
+  "exact_duplicate_groups": [
+    {
+      "workbooks": [
+        "CS2_38/CS2_38_2_10_11.xlsx",
+        "CS2_38/CS2_38_2_4_11.xlsx"
+      ],
+      "workbook_sha256": [
+        "ebe20f8050a5004845c7112e4201842a5ee1ef4956634d62429efc934c8d95e4",
+        "6a125755e24dff30351f37019cccb20d06ae357cf92b79f17e400ab5e69520d2"
+      ],
+      "parsed_table_sha256": "c147ddc654c46ccc3cd568f7847e50837c2cf7afaeae607c17ea57460b37a9f7",
+      "exact_parsed_values_equal": true,
+      "rows_per_copy": 5552,
+      "columns": 17,
+      "capacity_records_per_copy": 50,
+      "excess_rows": 5552,
+      "excess_capacity_records": 50
+    }
+  ],
+  "same_start_date_groups": [
+    [
+      "CS2_38/CS2_38_2_10_11.xlsx",
+      "CS2_38/CS2_38_2_4_11.xlsx"
+    ]
+  ],
+  "excess_parsed_rows": 5552,
+  "excess_historical_extraction_records": 50,
+  "all_workbooks_screened": true,
+  "physical_measurement_identity_adjudicated": false,
+  "chronology_gate_cleared": false,
+  "historical_csv_modified": false,
+  "model_retrained": false,
+  "scientific_acceptance": false
+}
