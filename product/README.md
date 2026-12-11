@@ -153,3 +153,7 @@ Sixth cockpit view integrates existing validated saved-report review groups, fil
 ## v3.8 candidate — source-separated vehicle overview
 
 Compact vehicle overview with available channel count, selected report deviation count, linked active tasks and local extrapolation availability. Context switches explicitly for no data, preview, historical point and temporary live stream. Historical point deviations count channels, not full-report records; live has no limit assessment. Separate model catalog readiness, no overall health or safety score. Quick navigation to relevant existing panels. Unit/browser tests; depends on v3.7 acceptance.
+
+## v3.9 candidate — guided product experience
+
+Explicit six-step guided demo using the real synthetic analysis API and existing 3D, system review, retained timeline, research and maintenance panels. Previous/next/exit controls; no saved records, live session, automatic research inference or task creation. Ending restores a prior selected report when still available. Source changes cancel the tour; live mode disables it. Browser acceptance covers all steps and exit; await CI.
