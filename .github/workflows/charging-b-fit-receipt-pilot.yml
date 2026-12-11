@@ -1,0 +1,30 @@
+name: P0.4 Charging B temporal fit receipt pilot
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pilot_charging_b_fit_receipts.py'
+      - '.github/workflows/charging-b-fit-receipt-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 joblib==1.5.3 pyarrow==26.0.0
+      - run: python scripts/pilot_charging_b_fit_receipts.py --output "$RUNNER_TEMP/charging-b-fit-receipts.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: charging-b-fit-receipts
+          path: ${{ runner.temp }}/charging-b-fit-receipts.json
+          retention-days: 7
