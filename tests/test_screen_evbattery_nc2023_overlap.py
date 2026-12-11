@@ -39,6 +39,7 @@ def test_fixture_exact_screen(monkeypatch, tmp_path):
                "battery_brand1.tar.gz": [(i, b"a" if i == 0 else b"unknown") for i in range(198)],
                "battery_brand2.tar.gz": [(i, b"a" if i == 0 else b"unknown") for i in range(49)],
                "battery_brand3.tar.gz": [(i, b"b" if i == 0 else b"unknown") for i in range(100)]}
+    monkeypatch.setattr(m, "EXPECTED_SOURCE_SNIPPETS", {name: len(samples[name]) for name in m.EXPOSED})
     monkeypatch.setattr(m, "verify", lambda *a: None)
     monkeypatch.setattr(m, "snippets", lambda p: iter(samples[p.name]))
     out = m.screen(tmp_path, tmp_path, candidate)
@@ -46,3 +47,11 @@ def test_fixture_exact_screen(monkeypatch, tmp_path):
     assert out["candidate_ids_without_exact_reuse"] == 196
     assert not out["physical_independence_verified"]
     assert not out["independent_ev_validation"]
+
+
+def test_flat_and_nested_tar_members():
+    import tarfile
+    for name in ("123.pkl", "battery_brand1/123.pkl", "battery_brand1/data/123.pkl"):
+        assert m.is_snippet_member(tarfile.TarInfo(name))
+    for name in ("column.pkl", "battery_brand1/column.pkl", "battery_brand1/label/labels.pkl", "label/label.csv"):
+        assert not m.is_snippet_member(tarfile.TarInfo(name))
