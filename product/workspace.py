@@ -1,7 +1,7 @@
 """Shared server-rendered application shell, preserving module-specific forms/scripts."""
 from html import escape
 NAV = (
-    ("Main", (("/", "Overview", "01"), ("/#garage", "My vehicles", "02"), ("/#ingestion", "Check vehicle", "03"), ("/maintenance", "Maintenance", "06"), ("/reports", "Reports", "07"))),
+    ("Main", (("/driver", "Driver mode", "EV"), ("/", "Overview", "01"), ("/#garage", "My vehicles", "02"), ("/#ingestion", "Check vehicle", "03"), ("/maintenance", "Maintenance", "06"), ("/reports", "Reports", "07"))),
     ("Vehicle tools", (("/alerts", "Review alerts", "08"), ("/cockpit", "Vehicle cockpit", "EV"), ("/vehicle", "Component explorer", "04"), ("/fleet", "Fleet inventory", "09"), ("/live", "Live telemetry", "05"))),
     ("Research", (("/models", "Model center", "10"), ("/ml", "Research inference", "11"), ("/replay", "Research replay", "12"), ("/#research", "Evidence", "13"))),
     ("Settings & help", (("/account", "Account & storage", "14"), ("/guide", "Quick start", "15"))),
