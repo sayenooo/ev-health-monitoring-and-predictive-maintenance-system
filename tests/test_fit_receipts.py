@@ -59,3 +59,61 @@ def test_tuning_partition_guard(tmp_path):
         fit_with_receipt(Ridge(),frame("a"),frame("b"),frame("c"),tuning=frame("b"),**kw)
     r=fit_with_receipt(Ridge(),frame("a"),frame("b"),frame("c"),tuning=frame("d"),**kw)
     assert r["roles"]["tuning"]["groups"]==["d"]
+
+
+@pytest.mark.parametrize("case",["duplicate_columns","empty_features","target_key"])
+def test_reject_ambiguous_schema(case):
+    d=frame("a")
+    keys,features=["group","origin"],["x"]
+    if case=="duplicate_columns":
+        d=pd.concat([d,d[["x"]]],axis=1)
+    elif case=="empty_features":
+        features=[]
+    else:
+        keys.append("y")
+    with pytest.raises(ValueError,match="schema|columns"):
+        manifest(d,keys,features,"y","group")
+
+def test_manifest_buffers_are_detached():
+    d=frame("a")
+    _,x,y=manifest(d,["group","origin"],["x"],"y","group")
+    x[0,0]=999
+    y[0]=999
+    assert d.loc[0,"x"]==1 and d.loc[0,"y"]==2
+
+class SourceChangingEstimator:
+    def __init__(self,source):self.source=source
+    def fit(self,x,y):
+        self.source.write_bytes(b"changed")
+        return self
+
+class InputChangingEstimator:
+    def fit(self,x,y):
+        x[0,0]=999
+        return self
+
+class RacingEstimator:
+    def __init__(self,path):self.path=path
+    def fit(self,x,y):
+        self.path.write_bytes(b"other writer")
+        return self
+
+@pytest.mark.parametrize("case",["source","input","race","dump"])
+def test_failed_fit_never_publishes_artifact(tmp_path,monkeypatch,case):
+    import healthcar.fit_receipts as mod
+    source=tmp_path/"source";source.write_bytes(b"source")
+    artifact=tmp_path/"model.joblib"
+    estimator=SourceChangingEstimator(source) if case=="source" else InputChangingEstimator() if case=="input" else RacingEstimator(artifact) if case=="race" else Ridge()
+    if case=="dump":
+        def fail_dump(estimator,path):
+            path.write_bytes(b"partial")
+            raise OSError("serialization failed")
+        monkeypatch.setattr(mod.joblib,"dump",fail_dump)
+    expected=OSError if case in ("race","dump") else ValueError
+    with pytest.raises(expected):
+        fit_with_receipt(estimator,frame("a"),frame("b"),frame("c"),features=["x"],target="y",key_columns=["group","origin"],group_column="group",artifact_path=artifact,source_path=source,run_id="failure")
+    if case=="race":
+        assert artifact.read_bytes()==b"other writer"
+    else:
+        assert not artifact.exists()
+    assert not list(tmp_path.glob(".fit-receipt-*"))
