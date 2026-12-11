@@ -1,0 +1,26 @@
+name: Charging owner-side feasibility synthetic guards
+on:
+  push:
+    branches: [research/charging-autosun-source-audit-20261211]
+    paths: ['scripts/audit_charging_owner_feasibility.py', '.github/workflows/charging-owner-feasibility.yml', 'components/charging/scripts/charging_prefix_features.py', 'components/charging/scripts/charging_prefix_target.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_charging_owner_feasibility.py --self-test --output "$RUNNER_TEMP/owner-feasibility.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-feasibility-synthetic
+          path: ${{ runner.temp }}/owner-feasibility.json
+          if-no-files-found: error
+          retention-days: 30
