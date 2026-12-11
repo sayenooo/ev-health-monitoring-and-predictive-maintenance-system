@@ -85,3 +85,7 @@ Source/input epochs invalidate analysis and laboratory ML output on changes; inv
 ## v2.1 candidate — Vehicle cockpit
 
 /cockpit is a standalone touch-oriented driver-facing view inspired by automotive service interfaces, with original conceptual EV schematic, five component buttons, selected saved-report values and source labels, charts, local extrapolation and task creation. Explicit simulated preview uses the actual analysis API, never persists to the garage or enables task creation. Dark/light toggle; engineering workspace remains separate. No vehicle control commands, OEM geometry, new live ML or physical safety certification. Browser acceptance exercises saved and simulated views and three viewport widths. Corrects public smoke Inverter POST body: a valid historical origin must be supplied before the absent bundle yields 503. Prior 2.0 public smoke failed on this malformed request despite Render live status. Await CI and public verification.
+
+## v2.2 candidate — procedural 3D vehicle cockpit
+
+Original depth-sorted SVG projection with shaded body/cabin, wheels, X-ray, exterior, separated systems and retained top view. Drag or keyboard sliders for rotation/tilt/zoom, reset and expanded focus layout. Selected component stays bound to existing report inspector. No OEM CAD, no WebGL or calibrated digital twin, no physical vehicle connection or service commands. Added geometry and browser interaction tests. Await CI.
