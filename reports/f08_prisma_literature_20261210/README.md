@@ -65,3 +65,7 @@ Crossref run 48760419233 SUCCESS: 75 captured metadata records, 73 unique DOIs, 
 ## Latest supplementary access and appraisal
 
 All 21 Crossref candidates targeted: 7 accessible texts, 2 publisher abstracts, 7 secondary abstracts, 5 indexed-only. Six scoped descriptive retentions, one empirical-scope exclusion, fourteen unresolved final eligibility decisions. [Appraisal](crossref_methodological_appraisal_20261211.csv) and [extraction ledger](crossref_candidate_extraction_20261211.csv). Historical initial pool remains separate; no exhaustive review claim.
+
+## Consolidated review (current)
+
+[Two-pool flow and synthesis](CONSOLIDATED_REVIEW_20261211.md), [98-row register](combined_evidence_register_20261211.csv) and [bibliographic crosswalk](cross_pool_bibliographic_crosswalk_20261211.json). 23 descriptive retained records, including 15 accessed article texts examined in part; 14 supplementary final eligibility decisions unresolved. No full systematic review claim. Earlier flow/access counts are historical or pool-specific.
