@@ -64,3 +64,8 @@ If asked about external validation: "We checked 473 original Cao labels, one doc
 ## 11 December — latest verified continuous computational replay (P1.2)
 
 [Continuous replay evidence](../reports/p12_continuous_replay_20261211/README.md): PASS_SCOPED on source revision `d7b62c8`; five verified original ZIPs, 18/18 source streams (10,957 records, 228 unavailable, 80 review flags and four original notifications), NASA 1,784 archived forecasts and 7,136 policy rows (two output hashes), Charging A 238 trials and 404,488 records, Charging B 92 posts and 155,841 records (560,329 combined; exact historical digest), and 22 SQLite journals. Computational workflow: 138.59 s, excluding uninstrumented bridge/journal wall-clock duration. The final receipt was emitted in one uninterrupted invocation. Independent numeric exit code and separate revision-bound wrapper execution were not captured. Earlier timing results remain historical, not controlled performance comparisons. Full G5/G6 and independent field validation remain false; no new model training or physical fault claims. The presentation binary has not been updated by this documentation increment.
+
+
+## Latest verified local PowerPoint
+
+[Updated candidate record](BDAPP_DEFENSE_CANDIDATE_20261211.md): all ten slides rendered, overflow check passed, 600 seconds allocated. 11 December replay, v14 retrospective 347-score audit and INL four-forecast reconstruction aligned in the exported local PPTX. [Exact text and speaker notes patch](../reports/p15_defense_alignment_20261211.json). This supersedes the previous local presentation's historical replay timing. Repository binary publication, actual instructor questions and rehearsal remain open.
