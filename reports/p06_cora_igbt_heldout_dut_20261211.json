@@ -1,0 +1,202 @@
+{
+  "equal_device_mean_mae_v": {
+    "persistence": 0.0011909811112098803,
+    "quarter_trend": 0.001487792237376372,
+    "ridge_delta": 0.001479983648180093,
+    "two_bin_trend": 0.0023812940687582287
+  },
+  "folds": [
+    {
+      "metrics": {
+        "persistence": {
+          "mae_v": 0.0011335605856427381,
+          "relative_mae_improvement_vs_persistence": 0,
+          "rmse_v": 0.004646119291682419
+        },
+        "quarter_trend": {
+          "mae_v": 0.0014178652550918202,
+          "relative_mae_improvement_vs_persistence": -0.25080677032174603,
+          "rmse_v": 0.005150961175810357
+        },
+        "ridge_delta": {
+          "mae_v": 0.0013681205466908749,
+          "relative_mae_improvement_vs_persistence": -0.20692317995084442,
+          "rmse_v": 0.004408467526347541
+        },
+        "two_bin_trend": {
+          "mae_v": 0.0022723571732888143,
+          "relative_mae_improvement_vs_persistence": -1.0046190755656603,
+          "rmse_v": 0.0075929867875454745
+        }
+      },
+      "modified_test_device": false,
+      "prefix_feature_check": {
+        "cut_bin": 1498,
+        "feature_invariance": true
+      },
+      "ridge_coefficients": [
+        0.00007752335622221376,
+        -0.0001302163962950293,
+        -0.0010959693314261765
+      ],
+      "test_device": "DUT1",
+      "test_origins": 2995,
+      "train_counts": {
+        "DUT2": 2486,
+        "DUT3": 2085
+      },
+      "train_devices": [
+        "DUT2",
+        "DUT3"
+      ],
+      "train_only_scaler_mean": [
+        2.332225822089234,
+        0.00007750505933968819
+      ],
+      "train_only_scaler_sd": [
+        0.05110966896713555,
+        0.0048249426182864884
+      ]
+    },
+    {
+      "metrics": {
+        "persistence": {
+          "mae_v": 0.0005818278664521335,
+          "relative_mae_improvement_vs_persistence": 0,
+          "rmse_v": 0.0033114222432777804
+        },
+        "quarter_trend": {
+          "mae_v": 0.0007258803942075557,
+          "relative_mae_improvement_vs_persistence": -0.24758616089295438,
+          "rmse_v": 0.0035943165925331104
+        },
+        "ridge_delta": {
+          "mae_v": 0.0008461873133874148,
+          "relative_mae_improvement_vs_persistence": -0.45436023638278256,
+          "rmse_v": 0.00323212647937038
+        },
+        "two_bin_trend": {
+          "mae_v": 0.0011608489581657324,
+          "relative_mae_improvement_vs_persistence": -0.9951759362169268,
+          "rmse_v": 0.00519654050350485
+        }
+      },
+      "modified_test_device": true,
+      "prefix_feature_check": {
+        "cut_bin": 1244,
+        "feature_invariance": true
+      },
+      "ridge_coefficients": [
+        0.00006501648883152605,
+        -0.0001733257061621273,
+        -0.001409794241007171
+      ],
+      "test_device": "DUT2",
+      "test_origins": 2486,
+      "train_counts": {
+        "DUT1": 2995,
+        "DUT3": 2085
+      },
+      "train_devices": [
+        "DUT1",
+        "DUT3"
+      ],
+      "train_only_scaler_mean": [
+        2.3063421227121474,
+        0.00006820788443649077
+      ],
+      "train_only_scaler_sd": [
+        0.04054952694210882,
+        0.005352950504934208
+      ]
+    },
+    {
+      "metrics": {
+        "persistence": {
+          "mae_v": 0.0018575548815347692,
+          "relative_mae_improvement_vs_persistence": 0,
+          "rmse_v": 0.005967129673691873
+        },
+        "quarter_trend": {
+          "mae_v": 0.0023196310628297405,
+          "relative_mae_improvement_vs_persistence": -0.2487550628454056,
+          "rmse_v": 0.006475573761242184
+        },
+        "ridge_delta": {
+          "mae_v": 0.002225643084461989,
+          "relative_mae_improvement_vs_persistence": -0.1981573769831737,
+          "rmse_v": 0.005816345907554231
+        },
+        "two_bin_trend": {
+          "mae_v": 0.0037106760748201384,
+          "relative_mae_improvement_vs_persistence": -0.9976131589470256,
+          "rmse_v": 0.009360410889603247
+        }
+      },
+      "modified_test_device": false,
+      "prefix_feature_check": {
+        "cut_bin": 1043,
+        "feature_invariance": true
+      },
+      "ridge_coefficients": [
+        0.00005823229109685005,
+        -0.00006861231797237295,
+        -0.0011876244327610576
+      ],
+      "test_device": "DUT3",
+      "test_origins": 2085,
+      "train_counts": {
+        "DUT1": 2995,
+        "DUT2": 2486
+      },
+      "train_devices": [
+        "DUT1",
+        "DUT2"
+      ],
+      "train_only_scaler_mean": [
+        2.330357859622511,
+        0.00006144198358433258
+      ],
+      "train_only_scaler_sd": [
+        0.05127140468124147,
+        0.004041583263490152
+      ]
+    }
+  ],
+  "gate_qualified_equivalence": false,
+  "independent_physical_identity_adjudicated": false,
+  "model_promoted": false,
+  "model_trained": true,
+  "raw_records_published": false,
+  "ridge_relative_mae_improvement": -0.24265921117474654,
+  "scientific_acceptance": false,
+  "scope": "exploratory held-out laboratory DUT, fixed current-conditioned indicator",
+  "source_pins": {
+    "DUT1": {
+      "bytes": 118924316,
+      "file_id": 449961,
+      "md5": "560033ed560ec6de17e9d19954173832",
+      "sha256": "f0695cf3aa02e9fde5d61107d88c6e48477de74501dd62a90a6903abbe60153a"
+    },
+    "DUT2": {
+      "bytes": 98840161,
+      "file_id": 449966,
+      "md5": "2e8011c8793682d8e36bf6e3c9194f7f",
+      "sha256": "a004d0e4c70042208c3cc917964fd0525b12a4badb26bd981f264c825e507c93"
+    },
+    "DUT3": {
+      "bytes": 83111305,
+      "file_id": 449963,
+      "md5": "35765272d0ab3f0078e4ce375791212e",
+      "sha256": "9009919ccce679a686a4ef50ec51a570555f052a3fedc83002556702570c426f"
+    }
+  },
+  "total_test_origins": 7566,
+  "whole_ev_inverter_validation": false,
+  "workflow": {
+    "run_id": 48810722517,
+    "job_id": 150073059532,
+    "source_revision": "6c5e95a40bef143dc21d010760caf66bcd7d459e",
+    "research_run_id": 48810722338
+  }
+}
