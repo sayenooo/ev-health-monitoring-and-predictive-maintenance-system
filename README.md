@@ -21,7 +21,7 @@ The product branch exposes a real HTTP research workspace with five-component mo
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
 | Academic research report | [Final academic report candidate (English · 11 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
-| Final defense presentation | [New locally exported defense candidate — evidence and checksum](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) · [Historical PowerPoint (binary replacement pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Final defense presentation | [Updated evidence-aligned defense — local PPTX checksum and patch](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) · [Historical PowerPoint (binary replacement pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |
 | Academic release status | [F16 delivery and acceptance matrix](docs/BDAPP_F16_ACADEMIC_RELEASE_20261210.md) |
@@ -170,3 +170,6 @@ The actual F07 process group was interrupted with SIGKILL during source replay a
 ## 11 December — latest verified continuous computational replay (P1.2)
 
 [Continuous replay evidence](reports/p12_continuous_replay_20261211/README.md): PASS_SCOPED on source revision `d7b62c8`; five verified original ZIPs, 18/18 source streams (10,957 records, 228 unavailable, 80 review flags and four original notifications), NASA 1,784 archived forecasts and 7,136 policy rows (two output hashes), Charging A 238 trials and 404,488 records, Charging B 92 posts and 155,841 records (560,329 combined; exact historical digest), and 22 SQLite journals. Computational workflow: 138.59 s, excluding uninstrumented bridge/journal wall-clock duration. The final receipt was emitted in one uninterrupted invocation. Independent numeric exit code and separate revision-bound wrapper execution were not captured. Earlier timing results remain historical, not controlled performance comparisons. Full G5/G6 and independent field validation remain false; no new model training or physical fault claims. The presentation binary has not been updated by this documentation increment.
+
+
+**Latest defense export (11 December):** [Verified ten-slide PowerPoint record](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) and [exact text/notes patch](reports/p15_defense_alignment_20261211.json). Local rendering and overflow checks passed; 600 seconds allocated. Historical repository PPTX remains unchanged; updated local binary delivered separately. Final rehearsal, repository binary publication and final CI remain open.
