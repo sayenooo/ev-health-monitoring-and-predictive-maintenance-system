@@ -11,3 +11,7 @@ Three exact within-bearing KA04 waveform duplicate groups were identified in the
 | Fusion | 0.619038 | 0.619038 | 0 | 0 |
 
 Vibration damage recall increased from 0.79375 to 0.83125; currents and fusion recall unchanged. These are exploratory sensitivity results, not a new model-selection criterion or independent external evaluation. The original model artifacts and historical result remain unchanged. Cross-bearing duplicates not checked by this experiment; EV transfer and prospective fault validation remain open.
+
+## Follow-up cross-bearing scan
+
+[Executed receipt](paderborn_cross_bearing_duplicates_20261211.json) · [Hosted run 48715906275](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48715906275). All 952 retained windows across 12 SHA-pinned archives were fingerprinted; 948 unique fingerprints, exactly three within-KA04 duplicate groups and zero cross-bearing exact duplicates. Approximate or single-channel similarity was not tested. This follow-up does not change the sensitivity result.
