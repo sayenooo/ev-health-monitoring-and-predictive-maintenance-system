@@ -1,0 +1,237 @@
+{
+  "run": 48747147924,
+  "job": 149853539588,
+  "revision": "31401f490db8f1ec5c1270918309549024d5884b",
+  "result": {
+    "source": "Autosun v3 full workbook",
+    "source_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+    "readme_sha256": "0a535074de55e4d10592266fbbce588132d37f60ba5192b6b6812e0b128115b2",
+    "sheets": [
+      {
+        "sheet": "Sheet1",
+        "rows": 195071,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet2",
+        "rows": 140018,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet3",
+        "rows": 259425,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet4",
+        "rows": 262996,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet5",
+        "rows": 222436,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet6",
+        "rows": 96156,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet7",
+        "rows": 204013,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      },
+      {
+        "sheet": "Sheet8",
+        "rows": 175885,
+        "columns": [
+          "id",
+          "transaction_id",
+          "begin_time",
+          "end_time",
+          "total_charging_kwh",
+          "total_charging_min",
+          "current_soc",
+          "current_energy_meter_value",
+          "chargingv",
+          "charginga",
+          "out_power",
+          "charging_gun_temperature1",
+          "charging_gun_temperature2",
+          "types",
+          "class_judge",
+          "label"
+        ]
+      }
+    ],
+    "counts": {
+      "rows": 1556000,
+      "duplicate_sample_id_instances": 272351,
+      "negative_elapsed_rows": 1,
+      "sessions_duplicate_sampling_clock": 6534,
+      "sessions_nonmonotonic_file_order": 4543,
+      "sessions_bad_clock": 1
+    },
+    "missing_cells": {},
+    "source_scoped_transactions": 31449,
+    "distinct_transaction_ids": 31449,
+    "transaction_ids_shared_across_owners": 0,
+    "owner_count": 27,
+    "session_label_counts": {
+      "0": 25769,
+      "1": 5680
+    },
+    "clean_clock_constant_label_sessions": 24914,
+    "prefix_feasibility": {
+      "5": {
+        "observed_through_landmark": 20841,
+        "usable_signal_prefix": 20455,
+        "released_session_label_positive": 1164,
+        "released_session_label_negative": 19291,
+        "no_prospective_technical_termination_target": true
+      },
+      "10": {
+        "observed_through_landmark": 19865,
+        "usable_signal_prefix": 19470,
+        "released_session_label_positive": 859,
+        "released_session_label_negative": 18611,
+        "no_prospective_technical_termination_target": true
+      },
+      "15": {
+        "observed_through_landmark": 18865,
+        "usable_signal_prefix": 18481,
+        "released_session_label_positive": 699,
+        "released_session_label_negative": 17782,
+        "no_prospective_technical_termination_target": true
+      }
+    },
+    "clock_semantics": "end_time is sample time, not actual termination; retrospective observed-through-landmark only",
+    "stable_vehicle_identity_verified": false,
+    "station_identity_verified": false,
+    "technical_end_cause_available": false,
+    "actual_receipt_clock_available": false,
+    "model_fitted": false,
+    "independent_cohort_admitted": false,
+    "scientific_acceptance": false
+  }
+}
