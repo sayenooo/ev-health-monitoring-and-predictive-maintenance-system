@@ -1,0 +1,78 @@
+{
+  "source_url": "https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/value_overview.csv",
+  "source_revision": "6bac2936e280b2d7f45607e5cb624a18b41b3faa",
+  "source_git_blob": "faf6a2c499960be223e9a49596c8a86b3ec83bd0",
+  "channels": [
+    {
+      "value_id": 4,
+      "feature": "speed",
+      "source_name": "vehicle speed",
+      "source_variable": "vehicle_speed",
+      "unit": "km/h",
+      "publisher_min": 0,
+      "publisher_max": 254,
+      "nominal_sampling_ms": 200,
+      "healthcar_ttl_s": 3,
+      "range_exact_match": true
+    },
+    {
+      "value_id": 15,
+      "feature": "ambient",
+      "source_name": "Ambient air temperature",
+      "source_variable": "ambient_air_temp",
+      "unit": "°C",
+      "publisher_min": -40,
+      "publisher_max": 215,
+      "nominal_sampling_ms": 10000,
+      "healthcar_ttl_s": 30,
+      "range_exact_match": true
+    },
+    {
+      "value_id": 56,
+      "feature": "aux",
+      "source_name": "Power HV Aux",
+      "source_variable": "hv_aux_power",
+      "unit": "W",
+      "publisher_min": -20000,
+      "publisher_max": 20000,
+      "nominal_sampling_ms": 1000,
+      "healthcar_ttl_s": 3,
+      "range_exact_match": true
+    },
+    {
+      "value_id": 961,
+      "feature": "stator",
+      "source_name": "temp stator (rear motor)",
+      "source_variable": "temp_rear_motor_stator",
+      "unit": "°C",
+      "publisher_min": -20,
+      "publisher_max": 250,
+      "nominal_sampling_ms": 5000,
+      "healthcar_ttl_s": 15,
+      "range_exact_match": true
+    },
+    {
+      "value_id": 1269,
+      "feature": "temp",
+      "source_name": "coolant temp inverter (inlet)",
+      "source_variable": "coolant_temp_inverter_inlet",
+      "unit": "°C",
+      "publisher_min": -40,
+      "publisher_max": 200,
+      "nominal_sampling_ms": 5000,
+      "healthcar_ttl_s": 7.5,
+      "range_exact_match": true
+    }
+  ],
+  "verified_channels": 5,
+  "derived_features": {
+    "slope": "(temp[t]-temp[t-30s])/30 in degC/s",
+    "air_delta": "temp-ambient in degC",
+    "motor_delta": "stator-temp in degC"
+  },
+  "limits_are_oem_fault_thresholds": false,
+  "actual_sensor_calibration_verified": false,
+  "physical_identity_verified": false,
+  "measurement_receipt_clock_verified": false,
+  "scientific_acceptance": false
+}
