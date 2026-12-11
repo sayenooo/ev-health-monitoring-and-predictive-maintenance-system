@@ -30,14 +30,14 @@ python scripts/run_iteration19_release_audit.py
 python -m pytest -q
 ```
 
-The [full replay guide](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) covers the five original ZIPs and exact dependencies. The [retained full replay](reports/plan_audit_replay_20261211/README.md) records five source archives, 18 streams and 22 journals for the tested Linux scenario.
+The [full replay guide](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) covers the five original ZIPs and exact dependencies. The [12 December full replay](reports/source_archive_replay_20261212.md) records five source archives, 18 streams and 22 journals for the tested Linux scenario.
 
 ## Defense and repository guide
 
 | Find | Open |
 | --- | --- |
 | Academic defense | [Submission and rehearsal guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Pinned RC4](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Guided demo](product/DEFENSE_DEMO.md) · [Research Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) |
-| Research design and implementation | [Documentation index](docs/README.md) · [Master Plan](plans/00_master_plan.pdf) · [Task registry](plans/capability_registry.csv) · [Result contract](docs/COMPONENT_RESULT_API.md) · [Component runner](docs/COMPONENT_RUNNER.md) |
+| Research design and implementation | [Documentation index](docs/README.md) · [Master Plan](plans/00_master_plan.pdf) · [Task registry](plans/capability_registry.csv) · [Data and sources](data/README.md) · [Result contract](docs/COMPONENT_RESULT_API.md) · [Component runner](docs/COMPONENT_RUNNER.md) |
 | Web application | [Run locally](product/README.md) · [Public demo](https://healthcar-telemetry.onrender.com/) · [Deployment verification](reports/defense_public_recheck_20261212.md) |
 | Project history | [Archive index, branch inventory and artifacts](docs/archive/README.md) |
 
