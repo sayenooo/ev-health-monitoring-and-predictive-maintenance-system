@@ -1,0 +1,21 @@
+name: P0.7 McMaster reference crossing episode audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_mcmaster_crossing_episodes.py'
+      - '.github/workflows/p07-mcmaster-crossing-episodes.yml'
+permissions:
+  contents: read
+jobs:
+  episodes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+      - run: python scripts/audit_mcmaster_crossing_episodes.py
