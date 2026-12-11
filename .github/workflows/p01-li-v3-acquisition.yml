@@ -12,10 +12,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - run: sudo apt-get update -qq && sudo apt-get install -y libarchive-tools
+      - run: python -m pip install libarchive-c==5.3
       - name: Verify original public RAR and metadata
         run: |
           python - <<'PY'
-          import urllib.request,hashlib,json,os,subprocess
+          import urllib.request,hashlib,json,os,subprocess,csv,io,math
+          import libarchive
           from pathlib import Path,PurePosixPath
           from collections import Counter
           root=Path(os.environ['RUNNER_TEMP']); p=root/'li-v3.rar'
@@ -35,9 +37,52 @@ jobs:
           data=[x for x in files if 'data' in [s.lower() for s in PurePosixPath(x).parts[:-1]] and x.lower().endswith('.csv')]
           labels=[x for x in files if 'label' in [s.lower() for s in PurePosixPath(x).parts[:-1]] and x.lower().endswith('.csv')]
           d=dict(record=23980122,bytes=n,publisher_md5_verified=True,sha256=sha.hexdigest(),entries=len(files),extensions=dict(Counter(PurePosixPath(x).suffix.lower() for x in files)),data_csv_members=len(data),label_csv_members=len(labels),matching_snapshot_names=len({PurePosixPath(x).stem for x in data}&{PurePosixPath(x).stem for x in labels}),raw_outcome_values_opened=False,archive_member_crc_verified=False,physical_vehicle_identity_verified=False,full_bms_contract_verified=False,field_cohort_admitted=False)
+          # Stream members; never extract or execute publisher code.
+          assert sha.hexdigest()=='10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3'
+          wanted=set(data)|set(labels)
+          assert len(wanted)==6814 and len(data)==len(labels)==3407
+          seen=set(); data_shapes=Counter(); label_lengths=Counter(); codes=Counter()
+          fault_snapshots=0; data_rows=0; voltage_min=math.inf; voltage_max=-math.inf
+          readme_flags={}
+          with libarchive.file_reader(str(p)) as archive:
+              for member in archive:
+                  name=member.pathname
+                  if name not in wanted and PurePosixPath(name).name.lower()!='readme.txt':continue
+                  assert member.isreg and 0<member.size<1024*1024 and name not in seen
+                  seen.add(name)
+                  raw=b''.join(member.get_blocks())
+                  assert len(raw)==member.size
+                  if PurePosixPath(name).name.lower()=='readme.txt':
+                      text=raw.decode('utf-8-sig',errors='replace').lower()
+                      readme_flags=dict(mentions_99_vehicles='99' in text,mentions_3408_segments='3408' in text or '3,408' in text,mentions_confidentiality='confiden' in text)
+                      continue
+                  rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+                  if name in data:
+                      assert rows[0]==[f'V {i}' for i in range(1,15)]
+                      assert len(rows)==51 and all(len(row)==14 for row in rows[1:])
+                      values=[float(v) for row in rows[1:] for v in row]
+                      assert all(math.isfinite(v) for v in values)
+                      voltage_min=min(voltage_min,min(values));voltage_max=max(voltage_max,max(values))
+                      data_shapes[(len(rows)-1,len(rows[0]))]+=1;data_rows+=len(rows)-1
+                  else:
+                      assert rows[0]==['0'] and len(rows)==15 and all(len(row)==1 for row in rows[1:])
+                      values=[float(row[0]) for row in rows[1:]]
+                      assert all(v in (0,1,2,3,4) for v in values)
+                      codes.update(int(v) for v in values)
+                      label_lengths[len(values)]+=1
+                      fault_snapshots+=any(v!=0 for v in values)
+          assert wanted<=seen
+          d.update(data_shape_counts={f'{k[0]}x{k[1]}':v for k,v in data_shapes.items()},total_voltage_rows=data_rows,
+              voltage_min_mv=voltage_min,voltage_max_mv=voltage_max,label_length_counts=dict(label_lengths),
+              aggregate_label_codes=dict(codes),snapshots_with_nonzero_label=fault_snapshots,
+              readme_flags=readme_flags,raw_outcome_values_opened=True,individual_outcomes_disclosed=False,
+              archive_member_crc_verified=False,selected_csv_members_streamed=len(wanted),
+              released_data_columns=[f'V {i}' for i in range(1,15)],
+              physical_vehicle_id_available_in_csv=False,calendar_time_available_in_csv=False,
+              current_temperature_soc_available_in_csv=False,raw_data_retained=False)
           (root/'li-receipt.json').write_text(json.dumps(d,indent=2));print(json.dumps(d,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: li-v3-acquisition-receipt
+          name: li-v3-schema-aggregate-receipt
           path: ${{ runner.temp }}/li-receipt.json
