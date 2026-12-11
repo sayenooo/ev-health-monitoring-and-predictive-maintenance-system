@@ -90,6 +90,17 @@
       "confirmed_excess_capacity_records": 100,
       "full_chronology_verified": false,
       "report": "reports/battery_primary_capacity_audit_20261211/calce_primary_reconstruction_summary.json"
+    },
+    "duplicate_sensitivity": {
+      "status": "EXECUTED_RETROSPECTIVE_ONLY",
+      "run_id": 48713099245,
+      "historical_rows": 5662,
+      "derived_subset_rows": 5562,
+      "removed_confirmed_exact_duplicate_records": 100,
+      "matched_origin_target_metrics_unchanged": true,
+      "historical_csv_modified": false,
+      "model_promoted": false,
+      "report": "reports/battery_primary_capacity_audit_20261211/calce_duplicate_sensitivity_workflow_log_result.json"
     }
   }
 ]
