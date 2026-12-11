@@ -1,0 +1,313 @@
+{
+  "status": "MOTOR_A_MATCHED_DUPLICATE_SENSITIVITY",
+  "original_rows": 952,
+  "deduplicated_rows": 948,
+  "removed_members": [
+    "KA04/N09_M07_F10_KA04_18.mat",
+    "KA04/N15_M07_F04_KA04_20.mat",
+    "KA04/N15_M07_F04_KA04_5.mat",
+    "KA04/N15_M07_F04_KA04_6.mat"
+  ],
+  "groups": [
+    [
+      "KA04/N15_M07_F04_KA04_19.mat",
+      "KA04/N15_M07_F04_KA04_5.mat"
+    ],
+    [
+      "KA04/N15_M07_F04_KA04_6.mat",
+      "KA04/N15_M07_F04_KA04_15.mat",
+      "KA04/N15_M07_F04_KA04_20.mat"
+    ],
+    [
+      "KA04/N09_M07_F10_KA04_17.mat",
+      "KA04/N09_M07_F10_KA04_18.mat"
+    ]
+  ],
+  "matched_heldout_rows": 948,
+  "aggregate": {
+    "currents": {
+      "original": {
+        "macro_f1": 0.6309721692982311,
+        "damage_recall": 0.7785601265822768
+      },
+      "deduplicated": {
+        "macro_f1": 0.629798773052046,
+        "damage_recall": 0.7785601265822768
+      },
+      "delta_macro_f1": -0.0011733962461850656,
+      "delta_damage_recall": 0,
+      "changed_predictions": 1
+    },
+    "vibration": {
+      "original": {
+        "macro_f1": 0.7478788592506589,
+        "damage_recall": 0.7937499999999981
+      },
+      "deduplicated": {
+        "macro_f1": 0.766186664466082,
+        "damage_recall": 0.8312499999999984
+      },
+      "delta_macro_f1": 0.01830780521542308,
+      "delta_damage_recall": 0.03750000000000031,
+      "changed_predictions": 18
+    },
+    "fusion": {
+      "original": {
+        "macro_f1": 0.6190383788164905,
+        "damage_recall": 0.5165854978354948
+      },
+      "deduplicated": {
+        "macro_f1": 0.6190383788164905,
+        "damage_recall": 0.5165854978354948
+      },
+      "delta_macro_f1": 0,
+      "delta_damage_recall": 0,
+      "changed_predictions": 0
+    }
+  },
+  "folds": [
+    {
+      "cohort": "original",
+      "fold": 1,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.3469475057390757,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.7333333333333313,
+      "damage_recall": 1
+    },
+    {
+      "cohort": "original",
+      "fold": 1,
+      "branch": "vibration",
+      "selected": "logistic",
+      "threshold": 0.0094037002442485,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.6255631646073473,
+      "damage_recall": 1
+    },
+    {
+      "cohort": "original",
+      "fold": 1,
+      "branch": "fusion",
+      "selected": "logistic",
+      "threshold": 0.019218602658428827,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.609674120321727,
+      "damage_recall": 0.9935064935064936
+    },
+    {
+      "cohort": "original",
+      "fold": 2,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.5301603361861078,
+      "matched_test_n": 319,
+      "fit_n": 314,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.5440339487235526,
+      "damage_recall": 0.37974683544303867
+    },
+    {
+      "cohort": "original",
+      "fold": 2,
+      "branch": "vibration",
+      "selected": "random_forest",
+      "threshold": 0.5370273310924044,
+      "matched_test_n": 319,
+      "fit_n": 314,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.8762874334598869,
+      "damage_recall": 0.7562500000000003
+    },
+    {
+      "cohort": "original",
+      "fold": 2,
+      "branch": "fusion",
+      "selected": "majority",
+      "threshold": 0.5,
+      "matched_test_n": 319,
+      "fit_n": 314,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.333333333333332,
+      "damage_recall": 0
+    },
+    {
+      "cohort": "original",
+      "fold": 3,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.13098018118092503,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 159,
+      "calibration_n": 155,
+      "macro_f1": 0.551158375368387,
+      "damage_recall": 0.9559335443037975
+    },
+    {
+      "cohort": "original",
+      "fold": 3,
+      "branch": "vibration",
+      "selected": "logistic",
+      "threshold": 0.6170476805494626,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 159,
+      "calibration_n": 155,
+      "macro_f1": 0.6983029541169068,
+      "damage_recall": 0.6249999999999988
+    },
+    {
+      "cohort": "original",
+      "fold": 3,
+      "branch": "fusion",
+      "selected": "logistic",
+      "threshold": 0.5204367673507865,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 159,
+      "calibration_n": 155,
+      "macro_f1": 0.7082135091533969,
+      "damage_recall": 0.5562499999999986
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 1,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.3469475057390757,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.7333333333333313,
+      "damage_recall": 1
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 1,
+      "branch": "vibration",
+      "selected": "logistic",
+      "threshold": 0.0094037002442485,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.6255631646073473,
+      "damage_recall": 1
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 1,
+      "branch": "fusion",
+      "selected": "logistic",
+      "threshold": 0.019218602658428827,
+      "matched_test_n": 310,
+      "fit_n": 318,
+      "tuning_n": 160,
+      "calibration_n": 160,
+      "macro_f1": 0.609674120321727,
+      "damage_recall": 0.9935064935064936
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 2,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.5338304576061007,
+      "matched_test_n": 319,
+      "fit_n": 310,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.5413307584211773,
+      "damage_recall": 0.37974683544303867
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 2,
+      "branch": "vibration",
+      "selected": "random_forest",
+      "threshold": 0.504862786894402,
+      "matched_test_n": 319,
+      "fit_n": 310,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.9340911542875074,
+      "damage_recall": 0.8687500000000001
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 2,
+      "branch": "fusion",
+      "selected": "majority",
+      "threshold": 0.5,
+      "matched_test_n": 319,
+      "fit_n": 310,
+      "tuning_n": 160,
+      "calibration_n": 159,
+      "macro_f1": 0.333333333333332,
+      "damage_recall": 0
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 3,
+      "branch": "currents",
+      "selected": "logistic",
+      "threshold": 0.1324131080876865,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 155,
+      "calibration_n": 155,
+      "macro_f1": 0.551158375368387,
+      "damage_recall": 0.9559335443037975
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 3,
+      "branch": "vibration",
+      "selected": "logistic",
+      "threshold": 0.614468103112475,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 155,
+      "calibration_n": 155,
+      "macro_f1": 0.6983029541169068,
+      "damage_recall": 0.6249999999999988
+    },
+    {
+      "cohort": "deduplicated",
+      "fold": 3,
+      "branch": "fusion",
+      "selected": "logistic",
+      "threshold": 0.5202359216979464,
+      "matched_test_n": 319,
+      "fit_n": 319,
+      "tuning_n": 155,
+      "calibration_n": 155,
+      "macro_f1": 0.7082135091533969,
+      "damage_recall": 0.5562499999999986
+    }
+  ],
+  "cross_bearing_duplicates_checked": false,
+  "model_retrained_for_sensitivity": true,
+  "original_models_replaced": false,
+  "field_validated": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48715624622,
+  "job_id": 149749299038,
+  "executed_commit": "2c34c16c88729173eb22af6339916fdd22db6a5d",
+  "evidence_source": "actual hosted job stdout"
+}
