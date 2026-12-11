@@ -1,0 +1,32 @@
+{
+  "status": "PUBLIC_BATTERY_PAYLOAD_AUDIT",
+  "sources": {
+    "bilfinger2025": {
+      "status": "BLOCKED",
+      "error_type": "ValueError",
+      "reason": "manifest member mismatch"
+    },
+    "li2026_evfault": {
+      "status": "ARCHIVE_HEADER_VERIFIED",
+      "bytes": 20779637,
+      "sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+      "expected_digest_algorithm": "md5",
+      "expected_digest": "33d92788aa81eb78b5184a106140ad02",
+      "container_matches_prior": true,
+      "members": 6842,
+      "data_members": 3407,
+      "label_members": 3407,
+      "matching_snapshot_ids": true,
+      "contiguous_zero_based": true,
+      "label_contents_read": false,
+      "vehicle_groups_verified": false
+    }
+  },
+  "models_scored": false,
+  "labels_opened": false,
+  "independent_cohort_admitted": false,
+  "workflow_run_id": 48722954695,
+  "job_id": 149773566466,
+  "executed_commit": "b8230015ec22c0c6b8e8a7520783b24b50820ba1",
+  "evidence_source": "actual hosted job stdout"
+}
