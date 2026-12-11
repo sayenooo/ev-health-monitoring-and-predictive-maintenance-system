@@ -9,7 +9,7 @@ import argparse
 import collections
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import sys
 import tarfile
 
@@ -51,7 +51,7 @@ def fingerprint(array):
 def snippets(path):
     with tarfile.open(path, "r|gz") as t:
         for m in t:
-            if not (m.isfile() and "/data/" in m.name and m.name.endswith(".pkl") and not m.name.endswith("column.pkl")):
+            if not (m.isfile() and "data" in PurePosixPath(m.name).parts and m.name.endswith(".pkl") and not m.name.endswith("column.pkl")):
                 continue
             if m.size > 1024 * 1024:
                 raise ValueError("unexpected member size")
