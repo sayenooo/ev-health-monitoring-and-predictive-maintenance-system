@@ -325,3 +325,77 @@ body.hc-operations-home #hc-result-source{overflow-wrap:anywhere}
 body.hc-operations-home [data-hc-screen][hidden]{display:none!important}
 @media(max-width:760px){.hc-view-switch{gap:0;margin-bottom:20px}.hc-view-switch a{flex:1;text-align:center;font-size:12px;padding:10px 5px!important}.hc-screen-heading{margin-bottom:18px}}
 }
+
+/* Drive / Automotive edition. Dark navy vehicle summary, crisp neutral workspace.
+   This final scoped layer supersedes the earlier editorial typography. */
+@media screen{
+body:is(.hc-operations-home,.hc-operations-module){--hc-bg:#f3f5f8;--hc-panel:#fff;--hc-border:#dce2eb;--hc-text:#18253a;--hc-muted:#526176;--hc-blue:#315d98;--bg:#f3f5f8;--panel:#fff;--line:#dce2eb;--muted:#526176;--accent:#315d98;--fg:#18253a;--warn:#8c5616;--ok:#25654d;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body:is(.hc-operations-home,.hc-operations-module) .hc-shell{grid-template-columns:214px minmax(0,1fr)}
+body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar{background:#101e34;color:#d9e4f2;border-color:#20334e!important;padding:28px 14px!important}
+body:is(.hc-operations-home,.hc-operations-module) .hc-brand{font:700 24px/1.1 system-ui,sans-serif;color:#fff;letter-spacing:-1.2px;gap:6px}
+body:is(.hc-operations-home,.hc-operations-module) .hc-brand span{color:#fff}
+body:is(.hc-operations-home,.hc-operations-module) .hc-brand-sub{color:#97aac3;letter-spacing:1.3px}
+body:is(.hc-operations-home,.hc-operations-module) .hc-nav-group>span{color:#9aadc6}
+body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a{color:#ccd9e9;border-radius:8px;padding:11px 10px;font-size:13px}
+body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a[aria-current=page]{background:#263e60;color:white;font-weight:650}
+body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a:hover{background:#1d314d;color:#fff}
+body:is(.hc-operations-home,.hc-operations-module) .hc-nav-more{border-top:1px solid #2b3b53}
+body:is(.hc-operations-home,.hc-operations-module) .hc-nav-more summary{color:#aebfd5}
+body:is(.hc-operations-home,.hc-operations-module) .hc-side-footer{color:#9aadc6;border-color:#2b3b53}
+body:is(.hc-operations-home,.hc-operations-module) .hc-shell>main{max-width:1450px;padding:22px 32px 48px!important}
+body:is(.hc-operations-home,.hc-operations-module) .hc-context{border-color:#dce2eb;margin-bottom:16px}
+body:is(.hc-operations-home,.hc-operations-module) main h1,body.hc-operations-home .hc-page-heading h1,body.hc-operations-home .hc-screen-heading h1{font:650 clamp(27px,3.2vw,44px)/1.15 system-ui,sans-serif;letter-spacing:-1.5px;color:#18253a}
+body:is(.hc-operations-home,.hc-operations-module) main h2,body.hc-operations-home .hc-panel-heading h2{font:650 19px/1.35 system-ui,sans-serif;color:#18253a;letter-spacing:-.5px}
+body.hc-operations-home .hc-page-eyebrow{font-size:10px;font-weight:650;letter-spacing:1.4px;color:#526176}
+body.hc-operations-home .hc-page-heading{margin-bottom:17px}
+body.hc-operations-home .hc-view-switch{border:0;gap:5px;margin-bottom:23px;background:#e7ebf2;border-radius:9px;padding:4px;width:fit-content;max-width:100%}
+body.hc-operations-home .hc-view-switch a{border:0;border-radius:6px;color:#526176;padding:8px 17px!important;font-size:13px}
+body.hc-operations-home .hc-view-switch a[aria-current=page]{background:white;color:#18253a;box-shadow:0 1px 3px #18253a15}
+body.hc-operations-home .hc-dashboard{margin-top:0}
+.hc-vehicle-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:29px 30px;background:#13243e;color:#f0f5fc;border:1px solid #233a58;border-radius:14px;min-width:0}
+.hc-vehicle-main{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hc-vehicle-label{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:1.7px;font-weight:650;color:#b7c7dd}
+.hc-vehicle-label svg{width:23px;height:23px}
+body.hc-operations-home .hc-vehicle-hero .hc-asset-header{border:0;background:transparent;padding:16px 0 0;display:block}
+body.hc-operations-home .hc-vehicle-hero .hc-asset-header .hc-page-eyebrow{display:none}
+body.hc-operations-home .hc-vehicle-hero #hc-vehicle-name{font:600 clamp(26px,3vw,37px)/1.14 system-ui,sans-serif;color:#fff;letter-spacing:-1px;margin:0 0 9px}
+body.hc-operations-home .hc-vehicle-hero #hc-report-context{color:#c2d0e3;line-height:1.6;overflow-wrap:anywhere;margin:0 0 15px}
+body.hc-operations-home .hc-vehicle-hero .hc-secondary{background:transparent;color:#edf3fb;border:1px solid #5b7290;border-radius:7px;font-weight:550}
+.hc-hero-next{display:flex;align-items:stretch;min-width:0;border-left:1px solid #405471;padding-left:28px}
+body.hc-operations-home .hc-hero-next .hc-next-step{display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:transparent;border:0;padding:0;margin:0;gap:15px;width:100%;border-radius:0}
+body.hc-operations-home .hc-hero-next .hc-next-step>div:first-child{flex:0 1 auto}
+body.hc-operations-home .hc-hero-next .hc-next-eyebrow{color:#a5c3e8;font-size:10px;letter-spacing:1px}
+body.hc-operations-home .hc-hero-next h2{font:600 24px/1.25 system-ui,sans-serif;color:#fff;margin:7px 0;letter-spacing:-.6px}
+body.hc-operations-home .hc-hero-next p{color:#c2d0e3}
+body.hc-operations-home .hc-hero-next .hc-next-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+body.hc-operations-home .hc-hero-next .hc-action{background:#e8eff9;color:#182f4d;border:1px solid #e8eff9;border-radius:7px}
+body.hc-operations-home .hc-hero-next button{background:transparent!important;color:#e8eff9!important;border:1px solid #5b7290!important;border-radius:7px}
+body.hc-operations-home .hc-kpis{gap:11px;margin:15px 0 20px}
+body.hc-operations-home .hc-kpis article{background:white;border:1px solid #dce2eb;border-radius:10px;padding:16px}
+body.hc-operations-home .hc-kpis article>span{font-size:11px;text-transform:none;letter-spacing:0;font-weight:550;color:#526176}
+body.hc-operations-home .hc-kpis strong{font:650 34px/1.4 system-ui,sans-serif;color:#18253a;letter-spacing:-1px}
+body.hc-operations-home .hc-kpis small{color:#526176}
+.hc-kpi-icon{color:#6381a7}
+body.hc-operations-home .hc-operations-grid{grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:13px}
+body.hc-operations-home .hc-data-panel{background:white;border:1px solid #dce2eb;border-radius:10px;overflow:hidden;padding:18px}
+body.hc-operations-home .hc-work-panel{border-left:1px solid #dce2eb}
+body.hc-operations-home .hc-panel-heading{padding:0 0 12px}
+body.hc-operations-home .hc-measurements th{background:#f3f5f8;font-size:10px;letter-spacing:.6px}
+body.hc-operations-home .hc-measurements td{border-color:#e7ebf0;color:#18253a;padding:12px 7px}
+body.hc-operations-home .hc-measurements td:first-child{color:#18253a}
+.hc-measurement-icon,.hc-operation-icon{color:#54749c}
+body.hc-operations-home .hc-work-links{display:grid;gap:7px}
+body.hc-operations-home .hc-work-links a{background:#f7f9fc;border:1px solid #e2e7ef;border-radius:7px;color:#18253a;padding:12px}
+body.hc-operations-home .hc-work-links span{color:#526176}
+body.hc-operations-home .hc-work-links a:hover{background:#eaf0f8}
+body.hc-operations-home .hc-state-chip{background:#e9edf2;color:#526176;border-radius:5px}
+body.hc-operations-home .hc-state-chip[data-state=within_user_limits]{background:#e7f0eb;color:#25654d}
+body.hc-operations-home .hc-state-chip[data-state=review]{background:#f6eddf;color:#8c5616}
+body:is(.hc-operations-home,.hc-operations-module) .hc-action,body:is(.hc-operations-home,.hc-operations-module) main button.primary,body.hc-operations-module .guide-link,body.hc-operations-module .account-local-link{background:#254e82;border:1px solid #254e82;color:#fff;border-radius:7px}
+body.hc-operations-home .hc-secondary{border-color:#cbd5e1;color:#315d98;border-radius:7px}
+body.hc-operations-home .hc-model-tile h3{font:600 17px system-ui,sans-serif;color:#18253a}
+body.hc-operations-module main .stat strong,body.hc-operations-module main .kpi strong{font:650 32px/1.3 system-ui,sans-serif;color:#18253a}
+body.hc-operations-module main :is(.panel,.stat,.task,.report-panel,.fleet-card,.model-card,.kpi,.comparison-tile,.guide-panel,.account-panel){border-color:#dce2eb!important;border-radius:10px}
+@media(max-width:1150px){body:is(.hc-operations-home,.hc-operations-module) .hc-shell{grid-template-columns:185px minmax(0,1fr)}body:is(.hc-operations-home,.hc-operations-module) .hc-shell>main{padding:20px 23px 40px!important}body.hc-operations-home .hc-operations-grid{grid-template-columns:1fr}body.hc-operations-home .hc-work-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body:is(.hc-operations-home,.hc-operations-module) .hc-shell{grid-template-columns:1fr}body:is(.hc-operations-home,.hc-operations-module) .hc-sidebar{padding:14px 15px!important}body:is(.hc-operations-home,.hc-operations-module) .hc-shell>main{padding:16px!important}body:is(.hc-operations-home,.hc-operations-module) #hc-nav-toggle{background:#263e60;color:white;border-color:#415779}.hc-vehicle-hero{grid-template-columns:1fr;gap:20px;padding:20px}.hc-hero-next{border-left:0;border-top:1px solid #405471;padding:18px 0 0}.hc-vehicle-label{font-size:10px}body.hc-operations-home .hc-view-switch{width:100%}body.hc-operations-home .hc-view-switch a{padding:9px 5px!important;font-size:12px}body.hc-operations-home .hc-kpis{gap:8px}body.hc-operations-home .hc-kpis article{padding:12px}body.hc-operations-home .hc-kpis strong{font-size:28px}body.hc-operations-home .hc-work-links{grid-template-columns:1fr}body.hc-operations-home .hc-data-panel{padding:13px}body.hc-operations-home .hc-measurements td{padding:10px 4px}}
+}
