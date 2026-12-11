@@ -1,0 +1,465 @@
+{
+  "status": "BIBLIOGRAPHIC_CROSSWALK_ONLY",
+  "original_unique": 25,
+  "crossref_unique": 73,
+  "pairwise_title_comparisons": 1825,
+  "doi_identified": 18,
+  "other_identifiers": 7,
+  "exact_doi_matches": 0,
+  "exact_title_matches": 0,
+  "similarity_threshold": 0.65,
+  "similarity_flag_pairs": 0,
+  "identity_notes": "DOIs from previous evidence ledger and targeted publisher/index lookups; other identifiers retained without inventing DOI. No proof of dataset independence, alternative-version equivalence or comprehensive deduplication.",
+  "rows": [
+    {
+      "id": "B01",
+      "title": "Realistic fault detection of li-ion battery via dynamical deep learning",
+      "disposition": "include",
+      "identity": "10.1038/s41467-023-41226-5",
+      "identity_type": "DOI",
+      "source": "https://www.nature.com/articles/s41467-023-41226-5",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1109/ic2sda68097.2025.11331372",
+        "title": "Fault Detection in Electric Vehicle Battery/Subsystem Using an Autoencoder for Anomaly Detection",
+        "j": 0.2,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "B02",
+      "title": "Remaining useful life prediction and dynamic early warning for new energy vehicle batteries based on a PINN enhanced by explicit physical guidance",
+      "disposition": "include",
+      "identity": "10.1016/j.est.2026.123648",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S2352152X26033128",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1016/b978-0-12-811534-3.00006-8",
+        "title": "Remaining useful life prediction",
+        "j": 0.25,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "C01",
+      "title": "High-resolution Dataset of Electric Vehicle Charging Responses Under Varied Power Quality Disturbances",
+      "disposition": "include",
+      "identity": "10.1038/s41597-026-06768-5",
+      "identity_type": "DOI",
+      "source": "https://www.nature.com/articles/s41597-026-06768-5",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.20944/preprints202508.0411.v1",
+        "title": "Power Quality Analysis of an Electric Vehicle Charging Station",
+        "j": 0.35714285714285715,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "C02",
+      "title": "A high-resolution electric vehicle charging transaction dataset with multidimensional features in China",
+      "disposition": "include",
+      "identity": "10.1038/s41597-025-04982-1",
+      "identity_type": "DOI",
+      "source": "https://www.nature.com/articles/s41597-025-04982-1",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.55248/gengpi.5.0424.1061",
+        "title": "Wireless Electric Vehicle Power Charging Station",
+        "j": 0.23076923076923078,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "B03",
+      "title": "Multi-grouping-compatible frame-level unsupervised fault diagnosis and localization for electric vehicle battery packs in realistic conditions",
+      "disposition": "include",
+      "identity": "10.1016/j.etran.2026.100579",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S2590116826000378",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.2139/ssrn.4776954",
+        "title": "Fault Diagnosis for Electric Vehicle Battery Pack Interconnection System Using Real-World Driving Data",
+        "j": 0.22727272727272727,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "M01",
+      "title": "Condition Monitoring of Bearing Damage in Electromechanical Drive Systems by Using Motor Current Signals of Electric Motors: A Benchmark Data Set for Data-Driven Classification",
+      "disposition": "include",
+      "identity": "10.36001/phme.2016.v3i1.1577",
+      "identity_type": "DOI",
+      "source": "https://ris.uni-paderborn.de/record/9964",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.3390/wevj5020541",
+        "title": "Condition Monitoring Sensor for Electric Vehicle Motor and Generator Insulation Systems",
+        "j": 0.23809523809523808,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "I01",
+      "title": "Insulated-Gate Bipolar Transistor (IGBT) Accelerated Aging",
+      "disposition": "include",
+      "identity": "NASA catalogue: IGBT accelerated aging",
+      "identity_type": "other_identifier",
+      "source": "https://data.nasa.gov/dataset/insulated-gate-bipolar-transistor-igbt-accelerated-aging",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1109/vppc.2010.5729054",
+        "title": "Thermal stress analysis for IGBT inverter systems",
+        "j": 0.08333333333333333,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "I02",
+      "title": "Precursor Parameter Identification for Insulated Gate Bipolar Transistor (IGBT) Prognostics",
+      "disposition": "include",
+      "identity": "NASA catalogue: precursor parameter identification",
+      "identity_type": "other_identifier",
+      "source": "https://data.nasa.gov/dataset/precursor-parameter-identification-for-insulated-gate-bipolar-transistor-igbt-prognostics",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.4018/978-1-5225-6989-3.ch012",
+        "title": "Identifying Parameters for Nonlinear Degradation-Based Prognostics",
+        "j": 0.07692307692307693,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "I03",
+      "title": "Prognostics for Electronics Components of Avionics Systems",
+      "disposition": "include",
+      "identity": "NTRS:20090033822",
+      "identity_type": "other_identifier",
+      "source": "https://ntrs.nasa.gov/citations/20090033822",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.4018/978-1-5225-6989-3.ch012",
+        "title": "Identifying Parameters for Nonlinear Degradation-Based Prognostics",
+        "j": 0.1111111111111111,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "B04",
+      "title": "Data-driven prediction of battery cycle life before capacity degradation",
+      "disposition": "include",
+      "identity": "10.1038/s41560-019-0356-8",
+      "identity_type": "DOI",
+      "source": "https://www.nature.com/articles/s41560-019-0356-8",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1016/b978-0-12-811534-3.00006-8",
+        "title": "Remaining useful life prediction",
+        "j": 0.18181818181818182,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "T01",
+      "title": "Electric Vehicle Usage Data Set for Battery Aging Studies",
+      "disposition": "include",
+      "identity": "10.5281/zenodo.17532823",
+      "identity_type": "DOI",
+      "source": "https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/README.MD",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1109/itec-india.2017.8333882",
+        "title": "Electric vehicle battery current prediction based on driving parameters",
+        "j": 0.25,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "T02",
+      "title": "Battery temperature anomaly early warning for electric vehicles under real driving conditions using a temporal convolutional network",
+      "disposition": "include",
+      "identity": "10.1016/j.etran.2025.100445",
+      "identity_type": "DOI",
+      "source": "https://doi.org/10.1016/j.etran.2025.100445",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.3390/wevj8010014",
+        "title": "Development of real-world Driving Cycles for Battery Electric Vehicles",
+        "j": 0.29411764705882354,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X01",
+      "title": "Machine learning-based predictive control of thermal management system in battery electric vehicles",
+      "disposition": "exclude",
+      "identity": "10.1016/j.tsep.2025.104104",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S2451904925008959",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1063/5.0004453",
+        "title": "Thermal management of electric vehicle battery cells with homogeneous coolant and temperature distribution",
+        "j": 0.25,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "T03",
+      "title": "Machine Learning Prediction of a Battery’s Thermal-Related Health Factor in a Battery Electric Vehicle Using Real-World Driving Data",
+      "disposition": "include",
+      "identity": "10.3390/info15090553",
+      "identity_type": "DOI",
+      "source": "https://www.mdpi.com/2078-2489/15/9/553",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.2139/ssrn.4776954",
+        "title": "Fault Diagnosis for Electric Vehicle Battery Pack Interconnection System Using Real-World Driving Data",
+        "j": 0.35,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X02",
+      "title": "Data-driven diffusion framework for electric vehicle battery thermal management integrating probabilistic hotspot prediction and adaptive cooling control under aging dynamics",
+      "disposition": "exclude",
+      "identity": "10.1016/j.applthermaleng.2026.131409",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S1359431126017175",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1063/5.0004453",
+        "title": "Thermal management of electric vehicle battery cells with homogeneous coolant and temperature distribution",
+        "j": 0.20833333333333334,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X03",
+      "title": "Physics-informed Transformer for end-to-end energy prediction of integrated electric vehicle thermal management under extreme ambient temperature conditions",
+      "disposition": "exclude",
+      "identity": "10.1016/j.applthermaleng.2026.130776",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S1359431126010847",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1063/5.0004453",
+        "title": "Thermal management of electric vehicle battery cells with homogeneous coolant and temperature distribution",
+        "j": 0.23809523809523808,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "M02",
+      "title": "PRONOSTIA: An Experimental Platform for Bearings Accelerated Degradation Tests",
+      "disposition": "include",
+      "identity": "HAL:hal-00719503",
+      "identity_type": "other_identifier",
+      "source": "https://publiweb.femto-st.fr/tntnet/entries/1528/documents/author/data#page=1",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.4018/978-1-5225-6989-3.ch012",
+        "title": "Identifying Parameters for Nonlinear Degradation-Based Prognostics",
+        "j": 0.09090909090909091,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X04",
+      "title": "Optimization of Battery Thermal Management for Real Vehicles via Driving Condition Prediction Using Neural Networks",
+      "disposition": "exclude",
+      "identity": "10.3390/batteries11060224",
+      "identity_type": "DOI",
+      "source": "https://www.mdpi.com/2313-0105/11/6/224",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.5220/0006696103490356",
+        "title": "Improving Range Prediction of Battery Electric Vehicles by Periodical Calculation of Driver Parameters based on Real Driving Data",
+        "j": 0.25,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X05",
+      "title": "Physics-Informed Predictive Control for Integrated Electric-Vehicle Thermal Management: An Open, Real-Data-Anchored Benchmark",
+      "disposition": "exclude",
+      "identity": "arXiv:2606.22529",
+      "identity_type": "other_identifier",
+      "source": "https://arxiv.org/abs/2606.22529",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.2139/ssrn.6213810",
+        "title": "Real-Time Thermal Anomaly Detection for Electric Vehicle Battery Safety",
+        "j": 0.21052631578947367,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "T04",
+      "title": "Multi-step battery temperature prediction for electric vehicles: Vehicle identification-driven long short-term memory neural networks based on real-world charging pile data",
+      "disposition": "include",
+      "identity": "10.1016/j.jclepro.2026.147637",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0959652626001769",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.22201/icat.24486736e.2024.22.3.2453",
+        "title": "Real driving cycle based SoC and battery temperature prediction for electric vehicle using AI models",
+        "j": 0.23076923076923078,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X06",
+      "title": "TUM UDS histogram creation README",
+      "disposition": "exclude",
+      "identity": "TUM repository ancillary README",
+      "identity_type": "other_identifier",
+      "source": "https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/preprocessing/01_histogram_creation/README.md",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1016/b978-0-12-811534-3.00006-8",
+        "title": "Remaining useful life prediction",
+        "j": 0,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "B05",
+      "title": "Early Detection of Short-Term Performance Degradation in Electric Vehicle Lithium-Ion Batteries via Physics-Guided Multi-Sensor Fusion and Deep Learning",
+      "disposition": "include",
+      "identity": "10.3390/batteries12040116",
+      "identity_type": "DOI",
+      "source": "https://www.mdpi.com/2313-0105/12/4/116",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1109/ic2sda68097.2025.11331372",
+        "title": "Fault Detection in Electric Vehicle Battery/Subsystem Using an Autoencoder for Anomaly Detection",
+        "j": 0.125,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X07",
+      "title": "Novel physics-informed approach controller for adaptive battery thermal management in electric vehicles",
+      "disposition": "exclude",
+      "identity": "10.1016/j.applthermaleng.2025.128555",
+      "identity_type": "DOI",
+      "source": "https://www.sciencedirect.com/science/article/pii/S1359431125031473",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1063/5.0004453",
+        "title": "Thermal management of electric vehicle battery cells with homogeneous coolant and temperature distribution",
+        "j": 0.23529411764705882,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "X08",
+      "title": "Estimating Remaining Useful Lifetime of Bearings Using Raw Vibration Measurements (master thesis)",
+      "disposition": "exclude",
+      "identity": "TU/e thesis:138965057",
+      "identity_type": "other_identifier",
+      "source": "https://research.tue.nl/files/138965057/Final_Report_Master_Thesis_Daan_Salome_Estimating_Remaining_Useful_Lifetime_of_Bearings_Using_Raw_Vibration_Measuremen_5_.pdf#page=45",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1016/b978-0-12-811534-3.00006-8",
+        "title": "Remaining useful life prediction",
+        "j": 0.16666666666666666,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    },
+    {
+      "id": "M03",
+      "title": "Early Warning Signals for Bearing Failure Using Detrended Fluctuation Analysis",
+      "disposition": "include",
+      "identity": "10.3390/app10238489",
+      "identity_type": "DOI",
+      "source": "https://www.mdpi.com/2076-3417/10/23/8489",
+      "exact_doi_matches": [],
+      "exact_title_matches": [],
+      "nearest_title": {
+        "doi": "10.1109/idap.2019.8875901",
+        "title": "Bearing Fault Diagnosis in Traction Motor Using the Features Extracted from Filtered Signals",
+        "j": 0.13333333333333333,
+        "exact": false,
+        "doiMatch": false
+      },
+      "similarity_flags": []
+    }
+  ]
+}

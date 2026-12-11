@@ -1,0 +1,26 @@
+name: P2.1 Crossref capped metadata discovery
+on:
+  push:
+    branches: [research/p21-prisma-fulltext-followup-20261211]
+    paths: ['scripts/acquire_prisma_crossref.py', '.github/workflows/prisma-crossref-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/acquire_prisma_crossref.py --output "$RUNNER_TEMP/crossref"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crossref-capped-discovery
+          path: ${{ runner.temp }}/crossref
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,5 @@
+# Defense PPTX literature synchronization — 11 December 2026
+
+Local file HealthCar_BDAPP_Defense_PRISMA_20261211.pptx, 67935 bytes, SHA-256 439f8602b7a61de235f639ada2d151fbe36d4123fe61c5fd31b34fdfe54532e3. Source synchronized candidate SHA-256 c2614cef1cbeb13b8abe148fb0178868ebd032af93cce0c928cb4d05d1c6158c. Updated slide 4 and its speaker notes; all other slide content retained. Ten slides, existing 600-second allocation, 45 seconds literature. ZIP CRC passed; all 10 slides rendered; slide 4 visually inspected and automated overflow test passed.
+
+Slide 4 reports 115 captured occurrences (40 web + 75 Crossref), 98 working screened records, 61 exclusions, 14 unresolved, 23 descriptive retentions and 15 article texts inspected in part. These are not 23 full-text included studies or definitively independent cohorts. See [consolidated evidence map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md). Existing navy/light design unchanged. The actual local PPTX is delivered in chat, not committed by this record. Repository publication, final approval and final cross-artifact checks remain open. No change in scientific acceptance.
