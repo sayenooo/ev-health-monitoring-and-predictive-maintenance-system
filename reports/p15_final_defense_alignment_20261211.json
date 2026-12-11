@@ -1,0 +1,61 @@
+{
+  "status": "PASS_SCOPED",
+  "source_filename": "HealthCar_BDAPP_Defense_PRISMA_20261211.pptx",
+  "source_sha256": "439f8602b7a61de235f639ada2d151fbe36d4123fe61c5fd31b34fdfe54532e3",
+  "output_filename": "HealthCar_BDAPP_Defense_Final_20261211.pptx",
+  "output_sha256": "eae4325801d816f2c88a0d1f9ff6ea5b717de4539f59738f68da3b715029feb8",
+  "size_bytes": 68278,
+  "slides": 10,
+  "rendered": 10,
+  "planned_seconds": 600,
+  "zip_crc": "PASS",
+  "reopened_text": "PASS",
+  "overflow": "PASS",
+  "montage_visually_inspected": true,
+  "changes": [
+    {
+      "slide": 6,
+      "shape": 32,
+      "before": "67/67 historical model-selection decisions reviewed; negative comparisons retained.",
+      "after": "67/67 historical selections reviewed; 10/10 task headline metrics reconciled."
+    },
+    {
+      "slide": 9,
+      "shape": 17,
+      "before": "106.50 s",
+      "after": "164.24 s"
+    },
+    {
+      "slide": 9,
+      "shape": 26,
+      "before": "P1.2: cb3429b • exit 0 • revision attestation passed. G5/G6 scientific acceptance remains open.",
+      "after": "P1.2: 8fb6d4a • exit 0 • revision attestation passed. G5/G6 scientific acceptance remains open."
+    }
+  ],
+  "updated_note_slides": [
+    5,
+    6,
+    9
+  ],
+  "replay": {
+    "commit": "8fb6d4abe2691c684e98855753f74195445cc966",
+    "elapsed_seconds": 164.23617077899962,
+    "compute_seconds": 156.74714491000032,
+    "exit_code": 0,
+    "source_streams": 18,
+    "journals": 22,
+    "charging_records": 560329,
+    "nasa_policy_rows": 7136
+  },
+  "literature": {
+    "captured_occurrences": 115,
+    "working_records": 98,
+    "descriptive_retentions": 23,
+    "exclusions": 61,
+    "unresolved": 14,
+    "article_texts_inspected_in_part": 15
+  },
+  "binary_committed": false,
+  "rehearsal_completed": false,
+  "scientific_acceptance": false
+}
