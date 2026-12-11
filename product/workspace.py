@@ -15,7 +15,7 @@ def render_workspace(path,route):
             current=' aria-current="page"' if href==route else ''
             links.append(f'<a href="{escape(href)}"{current}><span class="hc-nav-num">{num}</span>{escape(label)}</a>')
         groups.append(f'<div class="hc-nav-group"><span>{escape(group)}</span>{"".join(links)}</div>')
-    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">HealthCar<span>.</span></a><div class="hc-brand-sub">VEHICLE INTELLIGENCE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.4<br>Not safety-certified</div></aside>'
+    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">HealthCar<span>.</span></a><div class="hc-brand-sub">VEHICLE INTELLIGENCE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.5<br>Not safety-certified</div></aside>'
     header='<header class="hc-context"><div><span class="hc-kicker">HealthCar / '+escape(SCOPES[route])+'</span></div><div class="hc-context-right"><span id="hc-active-context" aria-live="polite">Local garage: checking…</span><a href="/#garage">Switch vehicle</a></div></header>'
     if "<main>" not in page or "</main>" not in page: raise ValueError("Invalid page template")
     page=page.replace("</head>",'<link rel="stylesheet" href="/workspace.css"></head>',1)
