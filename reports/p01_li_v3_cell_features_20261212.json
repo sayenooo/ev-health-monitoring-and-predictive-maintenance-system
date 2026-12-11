@@ -1,0 +1,449 @@
+{
+  "cell_snapshot_count": 47698,
+  "fault_onset_verified": false,
+  "feature_names": [
+    "mean_abs_peer_residual_mv",
+    "p95_abs_peer_residual_mv",
+    "signed_mean_peer_residual_mv",
+    "residual_sd_mv",
+    "max_abs_residual_step_mv",
+    "abs_residual_change_mv",
+    "voltage_range_mv",
+    "fraction_unique_peer_extreme"
+  ],
+  "field_cohort_admitted": false,
+  "label_semantics_adjudicated": false,
+  "label_summaries": {
+    "0": {
+      "cells": 44802,
+      "features": {
+        "abs_residual_change_mv": {
+          "median": 1,
+          "q25": 1,
+          "q75": 3
+        },
+        "fraction_unique_peer_extreme": {
+          "median": 0,
+          "q25": 0,
+          "q75": 0
+        },
+        "max_abs_residual_step_mv": {
+          "median": 2,
+          "q25": 2,
+          "q75": 3
+        },
+        "mean_abs_peer_residual_mv": {
+          "median": 2.9,
+          "q25": 1.4,
+          "q75": 5.74
+        },
+        "p95_abs_peer_residual_mv": {
+          "median": 4.549999999999997,
+          "q25": 3,
+          "q75": 8
+        },
+        "residual_sd_mv": {
+          "median": 1.02469507659596,
+          "q25": 0.8089499366462672,
+          "q75": 1.3576081534233682
+        },
+        "signed_mean_peer_residual_mv": {
+          "median": 0.24,
+          "q25": -2.74,
+          "q75": 2.9
+        },
+        "voltage_range_mv": {
+          "median": 34,
+          "q25": 31,
+          "q75": 41
+        }
+      },
+      "snapshots": 3407
+    },
+    "1": {
+      "cells": 1659,
+      "features": {
+        "abs_residual_change_mv": {
+          "median": 2,
+          "q25": 1,
+          "q75": 6
+        },
+        "fraction_unique_peer_extreme": {
+          "median": 1,
+          "q25": 0.8,
+          "q75": 1
+        },
+        "max_abs_residual_step_mv": {
+          "median": 3,
+          "q25": 2,
+          "q75": 6
+        },
+        "mean_abs_peer_residual_mv": {
+          "median": 28.68,
+          "q25": 25.42,
+          "q75": 38.04
+        },
+        "p95_abs_peer_residual_mv": {
+          "median": 33,
+          "q25": 28,
+          "q75": 41.55
+        },
+        "residual_sd_mv": {
+          "median": 1.2806248474865698,
+          "q25": 0.9770362010233455,
+          "q75": 3.280852349123074
+        },
+        "signed_mean_peer_residual_mv": {
+          "median": -28.58,
+          "q25": -38.04,
+          "q75": -25.18
+        },
+        "voltage_range_mv": {
+          "median": 34,
+          "q25": 31,
+          "q75": 40
+        }
+      },
+      "snapshots": 1392
+    },
+    "2": {
+      "cells": 426,
+      "features": {
+        "abs_residual_change_mv": {
+          "median": 19,
+          "q25": 16,
+          "q75": 22
+        },
+        "fraction_unique_peer_extreme": {
+          "median": 0.5,
+          "q25": 0,
+          "q75": 1
+        },
+        "max_abs_residual_step_mv": {
+          "median": 18,
+          "q25": 16,
+          "q75": 24
+        },
+        "mean_abs_peer_residual_mv": {
+          "median": 21.75,
+          "q25": 13.645,
+          "q75": 28.255000000000003
+        },
+        "p95_abs_peer_residual_mv": {
+          "median": 33,
+          "q25": 24,
+          "q75": 42
+        },
+        "residual_sd_mv": {
+          "median": 9.484323899051958,
+          "q25": 8.337265156713833,
+          "q75": 11.761844401276015
+        },
+        "signed_mean_peer_residual_mv": {
+          "median": -21.7,
+          "q25": -28.16,
+          "q75": -13.565000000000001
+        },
+        "voltage_range_mv": {
+          "median": 50,
+          "q25": 47,
+          "q75": 57
+        }
+      },
+      "snapshots": 417
+    },
+    "3": {
+      "cells": 503,
+      "features": {
+        "abs_residual_change_mv": {
+          "median": 19,
+          "q25": 17,
+          "q75": 22.5
+        },
+        "fraction_unique_peer_extreme": {
+          "median": 0.5,
+          "q25": 0.12,
+          "q75": 0.58
+        },
+        "max_abs_residual_step_mv": {
+          "median": 19,
+          "q25": 16,
+          "q75": 25
+        },
+        "mean_abs_peer_residual_mv": {
+          "median": 9.9,
+          "q25": 8.73,
+          "q75": 11.34
+        },
+        "p95_abs_peer_residual_mv": {
+          "median": 17.549999999999997,
+          "q25": 14,
+          "q75": 22
+        },
+        "residual_sd_mv": {
+          "median": 9.76051228163768,
+          "q25": 8.708207578369965,
+          "q75": 11.801398005378346
+        },
+        "signed_mean_peer_residual_mv": {
+          "median": -5.46,
+          "q25": -8.57,
+          "q75": -0.28
+        },
+        "voltage_range_mv": {
+          "median": 53,
+          "q25": 48,
+          "q75": 86.5
+        }
+      },
+      "snapshots": 503
+    },
+    "4": {
+      "cells": 308,
+      "features": {
+        "abs_residual_change_mv": {
+          "median": 4,
+          "q25": 2,
+          "q75": 12
+        },
+        "fraction_unique_peer_extreme": {
+          "median": 1,
+          "q25": 1,
+          "q75": 1
+        },
+        "max_abs_residual_step_mv": {
+          "median": 3,
+          "q25": 2,
+          "q75": 8
+        },
+        "mean_abs_peer_residual_mv": {
+          "median": 140.18,
+          "q25": 110.32000000000001,
+          "q75": 193.68
+        },
+        "p95_abs_peer_residual_mv": {
+          "median": 146,
+          "q25": 118,
+          "q75": 199.3875
+        },
+        "residual_sd_mv": {
+          "median": 2.2494443125836665,
+          "q25": 1.6664928572093767,
+          "q75": 5.234003981995961
+        },
+        "signed_mean_peer_residual_mv": {
+          "median": -140.18,
+          "q25": -193.68,
+          "q75": -110.32000000000001
+        },
+        "voltage_range_mv": {
+          "median": 31,
+          "q25": 28,
+          "q75": 43.25
+        }
+      },
+      "snapshots": 270
+    }
+  },
+  "model_promoted": false,
+  "model_trained": false,
+  "physical_vehicle_identity_verified": false,
+  "raw_data_published": false,
+  "scope": "descriptive within previously exposed snapshots; not independent evaluation",
+  "snapshot_count": 3407,
+  "source_sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+  "synthetic_guards_passed": true,
+  "within_snapshot_comparisons": {
+    "1": {
+      "features": {
+        "abs_residual_change_mv": {
+          "mean_within_snapshot_concordance": 0.614386257301128,
+          "median_within_snapshot_concordance": 0.6458333333333334
+        },
+        "fraction_unique_peer_extreme": {
+          "mean_within_snapshot_concordance": 0.9245363532540256,
+          "median_within_snapshot_concordance": 1
+        },
+        "max_abs_residual_step_mv": {
+          "mean_within_snapshot_concordance": 0.6536106464177585,
+          "median_within_snapshot_concordance": 0.625
+        },
+        "mean_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.999944739168877,
+          "median_within_snapshot_concordance": 1
+        },
+        "p95_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9993391725611551,
+          "median_within_snapshot_concordance": 1
+        },
+        "residual_sd_mv": {
+          "mean_within_snapshot_concordance": 0.6988490885312006,
+          "median_within_snapshot_concordance": 0.7692307692307693
+        },
+        "signed_mean_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.022270114942528736,
+          "median_within_snapshot_concordance": 0
+        },
+        "voltage_range_mv": {
+          "mean_within_snapshot_concordance": 0.5635237278286848,
+          "median_within_snapshot_concordance": 0.5833333333333334
+        }
+      },
+      "mixed_snapshots": 1392
+    },
+    "2": {
+      "features": {
+        "abs_residual_change_mv": {
+          "mean_within_snapshot_concordance": 1,
+          "median_within_snapshot_concordance": 1
+        },
+        "fraction_unique_peer_extreme": {
+          "mean_within_snapshot_concordance": 0.7879332897318508,
+          "median_within_snapshot_concordance": 0.9230769230769231
+        },
+        "max_abs_residual_step_mv": {
+          "mean_within_snapshot_concordance": 0.9905718781618063,
+          "median_within_snapshot_concordance": 1
+        },
+        "mean_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.991819132106902,
+          "median_within_snapshot_concordance": 1
+        },
+        "p95_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9988596535359126,
+          "median_within_snapshot_concordance": 1
+        },
+        "residual_sd_mv": {
+          "mean_within_snapshot_concordance": 0.9998155321896328,
+          "median_within_snapshot_concordance": 1
+        },
+        "signed_mean_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.024306428982687974,
+          "median_within_snapshot_concordance": 0
+        },
+        "voltage_range_mv": {
+          "mean_within_snapshot_concordance": 0.9857369349275824,
+          "median_within_snapshot_concordance": 1
+        }
+      },
+      "mixed_snapshots": 417
+    },
+    "3": {
+      "features": {
+        "abs_residual_change_mv": {
+          "mean_within_snapshot_concordance": 0.9990824285058878,
+          "median_within_snapshot_concordance": 1
+        },
+        "fraction_unique_peer_extreme": {
+          "mean_within_snapshot_concordance": 0.8275261021284879,
+          "median_within_snapshot_concordance": 0.9230769230769231
+        },
+        "max_abs_residual_step_mv": {
+          "mean_within_snapshot_concordance": 0.9997578630779426,
+          "median_within_snapshot_concordance": 1
+        },
+        "mean_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9386246622827141,
+          "median_within_snapshot_concordance": 1
+        },
+        "p95_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9663174797369628,
+          "median_within_snapshot_concordance": 1
+        },
+        "residual_sd_mv": {
+          "mean_within_snapshot_concordance": 1,
+          "median_within_snapshot_concordance": 1
+        },
+        "signed_mean_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.24170362440740176,
+          "median_within_snapshot_concordance": 0.08333333333333333
+        },
+        "voltage_range_mv": {
+          "mean_within_snapshot_concordance": 0.9939593209970944,
+          "median_within_snapshot_concordance": 1
+        }
+      },
+      "mixed_snapshots": 503
+    },
+    "4": {
+      "features": {
+        "abs_residual_change_mv": {
+          "mean_within_snapshot_concordance": 0.7565003669170336,
+          "median_within_snapshot_concordance": 0.9166666666666666
+        },
+        "fraction_unique_peer_extreme": {
+          "mean_within_snapshot_concordance": 0.9529272425105759,
+          "median_within_snapshot_concordance": 1
+        },
+        "max_abs_residual_step_mv": {
+          "mean_within_snapshot_concordance": 0.6720668220668221,
+          "median_within_snapshot_concordance": 0.6666666666666666
+        },
+        "mean_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 1,
+          "median_within_snapshot_concordance": 1
+        },
+        "p95_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 1,
+          "median_within_snapshot_concordance": 1
+        },
+        "residual_sd_mv": {
+          "mean_within_snapshot_concordance": 0.8922429422429424,
+          "median_within_snapshot_concordance": 0.9230769230769231
+        },
+        "signed_mean_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.014814814814814815,
+          "median_within_snapshot_concordance": 0
+        },
+        "voltage_range_mv": {
+          "mean_within_snapshot_concordance": 0.37279040404040403,
+          "median_within_snapshot_concordance": 0.13942307692307693
+        }
+      },
+      "mixed_snapshots": 270
+    },
+    "any_nonzero": {
+      "features": {
+        "abs_residual_change_mv": {
+          "mean_within_snapshot_concordance": 0.7628900988695264,
+          "median_within_snapshot_concordance": 0.9615384615384616
+        },
+        "fraction_unique_peer_extreme": {
+          "mean_within_snapshot_concordance": 0.9051241654886557,
+          "median_within_snapshot_concordance": 0.9615384615384616
+        },
+        "max_abs_residual_step_mv": {
+          "mean_within_snapshot_concordance": 0.7742997089374548,
+          "median_within_snapshot_concordance": 0.9230769230769231
+        },
+        "mean_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9854429634170244,
+          "median_within_snapshot_concordance": 1
+        },
+        "p95_abs_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.9922173086305466,
+          "median_within_snapshot_concordance": 1
+        },
+        "residual_sd_mv": {
+          "mean_within_snapshot_concordance": 0.8208311701715101,
+          "median_within_snapshot_concordance": 1
+        },
+        "signed_mean_peer_residual_mv": {
+          "mean_within_snapshot_concordance": 0.07026405690314456,
+          "median_within_snapshot_concordance": 0
+        },
+        "voltage_range_mv": {
+          "mean_within_snapshot_concordance": 0.6962865939218802,
+          "median_within_snapshot_concordance": 0.8846153846153846
+        }
+      },
+      "mixed_snapshots": 2236
+    }
+  },
+  "workflow": {
+    "run_id": 48817893338,
+    "job_id": 150098461633,
+    "source_revision": "cca33779c2bc8bbba5a1e2590bb601506b97a6cf",
+    "research_run_id": 48817893171
+  }
+}
