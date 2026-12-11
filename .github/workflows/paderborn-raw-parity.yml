@@ -1,4 +1,4 @@
-name: Paderborn raw feature parity pilot
+name: Paderborn raw feature parity cohort
 on:
   push:
     branches: [research/paderborn-raw-parity-20261211]
@@ -8,6 +8,11 @@ permissions:
   contents: read
 jobs:
   raw-parity:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        bearing: [K001, K002, K003, K004, K005, K006, KA04, KA15, KA16, KI04, KI14, KI16]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -18,11 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
-      - run: python scripts/audit_paderborn_raw_parity.py --bearing KA15 --cache "$RUNNER_TEMP/paderborn" --output "$RUNNER_TEMP/paderborn-parity.json"
+      - run: python scripts/audit_paderborn_raw_parity.py --bearing "${{ matrix.bearing }}" --cache "$RUNNER_TEMP/paderborn" --output "$RUNNER_TEMP/paderborn-parity.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: paderborn-ka15-parity
+          name: paderborn-${{ matrix.bearing }}-parity
           path: ${{ runner.temp }}/paderborn-parity.json
           if-no-files-found: warn
           retention-days: 7
