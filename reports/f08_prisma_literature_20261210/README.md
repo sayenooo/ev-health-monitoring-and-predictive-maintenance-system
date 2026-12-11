@@ -51,3 +51,7 @@ The selected records illustrate heterogeneous data and outcome definitions: labo
 ## 11 December follow-up
 
 [Retrieval and extraction follow-up](FULL_TEXT_FOLLOWUP_20261211.md) and [17-record access ledger](full_text_followup_20261211.csv): 8 article texts accessible, selected sections inspected; 3 primary catalogues, 1 abstract-only, 5 full texts unretrieved. Original flow counts unchanged. No exhaustive systematic review claim.
+
+## Subsequent 11 December retrieval update
+
+[Recovery record](RECOVERY_20261211.md): 9 article texts accessed, 3 primary catalogues, 3 abstract-only, 2 indexed-description-only. Earlier access counts historical; original 40/25/17 flow unchanged. [Capped Crossref discovery run](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48760419233) launched separately; screening and integration not yet established.
