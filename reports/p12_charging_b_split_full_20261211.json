@@ -1,0 +1,53 @@
+{
+  "status": "PASS_SCOPED",
+  "revision": "d7b62c8f0b242d6188702d83113424fb96a512fb",
+  "scope": "20 ordered completed posts from interrupted original verifier and 72 fresh original run_post calls in four verified batches; aggregate byte comparison of B and A+B, not continuous replay",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "posts": 92,
+  "history_rows_verified": 441072,
+  "records": 155841,
+  "notifications": 14785,
+  "single_matches": 276,
+  "batches": [
+    {
+      "start": 20,
+      "end": 40,
+      "records": 23369,
+      "notifications": 1400,
+      "sha256": "babd8bf87eea8e4e101f79e784c58ace811d368ad96cf6474a149fcee46dadab"
+    },
+    {
+      "start": 40,
+      "end": 60,
+      "records": 45773,
+      "notifications": 2332,
+      "sha256": "959024357f29eca96852ba6509913c5a2f9b905237e068eb42642102885b02a3"
+    },
+    {
+      "start": 60,
+      "end": 76,
+      "records": 28332,
+      "notifications": 3630,
+      "sha256": "defa9a7884265519b1acc27f1fbef5d714a9934db1d2595913a379a52598bded"
+    },
+    {
+      "start": 76,
+      "end": 92,
+      "records": 30175,
+      "notifications": 5541,
+      "sha256": "8bed6d5ce05dd833600272da45d5d8cba1b91218035df32f68d7f970703cb525"
+    }
+  ],
+  "first_20_records": 28192,
+  "first_20_notifications": 1882,
+  "session_runtime_sha256": "171c77190ea82b93a5d2e49e28190b39a8d99ea5da132c7de9b520b271f9fcc1",
+  "combined_records": 560329,
+  "combined_runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+  "historical_digests_match": true,
+  "local_detailed_receipt_sha256": "49e5a75d99d6800f427e4403c288691488b2470d7f8b9dcb595ad855abde8f57",
+  "continuous_replay": false,
+  "scientific_acceptance": false,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
