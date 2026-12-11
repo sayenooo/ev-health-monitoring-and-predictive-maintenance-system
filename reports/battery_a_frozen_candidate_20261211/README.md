@@ -7,3 +7,7 @@ Artifact [16495145073](https://github.com/sayenooo/ev-health-monitoring-and-pred
 ## Executed interface verification
 
 [Run 48731653511](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48731653511) SUCCESS; [receipt](interface_receipt.json). All three exact artifacts verified; six input guard cases passed, and synthetic interface checks passed. Raw external feature semantics, independent evaluation and production promotion remain false.
+
+## Executed raw feature parity
+
+[Run 48732327654](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48732327654) SUCCESS; [receipt](raw_feature_parity_receipt.json). All 29,598 original Brand3 snippets, 100 previously exposed groups, 324 features per group. Zero group/sample-count mismatches, zero abstentions, max absolute difference 1.4210854715202004e-14 (rtol 1e-9, atol 1e-10). All ten synthetic validation cases passed. This proves historical feature parity only, not a compatible mapping of a novel external source or an independent test.
