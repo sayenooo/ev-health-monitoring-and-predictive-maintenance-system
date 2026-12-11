@@ -1,0 +1,26 @@
+# HealthCar — RC4 academic submission index
+
+Defense: 17 December 2026; planned presentation: 10 minutes. Research prototype, not a certified vehicle diagnostic system.
+
+Frozen candidate: [RC4 branch](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/release/bdapp-defense-20261212-rc4), [exact commit 255e71f1c5a6f496adb387e33d8495c25c266bb7](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/commit/255e71f1c5a6f496adb387e33d8495c25c266bb7). Its complete Git tree `daefbeab9bddc74f2be51a810e3dea58e834f072` matches the tested PR #274 merge checkout `8697afa941ba6851edee38e22449934e0badcaee`. This index is published separately in main; neither RC3 nor RC4 is modified.
+
+| Material | Verified Git blob SHA-1 |
+|---|---|
+| [Final PowerPoint](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) | `2b196d1c5458863662154b776b84e79e7d489ee6` |
+| [Research report](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) | `e54e38383e8b078b1e302fa1eb9b6434ef0c3377` |
+| [English rehearsal script](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_DEFENSE_REHEARSAL_SCRIPT_20261211.md) | `65efef3a23c3fc8c110c2b458ce3d1487bfd243c` |
+| [Research addendum and Q&A](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) | `266b2c3a2a2a5254451437386d2e4e1a1e4f858b` |
+| [Public verification](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/reports/defense_public_recheck_20261212.md) | `7e99b3e85fce9ea765e65cb8468178f5c3400c53` |
+| [Reproduction guide](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) | `daa7b0172ecd989d8d4094b9eaa5f7c03506772a` |
+| [Candidate source-kit replay](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/reports/defense_candidate_source_kit_replay_20261212.md) | `b974c75852bb0403ad199bc7f2870983f2c06f36` |
+| [Auxiliary Li V3 calibration results](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_P01_LI_V3_ROBUST_CALIBRATION_RESULTS_20261212.md) | `312c6cfba254864ed7e72f3a290958fd00ab69d1` |
+
+## Verification and interpretation
+
+- [RC4 post-merge research CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48831794875): Python 3.11: 1279 passed in 28.09 s; Python 3.12: 1279 passed in 27.47 s; zero pytest warnings in both summaries; pip check and battery checkpoint passed. Same suite, not additive. Python 3.12 uses the verified NumPy 2.4.6 / pandas 2.3.3 pair; frozen archive dependencies unchanged.
+- [Reviewed continuity](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48831332265): 771/772 identical retained entries, one exact reviewed escape-only change, zero deletions. Strict byte status remains REVIEW_REQUIRED; separate mode PASS_REVIEWED_CHANGE. Not a new replay.
+- [Candidate source-kit replay](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/reports/defense_candidate_source_kit_replay_20261212.md): 137.44 s parent wall time, 129.892280241 s computational workflow; five original archive digests, 18 streams, 22 journals verified. Source kit checkout 7ca6772; not full RC4 execution or a fresh pinned dependency install.
+- [Earlier exact-checkout replay](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/reports/plan_audit_replay_20261211/README.md): 92.58 s at 019371a. Earlier source-kit 102.44 s computational workflow at b4d79ec. The unchanged published slides retain 164.24 s at 8fb6d4a. These are separate measurements, not speed comparisons.
+- Public demo: https://healthcar-telemetry.onrender.com/ (external mutable v3.9.0 deployment; not deployed RC4). [Prior public smoke](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48821017201): 13 routes, stateless analysis/model/replay PASS; optional public live session NOT_RUN.
+
+Ten research studies conducted, not ten scientifically accepted tasks. Independent physical-EV validation, Battery A recall gate, measured charging-prefix acceptance, full G5/G6 and production acceptance remain open. Li V3 voltage-only experiments are auxiliary, not an independent field cohort for original Battery A. No formal GitHub Release, instructor approval or completed rehearsal. Confirm actual student contribution and submission format. The previous [RC3 index](BDAPP_RC3_SUBMISSION_INDEX_20261212.md) remains historical.
