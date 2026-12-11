@@ -1,0 +1,935 @@
+{
+  "actual_receipt_clocks_verified": false,
+  "charging_b_original_target_validated": false,
+  "doi": "10.17632/c7gg94tmvz.3",
+  "eligibility": "retrospective full-session clean clocks and observed-through-landmark",
+  "feature_dimension": 20,
+  "grouping": "released owner codes, not verified physical station or vehicle identity",
+  "incident_time_verified": false,
+  "independent_network_validated": false,
+  "landmarks": {
+    "5": {
+      "folds": [
+        {
+          "fold": 0,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.5637386677974611,
+              "brier": 0.01655380907015424,
+              "fn": 74,
+              "fp": 23,
+              "fpr": 0.004004875500609437,
+              "n": 5880,
+              "positive": 137,
+              "recall": 0.45985401459854014,
+              "roc_auc": 0.8566855746951859,
+              "tn": 5720,
+              "tp": 63
+            },
+            "measured_prefix": {
+              "average_precision": 0.5957011953398398,
+              "brier": 0.016218610614763953,
+              "fn": 70,
+              "fp": 18,
+              "fpr": 0.003134250391781299,
+              "n": 5880,
+              "positive": 137,
+              "recall": 0.48905109489051096,
+              "roc_auc": 0.8782599190890592,
+              "tn": 5725,
+              "tp": 67
+            },
+            "prevalence": {
+              "average_precision": 0.023299319727891156,
+              "brier": 0.024980885652484824,
+              "fn": 137,
+              "fp": 0,
+              "fpr": 0,
+              "n": 5880,
+              "positive": 137,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 5743,
+              "tp": 0
+            }
+          },
+          "test_n": 5880,
+          "test_owner_codes": 5,
+          "test_positive": 137,
+          "train_n": 14575,
+          "train_owner_codes": 20,
+          "train_positive": 1027
+        },
+        {
+          "fold": 1,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.2854155786461888,
+              "brier": 0.01744589613918722,
+              "fn": 52,
+              "fp": 20,
+              "fpr": 0.00515331100231899,
+              "n": 3950,
+              "positive": 69,
+              "recall": 0.2463768115942029,
+              "roc_auc": 0.7885742132798584,
+              "tn": 3861,
+              "tp": 17
+            },
+            "measured_prefix": {
+              "average_precision": 0.33876879457076564,
+              "brier": 0.01682811927908151,
+              "fn": 53,
+              "fp": 8,
+              "fpr": 0.002061324400927596,
+              "n": 3950,
+              "positive": 69,
+              "recall": 0.2318840579710145,
+              "roc_auc": 0.8182935072015654,
+              "tn": 3873,
+              "tp": 16
+            },
+            "prevalence": {
+              "average_precision": 0.017468354430379748,
+              "brier": 0.019551994032039808,
+              "fn": 69,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3950,
+              "positive": 69,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 3881,
+              "tp": 0
+            }
+          },
+          "test_n": 3950,
+          "test_owner_codes": 5,
+          "test_positive": 69,
+          "train_n": 16505,
+          "train_owner_codes": 20,
+          "train_positive": 1095
+        },
+        {
+          "fold": 2,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.5372474369202387,
+              "brier": 0.035243749972535356,
+              "fn": 167,
+              "fp": 10,
+              "fpr": 0.0020977554017201595,
+              "n": 5039,
+              "positive": 272,
+              "recall": 0.3860294117647059,
+              "roc_auc": 0.8385071539629068,
+              "tn": 4757,
+              "tp": 105
+            },
+            "measured_prefix": {
+              "average_precision": 0.5869438731583836,
+              "brier": 0.03314769672320406,
+              "fn": 162,
+              "fp": 8,
+              "fpr": 0.0016782043213761275,
+              "n": 5039,
+              "positive": 272,
+              "recall": 0.40441176470588236,
+              "roc_auc": 0.8611625266846827,
+              "tn": 4759,
+              "tp": 110
+            },
+            "prevalence": {
+              "average_precision": 0.053978964080174635,
+              "brier": 0.05108031318673194,
+              "fn": 272,
+              "fp": 0,
+              "fpr": 0,
+              "n": 5039,
+              "positive": 272,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 4767,
+              "tp": 0
+            }
+          },
+          "test_n": 5039,
+          "test_owner_codes": 5,
+          "test_positive": 272,
+          "train_n": 15416,
+          "train_owner_codes": 20,
+          "train_positive": 892
+        },
+        {
+          "fold": 3,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.5466495082940163,
+              "brier": 0.040775865786035925,
+              "fn": 92,
+              "fp": 2,
+              "fpr": 0.0010065425264217413,
+              "n": 2123,
+              "positive": 136,
+              "recall": 0.3235294117647059,
+              "roc_auc": 0.8356486278457032,
+              "tn": 1985,
+              "tp": 44
+            },
+            "measured_prefix": {
+              "average_precision": 0.6058817736428563,
+              "brier": 0.03823859196231153,
+              "fn": 87,
+              "fp": 1,
+              "fpr": 0.0005032712632108706,
+              "n": 2123,
+              "positive": 136,
+              "recall": 0.3602941176470588,
+              "roc_auc": 0.8589915332011013,
+              "tn": 1986,
+              "tp": 49
+            },
+            "prevalence": {
+              "average_precision": 0.06406029203956665,
+              "brier": 0.06002030707932858,
+              "fn": 136,
+              "fp": 0,
+              "fpr": 0,
+              "n": 2123,
+              "positive": 136,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 1987,
+              "tp": 0
+            }
+          },
+          "test_n": 2123,
+          "test_owner_codes": 5,
+          "test_positive": 136,
+          "train_n": 18332,
+          "train_owner_codes": 20,
+          "train_positive": 1028
+        },
+        {
+          "fold": 4,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.42513486120329447,
+              "brier": 0.12782876071881502,
+              "fn": 472,
+              "fp": 2,
+              "fpr": 0.0006865774116031583,
+              "n": 3463,
+              "positive": 550,
+              "recall": 0.14181818181818182,
+              "roc_auc": 0.6929660144181257,
+              "tn": 2911,
+              "tp": 78
+            },
+            "measured_prefix": {
+              "average_precision": 0.4798608880251992,
+              "brier": 0.12353817219283618,
+              "fn": 464,
+              "fp": 2,
+              "fpr": 0.0006865774116031583,
+              "n": 3463,
+              "positive": 550,
+              "recall": 0.15636363636363637,
+              "roc_auc": 0.7310239365852136,
+              "tn": 2911,
+              "tp": 86
+            },
+            "prevalence": {
+              "average_precision": 0.1588218307825585,
+              "brier": 0.14864960078502326,
+              "fn": 550,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3463,
+              "positive": 550,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 2913,
+              "tp": 0
+            }
+          },
+          "test_n": 3463,
+          "test_owner_codes": 5,
+          "test_positive": 550,
+          "train_n": 16992,
+          "train_owner_codes": 20,
+          "train_positive": 614
+        }
+      ],
+      "n": 20455,
+      "positive": 1164,
+      "prefix_brier_skill_vs_first_snapshot": 0.04033785489205344,
+      "summary": {
+        "first_snapshot": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 857,
+            "fp": 57,
+            "tn": 19234,
+            "tp": 307
+          },
+          "mean_within_fold_ap": 0.47163721057223984,
+          "mean_within_fold_auc": 0.8024763168403559,
+          "relative_brier_skill_vs_prevalence": 0.22303763643986296,
+          "weighted_brier": 0.04268291882800845
+        },
+        "measured_prefix": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 836,
+            "fp": 37,
+            "tn": 19254,
+            "tp": 328
+          },
+          "mean_within_fold_ap": 0.5214313049474089,
+          "mean_within_fold_auc": 0.8295462845523245,
+          "relative_brier_skill_vs_prevalence": 0.25437863151773865,
+          "weighted_brier": 0.040961181441954944
+        },
+        "prevalence": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 1164,
+            "fp": 0,
+            "tn": 19291,
+            "tp": 0
+          },
+          "mean_within_fold_ap": 0.06352575221211414,
+          "mean_within_fold_auc": 0.5,
+          "relative_brier_skill_vs_prevalence": 0,
+          "weighted_brier": 0.054935632444833064
+        }
+      }
+    },
+    "10": {
+      "folds": [
+        {
+          "fold": 0,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.6158682548018405,
+              "brier": 0.011904330198489571,
+              "fn": 53,
+              "fp": 8,
+              "fpr": 0.00144248106743599,
+              "n": 5651,
+              "positive": 105,
+              "recall": 0.49523809523809526,
+              "roc_auc": 0.8810425360190957,
+              "tn": 5538,
+              "tp": 52
+            },
+            "measured_prefix": {
+              "average_precision": 0.6843282170717166,
+              "brier": 0.010026906327744532,
+              "fn": 41,
+              "fp": 3,
+              "fpr": 0.0005409304002884963,
+              "n": 5651,
+              "positive": 105,
+              "recall": 0.6095238095238096,
+              "roc_auc": 0.9070681572304363,
+              "tn": 5543,
+              "tp": 64
+            },
+            "prevalence": {
+              "average_precision": 0.018580782162449124,
+              "brier": 0.01953022494637746,
+              "fn": 105,
+              "fp": 0,
+              "fpr": 0,
+              "n": 5651,
+              "positive": 105,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 5546,
+              "tp": 0
+            }
+          },
+          "test_n": 5651,
+          "test_owner_codes": 5,
+          "test_positive": 105,
+          "train_n": 13819,
+          "train_owner_codes": 20,
+          "train_positive": 754
+        },
+        {
+          "fold": 1,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.250367850368442,
+              "brier": 0.014002875670197774,
+              "fn": 43,
+              "fp": 10,
+              "fpr": 0.0026961445133459154,
+              "n": 3762,
+              "positive": 53,
+              "recall": 0.18867924528301888,
+              "roc_auc": 0.7727658881761346,
+              "tn": 3699,
+              "tp": 10
+            },
+            "measured_prefix": {
+              "average_precision": 0.30638713258778777,
+              "brier": 0.012779960077572705,
+              "fn": 41,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3762,
+              "positive": 53,
+              "recall": 0.22641509433962265,
+              "roc_auc": 0.7825483144009726,
+              "tn": 3709,
+              "tp": 12
+            },
+            "prevalence": {
+              "average_precision": 0.014088250930356193,
+              "brier": 0.01527533744892966,
+              "fn": 53,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3762,
+              "positive": 53,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 3709,
+              "tp": 0
+            }
+          },
+          "test_n": 3762,
+          "test_owner_codes": 5,
+          "test_positive": 53,
+          "train_n": 15708,
+          "train_owner_codes": 20,
+          "train_positive": 806
+        },
+        {
+          "fold": 2,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.5776605428037311,
+              "brier": 0.02648395297473331,
+              "fn": 115,
+              "fp": 4,
+              "fpr": 0.000869187309865276,
+              "n": 4809,
+              "positive": 207,
+              "recall": 0.4444444444444444,
+              "roc_auc": 0.8606675946395919,
+              "tn": 4598,
+              "tp": 92
+            },
+            "measured_prefix": {
+              "average_precision": 0.6528154088778296,
+              "brier": 0.02225473026458381,
+              "fn": 105,
+              "fp": 4,
+              "fpr": 0.000869187309865276,
+              "n": 4809,
+              "positive": 207,
+              "recall": 0.4927536231884058,
+              "roc_auc": 0.8768556834142686,
+              "tn": 4598,
+              "tp": 102
+            },
+            "prevalence": {
+              "average_precision": 0.043044291952588895,
+              "brier": 0.04119351845573922,
+              "fn": 207,
+              "fp": 0,
+              "fpr": 0,
+              "n": 4809,
+              "positive": 207,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 4602,
+              "tp": 0
+            }
+          },
+          "test_n": 4809,
+          "test_owner_codes": 5,
+          "test_positive": 207,
+          "train_n": 14661,
+          "train_owner_codes": 20,
+          "train_positive": 652
+        },
+        {
+          "fold": 3,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.585416498394397,
+              "brier": 0.030170168515233846,
+              "fn": 71,
+              "fp": 2,
+              "fpr": 0.0010368066355624676,
+              "n": 2030,
+              "positive": 101,
+              "recall": 0.297029702970297,
+              "roc_auc": 0.8562790960277987,
+              "tn": 1927,
+              "tp": 30
+            },
+            "measured_prefix": {
+              "average_precision": 0.64517799446323,
+              "brier": 0.02554301147354408,
+              "fn": 51,
+              "fp": 0,
+              "fpr": 0,
+              "n": 2030,
+              "positive": 101,
+              "recall": 0.49504950495049505,
+              "roc_auc": 0.8652715971441624,
+              "tn": 1929,
+              "tp": 50
+            },
+            "prevalence": {
+              "average_precision": 0.04975369458128079,
+              "brier": 0.04731783348615561,
+              "fn": 101,
+              "fp": 0,
+              "fpr": 0,
+              "n": 2030,
+              "positive": 101,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 1929,
+              "tp": 0
+            }
+          },
+          "test_n": 2030,
+          "test_owner_codes": 5,
+          "test_positive": 101,
+          "train_n": 17440,
+          "train_owner_codes": 20,
+          "train_positive": 758
+        },
+        {
+          "fold": 4,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.3869835129444557,
+              "brier": 0.09841612419222094,
+              "fn": 331,
+              "fp": 1,
+              "fpr": 0.00035398230088495576,
+              "n": 3218,
+              "positive": 393,
+              "recall": 0.15776081424936386,
+              "roc_auc": 0.6925515098290886,
+              "tn": 2824,
+              "tp": 62
+            },
+            "measured_prefix": {
+              "average_precision": 0.43849615952472587,
+              "brier": 0.09407366298606777,
+              "fn": 315,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3218,
+              "positive": 393,
+              "recall": 0.1984732824427481,
+              "roc_auc": 0.7372361458262964,
+              "tn": 2825,
+              "tp": 78
+            },
+            "prevalence": {
+              "average_precision": 0.1221255438160348,
+              "brier": 0.1159441996607229,
+              "fn": 393,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3218,
+              "positive": 393,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 2825,
+              "tp": 0
+            }
+          },
+          "test_n": 3218,
+          "test_owner_codes": 5,
+          "test_positive": 393,
+          "train_n": 16252,
+          "train_owner_codes": 20,
+          "train_positive": 466
+        }
+      ],
+      "n": 19470,
+      "positive": 859,
+      "prefix_brier_skill_vs_first_snapshot": 0.09422548574479517,
+      "summary": {
+        "first_snapshot": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 613,
+            "fp": 25,
+            "tn": 18586,
+            "tp": 246
+          },
+          "mean_within_fold_ap": 0.4832593318625733,
+          "mean_within_fold_auc": 0.8126613249383418,
+          "relative_brier_skill_vs_prevalence": 0.2512702069925068,
+          "weighted_brier": 0.03211402402747472
+        },
+        "measured_prefix": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 553,
+            "fp": 7,
+            "tn": 18604,
+            "tp": 306
+          },
+          "mean_within_fold_ap": 0.5454409825050579,
+          "mean_within_fold_auc": 0.8337959796032273,
+          "relative_brier_skill_vs_prevalence": 0.3218196354302377,
+          "weighted_brier": 0.029088064514265894
+        },
+        "prevalence": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 859,
+            "fp": 0,
+            "tn": 18611,
+            "tp": 0
+          },
+          "mean_within_fold_ap": 0.04951851268854196,
+          "mean_within_fold_auc": 0.5,
+          "relative_brier_skill_vs_prevalence": 0,
+          "weighted_brier": 0.042891339876404956
+        }
+      }
+    },
+    "15": {
+      "folds": [
+        {
+          "fold": 0,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.6644189596009267,
+              "brier": 0.009539050681822725,
+              "fn": 39,
+              "fp": 5,
+              "fpr": 0.0009417969485778867,
+              "n": 5397,
+              "positive": 88,
+              "recall": 0.5568181818181818,
+              "roc_auc": 0.8981607133683795,
+              "tn": 5304,
+              "tp": 49
+            },
+            "measured_prefix": {
+              "average_precision": 0.7519592636036557,
+              "brier": 0.00705782826347349,
+              "fn": 27,
+              "fp": 2,
+              "fpr": 0.00037671877943115466,
+              "n": 5397,
+              "positive": 88,
+              "recall": 0.6931818181818182,
+              "roc_auc": 0.9307629411462525,
+              "tn": 5307,
+              "tp": 61
+            },
+            "prevalence": {
+              "average_precision": 0.016305354826755606,
+              "brier": 0.01696321875838474,
+              "fn": 88,
+              "fp": 0,
+              "fpr": 0,
+              "n": 5397,
+              "positive": 88,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 5309,
+              "tp": 0
+            }
+          },
+          "test_n": 5397,
+          "test_owner_codes": 5,
+          "test_positive": 88,
+          "train_n": 13084,
+          "train_owner_codes": 20,
+          "train_positive": 611
+        },
+        {
+          "fold": 1,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.2852538019770844,
+              "brier": 0.009969878607826181,
+              "fn": 27,
+              "fp": 9,
+              "fpr": 0.002564102564102564,
+              "n": 3545,
+              "positive": 35,
+              "recall": 0.22857142857142856,
+              "roc_auc": 0.7863899063899065,
+              "tn": 3501,
+              "tp": 8
+            },
+            "measured_prefix": {
+              "average_precision": 0.3504123034914976,
+              "brier": 0.00851145462758508,
+              "fn": 25,
+              "fp": 1,
+              "fpr": 0.0002849002849002849,
+              "n": 3545,
+              "positive": 35,
+              "recall": 0.2857142857142857,
+              "roc_auc": 0.7916727716727716,
+              "tn": 3509,
+              "tp": 10
+            },
+            "prevalence": {
+              "average_precision": 0.009873060648801129,
+              "brier": 0.010971587022669323,
+              "fn": 35,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3545,
+              "positive": 35,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 3510,
+              "tp": 0
+            }
+          },
+          "test_n": 3545,
+          "test_owner_codes": 5,
+          "test_positive": 35,
+          "train_n": 14936,
+          "train_owner_codes": 20,
+          "train_positive": 664
+        },
+        {
+          "fold": 2,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.5997786171940845,
+              "brier": 0.023017477692033383,
+              "fn": 98,
+              "fp": 4,
+              "fpr": 0.000906823849467241,
+              "n": 4590,
+              "positive": 179,
+              "recall": 0.45251396648044695,
+              "roc_auc": 0.8679684739395797,
+              "tn": 4407,
+              "tp": 81
+            },
+            "measured_prefix": {
+              "average_precision": 0.6861831144350008,
+              "brier": 0.01784986765797741,
+              "fn": 77,
+              "fp": 1,
+              "fpr": 0.00022670596236681024,
+              "n": 4590,
+              "positive": 179,
+              "recall": 0.5698324022346368,
+              "roc_auc": 0.8861277481765368,
+              "tn": 4410,
+              "tp": 102
+            },
+            "prevalence": {
+              "average_precision": 0.038997821350762525,
+              "brier": 0.037479435848447776,
+              "fn": 179,
+              "fp": 0,
+              "fpr": 0,
+              "n": 4590,
+              "positive": 179,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 4411,
+              "tp": 0
+            }
+          },
+          "test_n": 4590,
+          "test_owner_codes": 5,
+          "test_positive": 179,
+          "train_n": 13891,
+          "train_owner_codes": 20,
+          "train_positive": 520
+        },
+        {
+          "fold": 3,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.6108306995487846,
+              "brier": 0.026551005393299822,
+              "fn": 59,
+              "fp": 1,
+              "fpr": 0.0005420054200542005,
+              "n": 1932,
+              "positive": 87,
+              "recall": 0.3218390804597701,
+              "roc_auc": 0.8687163193471015,
+              "tn": 1844,
+              "tp": 28
+            },
+            "measured_prefix": {
+              "average_precision": 0.6727506032529855,
+              "brier": 0.020806761679076184,
+              "fn": 39,
+              "fp": 0,
+              "fpr": 0,
+              "n": 1932,
+              "positive": 87,
+              "recall": 0.5517241379310345,
+              "roc_auc": 0.8729713733918949,
+              "tn": 1845,
+              "tp": 48
+            },
+            "prevalence": {
+              "average_precision": 0.04503105590062112,
+              "brier": 0.04306806191292243,
+              "fn": 87,
+              "fp": 0,
+              "fpr": 0,
+              "n": 1932,
+              "positive": 87,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 1845,
+              "tp": 0
+            }
+          },
+          "test_n": 1932,
+          "test_owner_codes": 5,
+          "test_positive": 87,
+          "train_n": 16549,
+          "train_owner_codes": 20,
+          "train_positive": 612
+        },
+        {
+          "fold": 4,
+          "models": {
+            "first_snapshot": {
+              "average_precision": 0.36167288129955144,
+              "brier": 0.0834056872464005,
+              "fn": 261,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3017,
+              "positive": 310,
+              "recall": 0.15806451612903225,
+              "roc_auc": 0.6848755317754447,
+              "tn": 2707,
+              "tp": 49
+            },
+            "measured_prefix": {
+              "average_precision": 0.4011287469133224,
+              "brier": 0.07931037614223195,
+              "fn": 247,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3017,
+              "positive": 310,
+              "recall": 0.2032258064516129,
+              "roc_auc": 0.7247446882038204,
+              "tn": 2707,
+              "tp": 63
+            },
+            "prevalence": {
+              "average_precision": 0.10275107722903547,
+              "brier": 0.09821441364870852,
+              "fn": 310,
+              "fp": 0,
+              "fpr": 0,
+              "n": 3017,
+              "positive": 310,
+              "recall": 0,
+              "roc_auc": 0.5,
+              "tn": 2707,
+              "tp": 0
+            }
+          },
+          "test_n": 3017,
+          "test_owner_codes": 5,
+          "test_positive": 310,
+          "train_n": 15464,
+          "train_owner_codes": 20,
+          "train_positive": 389
+        }
+      ],
+      "n": 18481,
+      "positive": 699,
+      "prefix_brier_skill_vs_first_snapshot": 0.1326868744794164,
+      "summary": {
+        "first_snapshot": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 484,
+            "fp": 19,
+            "tn": 17763,
+            "tp": 215
+          },
+          "mean_within_fold_ap": 0.5043909919240863,
+          "mean_within_fold_auc": 0.8212221889640825,
+          "relative_brier_skill_vs_prevalence": 0.2735919651342681,
+          "weighted_brier": 0.02680629834117309
+        },
+        "measured_prefix": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 415,
+            "fp": 4,
+            "tn": 17778,
+            "tp": 284
+          },
+          "mean_within_fold_ap": 0.5724868063392924,
+          "mean_within_fold_auc": 0.8412559045182553,
+          "relative_brier_skill_vs_prevalence": 0.369976776877337,
+          "weighted_brier": 0.023249454397920068
+        },
+        "prevalence": {
+          "auc_defined_folds": 5,
+          "confusion": {
+            "fn": 699,
+            "fp": 0,
+            "tn": 17782,
+            "tp": 0
+          },
+          "mean_within_fold_ap": 0.042591673991195164,
+          "mean_within_fold_auc": 0.5,
+          "relative_brier_skill_vs_prevalence": 0,
+          "weighted_brier": 0.03690253556477789
+        }
+      }
+    }
+  },
+  "model_promoted": false,
+  "per_session_predictions_published": false,
+  "prefix_signal_fields": [
+    "current_soc",
+    "chargingv",
+    "charginga",
+    "out_power"
+  ],
+  "raw_data_published": false,
+  "readme_sha256": "0a535074de55e4d10592266fbbce588132d37f60ba5192b6b6812e0b128115b2",
+  "source_owner_codes_in_strict_cohort": 25,
+  "source_rows": 1556000,
+  "source_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+  "status": "EXPLORATORY_RELEASED_BINARY_LABEL_ONLY",
+  "strict_sessions": 24914,
+  "target": "provider binary session label, not future technical termination",
+  "workflow": {
+    "run_id": 48808866410,
+    "job_id": 150066555710,
+    "source_revision": "0ebf7c017478ba66db37627d2e4fb3acfa237be8",
+    "observed_at_utc": "2026-12-11T15:04:41.5614898Z"
+  },
+  "audit": {
+    "logistic_fits": 30,
+    "baseline_folds": 15,
+    "landmark_cohort_counts_match_prior": true,
+    "all_test_counts_reconcile": true
+  },
+  "disposition": "AUXILIARY_RETROSPECTIVE_LABEL_ONLY"
+}
