@@ -1,0 +1,27 @@
+name: P0.8 P0.9 Autosun publisher acquisition
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/acquire_autosun_v3.py'
+      - '.github/workflows/autosun-v3-acquisition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/acquire_autosun_v3.py --output "$RUNNER_TEMP/autosun-v3.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autosun-v3-aggregate-receipt
+          path: ${{ runner.temp }}/autosun-v3.json
+          retention-days: 7
