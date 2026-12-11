@@ -81,7 +81,9 @@ def compare(cell,values,ref):
         rows_within_half_micro_ah=int((d<=.500001e-6).sum()) if same else None,
         first_primary_capacity_ah=float(values[0]),last_primary_capacity_ah=float(values[-1]))
 
-def audit(path,reference=REFERENCE):
+def audit(path,reference=REFERENCE,*,origin='publisher_download'):
+    if origin not in ('publisher_download','revision_pinned_mirror'):
+        raise ValueError('unknown source origin')
     if sha_file(reference)!=REFERENCE_SHA:raise ValueError("historical reference digest changed")
     ref=pd.read_csv(reference)
     if set(ref.battery_id)!=set(CELLS) or len(ref)!=sum(CELLS.values()):raise ValueError("reference inventory changed")
@@ -93,6 +95,7 @@ def audit(path,reference=REFERENCE):
                          mat_bytes=len(raw),operation_counts=types))
     return dict(status="NASA_PRIMARY_CAPACITY_PARITY_AUDIT",archive_sha256=sha_file(path),archive_bytes=path.stat().st_size,
                 historical_csv_sha256=REFERENCE_SHA,source_hash_previously_pinned=False,
+                source_origin=origin,publisher_archive_identity_verified=False,
                 all_cells_match_at_historical_precision=all(r["exact_at_six_decimal_precision"] for r in rows),
                 cells=rows,model_retrained=False,field_pack_validation=False,scientific_acceptance=False)
 
@@ -100,8 +103,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--origin",choices=["publisher_download","revision_pinned_mirror"],default="publisher_download")
     a=p.parse_args()
     if a.output.exists():raise ValueError("fresh output required")
-    report=audit(a.archive)
+    report=audit(a.archive,origin=a.origin)
     with a.output.open("x") as f:json.dump(report,f,indent=2,allow_nan=False)
     print(json.dumps(report,indent=2,allow_nan=False),flush=True)
