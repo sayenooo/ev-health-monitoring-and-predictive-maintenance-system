@@ -18,6 +18,8 @@ CELLS={"B0005":168,"B0006":168,"B0007":168,"B0018":132}
 ROOT=Path(__file__).resolve().parents[1]
 REFERENCE=ROOT/"components/battery/data/processed/nasa_capacity.csv"
 REFERENCE_SHA="7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92"
+REFERENCE_BLOB="adbecc26dd2b695e14d1f705d69e01b83c205395"
+ROOT_REFERENCE_BLOB="471d5692ed0117ecdea2ae39a65afc039520f10f"
 MAX_MEMBER=512*1024**2
 MAX_NESTED_TOTAL=2*1024**3
 
@@ -84,7 +86,13 @@ def compare(cell,values,ref):
 def audit(path,reference=REFERENCE,*,origin='publisher_download'):
     if origin not in ('publisher_download','revision_pinned_mirror'):
         raise ValueError('unknown source origin')
-    if sha_file(reference)!=REFERENCE_SHA:raise ValueError("historical reference digest changed")
+    component_bytes=reference.read_bytes()
+    root_bytes=(ROOT/"data/processed/nasa_capacity.csv").read_bytes()
+    def git_blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    if git_blob(component_bytes)!=REFERENCE_BLOB or git_blob(root_bytes)!=ROOT_REFERENCE_BLOB:
+        raise ValueError("historical reference Git blob changed")
+    if component_bytes.replace(b"\r\n",b"\n")!=root_bytes.replace(b"\r\n",b"\n"):
+        raise ValueError("historical reference logical contents differ")
     ref=pd.read_csv(reference)
     if set(ref.battery_id)!=set(CELLS) or len(ref)!=sum(CELLS.values()):raise ValueError("reference inventory changed")
     if not np.isfinite(ref.capacity_ah).all() or (ref.capacity_ah<=0).any():raise ValueError("invalid reference")
@@ -94,7 +102,9 @@ def audit(path,reference=REFERENCE,*,origin='publisher_download'):
         rows.append(dict(**compare(cell,values,ref),mat_sha256=hashlib.sha256(raw).hexdigest(),
                          mat_bytes=len(raw),operation_counts=types))
     return dict(status="NASA_PRIMARY_CAPACITY_PARITY_AUDIT",archive_sha256=sha_file(path),archive_bytes=path.stat().st_size,
-                historical_csv_sha256=REFERENCE_SHA,source_hash_previously_pinned=False,
+                historical_csv_sha256=sha_file(reference),historical_root_csv_sha256=hashlib.sha256(root_bytes).hexdigest(),
+                historical_passport_sha256=REFERENCE_SHA,historical_passport_matches_root=hashlib.sha256(root_bytes).hexdigest()==REFERENCE_SHA,
+                historical_reference_git_blobs_verified=True,historical_logical_contents_equal=True,source_hash_previously_pinned=False,
                 source_origin=origin,publisher_archive_identity_verified=False,
                 all_cells_match_at_historical_precision=all(r["exact_at_six_decimal_precision"] for r in rows),
                 cells=rows,model_retrained=False,field_pack_validation=False,scientific_acceptance=False)
