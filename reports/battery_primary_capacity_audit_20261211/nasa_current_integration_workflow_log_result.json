@@ -1,0 +1,146 @@
+{
+  "run": 48722074545,
+  "job": 149770645864,
+  "revision": "bfa7f3059582e395a48714275ae79d885b84668b",
+  "source": "decoded job log summary, per-cycle artifact not independently verified",
+  "tests": [
+    "9 passed in 0.37s"
+  ],
+  "result": {
+    "source": "revision-pinned mirror MAT; third-party manifest corroborated",
+    "method": "negative signed trapezoidal measured current, no sorting, clipping or extrapolation",
+    "cutoff_method": "secondary diagnostic: first measured crossing of 2.7 V, linear interpolation",
+    "thresholds": "1 and 10 mAh descriptive only, not instrument-accuracy or acceptance thresholds",
+    "expected": 636,
+    "valid": 636,
+    "invalid": 0,
+    "full": {
+      "n": 636,
+      "bias_ah": 0.013017490405325212,
+      "mae_ah": 0.013017490405325216,
+      "rmse_ah": 0.01499247764621501,
+      "max_abs_ah": 0.028021506584299694,
+      "within_1mAh": 6,
+      "within_10mAh": 212
+    },
+    "cutoff_2p7v": {
+      "n": 636,
+      "bias_ah": -0.0034315737133071072,
+      "mae_ah": 0.0034315737133071072,
+      "rmse_ah": 0.004128727357964507,
+      "max_abs_ah": 0.011198054700617854,
+      "within_1mAh": 95,
+      "within_10mAh": 624
+    },
+    "cells": [
+      {
+        "cell": "B0005",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "bias_ah": 0.003321803000680165,
+          "mae_ah": 0.003321803000680165,
+          "rmse_ah": 0.00349387711305005,
+          "max_abs_ah": 0.005704645946193354,
+          "within_1mAh": 0,
+          "within_10mAh": 168
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "bias_ah": -0.0033007875794335154,
+          "mae_ah": 0.0033007875794335154,
+          "rmse_ah": 0.004095535148509503,
+          "max_abs_ah": 0.010772933332301005,
+          "within_1mAh": 32,
+          "within_10mAh": 164
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 1228
+      },
+      {
+        "cell": "B0006",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "bias_ah": 0.013816460368341256,
+          "mae_ah": 0.013816460368341266,
+          "rmse_ah": 0.014336927566328957,
+          "max_abs_ah": 0.018885433762610093,
+          "within_1mAh": 6,
+          "within_10mAh": 10
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "bias_ah": -0.003463672673697638,
+          "mae_ah": 0.003463672673697638,
+          "rmse_ah": 0.0042272802410422295,
+          "max_abs_ah": 0.011198054700617854,
+          "within_1mAh": 23,
+          "within_10mAh": 163
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 474
+      },
+      {
+        "cell": "B0007",
+        "expected": 168,
+        "valid": 168,
+        "invalid": 0,
+        "full": {
+          "n": 168,
+          "bias_ah": 0.02147553869814052,
+          "mae_ah": 0.02147553869814052,
+          "rmse_ah": 0.021869922563386664,
+          "max_abs_ah": 0.028021506584299694,
+          "within_1mAh": 0,
+          "within_10mAh": 0
+        },
+        "cutoff_2p7v": {
+          "n": 168,
+          "bias_ah": -0.003495560152140597,
+          "mae_ah": 0.003495560152140597,
+          "rmse_ah": 0.004170848239392338,
+          "max_abs_ah": 0.010731591971255616,
+          "within_1mAh": 21,
+          "within_10mAh": 165
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 298
+      },
+      {
+        "cell": "B0018",
+        "expected": 132,
+        "valid": 132,
+        "invalid": 0,
+        "full": {
+          "n": 132,
+          "bias_ah": 0.01357579659472447,
+          "mae_ah": 0.01357579659472447,
+          "rmse_ah": 0.014040098112207647,
+          "max_abs_ah": 0.019395417740333487,
+          "within_1mAh": 0,
+          "within_10mAh": 34
+        },
+        "cutoff_2p7v": {
+          "n": 132,
+          "bias_ah": -0.003475738284679286,
+          "mae_ah": 0.003475738284679286,
+          "rmse_ah": 0.003987579678988395,
+          "max_abs_ah": 0.007416774292194006,
+          "within_1mAh": 19,
+          "within_10mAh": 132
+        },
+        "duplicate_time_steps": 0,
+        "positive_current_samples": 1358
+      }
+    ],
+    "publisher_zip_verified": false,
+    "historical_csv_modified": false,
+    "model_retrained": false,
+    "scientific_acceptance": false
+  }
+}
