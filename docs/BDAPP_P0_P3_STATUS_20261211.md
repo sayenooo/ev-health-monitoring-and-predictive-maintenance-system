@@ -45,8 +45,8 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 |---|---|---|---|
 | P3.1 | Original Inverter/Thermal/Charging models | PARTIAL | Local verification and gated bundle support; [hosting review](../product/MODEL_HOSTING_REVIEW.json) not approved for Thermal/Charging. |
 | P3.2 | Public v3 release | PASS_SCOPED | [v3.9 release](../product/RELEASE_CANDIDATE_20261211.md) live and smoke passed at tested revision; production certification not implied. |
-| P3.3 | Cloud auth and account isolation | OPEN | Public smoke cloud disabled; no verified cloud account acceptance. |
-| P3.4 | Real vehicle telemetry | PARTIAL | Temporary HTTP ingest available, no authenticated physical vehicle adapter. |
+| P3.3 | Cloud auth and account isolation | PARTIAL | [Integrated engineering receipt](../reports/p3_integrated_acceptance_20261212.md): #305 merged, four mocked session-race tests pass; separate free Supabase project creation rejected by provider limits. Public cloud disabled; live two-account Auth/REST/RLS isolation not run. |
+| P3.4 | Real vehicle telemetry | PARTIAL | [Integrated engineering receipt](../reports/p3_integrated_acceptance_20261212.md): #306–308 merged, writer-authorized key rotation, bounded CSV sender and actual local HTTP/SQLite/Chromium acceptance with synthetic five-channel data. Integrated CI 144 Python + 109 Node tests. No authenticated physical EV, OBD adapter, field validation or deployment of this increment. |
 | P3.5 | Independent field testing | OPEN | No compatible independent field acceptance. |
 
 ## Warning lifecycle engineering extension
