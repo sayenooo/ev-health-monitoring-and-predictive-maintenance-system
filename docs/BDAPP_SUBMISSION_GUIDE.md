@@ -16,7 +16,8 @@
 | Public browser acceptance | [Desktop/mobile actual interaction receipt](../reports/defense_public_browser_20261211.md) |
 | Fresh public recheck | [12 December HTTP/API and CI receipt](../reports/defense_public_recheck_20261212.md) |
 | Product acceptance | [Current deployment and smoke receipt](../reports/defense_public_deployment_20261211.md) · [Earlier public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
-| Academic snapshot | [RC2 pinned branch](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/release/bdapp-defense-v1.0-rc2) (historical tested snapshot; later evidence in main) |
+| Current academic candidate | [RC3 exact-revision submission index](BDAPP_RC3_SUBMISSION_INDEX_20261212.md) |
+| Earlier academic snapshot | [RC2 pinned branch](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/release/bdapp-defense-v1.0-rc2) (historical tested snapshot; later evidence in main) |
 | External source audit | [Maintenance CSV linkage receipt](../reports/p01_maintenance_linkage_20261211.json) · [Readable summary](../reports/p01_maintenance_source_linkage_20261211.md) |
 | Auxiliary research (not field acceptance) | [Motor bridge](BDAPP_P05_CORA_BRIDGE_CLASSIFIER_RESULTS_20261211.md) · [Inverter held-out DUT](BDAPP_P06_CORA_HELDOUT_DUT_PROTOCOL_20261211.md) · [Thermal forecast](BDAPP_P07_MCMASTER_FORECAST_RESULTS_20261212.md) · [Thermal episode audit](BDAPP_P07_MCMASTER_EPISODE_RESULTS_20261212.md) · [Charging prefix and threshold](BDAPP_P08_AUTOSUN_THRESHOLD_TRANSFER_PROTOCOL_20261212.md) |
 | Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) · [Historical research and remaining PR catalog](BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) |
