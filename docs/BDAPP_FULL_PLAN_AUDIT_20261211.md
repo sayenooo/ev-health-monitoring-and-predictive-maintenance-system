@@ -23,7 +23,7 @@ Git blob SHA-1 computed independently from local bytes including Git blob header
 | G2 | PARTIAL | Source passports, checksums and retained primary audits; no compatible independent fault cohort, physical identity and chronology gaps. |
 | G3 | PASS_SCOPED | Shared result contract, source-specific clocks, QC/unavailable states. UTC landmark fix merged; authenticated real vehicle telemetry not qualified. |
 | G4 | 10/10 EXECUTED | All ten research branches evaluated, including negative comparisons. Full target-specific utility/calibration/transfer remains incomplete. |
-| G5 | PASS_SCOPED at prior tested revision | Five original archives, 18 source hashes, 10,957 source outputs, 7,136 NASA and 560,329 Charging results. Earlier continuous run on d7b62c8; separate revision-attested cb3429b report exists in PR #190. Fresh receipt for post-clock-fix revision not recovered here. |
+| G5 | PASS_SCOPED at prior tested revision | Five original archives, 18 source hashes, 10,957 source outputs, 7,136 NASA and 560,329 Charging results. Earlier continuous run on d7b62c8; separate revision-attested cb3429b report exists in PR #190. Fresh post-clock-fix receipt subsequently completed at 8fb6d4a; see latest update below. |
 | G6 | PASS_SCOPED at prior tested revision | 22 histories, separate rollback/failure checks, software CI and public smoke at recorded revisions. Legacy _009, full original-source interruption/power loss, field and production acceptance open. |
 
 ## 3. Five subplans and ten task outcomes
@@ -63,7 +63,7 @@ Snapshot from current P0–P3 ledger: 15 PARTIAL, 4 PASS_SCOPED, 1 DONE_REVIEW, 
 | P0.9 | PARTIAL | independent charging network and end-code mapping |
 | P0.10 | DONE_REVIEW | retain reviewed baseline decisions; no test-driven promotion |
 | P1.1 | BLOCKED | original legacy _009 trees |
-| P1.2 | PASS_SCOPED (prior tested revision) | recover/re-run exact post-fix revision-bound receipt |
+| P1.2 | PASS_SCOPED (post-fix tested revision) | exact 8fb6d4a attestation completed; re-run if runtime code changes |
 | P1.3–4 | PASS_SCOPED | broader actual-source failures and external delivery, not merely synthetic checks |
 | P1.5 | PARTIAL | repository binary publication, complete final consistency/CI |
 | P2.1 | PARTIAL | full-text eligibility/review; PR #191 separate, not merged |
@@ -83,3 +83,8 @@ PR [#192](https://github.com/sayenooo/ev-health-monitoring-and-predictive-mainte
 ## 7. Work order
 
 First preserve exact replay receipt for the merged revision, check post-merge CI, reconcile only nonoverlapping evidence in PRs #186/#187/#189/#190; they must not overwrite the latest ledger or duplicate metrics. PR #191 follows literature recovery; original 40/25/17 flow remains distinct. Next publish exact updated defense binary, then final CI and public demo recheck. In parallel, owner-authorized source requests remain unresolved; do not use incompatible data or adjust thresholds to claim closure. Prior 106.495585-s revision-attested cb3429b run reported in [PR #190 evidence](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/171aca35884a8b0ce55d1696874cc300d3a41254/reports/p12_cb3429b_attested_full_20261211.md) is not an attestation of the new merged revision. No full G5/G6, independent field validation or production certification.
+
+
+## Subsequent verified continuation
+
+[Latest post-UTC-fix revision-attested replay](../reports/p12_8fb6d4a_attested_full_20261211.md): exact clean revision `8fb6d4a`, exit 0, 164.24 s end-to-end (156.75 s computational workflow), five original archive hashes unchanged, 18/18 source streams, 10,957 source records, NASA 7,136 policy rows and 2/2 output hashes, 560,329 Charging A+B records, 22/22 journals with independent SQLite integrity and canonical event hash checks. Subsequent fcb12cc Research CI and P1.5 evidence consistency passed, but are not a new full archive replay. Earlier timings remain historical and not controlled speed comparisons. Full G5/G6 and independent field validation remain false. [Latest local PowerPoint alignment](../reports/p15_final_defense_alignment_20261211.json): 10 slides, 600-second allocation, render and overflow PASS; expanded rapid evidence map (115 captured occurrences, 98 working records, 23 descriptive retentions, 15 article texts inspected in part, 14 unresolved); updated binary not published in repository, actual rehearsal and final instructor approval open.
