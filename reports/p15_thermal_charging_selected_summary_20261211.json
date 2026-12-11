@@ -64,9 +64,16 @@
   },
   "new_selected_prediction_rows": 369935,
   "prior_prediction_rows": 236691,
-  "combined_evaluated_rows": 606626,
   "counts_not_independent_assets": true,
   "scientific_acceptance": false,
   "models_retrained": false,
-  "full_prediction_parquet_audited": false
+  "full_prediction_parquet_audited": false,
+  "parallel_full_candidate_audit": {
+    "candidate_rows": 1479740,
+    "selected_rows": 369935,
+    "numeric_comparisons": 280,
+    "selected_rows_overlap_this_audit": true,
+    "source": "p15_thermal_charging_a_prediction_audit_20261211.md"
+  },
+  "counting_note": "This specific audit did not read full Parquet; parallel main audit did. Do not sum overlapping selected rows."
 }
