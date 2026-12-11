@@ -11,17 +11,23 @@ F50_DIRECTION = {
     "Vx": {"centered_rms": -1, "pearson_kurtosis": 1, "crest_factor": 1},
     "C1": {"centered_rms": -1, "pearson_kurtosis": 1, "crest_factor": 1},
 }
-PATTERN = re.compile(r"(H|BD)_F(\d+)_T_(C1|Vx)_([1-5])\.csv", re.I)
+PATTERN = re.compile(r"(H|BD)_F(\d+)_T_(C1|Vx)_([1-5])\.(?:csv|tab)", re.I)
 
 def plan(files):
     selected = {}
     for f in files:
         x = f["dataFile"]
-        m = PATTERN.fullmatch(x.get("originalFileName") or "")
-        if not m:
+        keys = set()
+        for name in {x.get("originalFileName") or "", x.get("filename") or ""}:
+            m = PATTERN.fullmatch(name)
+            if m:
+                state, speed, channel, repeat = m.groups()
+                keys.add((int(speed), state.upper(), "Vx" if channel.lower()=="vx" else "C1", int(repeat)))
+        if not keys:
             continue
-        state, speed, channel, repeat = m.groups()
-        key = (int(speed), state.upper(), "Vx" if channel.lower()=="vx" else "C1", int(repeat))
+        if len(keys) != 1:
+            raise ValueError("conflicting publisher filename aliases")
+        key = keys.pop()
         if key in selected:
             raise ValueError("ambiguous publisher filename: " + str(key))
         selected[key] = f
@@ -31,7 +37,15 @@ def plan(files):
     expected = {(speed, state, channel, rep) for speed in speeds for state in ("H","BD")
                 for channel in N for rep in range(1,6)}
     if set(selected) != expected:
-        raise ValueError("incomplete prescribed inventory: " + str(sorted(expected-set(selected))))
+        missing = expected-set(selected)
+        nearby = []
+        for f in files:
+            x = f["dataFile"]
+            names = [x.get("originalFileName") or "", x.get("filename") or ""]
+            if any(f"F{speed}" in name.upper() and state+"_F" in name.upper() and channel.upper() in name.upper() for speed,state,channel,rep in missing for name in names):
+                nearby.append({"file_id":x["id"],"filename":names[1],"original_filename":names[0],"directory":f.get("directoryLabel")})
+        print(json.dumps({"missing_keys":sorted(missing),"nearby_metadata":nearby[:80]}),flush=True)
+        raise ValueError("incomplete prescribed inventory: " + str(sorted(missing)))
     if len({f["dataFile"]["id"] for f in selected.values()}) != len(selected):
         raise ValueError("duplicate publisher file id")
     return speeds, sorted((k,f) for k,f in selected.items() if k[0]!=50)
@@ -54,6 +68,7 @@ def extract(item):
 
 def main():
     assert PATTERN.fullmatch("BD_F50_T_Vx_5.csv")
+    assert PATTERN.fullmatch("H_F60_T_C1_1.tab")
     assert not PATTERN.fullmatch("BD_F50_S_Vx.csv")
     v = json.loads(fetch(ROOT+"datasets/:persistentId/?persistentId=doi:"+DOI,20*1024*1024))["data"]["latestVersion"]
     if (v["versionNumber"],v["versionMinorNumber"])!=(3,0):
