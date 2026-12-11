@@ -20,7 +20,7 @@ PINS = {
     (35, 0): "8d6c9e847d6ea60413d5564c52101a77",
     (35, 1): "84534953068705edc83355faf6babc1d",
 }
-def inspect(entry, pin, torque, state):
+def inspect(entry, pin, torque, state, feature_fn=None):
     size = int(entry["size"])
     if entry["checksum"] != "md5:" + pin or not 0 < size <= 32*1024*1024:
         raise ValueError("publisher pin or budget mismatch")
@@ -42,6 +42,7 @@ def inspect(entry, pin, torque, state):
         if sum(math.prod(x["shape"]) for x in numeric) > 20_000_000:
             raise ValueError("numeric budget")
         qc = []
+        arrays = {}
         if numeric:
             arrays = loadmat(path, variable_names=[x["name"] for x in numeric], verify_compressed_data_integrity=True)
             for x in numeric:
@@ -49,7 +50,10 @@ def inspect(entry, pin, torque, state):
                 if a.dtype.kind not in "biufc" or list(a.shape) != x["shape"]:
                     raise ValueError("schema mismatch")
                 qc.append({"name":x["name"],"values":int(a.size),"finite":int(np.count_nonzero(np.isfinite(a)))})
-        return {"file":entry["key"],"load_nm":torque,"shorted_turns":state,"bytes":count,"md5":md.hexdigest(),"sha256":sha.hexdigest(),"schema":schema,"qc":qc}
+        result = {"file":entry["key"],"load_nm":torque,"shorted_turns":state,"bytes":count,"md5":md.hexdigest(),"sha256":sha.hexdigest(),"schema":schema,"qc":qc}
+        if feature_fn is not None:
+            result["features"] = feature_fn(arrays)
+        return result
 
 def main():
     meta,_ = fetch(ZENODO)
