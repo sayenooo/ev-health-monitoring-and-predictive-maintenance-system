@@ -1,0 +1,87 @@
+name: Battery primary provenance follow-up
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/battery-primary-provenance-followup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nasa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2
+      - run: python -m pytest -q tests/test_audit_nasa_primary_capacity.py
+      - name: Try publisher-listed S3 resource and equivalent endpoint encodings
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/nasa-followup"
+          mkdir -p "$base"
+          urls=(
+            'https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip'
+            'https://phm-datasets.s3.amazonaws.com/NASA/5.%20Battery%20Data%20Set.zip'
+            'https://phm-datasets.s3.amazonaws.com/NASA/5.%2BBattery%2BData%2BSet.zip'
+            'https://s3.amazonaws.com/phm-datasets/NASA/5.%20Battery%20Data%20Set.zip'
+            'https://s3.amazonaws.com/phm-datasets/NASA/5.%2BBattery%2BData%2BSet.zip'
+          )
+          n=0
+          for url in "${urls[@]}"; do
+            n=$((n+1))
+            echo "Candidate $n $url"
+            if curl --fail --location --silent --show-error --connect-timeout 25 --max-time 180 --max-filesize 2147483648 --output "$base/candidate.zip" --write-out 'HTTP %{http_code} bytes %{size_download}\n' "$url"; then
+              if python scripts/audit_nasa_primary_capacity.py "$base/candidate.zip" --origin publisher_download --output "$base/result-$n.json"; then
+                echo "Parsed publisher-linked S3 candidate $n; identity still requires independent publisher checksum."
+                exit 0
+              fi
+            fi
+            rm -f "$base/candidate.zip"
+          done
+          echo 'No candidate yielded a parsable publisher ZIP.'
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nasa-publisher-followup
+          path: ${{ runner.temp }}/nasa-followup/result-*.json
+          if-no-files-found: warn
+          retention-days: 7
+  calce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cell: [33,34,35,36,37,38]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2 openpyxl==3.1.5 xlrd==2.0.2
+      - run: python -m pytest -q tests/test_audit_calce_primary_capacity.py tests/test_audit_calce_duplicate_content.py
+      - name: Audit full timestamp ranges and exact repeated tables
+        env:
+          CELL: ${{ matrix.cell }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/calce-followup"
+          mkdir -p "$base"
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 45 --max-time 900 --max-filesize 2147483648 --output "$base/source.zip" "https://web.calce.umd.edu/batteries/data/CS2_$CELL.zip"
+          python scripts/audit_calce_full_chronology.py "$base/source.zip" --cell "$CELL" --output "$base/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-chronology-${{ matrix.cell }}
+          path: ${{ runner.temp }}/calce-followup/result.json
+          if-no-files-found: error
+          retention-days: 7
