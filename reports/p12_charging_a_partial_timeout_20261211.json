@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL_TIMEOUT",
+  "revision": "d7b62c8f0b242d6188702d83113424fb96a512fb",
+  "archive_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+  "archive_unchanged": true,
+  "expected_trials": 238,
+  "expected_records": 404488,
+  "verified_input_snapshots": 202244,
+  "confirmed_trials": 100,
+  "confirmed_records": 168132,
+  "additional_length_complete_files": 16,
+  "incomplete_files": 2,
+  "remaining_unaccepted_trials": 138,
+  "final_acceptance_receipt_exists": false,
+  "continuous_replay": false,
+  "scientific_acceptance": false,
+  "local_detailed_receipt_sha256": "6a8fed7ad95d670b434171525d25a2ea6a8c0be943b7a98744230682bd32c316",
+  "scope": "Actual original verifier reached ordered progress 100, then execution timeout. First 100 output files independently recounted against pinned grid; other 16 full-length files are not accepted, 2 incomplete. No aggregate runtime digest or completed Charging A gate. Detailed local receipt not included in this commit."
+}
