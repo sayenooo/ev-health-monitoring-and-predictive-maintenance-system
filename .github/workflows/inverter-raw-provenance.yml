@@ -1,0 +1,28 @@
+name: Inverter raw source provenance
+on:
+  push:
+    branches: [research/inverter-raw-provenance-20261211]
+    paths: ['scripts/audit_inverter_raw_provenance.py', '.github/workflows/inverter-raw-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raw-provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 xlrd==2.0.1
+      - run: python scripts/audit_inverter_raw_provenance.py --output "$RUNNER_TEMP/inverter-raw-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inverter-raw-provenance-receipt
+          path: ${{ runner.temp }}/inverter-raw-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
