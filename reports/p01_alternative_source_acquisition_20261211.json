@@ -1,0 +1,127 @@
+{
+  "source": "decoded completed GitHub Actions job logs; raw archives removed by runner cleanup",
+  "receipts": [
+    {
+      "run": 48724839284,
+      "job": 149779761693,
+      "result": {
+        "project": "26bhx",
+        "title": "Validating a battery fault model for synthetic fault data generation for lithium-ion battery systems",
+        "root_entries": [
+          {
+            "name": "Run_simulation.ipynb",
+            "kind": "file",
+            "size": 2696,
+            "hashes": {
+              "md5": "83053c90bbc59e0237f6483c200bff83",
+              "sha256": "531a633f6c0ee3aaddd39e80538dafdd5e4463f57f7c6a5699332698304a8b3c"
+            }
+          },
+          {
+            "name": "Model_parameters.mat",
+            "kind": "file",
+            "size": 23241,
+            "hashes": {
+              "md5": "8c58e861a1304b6260aaa33c510a0993",
+              "sha256": "df0695cfe3abce3e083823a0050f4dde3fea73e8947bb21ad1bb4d60d2e2948e"
+            }
+          },
+          {
+            "name": "Model_parameters.json",
+            "kind": "file",
+            "size": 120976,
+            "hashes": {
+              "md5": "b0addd3dc6bc9ceac2214da6075cf796",
+              "sha256": "15db2a99b526dd078f5b5628289c2789c2a847bfe3be350797436330a07afb6d"
+            }
+          },
+          {
+            "name": "Model.mo",
+            "kind": "file",
+            "size": 81415,
+            "hashes": {
+              "md5": "3e6d2a57413338a5c9868067f5d77e5f",
+              "sha256": "43be8e1cc1cf81c30bd5ecfa61a1f0ec200934412e303e8c7b14d80e4b46eab9"
+            }
+          },
+          {
+            "name": "ReadMe.txt",
+            "kind": "file",
+            "size": 3168,
+            "hashes": {
+              "md5": "b8f93897cf6a38c682b072313f29f689",
+              "sha256": "e8605018027189dcc086120e33ddbef7eb70277aacdae08b1d01d5a78c2a40f4"
+            }
+          },
+          {
+            "name": "Experimental_fault_data.zip",
+            "kind": "file",
+            "size": 295179020,
+            "hashes": {
+              "md5": "c4fb4bb2f570bb7847b8ac26c7b4879d",
+              "sha256": "5c8790d1d1dd53da161b7453e76f018c7bef64880c1996791a872f35aab92bb5"
+            }
+          }
+        ],
+        "raw_downloaded": false,
+        "ev_field_eligible": false
+      }
+    },
+    {
+      "run": 48724839284,
+      "job": 149779761914,
+      "result": {
+        "source": "CALCE qualification anomaly data",
+        "dataset": 1,
+        "bytes": 95647,
+        "sha256": "e5762b93485ab764cb6433806e7eb6ffd4cb6432369ebac5b5e980208e3a1ff3",
+        "crc_pass": true,
+        "entries": 2,
+        "extensions": {
+          ".xlsx": 2
+        },
+        "publisher_checksum_available": false,
+        "labels_adjudicated": false,
+        "ev_field_eligible": false
+      }
+    },
+    {
+      "run": 48724839284,
+      "job": 149779762115,
+      "result": {
+        "source": "CALCE qualification anomaly data",
+        "dataset": 2,
+        "bytes": 28468,
+        "sha256": "c2225d46e959603e14d3c033806a16a5fc2a8458854aabf97f9e3a64de681af0",
+        "crc_pass": true,
+        "entries": 2,
+        "extensions": {
+          ".mat": 1,
+          ".txt": 1
+        },
+        "publisher_checksum_available": false,
+        "labels_adjudicated": false,
+        "ev_field_eligible": false
+      }
+    },
+    {
+      "run": 48724553689,
+      "job": 149778801473,
+      "result": {
+        "source_doi": "10.5281/zenodo.18328701",
+        "archive_bytes": 155930964,
+        "publisher_md5_verified": true,
+        "sha256": "3a77800fc1fbd868ca077e625fb4c1966b381d6e01f7d3c2ab0f903328bd1e0c",
+        "archive_members": 281,
+        "raw_device_csv_count": 271,
+        "raw_device_count_matches_curator": true,
+        "labels_opened": false,
+        "physical_independence_adjudicated": false,
+        "confirmed_event_linkage_verified": false,
+        "passenger_ev_eligible": false,
+        "scope": "swappable battery packs; auxiliary source acquisition, not P0.1 admission"
+      }
+    }
+  ],
+  "independent_passenger_ev_cohort_admitted": false
+}
