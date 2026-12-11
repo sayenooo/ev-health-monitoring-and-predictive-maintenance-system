@@ -1,0 +1,30 @@
+name: P1.5 INL and v14 reproduction
+on:
+  push:
+    branches: [research/p15-inl-v14-reproduction-20261211]
+    paths: ['scripts/audit_inl_retained_capacity.py', 'scripts/audit_v14_individual_reproduction.py', '.github/workflows/p15-inl-v14-reproduction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_inl_retained_capacity.py --output "$RUNNER_TEMP/inl.json"
+      - run: pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0
+      - run: python scripts/audit_v14_individual_reproduction.py --output "$RUNNER_TEMP/v14.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p15-inl-v14-aggregate
+          path: |
+            ${{ runner.temp }}/inl.json
+            ${{ runner.temp }}/v14.json
+          if-no-files-found: error
+          retention-days: 30
