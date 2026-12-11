@@ -121,3 +121,7 @@ Five dedicated in-page views with sticky touch navigation, shared vehicle/report
 ## v3.0 candidate — integrated demonstration release
 
 Quick labeled synthetic preview and source chooser from cockpit header; explicit preview exit; no stale local worklist after invalid garage reload; no-data task explanation; shorter landscape viewport navigation and focus affordance. Browser acceptance covers first-use preview, exit, delayed analysis response after cancellation, invalid storage and all five views. Existing research boundaries and disabled cloud unchanged. No actual vehicle connection. Await CI and independent public smoke before declaring release accepted.
+
+## v3.1 candidate — visual refinement
+
+Refined navy/graphite design, original inline vector component icons, numerical camera readouts, three explicit camera presets, renderer-independent view labels, structured stage background, compact controls, and shorter landscape viewport layout. No external assets, no new model claims. Added camera preset interaction and 1280×600 landscape screenshot/overflow checks. Visual inspection on physical displays remains unverified; await CI.
