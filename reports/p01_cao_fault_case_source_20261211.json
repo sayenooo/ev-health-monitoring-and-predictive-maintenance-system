@@ -1,0 +1,44 @@
+{
+  "run": 48728161178,
+  "job": 149790690976,
+  "revision": "28faa887b99445def7919df987c1851e583833e2",
+  "source": "decoded completed workflow job log",
+  "result": {
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11829048/supplementaryFiles",
+    "transport_sha256": "f54863c1e25f9fff9fd79417820cf47aecf979a745af607b734f8fa44bd078ec",
+    "download_failures": [],
+    "bytes": 349937270,
+    "sha256": "215c2863983ac80ceb5a87219a2512892297a6acdb9da6813b208c7ae102cfd9",
+    "crc_pass": true,
+    "entries": [
+      {
+        "name": "Fig.3(a)(b)(f)andFig.S13.xlsx",
+        "bytes": 42986517
+      },
+      {
+        "name": "Fig.3(c)andFig.S10.xlsx",
+        "bytes": 39559758
+      },
+      {
+        "name": "Fig.3(d)andFig.S11.xlsx",
+        "bytes": 38586360
+      },
+      {
+        "name": "Fig.3(e)andFig.S12.xlsx",
+        "bytes": 52133688
+      },
+      {
+        "name": "Fig.S5 and Fig.S6.xlsx",
+        "bytes": 120015057
+      },
+      {
+        "name": "Source_Data_Partial.xlsx",
+        "bytes": 60533253
+      }
+    ],
+    "source_scope": "author figure source data; not raw cohort or independent repair records",
+    "vehicle_linkage_verified": false,
+    "field_cohort_admitted": false,
+    "model_scored": false
+  }
+}
