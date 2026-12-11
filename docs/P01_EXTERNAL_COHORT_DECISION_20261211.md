@@ -1,0 +1,24 @@
+# P0.1 — source disposition and external evidence required (11 December 2026)
+
+**PARTIAL / external evidence required.** This is a consolidation of executed source audits, not an admission of any independent passenger-EV cohort.
+
+| Source | Verified project evidence | Remaining scientific blocker | Decision |
+|---|---|---|---|
+| Cao, Zenodo 10656500 | [514 folders](../reports/p01_cao_remote_inventory_20261211.json), [473 exact labels, 61 fault-coded](../reports/p01_cao_label_coverage_20261211.json), [six figure workbooks acquired](../reports/p01_cao_fault_case_source_20261211.json), [48-sheet bounded scan](../reports/p01_cao_fault_case_schema_20261211.json) | Physical cross-release identity, dated event linkage, original measured clock and channel semantics, full compatible telemetry not acquired. Paper describes engineer teardown adjudication but released binary sheets do not prove individual event times. | Primary candidate; request custodian evidence. |
+| TUM 2025, DOI 10.14459/2024mp1765567 | [305568300-byte archive, 29/29 SHA-512 members, one documented defective VW ID.3 with 69408 rows](../reports/p01_tum_field_defect_acquisition_20261211.json) | One known positive; controls not adjudicated, repair confirmation time and independent cohort unknown. | Case study only; request additional cases and independent confirmation. |
+| Li v3, Zenodo 23980122 | [Original archive verified](../reports/p01_li_v3_acquisition_20261211.json), [all 6814 paired CSV members checked](../reports/p01_li_v3_schema_20261211.json), 3407 voltage snapshots, 2896 nonzero cell-snapshot labels | No physical IDs, timestamp, current, temperature or SOC in released CSVs. 99 EVs refers to withheld dataset, not 3407 independent EVs. | Voltage-only auxiliary; request restricted original BMS subset. |
+| Xie/CALCE/RWTH | [Acquisition receipts](../reports/p01_alternative_source_acquisition_20261211.json), [laboratory archive inspection](../reports/p01_lab_source_inspection_20261211.json) | Swap packs or laboratory cells/controlled faults, not independent passenger-EV fleet. | Separate auxiliary studies only. |
+| EVBattery | [Targeted overlap recheck](../reports/evbattery_targeted_recheck_20261211/README.md) | Known overlap dataset3; 14 suspect dataset1 pairs, no verified physical nonoverlap, dates or compatible voltage contract. | Blocked. No additional model sweeps. |
+
+Do not count folders, snapshots, cells, or recording windows as independent EVs. Source acquisition receipts refer to temporary runner downloads and audits; they are not permanent raw dataset retention.
+
+## Evidence that can change this decision
+
+1. New data-owner permission or independently documented public source with physical EV and pack identities, cross-cohort non-overlap and adjudicated outcome records.
+2. Actual access to chronological compatible BMS measurements with documented provenance and dated outcome/control follow-up; do not reconstruct missing channels as if measured.
+3. Independent review using [data-owner attestation template](P01_DATA_OWNER_ATTESTATION_TEMPLATE.md). A completed attestation must be supported by source evidence, not just a filled claim sheet.
+4. Only after admission, freeze the evaluator and report the original scientific acceptance thresholds under the declared protocol. No scoring in this increment.
+
+Outreach: author and industry requests already sent; AVILOO automatic acknowledgement only at last mailbox inspection. Further TUM and Li corresponding-author inquiries prepared as drafts, not sent. Li paper https://doi.org/10.1016/j.ensm.2026.105638; author contact published by Fraunhofer https://www.digitale-energie.fraunhofer.de/de/ueber-uns/unser-team/weihan-li.html. No private correspondence included.
+
+No repeated inventory run is necessary absent new evidence. No eligible independent cohort, no P0.1 PASS, no new model score.
