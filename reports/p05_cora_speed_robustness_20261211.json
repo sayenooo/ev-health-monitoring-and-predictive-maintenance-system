@@ -1,0 +1,1461 @@
+{
+  "comparison_count": 18,
+  "disjoint_range_count": 6,
+  "disposition": "PARTIAL_INVENTORY_DESCRIPTIVE",
+  "doi": "10.34810/data2500",
+  "f60_c1_matched_repeat_sensitivity": {
+    "centered_rms": {
+      "bearing_defect": {
+        "cv": 0.004120389746223417,
+        "max": 1.4052795934310813,
+        "mean": 1.4003126365595422,
+        "min": 1.3924030874252369,
+        "sample_sd": 0.005769833829187016
+      },
+      "damaged_n": 4,
+      "damaged_to_healthy_mean_ratio": 0.9981228383731962,
+      "healthy": {
+        "cv": 0.0031763506353754095,
+        "max": 1.4066623561437517,
+        "mean": 1.4029461933181095,
+        "min": 1.3970071956252827,
+        "sample_sd": 0.004456249032543489
+      },
+      "healthy_n": 4,
+      "pair_count": 16,
+      "pair_direction_fraction": 0.3125,
+      "ranges_disjoint": false,
+      "same_mean_direction_as_f50": true
+    },
+    "crest_factor": {
+      "bearing_defect": {
+        "cv": 0.004737738165470828,
+        "max": 1.9582077058667482,
+        "mean": 1.9445631710301998,
+        "min": 1.938021685020294,
+        "sample_sd": 0.009212831150558754
+      },
+      "damaged_n": 4,
+      "damaged_to_healthy_mean_ratio": 0.991030576353099,
+      "healthy": {
+        "cv": 0.04296701107077485,
+        "max": 2.084736747300246,
+        "mean": 1.9621626390035438,
+        "min": 1.8950340108874948,
+        "sample_sd": 0.08430826383272606
+      },
+      "healthy_n": 4,
+      "pair_count": 16,
+      "pair_direction_fraction": 0.5625,
+      "ranges_disjoint": false,
+      "same_mean_direction_as_f50": false
+    },
+    "pearson_kurtosis": {
+      "bearing_defect": {
+        "cv": 0.0015088733959118868,
+        "max": 1.5301224765607393,
+        "mean": 1.5279951447256623,
+        "min": 1.5258330168268197,
+        "sample_sd": 0.002305551222959085
+      },
+      "damaged_n": 4,
+      "damaged_to_healthy_mean_ratio": 0.9985845707234869,
+      "healthy": {
+        "cv": 0.0011072754583889496,
+        "max": 1.5315419046597893,
+        "mean": 1.5301609793736457,
+        "min": 1.5277051431515196,
+        "sample_sd": 0.0016943096998448376
+      },
+      "healthy_n": 4,
+      "pair_count": 16,
+      "pair_direction_fraction": 0.125,
+      "ranges_disjoint": false,
+      "same_mean_direction_as_f50": false
+    }
+  },
+  "finite_values": 6180000,
+  "independent_ev_validation": false,
+  "independent_physical_units_verified": false,
+  "missing_keys": [
+    [
+      60,
+      "H",
+      "C1",
+      1
+    ]
+  ],
+  "model_scored": false,
+  "model_trained": false,
+  "new_files_verified": 59,
+  "new_setpoint_summaries": {
+    "5": {
+      "C1": {
+        "centered_rms": {
+          "all_25_pair_direction_fraction": 0,
+          "bearing_defect": {
+            "cv": 0.00016628774421454466,
+            "max": 1.6080955026435522,
+            "mean": 1.6076936524057153,
+            "min": 1.6074296894065783,
+            "sample_sd": 0.00026733975084658864
+          },
+          "damaged_to_healthy_mean_ratio": 0.9956984843854981,
+          "healthy": {
+            "cv": 0.0020882698097292323,
+            "max": 1.619494547635788,
+            "mean": 1.614639047480236,
+            "min": 1.6115608191149369,
+            "sample_sd": 0.0033718019764629407
+          },
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": true
+        },
+        "crest_factor": {
+          "all_25_pair_direction_fraction": 0.56,
+          "bearing_defect": {
+            "cv": 0.006695808214539173,
+            "max": 1.855020159187799,
+            "mean": 1.8342890657104125,
+            "min": 1.8253191691431851,
+            "sample_sd": 0.012282047794023166
+          },
+          "damaged_to_healthy_mean_ratio": 1.0035236342428786,
+          "healthy": {
+            "cv": 0.00878590577922177,
+            "max": 1.850110015335765,
+            "mean": 1.8278483965096803,
+            "min": 1.8047258821999594,
+            "sample_sd": 0.016059303790435648
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        },
+        "pearson_kurtosis": {
+          "all_25_pair_direction_fraction": 0.32,
+          "bearing_defect": {
+            "cv": 0.0008887094456251977,
+            "max": 1.5687172015651192,
+            "mean": 1.5666238870989533,
+            "min": 1.564975806538554,
+            "sample_sd": 0.001392273446206903
+          },
+          "damaged_to_healthy_mean_ratio": 0.9970397797457169,
+          "healthy": {
+            "cv": 0.004098177052392919,
+            "max": 1.5792084649405072,
+            "mean": 1.5712752077941183,
+            "min": 1.5632534080146108,
+            "sample_sd": 0.00643936399957577
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": false
+        }
+      },
+      "Vx": {
+        "centered_rms": {
+          "all_25_pair_direction_fraction": 1,
+          "bearing_defect": {
+            "cv": 0.0031053056733484617,
+            "max": 0.09014238725113075,
+            "mean": 0.0896811566855171,
+            "min": 0.08944700526125778,
+            "sample_sd": 0.00027848740464798857
+          },
+          "damaged_to_healthy_mean_ratio": 1.0309381763444325,
+          "healthy": {
+            "cv": 0.004600476081889803,
+            "max": 0.08744154088573473,
+            "mean": 0.08698984938506629,
+            "min": 0.08649669811436304,
+            "sample_sd": 0.0004001947214631939
+          },
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": false
+        },
+        "crest_factor": {
+          "all_25_pair_direction_fraction": 0.56,
+          "bearing_defect": {
+            "cv": 0.09205593750605602,
+            "max": 6.123075738094479,
+            "mean": 5.57840116810115,
+            "min": 5.059991146063759,
+            "sample_sd": 0.5135249493144294
+          },
+          "damaged_to_healthy_mean_ratio": 1.0400844438823778,
+          "healthy": {
+            "cv": 0.0467429046869696,
+            "max": 5.811050562107553,
+            "mean": 5.363411789218152,
+            "min": 5.232542758600262,
+            "sample_sd": 0.2507014460603932
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        },
+        "pearson_kurtosis": {
+          "all_25_pair_direction_fraction": 0.04,
+          "bearing_defect": {
+            "cv": 0.005426384605447619,
+            "max": 4.1477900288739935,
+            "mean": 4.1152516366792735,
+            "min": 4.086148294782149,
+            "sample_sd": 0.02233093812881953
+          },
+          "damaged_to_healthy_mean_ratio": 0.9802735813529836,
+          "healthy": {
+            "cv": 0.01335680672179676,
+            "max": 4.283439391099608,
+            "mean": 4.1980644127931726,
+            "min": 4.13502760955782,
+            "sample_sd": 0.05607273496733162
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": false
+        }
+      }
+    },
+    "15": {
+      "C1": {
+        "centered_rms": {
+          "all_25_pair_direction_fraction": 0,
+          "bearing_defect": {
+            "cv": 0.0014080257524686762,
+            "max": 1.4704590004421159,
+            "mean": 1.4671183601751523,
+            "min": 1.465122065998002,
+            "sample_sd": 0.002065740433046229
+          },
+          "damaged_to_healthy_mean_ratio": 0.9886128602513372,
+          "healthy": {
+            "cv": 0.0012663689098268568,
+            "max": 1.4864025559438685,
+            "mean": 1.4840170699399597,
+            "min": 1.4821014444541196,
+            "sample_sd": 0.001879313079024313
+          },
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": true
+        },
+        "crest_factor": {
+          "all_25_pair_direction_fraction": 0.72,
+          "bearing_defect": {
+            "cv": 0.026870284306285717,
+            "max": 2.040736006192481,
+            "mean": 1.9516729719269228,
+            "min": 1.9035631871344643,
+            "sample_sd": 0.05244200762857
+          },
+          "damaged_to_healthy_mean_ratio": 1.0167823166086953,
+          "healthy": {
+            "cv": 0.0107301105474061,
+            "max": 1.9549996378991124,
+            "mean": 1.9194599867121966,
+            "min": 1.9022061341726153,
+            "sample_sd": 0.020596017848744513
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        },
+        "pearson_kurtosis": {
+          "all_25_pair_direction_fraction": 0.68,
+          "bearing_defect": {
+            "cv": 0.005232259744041884,
+            "max": 1.5501416922752085,
+            "mean": 1.537970087951862,
+            "min": 1.529638166690566,
+            "sample_sd": 0.008047058978731083
+          },
+          "damaged_to_healthy_mean_ratio": 1.0028211216227811,
+          "healthy": {
+            "cv": 0.003429137798643961,
+            "max": 1.5404603217005295,
+            "mean": 1.5336434931317506,
+            "min": 1.5285889025335864,
+            "sample_sd": 0.005259074871942446
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        }
+      },
+      "Vx": {
+        "centered_rms": {
+          "all_25_pair_direction_fraction": 0,
+          "bearing_defect": {
+            "cv": 0.006338601726679702,
+            "max": 0.11332804524238879,
+            "mean": 0.11262053940361019,
+            "min": 0.11167175667542589,
+            "sample_sd": 0.000713856745523323
+          },
+          "damaged_to_healthy_mean_ratio": 0.9063307127367343,
+          "healthy": {
+            "cv": 0.0036347445993468335,
+            "max": 0.12498331948715319,
+            "mean": 0.12425987315771739,
+            "min": 0.12388141702863188,
+            "sample_sd": 0.0004516529028755358
+          },
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": true
+        },
+        "crest_factor": {
+          "all_25_pair_direction_fraction": 0.8,
+          "bearing_defect": {
+            "cv": 0.03255339704338334,
+            "max": 5.7093944377766785,
+            "mean": 5.556459400384092,
+            "min": 5.286337278890564,
+            "sample_sd": 0.1808816290161431
+          },
+          "damaged_to_healthy_mean_ratio": 1.0306876425388443,
+          "healthy": {
+            "cv": 0.11657546363843876,
+            "max": 6.500963038544521,
+            "mean": 5.391021654918776,
+            "min": 4.94102705925604,
+            "sample_sd": 0.6284608489070198
+          },
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        },
+        "pearson_kurtosis": {
+          "all_25_pair_direction_fraction": 1,
+          "bearing_defect": {
+            "cv": 0.013532447359474514,
+            "max": 3.69192987454286,
+            "mean": 3.6377100677671095,
+            "min": 3.5643526193982225,
+            "sample_sd": 0.04922712000108888
+          },
+          "damaged_to_healthy_mean_ratio": 1.0359510930518563,
+          "healthy": {
+            "cv": 0.006388089554251585,
+            "max": 3.538349804601203,
+            "mean": 3.511468921810402,
+            "min": 3.4866956248450625,
+            "sample_sd": 0.022431577939496107
+          },
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": true
+        }
+      }
+    },
+    "60": {
+      "C1": {
+        "centered_rms": {
+          "bearing_defect": {
+            "cv": 0.007669366858134124,
+            "max": 1.4216519177311457,
+            "mean": 1.404580492793863,
+            "min": 1.3924030874252369,
+            "sample_sd": 0.010772243081014949
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 1.0011649053139295,
+          "healthy": {
+            "cv": 0.0031763506353754095,
+            "max": 1.4066623561437517,
+            "mean": 1.4029461933181095,
+            "min": 1.3970071956252827,
+            "sample_sd": 0.004456249032543489
+          },
+          "healthy_n": 4,
+          "pair_count": 20,
+          "pair_direction_fraction": 0.45,
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": false
+        },
+        "crest_factor": {
+          "bearing_defect": {
+            "cv": 0.005160702092367374,
+            "max": 1.9582077058667482,
+            "mean": 1.9418513602481056,
+            "min": 1.9310041171197283,
+            "sample_sd": 0.01002131637789883
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 0.9896485243620003,
+          "healthy": {
+            "cv": 0.04296701107077485,
+            "max": 2.084736747300246,
+            "mean": 1.9621626390035438,
+            "min": 1.8950340108874948,
+            "sample_sd": 0.08430826383272606
+          },
+          "healthy_n": 4,
+          "pair_count": 20,
+          "pair_direction_fraction": 0.55,
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": false
+        },
+        "pearson_kurtosis": {
+          "bearing_defect": {
+            "cv": 0.002451777357308936,
+            "max": 1.5301224765607393,
+            "mean": 1.5265793677659192,
+            "min": 1.5209162599269466,
+            "sample_sd": 0.0037428327280234716
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 0.9976593236554806,
+          "healthy": {
+            "cv": 0.0011072754583889496,
+            "max": 1.5315419046597893,
+            "mean": 1.5301609793736457,
+            "min": 1.5277051431515196,
+            "sample_sd": 0.0016943096998448376
+          },
+          "healthy_n": 4,
+          "pair_count": 20,
+          "pair_direction_fraction": 0.1,
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": false
+        }
+      },
+      "Vx": {
+        "centered_rms": {
+          "bearing_defect": {
+            "cv": 0.0198714456475491,
+            "max": 0.41665506558799825,
+            "mean": 0.4056276052335148,
+            "min": 0.3957250950938543,
+            "sample_sd": 0.008060406910543293
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 1.1313111184158935,
+          "healthy": {
+            "cv": 0.0321414552116888,
+            "max": 0.3713082826673547,
+            "mean": 0.35854646757250175,
+            "min": 0.3424334048340002,
+            "sample_sd": 0.011524205228790795
+          },
+          "healthy_n": 5,
+          "pair_count": 25,
+          "pair_direction_fraction": 1,
+          "ranges_disjoint": true,
+          "same_mean_direction_as_f50": false
+        },
+        "crest_factor": {
+          "bearing_defect": {
+            "cv": 0.02305350351143345,
+            "max": 5.066339404209975,
+            "mean": 4.941942010703093,
+            "min": 4.809672912400585,
+            "sample_sd": 0.11392907749704424
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 1.0167956490492838,
+          "healthy": {
+            "cv": 0.03033660258737655,
+            "max": 5.050124337848196,
+            "mean": 4.860309950503691,
+            "min": 4.720416172256673,
+            "sample_sd": 0.14744529141990226
+          },
+          "healthy_n": 5,
+          "pair_count": 25,
+          "pair_direction_fraction": 0.76,
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        },
+        "pearson_kurtosis": {
+          "bearing_defect": {
+            "cv": 0.014055142355505373,
+            "max": 3.8024146946595567,
+            "mean": 3.71850660657982,
+            "min": 3.6697301557934106,
+            "sample_sd": 0.05226413970536658
+          },
+          "damaged_n": 5,
+          "damaged_to_healthy_mean_ratio": 1.0192482850452917,
+          "healthy": {
+            "cv": 0.0074120456038654775,
+            "max": 3.6811131645642687,
+            "mean": 3.6482834076238673,
+            "min": 3.6174999749409227,
+            "sample_sd": 0.02704124299313385
+          },
+          "healthy_n": 5,
+          "pair_count": 25,
+          "pair_direction_fraction": 0.92,
+          "ranges_disjoint": false,
+          "same_mean_direction_as_f50": true
+        }
+      }
+    }
+  },
+  "original_complete_protocol_pass": false,
+  "raw_payload_retained": false,
+  "reference_f50_run": 48803689630,
+  "same_mean_direction_count": 11,
+  "setpoints": [
+    5,
+    15,
+    50,
+    60
+  ],
+  "signals": [
+    {
+      "bytes": 1847191,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6080955026435522,
+        "crest_factor": 1.83587565029995,
+        "pearson_kurtosis": 1.5687172015651192
+      },
+      "file_id": 534405,
+      "n": 120000,
+      "publisher_md5": "a1e3380c54fddf543d59f65ba85b5171",
+      "repeat": 1,
+      "setpoint": 5,
+      "sha256": "b2f09020a4ae810ab49ecb159c8bc37301ad3798a109e22191b69533e599f600",
+      "state": "BD"
+    },
+    {
+      "bytes": 1851296,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6075815434324703,
+        "crest_factor": 1.855020159187799,
+        "pearson_kurtosis": 1.5659067665566795
+      },
+      "file_id": 534406,
+      "n": 120000,
+      "publisher_md5": "2a40798379d41ed23f3bb76ad8a953c1",
+      "repeat": 2,
+      "setpoint": 5,
+      "sha256": "70aa89088b369b6207b036e5a996c4feaf7dff00d4d9096a34a0b7fe1fad7f7e",
+      "state": "BD"
+    },
+    {
+      "bytes": 1849490,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6074296894065783,
+        "crest_factor": 1.8284979616624935,
+        "pearson_kurtosis": 1.5665314192041295
+      },
+      "file_id": 534407,
+      "n": 120000,
+      "publisher_md5": "5a51796ce9b3c746dd84e02e418af5a7",
+      "repeat": 3,
+      "setpoint": 5,
+      "sha256": "c9497982c28bfefdf08b6d80b06c8c53abfdfba61c983c5bbfcacee7d1ac25ef",
+      "state": "BD"
+    },
+    {
+      "bytes": 1850595,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6078253686145232,
+        "crest_factor": 1.8253191691431851,
+        "pearson_kurtosis": 1.564975806538554
+      },
+      "file_id": 534408,
+      "n": 120000,
+      "publisher_md5": "0d615527755fce8b31488d197be2b063",
+      "repeat": 4,
+      "setpoint": 5,
+      "sha256": "a4c80963aac2523a87ba4bac5710650322702b4f929b5c13bf3300ab14a3ce07",
+      "state": "BD"
+    },
+    {
+      "bytes": 1851641,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.607536157931453,
+        "crest_factor": 1.8267323882586353,
+        "pearson_kurtosis": 1.5669882416302845
+      },
+      "file_id": 534409,
+      "n": 120000,
+      "publisher_md5": "785198b02c3df0ac6742f60c55d90ed2",
+      "repeat": 5,
+      "setpoint": 5,
+      "sha256": "23e882d4a66eb419e321868d7173448be05ef225fc11419a614bf8fc89801145",
+      "state": "BD"
+    },
+    {
+      "bytes": 1108828,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.09014238725113075,
+        "crest_factor": 6.058706016258544,
+        "pearson_kurtosis": 4.121275945387344
+      },
+      "file_id": 534428,
+      "n": 90000,
+      "publisher_md5": "c5dc61bde86b32b21329b4355b8c821b",
+      "repeat": 1,
+      "setpoint": 5,
+      "sha256": "1841c6f256dc2866b2fe4daa71c99b4c640ce2bf26096946d2444e5e651bbd7f",
+      "state": "BD"
+    },
+    {
+      "bytes": 1106975,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08968798357766367,
+        "crest_factor": 5.580472234052775,
+        "pearson_kurtosis": 4.1125093779729935
+      },
+      "file_id": 534429,
+      "n": 90000,
+      "publisher_md5": "88f5cfc7c8ea97321968c5d6df380920",
+      "repeat": 2,
+      "setpoint": 5,
+      "sha256": "61d2c8497f0d4551974ea20d5ab28463b8520e5c1f0bc81ecea290eb8866a122",
+      "state": "BD"
+    },
+    {
+      "bytes": 1106933,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.0894768601190881,
+        "crest_factor": 5.069760706036195,
+        "pearson_kurtosis": 4.086148294782149
+      },
+      "file_id": 534430,
+      "n": 90000,
+      "publisher_md5": "dcb47165d952006cedb78e74a0496299",
+      "repeat": 3,
+      "setpoint": 5,
+      "sha256": "5c9bcd3098a5e320a9e9922f1ad2c0dcc86de2f2a131409256edb6bca20d2f54",
+      "state": "BD"
+    },
+    {
+      "bytes": 1108125,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08944700526125778,
+        "crest_factor": 6.123075738094479,
+        "pearson_kurtosis": 4.1477900288739935
+      },
+      "file_id": 534431,
+      "n": 90000,
+      "publisher_md5": "40e0dd57e5c5b5188945bb3839dc4002",
+      "repeat": 4,
+      "setpoint": 5,
+      "sha256": "57429fae5c12bcaa1343a4ffced8afe486092afaa9eedf016abdd95703a50855",
+      "state": "BD"
+    },
+    {
+      "bytes": 1107832,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08965154721844525,
+        "crest_factor": 5.059991146063759,
+        "pearson_kurtosis": 4.108534536379889
+      },
+      "file_id": 534432,
+      "n": 90000,
+      "publisher_md5": "5fa58191f35b37869ecb003403edd5bf",
+      "repeat": 5,
+      "setpoint": 5,
+      "sha256": "8a106545c23fd2c03fcb9712c75b2350e4c94f9a0a6e6f4f4b711fb9b3fe5b19",
+      "state": "BD"
+    },
+    {
+      "bytes": 1847598,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6115608191149369,
+        "crest_factor": 1.8047258821999594,
+        "pearson_kurtosis": 1.5727222659855242
+      },
+      "file_id": 534847,
+      "n": 120000,
+      "publisher_md5": "235f61a019bc3873cbaa41b64edd1635",
+      "repeat": 1,
+      "setpoint": 5,
+      "sha256": "fb4d9fba1bd023934e8d00089503db4e4d95b4f5fd30a8892333e87535daeaca",
+      "state": "H"
+    },
+    {
+      "bytes": 1854411,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.619494547635788,
+        "crest_factor": 1.828760431926787,
+        "pearson_kurtosis": 1.566379373527318
+      },
+      "file_id": 534848,
+      "n": 120000,
+      "publisher_md5": "05243093370b47cd213d090270943547",
+      "repeat": 2,
+      "setpoint": 5,
+      "sha256": "9119717ac229e527e7000a8033e11fc3f9e94a3cd45256911a73964ea3495dbe",
+      "state": "H"
+    },
+    {
+      "bytes": 1851112,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.612939866115529,
+        "crest_factor": 1.8283431610144214,
+        "pearson_kurtosis": 1.574812526502632
+      },
+      "file_id": 534849,
+      "n": 120000,
+      "publisher_md5": "466f1fac659dc316ab65349012c9b92c",
+      "repeat": 3,
+      "setpoint": 5,
+      "sha256": "86166243512ce198c8f29eef3c28178929ff62bbf38fb58363603a34139fc4de",
+      "state": "H"
+    },
+    {
+      "bytes": 1855700,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6167834120179418,
+        "crest_factor": 1.850110015335765,
+        "pearson_kurtosis": 1.5632534080146108
+      },
+      "file_id": 534850,
+      "n": 120000,
+      "publisher_md5": "300d1d4ddbd7605977f35d886c175cc0",
+      "repeat": 4,
+      "setpoint": 5,
+      "sha256": "773c6698d6b0ca2fd94f994068d9e2c3e2099bc9ec5c49e92fa9f9fc071c96c5",
+      "state": "H"
+    },
+    {
+      "bytes": 1846574,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.6124165925169844,
+        "crest_factor": 1.8273024920714689,
+        "pearson_kurtosis": 1.5792084649405072
+      },
+      "file_id": 534851,
+      "n": 120000,
+      "publisher_md5": "502ef1aadeb91e0f7a34dc265dc71969",
+      "repeat": 5,
+      "setpoint": 5,
+      "sha256": "e213dd0cf4ac0c96b596624c7255f8cbbb83fc7c10737c5e3ec28f7d5795d694",
+      "state": "H"
+    },
+    {
+      "bytes": 1116962,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08649669811436304,
+        "crest_factor": 5.811050562107553,
+        "pearson_kurtosis": 4.187889074098457
+      },
+      "file_id": 534870,
+      "n": 90000,
+      "publisher_md5": "bb76f1fea1a22efd2164c0005bd38d80",
+      "repeat": 1,
+      "setpoint": 5,
+      "sha256": "01710e1393db9dfba6e68251ad1ce91be47c70aee6787fa32765cf5183a51867",
+      "state": "H"
+    },
+    {
+      "bytes": 1117420,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08668694381150396,
+        "crest_factor": 5.272395489640581,
+        "pearson_kurtosis": 4.283439391099608
+      },
+      "file_id": 534871,
+      "n": 90000,
+      "publisher_md5": "befaf2a6cb21bdd5c7c37c664a5211eb",
+      "repeat": 2,
+      "setpoint": 5,
+      "sha256": "e0f6064e9c5ecdeb93bb7b43207f9fd0ac48a7987f79e7a10b841735bc775558",
+      "state": "H"
+    },
+    {
+      "bytes": 1115836,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08730755583730154,
+        "crest_factor": 5.242429180337517,
+        "pearson_kurtosis": 4.215821787904968
+      },
+      "file_id": 534872,
+      "n": 90000,
+      "publisher_md5": "be65204317ab7f1ea16330b486f11660",
+      "repeat": 3,
+      "setpoint": 5,
+      "sha256": "2f566e872990ec8317b92c28aff1b833514a2178a0e2d5bc07cc23791bf79d60",
+      "state": "H"
+    },
+    {
+      "bytes": 1116229,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08701650827642815,
+        "crest_factor": 5.258640955404848,
+        "pearson_kurtosis": 4.13502760955782
+      },
+      "file_id": 534873,
+      "n": 90000,
+      "publisher_md5": "0d21fd07f67a6cf88e155160dc0d84f5",
+      "repeat": 4,
+      "setpoint": 5,
+      "sha256": "9c23cbcf2a07ca88c2462f1d1464a1c76e7b0eb457445f914bfd1c470d9e905a",
+      "state": "H"
+    },
+    {
+      "bytes": 1114258,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.08744154088573473,
+        "crest_factor": 5.232542758600262,
+        "pearson_kurtosis": 4.16814420130501
+      },
+      "file_id": 534874,
+      "n": 90000,
+      "publisher_md5": "00b6500be2b2b10257bd1a25f84d0cf0",
+      "repeat": 5,
+      "setpoint": 5,
+      "sha256": "eb1eae4ba3e1293b9d9840b5af12e06ec949202b03d8fbe09e1c6f0c3feec1de",
+      "state": "H"
+    },
+    {
+      "bytes": 1850885,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.465122065998002,
+        "crest_factor": 1.9035631871344643,
+        "pearson_kurtosis": 1.529638166690566
+      },
+      "file_id": 534295,
+      "n": 120000,
+      "publisher_md5": "2435d1040e25512597075aa38058c972",
+      "repeat": 1,
+      "setpoint": 15,
+      "sha256": "2827c3486143fa6f9445a8d387afdd5d2f1fb04f5ad886ae625dc12f3b48df71",
+      "state": "BD"
+    },
+    {
+      "bytes": 1847425,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4672736611418746,
+        "crest_factor": 1.9439211125306999,
+        "pearson_kurtosis": 1.5501416922752085
+      },
+      "file_id": 534296,
+      "n": 120000,
+      "publisher_md5": "9513a7b39ba8e524e7dd4709e1d26916",
+      "repeat": 2,
+      "setpoint": 15,
+      "sha256": "c685c37dbe4bc9f800be432af4d9872e13edd0ba25e2957997aac3e2fc9b5550",
+      "state": "BD"
+    },
+    {
+      "bytes": 1851971,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4657458500184137,
+        "crest_factor": 1.926627642039125,
+        "pearson_kurtosis": 1.5413137513834987
+      },
+      "file_id": 534297,
+      "n": 120000,
+      "publisher_md5": "3349594f3fa93042746a126e0c8b62c0",
+      "repeat": 3,
+      "setpoint": 15,
+      "sha256": "1c6d4ab9aed6eca760d254eed3192d59b8b3cf1d966073213aa55184833ea193",
+      "state": "BD"
+    },
+    {
+      "bytes": 1848478,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.466991223275355,
+        "crest_factor": 1.9435169117378444,
+        "pearson_kurtosis": 1.5358736488926825
+      },
+      "file_id": 534298,
+      "n": 120000,
+      "publisher_md5": "2e38c76698a9fd492f8394fd1360d024",
+      "repeat": 4,
+      "setpoint": 15,
+      "sha256": "b025708e8472fe41720bee9afd30c11a051076effa96b56ac67f777f345c7de1",
+      "state": "BD"
+    },
+    {
+      "bytes": 1850234,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4704590004421159,
+        "crest_factor": 2.040736006192481,
+        "pearson_kurtosis": 1.5328831805173546
+      },
+      "file_id": 534299,
+      "n": 120000,
+      "publisher_md5": "79ac5ebc34f816c69e4959e7eb97e2cc",
+      "repeat": 5,
+      "setpoint": 15,
+      "sha256": "b30616ecf7e52c4112fb7145f14bd249847609545e6e71b6636c81689d0da736",
+      "state": "BD"
+    },
+    {
+      "bytes": 1086583,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.11167175667542589,
+        "crest_factor": 5.286337278890564,
+        "pearson_kurtosis": 3.5643526193982225
+      },
+      "file_id": 534318,
+      "n": 90000,
+      "publisher_md5": "9732ecfea366325cba97da1127ecf887",
+      "repeat": 1,
+      "setpoint": 15,
+      "sha256": "099dcda365ab02cb90b5ecd907e843ff6be7aacbab5c7013d00f15414dad37be",
+      "state": "BD"
+    },
+    {
+      "bytes": 1088381,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.11208341356389934,
+        "crest_factor": 5.7093944377766785,
+        "pearson_kurtosis": 3.69192987454286
+      },
+      "file_id": 534319,
+      "n": 90000,
+      "publisher_md5": "0e44e77dbe86a7eedbfdb8e0e1d41677",
+      "repeat": 2,
+      "setpoint": 15,
+      "sha256": "13b58a9ca551c50dc33d7d3c2ea1b5e50bafb812007292c3569dd52b7b434140",
+      "state": "BD"
+    },
+    {
+      "bytes": 1089011,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.11316165038484366,
+        "crest_factor": 5.454801576851235,
+        "pearson_kurtosis": 3.653323666726688
+      },
+      "file_id": 534320,
+      "n": 90000,
+      "publisher_md5": "5668b8a4629679bf599159300fad2eaa",
+      "repeat": 3,
+      "setpoint": 15,
+      "sha256": "d1cf80c10da808a5283379e8b36b06d0bebd1ec9f18b5dc67983ccbb0bb8404c",
+      "state": "BD"
+    },
+    {
+      "bytes": 1089299,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.11285783115149328,
+        "crest_factor": 5.6767609349442685,
+        "pearson_kurtosis": 3.6631590135961654
+      },
+      "file_id": 534321,
+      "n": 90000,
+      "publisher_md5": "1cec53454419a8454bee897ccfbaa635",
+      "repeat": 4,
+      "setpoint": 15,
+      "sha256": "3de3e8f927e51e6f4c6efaf9da2e84454abeee6305ea35bf029f573363146cfc",
+      "state": "BD"
+    },
+    {
+      "bytes": 1087288,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.11332804524238879,
+        "crest_factor": 5.655002773457715,
+        "pearson_kurtosis": 3.6157851645716104
+      },
+      "file_id": 534322,
+      "n": 90000,
+      "publisher_md5": "c505e3b7a28b7afc6a51e864f085fc5b",
+      "repeat": 5,
+      "setpoint": 15,
+      "sha256": "79581dc4753539df0cfc3d0efa9299eaade92d0eb4780e5b5f86f9c24cc94044",
+      "state": "BD"
+    },
+    {
+      "bytes": 1852440,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4821014444541196,
+        "crest_factor": 1.9172642851399737,
+        "pearson_kurtosis": 1.5373230203722061
+      },
+      "file_id": 534737,
+      "n": 120000,
+      "publisher_md5": "7b9b4eb985f4f87f7f62f716f6b2d810",
+      "repeat": 1,
+      "setpoint": 15,
+      "sha256": "37cd5a70cb33dc0af99706ab527028e6ef7e677a122aadcb39dd04e469e64fd1",
+      "state": "H"
+    },
+    {
+      "bytes": 1849347,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4832279487141375,
+        "crest_factor": 1.9123516488077716,
+        "pearson_kurtosis": 1.5331884559715356
+      },
+      "file_id": 534738,
+      "n": 120000,
+      "publisher_md5": "708432e49cd078003ff29bfa3043b578",
+      "repeat": 2,
+      "setpoint": 15,
+      "sha256": "b0e82fb6aa962fd8fdb596d73a01caab5fb9228550d6a3687167002f0cd397a4",
+      "state": "H"
+    },
+    {
+      "bytes": 1847963,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4856073347877448,
+        "crest_factor": 1.9022061341726153,
+        "pearson_kurtosis": 1.5285889025335864
+      },
+      "file_id": 534739,
+      "n": 120000,
+      "publisher_md5": "201b7b6a03b170a4b509656162b5d414",
+      "repeat": 3,
+      "setpoint": 15,
+      "sha256": "e3399ebd807264ee50d49bf8afe4b4476e5818c6db27361a0a0b7bcdeb3e252a",
+      "state": "H"
+    },
+    {
+      "bytes": 1853857,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4864025559438685,
+        "crest_factor": 1.9549996378991124,
+        "pearson_kurtosis": 1.5286567650808955
+      },
+      "file_id": 534740,
+      "n": 120000,
+      "publisher_md5": "4f361a1928a36ff0a36ac3c4584666c3",
+      "repeat": 4,
+      "setpoint": 15,
+      "sha256": "876cae418c9575e491dc030272db31e29331494bbf0464346f9877ef17bace2c",
+      "state": "H"
+    },
+    {
+      "bytes": 1854280,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4827460657999276,
+        "crest_factor": 1.9104782275415104,
+        "pearson_kurtosis": 1.5404603217005295
+      },
+      "file_id": 534741,
+      "n": 120000,
+      "publisher_md5": "d09debe1c760fdcfebdb977b3e13a3cd",
+      "repeat": 5,
+      "setpoint": 15,
+      "sha256": "830bb4e340bd369f6a6951d10dd66d3c5f9d14f7c095a0420a7c6e4f777461a5",
+      "state": "H"
+    },
+    {
+      "bytes": 1090083,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.12498331948715319,
+        "crest_factor": 4.94102705925604,
+        "pearson_kurtosis": 3.538349804601203
+      },
+      "file_id": 534760,
+      "n": 90000,
+      "publisher_md5": "c362d1094ae65a78550c41ab43ca9abf",
+      "repeat": 1,
+      "setpoint": 15,
+      "sha256": "279b8013b037650928cd835c7b345f3e1163d4cf7739567f7d763051dc280060",
+      "state": "H"
+    },
+    {
+      "bytes": 1091177,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.12388141702863188,
+        "crest_factor": 5.18043032500057,
+        "pearson_kurtosis": 3.4866956248450625
+      },
+      "file_id": 534761,
+      "n": 90000,
+      "publisher_md5": "bff6a521eada2b5eaae330986ce49189",
+      "repeat": 2,
+      "setpoint": 15,
+      "sha256": "c44f157dddb65f64428e793b058e0b5e1b3829a613bfb3d53c33e94cd0fa2946",
+      "state": "H"
+    },
+    {
+      "bytes": 1091714,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.1240682252777981,
+        "crest_factor": 5.172599769204095,
+        "pearson_kurtosis": 3.5008242113357992
+      },
+      "file_id": 534762,
+      "n": 90000,
+      "publisher_md5": "52adb548eff6bee7e1aa01c7ab58abd0",
+      "repeat": 3,
+      "setpoint": 15,
+      "sha256": "0dfca56d5698bfac12e20bfcc2a20ee79449e72002ad3b4fb5b5c8faa6c3102b",
+      "state": "H"
+    },
+    {
+      "bytes": 1092920,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.12395862249933703,
+        "crest_factor": 6.500963038544521,
+        "pearson_kurtosis": 3.531964830553155
+      },
+      "file_id": 534763,
+      "n": 90000,
+      "publisher_md5": "f419726384ab98621ce6307006c09821",
+      "repeat": 4,
+      "setpoint": 15,
+      "sha256": "d097c220d7ef62db948e61b29962a982c96510f4cd6c290efeb965d5460b9564",
+      "state": "H"
+    },
+    {
+      "bytes": 1091968,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.12440778149566667,
+        "crest_factor": 5.160088082588658,
+        "pearson_kurtosis": 3.4995101377167876
+      },
+      "file_id": 534764,
+      "n": 90000,
+      "publisher_md5": "1d7d3dd940bafb98b3dfd266a600a326",
+      "repeat": 5,
+      "setpoint": 15,
+      "sha256": "70422e2cded377ddbeb2394e59e253b0475c3e09855978bc03823aadfc8bb8b4",
+      "state": "H"
+    },
+    {
+      "bytes": 1846548,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4216519177311457,
+        "crest_factor": 1.9310041171197283,
+        "pearson_kurtosis": 1.5209162599269466
+      },
+      "file_id": 534460,
+      "n": 120000,
+      "publisher_md5": "eec032c3c0da23f7aecca5820e379315",
+      "repeat": 1,
+      "setpoint": 60,
+      "sha256": "2374e1d8840580c4d4e794847aefc96f3eca6ee3b703e2bc2b4c14458a9e6dbe",
+      "state": "BD"
+    },
+    {
+      "bytes": 1849596,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4038225467501733,
+        "crest_factor": 1.9405438047708958,
+        "pearson_kurtosis": 1.5261760030554758
+      },
+      "file_id": 534461,
+      "n": 120000,
+      "publisher_md5": "a8665317b9dc1869fb68b4a22a7ea7aa",
+      "repeat": 2,
+      "setpoint": 60,
+      "sha256": "bb7f71ebfb11a9fdab7db7c65e864d6dbe57a2094063d6c732d69bd770b97aa1",
+      "state": "BD"
+    },
+    {
+      "bytes": 1849231,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.3924030874252369,
+        "crest_factor": 1.9582077058667482,
+        "pearson_kurtosis": 1.5258330168268197
+      },
+      "file_id": 534462,
+      "n": 120000,
+      "publisher_md5": "9825c7d567daa54ab45e69203c102577",
+      "repeat": 3,
+      "setpoint": 60,
+      "sha256": "8389bf0e1e7461d99fb27f4a752313c908e0aee7f21f73daa4c6bc46b59a5e7e",
+      "state": "BD"
+    },
+    {
+      "bytes": 1845941,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4052795934310813,
+        "crest_factor": 1.938021685020294,
+        "pearson_kurtosis": 1.5301224765607393
+      },
+      "file_id": 534463,
+      "n": 120000,
+      "publisher_md5": "b3c4dbd2873accf98dc5d6e6d0523dc9",
+      "repeat": 4,
+      "setpoint": 60,
+      "sha256": "3e01a06279ce04852c9a043cf16e5e5401c420f1043ed0bb84649396230930d4",
+      "state": "BD"
+    },
+    {
+      "bytes": 1848937,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.399745318631677,
+        "crest_factor": 1.9414794884628608,
+        "pearson_kurtosis": 1.529849082459614
+      },
+      "file_id": 534464,
+      "n": 120000,
+      "publisher_md5": "8c12c10ee34149d4c19973c6b6e4f43d",
+      "repeat": 5,
+      "setpoint": 60,
+      "sha256": "9ca4546285edc5dec2ffd799b83d7dfa05eb511ecf3d245ab33eb7d9cda57fa2",
+      "state": "BD"
+    },
+    {
+      "bytes": 1109804,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3957250950938543,
+        "crest_factor": 4.900339803913409,
+        "pearson_kurtosis": 3.8024146946595567
+      },
+      "file_id": 534483,
+      "n": 90000,
+      "publisher_md5": "bf1822e6282213b8a6f41234e2a10ced",
+      "repeat": 1,
+      "setpoint": 60,
+      "sha256": "687032b0f9db4d34fc3c4bee85b49c32232c8c2d2ea907cd7287fb2cbb7045c1",
+      "state": "BD"
+    },
+    {
+      "bytes": 1112362,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.40215750627441155,
+        "crest_factor": 5.056107528338981,
+        "pearson_kurtosis": 3.68450546085222
+      },
+      "file_id": 534484,
+      "n": 90000,
+      "publisher_md5": "2eceac1fa790de28d72afe1539d04d78",
+      "repeat": 2,
+      "setpoint": 60,
+      "sha256": "f4d8f57f41ee9a2bfcc85ee1cc1e449fded61b6ca26b19429d73600a5586e05a",
+      "state": "BD"
+    },
+    {
+      "bytes": 1112341,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.4032347482701793,
+        "crest_factor": 4.809672912400585,
+        "pearson_kurtosis": 3.731165106175494
+      },
+      "file_id": 534485,
+      "n": 90000,
+      "publisher_md5": "4f99cc66f7df19afd764803f2ec048e7",
+      "repeat": 3,
+      "setpoint": 60,
+      "sha256": "32f4af3e098f181c65d4123f8e5bae0603ba2ba49ce58a4081e725b468a478e2",
+      "state": "BD"
+    },
+    {
+      "bytes": 1112132,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.4103656109411306,
+        "crest_factor": 5.066339404209975,
+        "pearson_kurtosis": 3.7047176154184167
+      },
+      "file_id": 534486,
+      "n": 90000,
+      "publisher_md5": "f2f5213553a05e7556bc40a2b9029d89",
+      "repeat": 4,
+      "setpoint": 60,
+      "sha256": "89b957c21ed602b7389892de399f19c2de9e16595e6efe11bae3bb1fd239a856",
+      "state": "BD"
+    },
+    {
+      "bytes": 1113107,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.41665506558799825,
+        "crest_factor": 4.877250404652512,
+        "pearson_kurtosis": 3.6697301557934106
+      },
+      "file_id": 534487,
+      "n": 90000,
+      "publisher_md5": "88a85d35de4d04f0323bf1cebf29cc52",
+      "repeat": 5,
+      "setpoint": 60,
+      "sha256": "bcff04218cc7af184013fcd40462fe45d309ea5b43f42e559d3038dd243913b3",
+      "state": "BD"
+    },
+    {
+      "bytes": 1848005,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4060604099371747,
+        "crest_factor": 1.8950340108874948,
+        "pearson_kurtosis": 1.5277051431515196
+      },
+      "file_id": 534902,
+      "n": 120000,
+      "publisher_md5": "44b2f0d648ecc6f01a4e9a1ab23527c0",
+      "repeat": 2,
+      "setpoint": 60,
+      "sha256": "53ec768032a2a292cde2dd07c3d668bf8140a17b5efbbfa9cf2591c3a58eb681",
+      "state": "H"
+    },
+    {
+      "bytes": 1849565,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4020548115662288,
+        "crest_factor": 1.9231287389868539,
+        "pearson_kurtosis": 1.5304790571752716
+      },
+      "file_id": 534903,
+      "n": 120000,
+      "publisher_md5": "43fa05a1d9f010356a278970a3907110",
+      "repeat": 3,
+      "setpoint": 60,
+      "sha256": "1c638b80dd31f6888b0d7692e5056f2b37d568db085e402329b91711355b742e",
+      "state": "H"
+    },
+    {
+      "bytes": 1853498,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4066623561437517,
+        "crest_factor": 1.9457510588395805,
+        "pearson_kurtosis": 1.5315419046597893
+      },
+      "file_id": 534904,
+      "n": 120000,
+      "publisher_md5": "5add73296d9819049486f588f77ba513",
+      "repeat": 4,
+      "setpoint": 60,
+      "sha256": "0352642677c2c11a891bd442d899bc88740a83e494bc2f7e65fa39a3031715f1",
+      "state": "H"
+    },
+    {
+      "bytes": 1850086,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.3970071956252827,
+        "crest_factor": 2.084736747300246,
+        "pearson_kurtosis": 1.5309178125080025
+      },
+      "file_id": 534905,
+      "n": 120000,
+      "publisher_md5": "f6eb2beb870d6b6871a2d6a981c86414",
+      "repeat": 5,
+      "setpoint": 60,
+      "sha256": "1cf172f086727ea3156cd4d23c908fa254303ddfff9aeb53b51b0ed0bdb5bfe5",
+      "state": "H"
+    },
+    {
+      "bytes": 1101897,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3424334048340002,
+        "crest_factor": 4.763383130500865,
+        "pearson_kurtosis": 3.633783926317023
+      },
+      "file_id": 534924,
+      "n": 90000,
+      "publisher_md5": "229c25df418f4ff5aa4fb32445a7e090",
+      "repeat": 1,
+      "setpoint": 60,
+      "sha256": "c1b1c2d77af9cab403583c5defd76539a517d55be38ead5bbf8f7070fd573a94",
+      "state": "H"
+    },
+    {
+      "bytes": 1104567,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.35161504818212225,
+        "crest_factor": 4.985943082502683,
+        "pearson_kurtosis": 3.6811131645642687
+      },
+      "file_id": 534925,
+      "n": 90000,
+      "publisher_md5": "7ba6c0d6d5711061b3975a476dc1e0f8",
+      "repeat": 2,
+      "setpoint": 60,
+      "sha256": "3a70f74595d92608e87d0091f575145c16f669ae0cd552d4c57b77bb76781b16",
+      "state": "H"
+    },
+    {
+      "bytes": 1105632,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.36171001016788346,
+        "crest_factor": 4.781683029410036,
+        "pearson_kurtosis": 3.6719989412849854
+      },
+      "file_id": 534926,
+      "n": 90000,
+      "publisher_md5": "9b7df527fae938103b8a99001b1f1b8c",
+      "repeat": 3,
+      "setpoint": 60,
+      "sha256": "bf7e7908bd0fc0b0f6790e4ae90ad2c97ed9fcffd1476142711d10864473746b",
+      "state": "H"
+    },
+    {
+      "bytes": 1104296,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3656655920111479,
+        "crest_factor": 5.050124337848196,
+        "pearson_kurtosis": 3.6174999749409227
+      },
+      "file_id": 534927,
+      "n": 90000,
+      "publisher_md5": "84bd6d51dd0e06312a8261397cabf44e",
+      "repeat": 4,
+      "setpoint": 60,
+      "sha256": "e69c8cc247608bb6f7064d511b9c2ddd167b12ca9881b2ac998440736800a242",
+      "state": "H"
+    },
+    {
+      "bytes": 1105457,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3713082826673547,
+        "crest_factor": 4.720416172256673,
+        "pearson_kurtosis": 3.6370210310121363
+      },
+      "file_id": 534928,
+      "n": 90000,
+      "publisher_md5": "c77e790d7452ace11ef2a9ca8723ca64",
+      "repeat": 5,
+      "setpoint": 60,
+      "sha256": "1d39683eae20c0fd82c414b8cd5134754042afbfae7beb0aba34a0d456b36925",
+      "state": "H"
+    }
+  ],
+  "source_scope": "same laboratory rig, three additional speed setpoints",
+  "time_vectors_verified": false,
+  "version": "3.0",
+  "workflow": {
+    "run_id": 48805179270,
+    "job_id": 150053476333,
+    "source_revision": "add98cb7263a492a1d1fbfb51a1bdbea6cf7f280",
+    "observed_at_utc": "2026-12-11T14:42:54.1895761Z"
+  },
+  "combined_f50_and_new": {
+    "unique_sha256": 79,
+    "finite_values": 8280000,
+    "original_planned_files": 80,
+    "disjoint_range_comparisons": 10,
+    "comparisons": 24
+  }
+}
