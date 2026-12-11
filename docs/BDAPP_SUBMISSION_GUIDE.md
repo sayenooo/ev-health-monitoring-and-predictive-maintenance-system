@@ -14,6 +14,7 @@
 | Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
 | Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md), [102.44 s source-kit replay](../reports/defense_source_kit_replay_20261211/README.md) |
 | Public browser acceptance | [Desktop/mobile actual interaction receipt](../reports/defense_public_browser_20261211.md) |
+| Fresh public recheck | [12 December HTTP/API and CI receipt](../reports/defense_public_recheck_20261212.md) |
 | Product acceptance | [Current deployment and smoke receipt](../reports/defense_public_deployment_20261211.md) · [Earlier public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
 | Academic snapshot | [RC2 pinned branch](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/release/bdapp-defense-v1.0-rc2) (historical tested snapshot; later evidence in main) |
 | External source audit | [Maintenance CSV linkage receipt](../reports/p01_maintenance_linkage_20261211.json) · [Readable summary](../reports/p01_maintenance_source_linkage_20261211.md) |
