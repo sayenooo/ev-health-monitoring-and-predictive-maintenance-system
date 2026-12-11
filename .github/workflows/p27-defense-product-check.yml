@@ -1,0 +1,42 @@
+name: P2.7 defense public and browser checks
+on:
+  push:
+    branches: [research/p27-defense-product-check-20261211]
+    paths: ['.github/workflows/p27-defense-product-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9edd07b5dd76b119958e55b837391d98ee1acbc5'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python product/public_smoke.py --version 3.9.0
+      - run: python product/check_public_release.py
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9edd07b5dd76b119958e55b837391d98ee1acbc5'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python product/browser_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p27-browser-evidence
+          path: product-browser-artifacts/
+          if-no-files-found: ignore
