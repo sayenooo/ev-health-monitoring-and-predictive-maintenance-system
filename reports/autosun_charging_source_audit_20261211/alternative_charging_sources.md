@@ -78,3 +78,15 @@ All test AUCs below 0.5, recall around 11%, test FPR above 10%, Brier and log lo
 ### Exploratory Jiaxing post-history baseline — registered
 
 Script 8b40949bed524fe3b849a37e0daa327b8266dc84; workflow 1a5fc12845fa40c3e8622b37a47ad93523e761c4. Fixed original split boundaries, purged boundaries and landmark cohort parity; compare calendar logistic and calendar plus six post-history features. Use only released post key and recorded sessions ending strictly before start minus an assumed 24-hour reporting lag. Fixed Beta(1,9) smoothing, 30-day window, capped fault recency, fit-only scaling; calibration-only threshold. Prior test was already exposed, so this is exploratory reuse, not new independent confirmation. Real receipt lag, physical post identity and target compatibility remain unverified. No promotion. Results pending.
+
+### Executed exploratory Jiaxing post-history baseline
+
+[Run 48749595120](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48749595120) SUCCESS; aggregate JSON preserved directly from the run log in [receipt](jiaxing_post_history_receipt.json). Actions lists artifact 16502564681 with SHA-256 `0ed2c5a77507192bb281b85b9b4264fdd8b7b8fe70c34d39317d1be64dfe0760`; ZIP has not been independently downloaded and verified in this step. 441,077 rows, 92 release post keys, 394 cold-start records, 440,683 with prior history, 24 boundary purges. Calendar comparator reproduces prior test exactly.
+
+| Landmark min | Calendar AUC | History AUC | History recall | History FPR | Brier improvement vs constant prior |
+|---|---:|---:|---:|---:|---:|
+| 5 | 0.4921 | 0.7288 | 32.97% | 11.47% | 1.942% |
+| 10 | 0.4941 | 0.7181 | 30.42% | 11.26% | 1.204% |
+| 15 | 0.4977 | 0.7143 | 28.44% | 10.73% | 0.909% |
+
+History provides exploratory discrimination gains, but all horizons miss AUC 0.75, recall 70%, and test FPR 10%; Brier improvement below 5% at each landmark. The same previously exposed test split is reused. Recorded end time plus assumed 24-hour delay is not a verified availability clock. Online replay updates history using earlier observed outcomes, including past test sessions, never current or future outcomes under that assumed clock. Physical post identity, compatible HealthCar endpoint, live activity, linked prefix telemetry, and independent network remain unverified. No model promotion or P0.8/P0.9 closure. Any next model comparison should remain explicitly exploratory on this source; obtain a fresh independent cohort before acceptance.
