@@ -66,23 +66,31 @@ def main():
                     ws=book.sheet_by_index(si)
                     nonempty=sum(any(str(v).strip() for v in ws.row_values(ri)) for ri in range(ws.nrows))
                     sheet_inventory.append(dict(index=si,rows=ws.nrows,columns=ws.ncols,nonempty_rows=nonempty))
-                sheet=book.sheet_by_index(0);mapping={}
+                sheet=book.sheet_by_index(0);mapping={};skipped_header=0;blank_rows=0
+                if sheet.ncols<2:raise ValueError("missing label columns")
                 for i in range(sheet.nrows):
                     v,y=sheet.row_values(i)[:2]
-                    if y=="":continue
-                    ident=norm(v)
-                    if ident in mapping or y not in (0,1):raise ValueError("invalid binary label inventory")
+                    if v=="" and y=="":
+                        blank_rows+=1;continue
+                    # Permit exactly one first-row textual header, never discard a binary outcome.
+                    if i==0 and isinstance(v,str) and isinstance(y,str) and v.strip() and y.strip() and not v.strip().isdigit() and y.strip() not in ("0","1","0.0","1.0"):
+                        skipped_header=1;continue
+                    try:
+                        ident=norm(v)
+                    except ValueError:
+                        raise ValueError(f"{brand}: nonnumeric identifier at row {i+1}; cell types {type(v).__name__}/{type(y).__name__}") from None
+                    if ident in mapping or y not in (0,1):raise ValueError(f"{brand}: invalid or repeated binary label at row {i+1}")
                     mapping[ident]=int(y)
-                labels[brand]=(mapping,hashlib.sha256(raw).hexdigest(),sheet_inventory)
+                labels[brand]=(mapping,hashlib.sha256(raw).hexdigest(),sheet_inventory,skipped_header,blank_rows)
                 book.release_resources()
         total+=stream.downloaded
     summary={}
     for brand,ids in folders.items():
         if brand not in labels:
             summary[brand]=dict(folders=len(ids),labelled=0,unlabelled=len(ids));continue
-        m,h,sheet_inventory=labels[brand]
+        m,h,sheet_inventory,skipped_header,blank_rows=labels[brand]
         counts=Counter(m.values())
-        summary[brand]=dict(folders=len(ids),labelled=len(m),label0=counts[0],label1=counts[1],missing_labels=len(ids-set(m)),orphan_labels=len(set(m)-ids),label_member_sha256=h,workbook_sheets=sheet_inventory,label_sheet_index=0)
+        summary[brand]=dict(folders=len(ids),labelled=len(m),label0=counts[0],label1=counts[1],missing_labels=len(ids-set(m)),orphan_labels=len(set(m)-ids),label_member_sha256=h,workbook_sheets=sheet_inventory,label_sheet_index=0,header_rows_skipped=skipped_header,blank_rows=blank_rows)
         if set(m)!=ids:raise ValueError("label-folder mismatch")
     d=dict(record=RECORD,aggregate_label_inventory=summary,blinded_samples=samples,range_bytes_retrieved=total,
       individual_outcomes_processed_in_runner=True,individual_outcomes_disclosed=False,labels_used_for_selection=False,
