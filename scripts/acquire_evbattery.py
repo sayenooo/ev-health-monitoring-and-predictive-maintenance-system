@@ -28,7 +28,7 @@ def select_files(metadata):
         f = hits[0]
         size = f.get("size")
         digest = f.get("computed_md5") or f.get("supplied_md5")
-        url = f.get("downloadUrl")
+        url = f.get("download_url") or f.get("downloadUrl")
         if type(size) is not int or size <= 0 or not isinstance(digest, str) or not re.fullmatch(r"[a-fA-F0-9]{32}", digest):
             raise ValueError("missing publisher integrity metadata: " + name)
         if not isinstance(url, str):
