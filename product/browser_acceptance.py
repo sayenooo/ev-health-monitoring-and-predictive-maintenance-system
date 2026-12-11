@@ -51,7 +51,8 @@ def verify_latest_workflow(browser, base, artifacts):
         expect(page.locator('[data-hc-screen="monitoring"]')).to_be_hidden()
         go("/?view=workspace")
         expect(page.locator("#hc-next-action")).to_have_attribute("href","#garage")
-        expect(page.locator(".hc-main-nav a")).to_have_count(5)
+        expect(page.locator(".hc-main-nav a")).to_have_count(6)
+        assert page.locator(".hc-main-nav a").evaluate_all("(links) => links.map(a => a.getAttribute('href'))") == ["/driver", "/", "/#garage", "/#ingestion", "/maintenance", "/reports"]
         expect(page.locator("#hc-research-disclosure")).not_to_have_attribute("open","")
         page.locator("#hc-try-sample").click()
         expect(page.locator("#source")).to_contain_text("Illustrative simulated sample")
