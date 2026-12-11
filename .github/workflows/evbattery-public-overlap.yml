@@ -1,0 +1,63 @@
+name: EVBattery public-source exact overlap audit
+on:
+  push:
+    branches: [research/battery-external-source-admission-20261211]
+    paths: ['.github/workflows/evbattery-public-overlap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: evbattery-public-overlap
+  cancel-in-progress: false
+jobs:
+  exact-overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.3.5 pytest==8.4.2
+      - name: Test exact-overlap and acquisition logic
+        run: python -m pytest -q tests/test_screen_evbattery_nc2023_overlap.py tests/test_acquire_evbattery.py
+      - name: Acquire only public publisher archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/healthcar-public"
+          mkdir -p "$base/evbattery" "$base/nc2023" "$base/receipts"
+          get() {
+            curl --fail --location --silent --show-error --retry 2 --connect-timeout 30 --max-time 600 --output "$2.partial" "https://ndownloader.figshare.com/files/$1"
+            printf '%s  %s\n' "$3" "$2.partial" | sha256sum -c -
+            mv "$2.partial" "$2"
+          }
+          get 41076449 "$base/evbattery/battery_dataset1.tar.gz" bf56f38ef1f0c96bb184f085f261f72092d16366c5efb7264df55e68fba16be5
+          get 41076506 "$base/evbattery/battery_dataset2.tar.gz" 265e3a7b6cedcd8a6c1844c20c9e69f0de7dcdee07f10816c29479791366107f
+          get 41520222 "$base/nc2023/battery_brand1.tar.gz" eed43833f20dc81f943512a639c2a1896f4000f1280972270807ec3b19adb0f6
+          get 41519265 "$base/nc2023/battery_brand2.tar.gz" 9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47
+          get 41519169 "$base/nc2023/battery_brand3.tar.gz" afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0
+      - name: Exact signal reuse screen (dataset1)
+        run: python scripts/screen_evbattery_nc2023_overlap.py --candidates-dir "$RUNNER_TEMP/healthcar-public/evbattery" --nc2023-dir "$RUNNER_TEMP/healthcar-public/nc2023" --candidate battery_dataset1.tar.gz --output "$RUNNER_TEMP/healthcar-public/receipts/dataset1_overlap.json"
+      - name: Exact signal reuse screen (dataset2)
+        run: python scripts/screen_evbattery_nc2023_overlap.py --candidates-dir "$RUNNER_TEMP/healthcar-public/evbattery" --nc2023-dir "$RUNNER_TEMP/healthcar-public/nc2023" --candidate battery_dataset2.tar.gz --output "$RUNNER_TEMP/healthcar-public/receipts/dataset2_overlap.json"
+      - name: Publish aggregate receipts only
+        uses: actions/upload-artifact@v4
+        with:
+          name: evbattery-exact-overlap-aggregate
+          path: |
+            ${{ runner.temp }}/healthcar-public/receipts/dataset1_overlap.json
+            ${{ runner.temp }}/healthcar-public/receipts/dataset2_overlap.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove downloaded public archives
+        if: always()
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/healthcar-public"
