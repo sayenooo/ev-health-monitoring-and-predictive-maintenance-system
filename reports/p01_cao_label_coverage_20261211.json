@@ -1,0 +1,93 @@
+{
+  "run": 48727643148,
+  "job": 149788971735,
+  "revision": "e9ee2fd3b85008689553839b7789d81071d8dd67",
+  "source": "decoded completed workflow job log",
+  "result": {
+    "record": 10656500,
+    "aggregate_label_inventory": {
+      "DTI": {
+        "folders": 80,
+        "labelled": 80,
+        "label0": 77,
+        "label1": 3,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "label_member_sha256": "9b5d444beb2dfa3eaba7b32e5fdf0537484a7fdc92c68fe8ad8bcc12780070be",
+        "workbook_sheets": [
+          {
+            "index": 0,
+            "rows": 81,
+            "columns": 2,
+            "nonempty_rows": 81
+          },
+          {
+            "index": 1,
+            "rows": 0,
+            "columns": 0,
+            "nonempty_rows": 0
+          },
+          {
+            "index": 2,
+            "rows": 0,
+            "columns": 0,
+            "nonempty_rows": 0
+          }
+        ],
+        "label_sheet_index": 0,
+        "header_rows_skipped": 1,
+        "blank_rows": 0
+      },
+      "GIS": {
+        "folders": 41,
+        "labelled": 0,
+        "unlabelled": 41
+      },
+      "QAS": {
+        "folders": 393,
+        "labelled": 393,
+        "label0": 335,
+        "label1": 58,
+        "missing_labels": 0,
+        "orphan_labels": 0,
+        "label_member_sha256": "31c3692a1329e0e2770864657473e4ffc42dcd0e2b37b42924502b33d565c106",
+        "workbook_sheets": [
+          {
+            "index": 0,
+            "rows": 394,
+            "columns": 2,
+            "nonempty_rows": 394
+          },
+          {
+            "index": 1,
+            "rows": 0,
+            "columns": 0,
+            "nonempty_rows": 0
+          },
+          {
+            "index": 2,
+            "rows": 0,
+            "columns": 0,
+            "nonempty_rows": 0
+          }
+        ],
+        "label_sheet_index": 0,
+        "header_rows_skipped": 1,
+        "blank_rows": 0
+      }
+    },
+    "sample_acquisition_requested": false,
+    "blinded_samples": [],
+    "range_bytes_retrieved": 216328,
+    "individual_outcomes_processed_in_runner": true,
+    "individual_outcomes_disclosed": false,
+    "labels_used_for_selection": false,
+    "raw_members_retained": false,
+    "whole_archive_md5_verified": false,
+    "pickle_deserialized": false,
+    "outcome_dates_verified": false,
+    "physical_identity_adjudicated": false,
+    "field_cohort_admitted": false,
+    "model_scored": false
+  }
+}
