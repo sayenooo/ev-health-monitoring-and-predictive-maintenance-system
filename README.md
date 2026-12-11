@@ -49,6 +49,8 @@ Ten A/B studies executed; the declared Linux archive scenario has PASS_SCOPED en
 
 Battery A v14 development recall: 63.33/62.50/66.67%, below the 70% gate in all profiles. Charging B retrospective 19-post holdout: 35,372 test sessions, Brier 0.07425124 vs 0.08002927 history baseline (7.22% skill), AUC 0.77103714; not an independent network, cold start or physical fault label.
 
+**Charging B prefix research update (11 December):** [consolidated evidence](docs/BDAPP_CHARGING_RESEARCH_INCREMENT_20261211.md). On the same exposed Jiaxing temporal holdout, five-minute History LR AUC 0.7288, recall 32.97%, FPR 11.47%; fixed expanded LightGBM 0.7076/27.60%/9.57%. No promotion. OCPP 53 and owner-side 8 synthetic checks passed; no validated measured-prefix model or independent network.
+
 F11–F15 merged: retained-tree verification (#102), external admission (#103), frozen-score evaluation (#105) and descriptive uncertainty (#106). F13 outreach requests sent for AITO and Caltrans; no eligible independent data or new scores established. The new utilities cannot prove source independence or scientific acceptance. Legacy _009 retained-tree reattestation remains unexecuted. No full G5/G6 or deployment acceptance is claimed.
 
 ## Historical research checkpoints
