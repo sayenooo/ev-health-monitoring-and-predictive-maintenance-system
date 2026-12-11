@@ -80,12 +80,33 @@ def main():
         if alg not in ("md5", "sha1", "sha256"):
             samples[stem] = {"status": "UNSUPPORTED_CHECKSUM"}
             continue
-        data = fetch(ROOT + "access/datafile/" + str(x["id"]), size)
-        if len(data) != size or hashlib.new(alg, data).hexdigest().lower() != checksum["value"].lower():
-            raise ValueError("publisher checksum mismatch")
-        samples[stem] = {"status": "VERIFIED", "file_id": x["id"], "bytes": size,
-                         "publisher_checksum": checksum, "sha256": hashlib.sha256(data).hexdigest(),
-                         "publisher_filename": x["filename"], "representation": "publisher default access bytes", "numeric_inventory": numeric_inventory(data)}
+        # Dataverse may add a header or transform an ingested file. The metadata
+        # checksum can identify the original representation, not the default TAB.
+        # Cap both representations independently, then verify bytes; never waive hash.
+        attempts = []
+        verified = None
+        for representation, suffix in (("original", "?format=original"), ("default", "")):
+            try:
+                data = fetch(ROOT + "access/datafile/" + str(x["id"]) + suffix, 10*1024*1024)
+                digest = hashlib.new(alg, data).hexdigest()
+                attempts.append({"representation": representation, "bytes": len(data),
+                    "size_matches": len(data) == size, "checksum_matches": digest.lower() == checksum["value"].lower()})
+                if digest.lower() == checksum["value"].lower():
+                    verified = (representation, data)
+                    break
+            except (OSError, ValueError) as exc:
+                attempts.append({"representation": representation, "error_type": type(exc).__name__})
+        if verified is None:
+            samples[stem] = {"status": "NO_CHECKSUM_MATCH", "file_id": x["id"],
+                "publisher_filename": x["filename"], "publisher_declared_bytes": size,
+                "publisher_checksum": checksum, "attempts": attempts}
+            continue
+        representation, data = verified
+        samples[stem] = {"status": "VERIFIED", "file_id": x["id"], "bytes": len(data),
+                         "publisher_declared_bytes": size, "publisher_checksum": checksum,
+                         "sha256": hashlib.sha256(data).hexdigest(), "publisher_filename": x["filename"],
+                         "representation": representation, "attempts": attempts,
+                         "numeric_inventory": numeric_inventory(data)}
     print(json.dumps({"doi": DOI.lower(), "version": f'{v.get("versionNumber")}.{v.get("versionMinorNumber")}',
         "license": v.get("license"), "file_count": len(files),
         "file_types": dict(groups), "total_declared_bytes": sum(f["dataFile"].get("filesize",0) for f in files),
