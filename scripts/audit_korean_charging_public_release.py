@@ -16,9 +16,12 @@ def main(out):
     with zipfile.ZipFile(io.BytesIO(code)) as z:
         require(z.testzip() is None,"code CRC")
         code_receipt["members"]=[dict(name=m.filename,bytes=m.file_size) for m in z.infolist() if not m.is_dir()]
-    reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+    decoded=raw.decode("utf-8-sig")
+    dialect=csv.Sniffer().sniff(decoded[:8192],delimiters=",;\\t".replace("\\t","\t"))
+    reader=csv.DictReader(io.StringIO(decoded),dialect=dialect)
     cols=reader.fieldnames
-    require(cols is not None and len(cols)==16,"column count")
+    print("ACTUAL_HEADER",json.dumps(cols),flush=True)
+    require(cols is not None and 1<=len(cols)<=64 and len(set(cols))==len(cols),"invalid column inventory")
     norm={k.strip().lower():k for k in cols}
     require({"chargingsessionid","chargerid","userid"}<=set(norm),"identity columns")
     sessions=set();chargers=set();users=set();companies=set();missing=collections.Counter();n=0;duplicates=0
@@ -32,9 +35,9 @@ def main(out):
         if "chargercompany" in norm:companies.add(row[norm["chargercompany"]])
     require(n==72856,"published session count")
     result=dict(source="Figshare 22495141 v1",doi="10.6084/m9.figshare.22495141.v1",files={"ChargingRecords.csv":receipt,"Code.zip":code_receipt},
-        columns=cols,rows=n,distinct_session_ids=len(sessions),repeated_session_id_instances=duplicates,distinct_charger_ids=len(chargers),
+        columns=cols,published_column_count=16,actual_column_count=len(cols),column_count_matches_description=len(cols)==16,rows=n,distinct_session_ids=len(sessions),repeated_session_id_instances=duplicates,distinct_charger_ids=len(chargers),
         distinct_user_codes=len(users),distinct_company_codes=len(companies),missing_cells=dict(missing),
-        public_schema_has_technical_termination=False,public_schema_has_measured_prefix=False,raw_ocpp_messages_acquired=False,
+        public_schema_has_technical_termination=None,public_schema_has_measured_prefix=None,schema_semantics_require_review=True,raw_ocpp_messages_acquired=False,
         code_executed=False,physical_identity_attested=False,model_fitted=False,independent_cohort_admitted=False,scientific_acceptance=False)
     with out.open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2),flush=True)
