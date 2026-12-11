@@ -1,0 +1,31 @@
+{
+  "source_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+  "status": "AUTOSUN_CLOCK_COLLISION_CENSUS",
+  "transactions": 31448,
+  "qc": {
+    "rows": 1556000,
+    "duration_compared": 1555999,
+    "invalid_elapsed": 1,
+    "transactions_with_collisions": 6534,
+    "transactions_with_conflicting_signals": 0,
+    "transactions_with_identical_signals_only": 6534,
+    "colliding_clock_groups": 248778,
+    "extra_records_at_same_clock": 267281,
+    "conflicting_signal_groups": 0,
+    "identical_signal_groups": 248778,
+    "identical_signal_and_cumulative_groups": 248778
+  },
+  "absolute_duration_timestamp_agreement_counts": {
+    "1s": 0,
+    "10s": 17976,
+    "30s": 292077,
+    "60s": 1038242,
+    "120s": 1548813,
+    "300s": 1555246
+  },
+  "cause_confirmed": false,
+  "records_modified": false,
+  "receipt_clock_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false
+}
