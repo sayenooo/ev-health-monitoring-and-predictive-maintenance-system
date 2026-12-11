@@ -1,0 +1,1339 @@
+{
+  "run": 48745425635,
+  "job": 149847728674,
+  "revision": "28d1bf172788fa52aa717867cfd95310e17a4027",
+  "result": {
+    "scope": "new isolated fixed Random Forest forecast fits; archived report confirms RF at 30/60/120 seconds; 10-second monitoring excluded",
+    "raw_files_verified": 4,
+    "source_grid_sha256": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+    "historical_report_sha256": "ef85bcd60ee22fb17913a3ff719d525adc4de1f43fee2a55e6990e70e2992666",
+    "actual_fits": 12,
+    "calibration_rules_executed": 12,
+    "historical_artifacts_replaced": false,
+    "artifacts_retained": false,
+    "physical_identity_verified": false,
+    "scientific_acceptance": false,
+    "folds": [
+      {
+        "run_id": "Thermal-CUP2-h30",
+        "roles": {
+          "fit": {
+            "rows": 31157,
+            "ordered_keys_sha256": "f141e00d66b3c4974eada1b1dc7102a29f67fa0058957656aea074c36bd73738",
+            "features_sha256": "5dea6208925dc917115ba6906bf747518d42843b65eb4af8ce3fcb192df65282",
+            "target_sha256": "91276996409fef6b82df3c9cb3d5c562d6c4ad9a90eb5ee3150ce6fecdd4c2d7",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 729
+          },
+          "calibration": {
+            "rows": 1579,
+            "ordered_keys_sha256": "f46fae44065533a6a0d7a952578f61c214c03ddd30d289fc83c76e898b493510",
+            "features_sha256": "3d43e58f351597d678c6253aff8c359d5f579d4599376caa9951ca9f9f9240d2",
+            "target_sha256": "55d7f5c7d65b7435804ebb3732508a00c69054ace9225534851048989edb0e6c",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 49
+          },
+          "test": {
+            "rows": 12239,
+            "ordered_keys_sha256": "103c48f55730005c0d285be655303a3fcf1914cd9a60f22f8a40ef703d0f5834",
+            "features_sha256": "50df49b6ea43349dd0483cb83954c1bee9e1a6c04c37feeff5dbf6f85d147091",
+            "target_sha256": "94a99d6d88d603505c7ac25b7ec9d5b05a94fddfc569bf2a2459170bf17802a1",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 353
+          },
+          "tuning": {
+            "rows": 1729,
+            "ordered_keys_sha256": "defbde4d7b899c98871f2887a5aaf1a8be111617a046c73e8e7d501570287e3e",
+            "features_sha256": "eec29568084aa5c2b9cb3494b246e4e73a89346c37586834f7ff612f28d0ebae",
+            "target_sha256": "3b760f0ed8cdaae0c6248a0f6e49f8f0115c056e0dc21ba2918ae0aea916bd44",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 50
+          }
+        },
+        "model_artifact_sha256": "6e69a8ef2051a2eba43b55f1f9d4a926ca4d399488c1a9922eb5353dbdb17578",
+        "q90_c": 0.7458632282862148,
+        "calibration_prediction_sha256": "091d544b3c4686a89ae08fd8d2d946d88139a6999cdcceb31c8bed27e687cbf5",
+        "selection_prediction_sha256": "97b1feff102b4c5b536b41ce137301505046f7fda54554dc9fd5214df2d20fa3",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP2-h60",
+        "roles": {
+          "fit": {
+            "rows": 26963,
+            "ordered_keys_sha256": "97ba37f43f833008b2657ea9f6ab49c4c623a40ded3939ecd8b312e31db071f1",
+            "features_sha256": "f081b41da91f548274360df66db914c8c0b4a4dbfac1cafaf427656fb439776d",
+            "target_sha256": "9661cd37352d87589bf247fce63a56f66628fa6c170e239cd4fdaaec52e79dac",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 660
+          },
+          "calibration": {
+            "rows": 1495,
+            "ordered_keys_sha256": "1cd76e80ce92e57356e4933f25d40bd7eeedabdb86558ed5d76f81951f9a8b62",
+            "features_sha256": "2a59464e402c5509a3bf45b6727e7b1fe4a7b3232c4bbbf50c2ddbea07a75876",
+            "target_sha256": "f978b0aa0bbaa54af81cf7db88a5c1017fe6c77b9876e970f8818c6319109d83",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 43
+          },
+          "test": {
+            "rows": 10415,
+            "ordered_keys_sha256": "f81938117489708ec3f2180ccfac4e5446ed1d9de98308f741fcfe8cce668465",
+            "features_sha256": "68705f1574c6142dce3405b878f33cfff9bccd4db2b37ba4773927b5c521c64e",
+            "target_sha256": "4865dcc7769847e237f84d84f0ed1203191950242039cd388d6014c986d11512",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 324
+          },
+          "tuning": {
+            "rows": 1354,
+            "ordered_keys_sha256": "ab2faab13bbef2b7481b2ae07ca47b555fa96ad4e2f68584ee40cdbe6d6b4e97",
+            "features_sha256": "b18c7bf440d092af8845b94930a2a2432e58b19431a20d528f0578d1c106137b",
+            "target_sha256": "04d5a7cb831c198767ccd91a056179e4003f6e2acc09e31497a5b34421a19a48",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 43
+          }
+        },
+        "model_artifact_sha256": "fe7f5b0fe2a0faf9e8b24aa7a572b79227d1f5ba425a8b671d95f56e67a3a55a",
+        "q90_c": 0.9936788719635476,
+        "calibration_prediction_sha256": "1c287e2a4e81663a936434ecb417b9a54a2453529ca3eb84840ed93cdb45eaf2",
+        "selection_prediction_sha256": "cfc8cdf4af3978948753f3fa0dfeab8773101c94490f601f85b927b6241f8ea3",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP2-h120",
+        "roles": {
+          "fit": {
+            "rows": 20746,
+            "ordered_keys_sha256": "fdf67c954a64874abf211184c480f3b36af8119a0e5b575b1918caae69a74cad",
+            "features_sha256": "ef28644751056dab775f6c3362f135caa71c6a2cd302e4ab86e1993a1aff479d",
+            "target_sha256": "ce77ceab408f6c7713ea8888bfcdbd3e6db5a4aad6360bfcea4369ddfcf8d230",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 565
+          },
+          "calibration": {
+            "rows": 1117,
+            "ordered_keys_sha256": "8fe119094cd1132725543ca1444253f26a0d8ccbfdf293327d3f092f785c52b2",
+            "features_sha256": "8ad8f89f97e14f93b5a4901bedeccdc704c54a9eb647faad2872f99179cbba7c",
+            "target_sha256": "af74a04a94526f3ccbcca059e7768a578445bf94d80d06ed07c731ae39e0e05d",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 34
+          },
+          "test": {
+            "rows": 7629,
+            "ordered_keys_sha256": "ba9fa3136057118f2730745f641f5075164e0af9cfddd8388846634d6983f3f3",
+            "features_sha256": "c7eb87f4faebae3ab6302825c0160cd8e7c76f90a692f1c29cd048fee8a65daa",
+            "target_sha256": "35d714089cf6c4ed8e9f149da23d82ed846c887debfd8444602707a47efce139",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 275
+          },
+          "tuning": {
+            "rows": 1076,
+            "ordered_keys_sha256": "6793cc1a4085d12a53807a5e78cd9684ffdfacf5bdfb274fdfe7427dc9d82a53",
+            "features_sha256": "014330f4b9bf9d27c716f8b87e1737aef7d8bd3a86f440955b418f5a5b2fe4d2",
+            "target_sha256": "976ecbf0401440db1b607206fa0a8532a6316b729b1672815a1ebeccaca2e7a0",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 35
+          }
+        },
+        "model_artifact_sha256": "c866dbfb4f740cf146db74cfd9dbf49c30f616b3e335c82f468bd0ae7b1f8a28",
+        "q90_c": 1.4583143173236923,
+        "calibration_prediction_sha256": "da433aab6c09cb9e230c47c4ff0acd99ec157396d96ef6c4d2dee8e9dae83199",
+        "selection_prediction_sha256": "f17b37cee0ab8c838b7fe64392c09d6989aea4112b0f9f854e2165b0cabe968d",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP3-h30",
+        "roles": {
+          "fit": {
+            "rows": 25583,
+            "ordered_keys_sha256": "7334e8c6da2ae493c6deccedd6677bff520503c062af558135521791471ded51",
+            "features_sha256": "aad70585345b7a3b3f35fef609f29a0c3ad8215f3aa5ae76e4f05faa39e17c8f",
+            "target_sha256": "4a6dd903188785bb8c24dceb12c23c1ba5060ac2991f310c7b137c63e524f5cc",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 673
+          },
+          "calibration": {
+            "rows": 9086,
+            "ordered_keys_sha256": "388ea0c6b5cf7de7bfbbb4622d284b14d00bf13635fb63f79582c0ee99de3b6f",
+            "features_sha256": "f3aefd7d12768c3ec720508cd8b16da8184f635471c5983db652f4fad4bfdc75",
+            "target_sha256": "424cba61f754c431f83845c6540b27b0b34e9fcb1e08e76bd04dce08489e59fe",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 204
+          },
+          "test": {
+            "rows": 3308,
+            "ordered_keys_sha256": "3fee5c7c86be794b2db70d4eba52d3b4d6deead72f798dcca10032371e7e3119",
+            "features_sha256": "363139541f53acd3972331981c0c1422fb13ae02f88f7e9eb0424ed7b3b8929b",
+            "target_sha256": "cae73b668bc21b56bc65b78d4e80ad5c8e969a87d964f5bccb32224dcc2181f0",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 99
+          },
+          "tuning": {
+            "rows": 8727,
+            "ordered_keys_sha256": "7ad668891f999a90d6700f93e0c3958a4bb0707aaba9055e27de3a55b40b66ac",
+            "features_sha256": "230ed0c13a671d57e7466bd6010dd6367fe2e90be0b5b42042ed9899e808a8d7",
+            "target_sha256": "2e9b891a46dea418b51e2b5fd124383a0aeee0741ff1764a992de4161fe22208",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 205
+          }
+        },
+        "model_artifact_sha256": "d51b92966eddcc34cfe121408ef3444ec23ac062b07f1868e7bf64a64d6d5d49",
+        "q90_c": 0.8042315688139787,
+        "calibration_prediction_sha256": "3757b87fad3ef1f462da21b662a061ebaedf5e5f60bc6db876f48e821278b959",
+        "selection_prediction_sha256": "99d8fc5b606c3f6847ac17d291672254f3041f5fae8ac6e7558030ae99fdbe01",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP3-h60",
+        "roles": {
+          "fit": {
+            "rows": 22016,
+            "ordered_keys_sha256": "4680bf5977fb2c42be8950d4862b0b1a68e8ddb84587465feac6cbc9b3a27c57",
+            "features_sha256": "b1a6ae20f927fd6a488850869a5ea31738e32c585ebb2b9fefa0ca7c20d745b9",
+            "target_sha256": "d37e98d57d38d53246eda1dab84bcca68669fce897ed7aeaf17ee05e621b593a",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 616
+          },
+          "calibration": {
+            "rows": 8025,
+            "ordered_keys_sha256": "5dcc65b15f99599a64ebc50c805fc3771d1d5c9b7d6b95fde6dc02652df39ccb",
+            "features_sha256": "23ea00827e027ed4f1479c443538ea473ef7aa6386c932b6d0ce61124a488cb2",
+            "target_sha256": "b8e41e684b78e483468ee4270a2def4d5a60124f4db7f3f0f6c875d1bf923f4a",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 184
+          },
+          "test": {
+            "rows": 2849,
+            "ordered_keys_sha256": "13008a3c3062898cf042b29dad125de14bc7313313c62ce1179d7812608128a1",
+            "features_sha256": "8ab269f3080ae4d490a2cb21b10eb967f63f56b1e659693882290e3e26a89aba",
+            "target_sha256": "92820e49bbffc236db4870d9d4a7b6d11ef24fc675fe94a8d1f2579157e21590",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 86
+          },
+          "tuning": {
+            "rows": 7337,
+            "ordered_keys_sha256": "ab59491d5c7b554c661098df41d4661f73b2701a348aec5c1b235048838b29b2",
+            "features_sha256": "50180f324b59153ffad960a4a50c747ec01e71156b79c043c66fbc3c2d7ee836",
+            "target_sha256": "e54f50970ca372b595a6ab3fe422782a398177cef426e8bc5c53cd87f936d568",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 184
+          }
+        },
+        "model_artifact_sha256": "5406d73cb17fbdc4654da929a23b0b0ec6df8786cb855f0a26be38108732e635",
+        "q90_c": 0.9502725383730919,
+        "calibration_prediction_sha256": "1f24364cc2be6ec34c8948001f0045295f8fe0a63146562fbdf64b3fbb783c50",
+        "selection_prediction_sha256": "ce17036dffde2633ab7063a05f530bb300fe6e75f16d5602cbdde86a6ef2648c",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP3-h120",
+        "roles": {
+          "fit": {
+            "rows": 16556,
+            "ordered_keys_sha256": "1e61bcd85709e255a6f74b3ad12b082a5af72eee38f5fbd92d267b0230eda806",
+            "features_sha256": "3912c006f1c09b53f7653e4866b87a41a5658f513a7de10d048766289d2ef019",
+            "target_sha256": "f41e7c2b402f0282ebc1644ca84976e92daf005e13f6e373e04d7d0ffb688ba9",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 530
+          },
+          "calibration": {
+            "rows": 5962,
+            "ordered_keys_sha256": "fa6ae9bfedd3b01cc0a7ad8da1529283fa4066aeb10d58fc0fb62a03951fda5b",
+            "features_sha256": "0233e455fdcdf827a78f9c24f0a3c5e74d3d6981e776540411d77719ae73b679",
+            "target_sha256": "fadead527340888c7ec6cb34bf22fe62ddfb6f1c5f5e3156a89a1e2114036feb",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 155
+          },
+          "test": {
+            "rows": 2193,
+            "ordered_keys_sha256": "f2c584a51b8c957e5638869197c262b3b5fdbe85a21f66c0abddfc6ead6a0472",
+            "features_sha256": "9f47f1cf840db09fee5734f0648871b4b17065f75848c0e8013de894d21ebdad",
+            "target_sha256": "59263509c8626b58b4e23ac0e295d0e01decceb9a36cf7b5ed72a99387e81db7",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 69
+          },
+          "tuning": {
+            "rows": 5857,
+            "ordered_keys_sha256": "4ef83b887873804591e01735b403e303593fc72575bc1fcb0a4deaac36d39fa8",
+            "features_sha256": "ac2952b271348d3e391ea160921e6b9b704c15d6ff08db534bb153a09a2738cb",
+            "target_sha256": "3352d72a075cd4208069ac22efbbde524cc90e593f44ab475df3bc6fb9230066",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 155
+          }
+        },
+        "model_artifact_sha256": "095693590dc4868397226c4dad87ab540db25e09508f190b77ab613c04945bee",
+        "q90_c": 1.2338658741819977,
+        "calibration_prediction_sha256": "1d4f82a0435f140e68d937ccacc95a4abd3776768c756eae71dc10969e513bb0",
+        "selection_prediction_sha256": "2edfee9fc2607ed46458b40f56558fc1ba6973aa2963c445eef2b99fc211620f",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP4-h30",
+        "roles": {
+          "fit": {
+            "rows": 15547,
+            "ordered_keys_sha256": "be0688a6bfe54e789cc6df3173a1e7c20cf692af6b3f3a3c26ea61189e740f46",
+            "features_sha256": "07bb0af68278b7be5d48719063078c33a850192a7d2d7ffd50eabcf861255b2e",
+            "target_sha256": "6eccdd0ab8c8f01d8f478f15a7842a80d09d253da464adef78e0eaa6a361bd71",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 452
+          },
+          "calibration": {
+            "rows": 6301,
+            "ordered_keys_sha256": "1b8722789f9fb9e755ba81503b0fed9e5d99d80ed1441ea38fbd1ca2310e8733",
+            "features_sha256": "3f80d00ed8b5000e516533ed54088951e07f555eaa8024f9149fdc4172cc0d9e",
+            "target_sha256": "0a4bc680890c837879f8f9f2911713a9b294331752673eada212d6bcf7eca2f7",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 160
+          },
+          "test": {
+            "rows": 17813,
+            "ordered_keys_sha256": "a9479b8fda53ffd8f8c28e7e9069da73542af73c54d829c485eb8585de123f9e",
+            "features_sha256": "982947888398e7bfb307c4b19726e3d528334d5a0e63aeccbc8bed65f60bb4ec",
+            "target_sha256": "1dd720a197127987d32e368f391b04d0df5721b2005e3bdd4267497f27c5183f",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 409
+          },
+          "tuning": {
+            "rows": 7043,
+            "ordered_keys_sha256": "223fc77bc50a1c75b7882a922d048ee1c0b760686da2c7830da819e652856c6f",
+            "features_sha256": "1f3caa57ab7e072c6253b45b98773b135f1b6db170ff249cc6d1d5712c9deb0e",
+            "target_sha256": "6ac8e141134987b7eea8441cbde3f814ecdaf2dd9f7dcb6ceac39bb654ae2c62",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 160
+          }
+        },
+        "model_artifact_sha256": "0477dd51af7c21fc186b89b01a321fba4695af62fc2a1df9978009c6478cc908",
+        "q90_c": 0.7327392112770319,
+        "calibration_prediction_sha256": "5fbad84fc0780ccd32f4959a3cf70d72b972dda1a4730f01656319c51e9dcb1f",
+        "selection_prediction_sha256": "710887a5432b8f01ae973cd310111efd0dfd8349a8f061a0d0b365e77b123fff",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP4-h60",
+        "roles": {
+          "fit": {
+            "rows": 13264,
+            "ordered_keys_sha256": "629dedd22e76e1bb442b998f0dc04fe80ebbac89e61a4835d6debe979b191a18",
+            "features_sha256": "0bab78dd1b94c50607c56227abbcbf7b96f32b20eee8d5a848e79a19daa8372b",
+            "target_sha256": "3a3a73f3769cbf67be62bbea3f04ad5f7c9e688609eddc3b00193aaf5d6a66f9",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 410
+          },
+          "calibration": {
+            "rows": 5211,
+            "ordered_keys_sha256": "db5165e1496cd5c2ce9b3867da5b8b5502c0422dbb875973bd1fc4e7b5c25d4e",
+            "features_sha256": "7759dc8d80448113c7d9b94fc20f001c2d9fdcf26c1e6ed522af342035cc7115",
+            "target_sha256": "40441bf9859853a4ee1625f669330ec6a5c24eb34f4a8ddb9bf040bc969d685c",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 146
+          },
+          "test": {
+            "rows": 15362,
+            "ordered_keys_sha256": "35b0305305deb10965f6da958e98ea40cd517c6a24ffe2483125f6829ce75456",
+            "features_sha256": "0314072e9aed9f693aca686694ba19eb6a25cfac56bb045e9541b559c0e13a19",
+            "target_sha256": "b4f310590e0d9dfdc512b349db73fa06ac3e718711daedb7d26a5a8f1fc7764a",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 368
+          },
+          "tuning": {
+            "rows": 6390,
+            "ordered_keys_sha256": "8e54ae06e63a5bf01eefd37f37de198321569b6683e7c52015553ad2c1d1a01b",
+            "features_sha256": "eecf258a619a7d8e3d04c1e80ce50d23bd22a0ad14d20b34af3587c6bda886e5",
+            "target_sha256": "550377de9588aa4a4628ac30ff5c918faf075be6639d65e1a4598aaf6289379d",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 146
+          }
+        },
+        "model_artifact_sha256": "f3e997626f8c30b9c4f7ecb6ef953ae8b78dfbe8babb6f3653931af129926c13",
+        "q90_c": 0.8820863507171453,
+        "calibration_prediction_sha256": "23f1b2a316dc9caeb59ae9717282c38a8e7ef6d5aa738c69e654c97c3394055e",
+        "selection_prediction_sha256": "e975e41309207238413e0d9c3fa510ab37da438c857f94b2424824ebefff8fc0",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP4-h120",
+        "roles": {
+          "fit": {
+            "rows": 9822,
+            "ordered_keys_sha256": "00f0897790eb79f225fa43051e2cc6b0429e5e60b1330f31bd3aab09ae8f309a",
+            "features_sha256": "24163c0c49d04cec8a4162b2efb15682c6a19f0a7f9c41c42f5f277f077bec65",
+            "target_sha256": "241b0fe6828fc3fa8f14f5a61436039db9286b8044c6dcac413d92d10efd0e86",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 344
+          },
+          "calibration": {
+            "rows": 4122,
+            "ordered_keys_sha256": "d0e98f45582d1d7477b46a5fa76385c380a11de99616454a8b334d25f3220a34",
+            "features_sha256": "a34e17c7704eaa9c2dd72a51af454be4fd891371f81bb06dbcb7780d8c6af257",
+            "target_sha256": "2c1402a099d21a62ba112cd73c2c19a185964b52973f8d1e6ffc2e44cce734a8",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 127
+          },
+          "test": {
+            "rows": 11819,
+            "ordered_keys_sha256": "baa40237fcb49074671c2a8553e574afda5511335e06e8b4f4c0234b3888336e",
+            "features_sha256": "09c1040c35a44960ae82a7f03b23b53a4cf739bf3d676df476b253f34abb1128",
+            "target_sha256": "10e842aade78efc90df7eae62c26af4b6be41c616552d269da28003d9b7e09f7",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 310
+          },
+          "tuning": {
+            "rows": 4805,
+            "ordered_keys_sha256": "f221f26028c21e3bbc10a7b8c442d869d4d9daf473f1396e3b20779de4ea736f",
+            "features_sha256": "7272f7a2061327e5ea4ee84df4f70cfa5107f8c598bbe3fdd6a7cfb51773f786",
+            "target_sha256": "67556cc9c4b83888d8ab7784d1a64ae939e55f09af449f4b6ac16abacca49f48",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 128
+          }
+        },
+        "model_artifact_sha256": "27a2b22d23ca7c5cfadae7ede98bb08953665a8b4f58e3527cb372487b1a5cf3",
+        "q90_c": 1.3348877743362877,
+        "calibration_prediction_sha256": "a5d456b72893c763e250e7bfecb2e41686909060254dd52c55839bd33a97cc88",
+        "selection_prediction_sha256": "cabd287597013fe2462de3fbba5bf936ba160162ada1bab03c55d2cdcf34e035",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP5-h30",
+        "roles": {
+          "fit": {
+            "rows": 21121,
+            "ordered_keys_sha256": "c348da6cbc64a6feb805813c060b9c9c6fb485fba6bdc58b02a6fee57cf8d942",
+            "features_sha256": "1a1e1913be1e6212027f157cb33b58430f331b7e24ad4abb00130ce7ac152018",
+            "target_sha256": "48e069ad2c9733d82e2594c39826a61d2f380ff68f2fe7fdf42b99b7ea4aa6bb",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 508
+          },
+          "calibration": {
+            "rows": 5565,
+            "ordered_keys_sha256": "ad59c702de7b8f135fa2e435455bd5d99bb41384c239d5bd19016919c6e4add7",
+            "features_sha256": "35ea7fe5db3078e6361b73bbc3c9c140671569fe285fec02b83bdcab3a0a0cdf",
+            "target_sha256": "a9c367b985aab295a04e56d1ecce6e6a094ee28c4b3e3a1baf0c92f58267e26a",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 176
+          },
+          "test": {
+            "rows": 13344,
+            "ordered_keys_sha256": "b8fcf2f2b2ef22bd2e0a10a955f2f5204f8b2589c62a73f41a6e62eba03174a4",
+            "features_sha256": "781d3e75a4b3d6d9d818c0a08f2c0834dc5f1e6640b6bc6d1aa86c360503c53f",
+            "target_sha256": "783563e91cb13982d82fe3654b0c380b2130427d0127422ea3de972fbc4d0357",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 320
+          },
+          "tuning": {
+            "rows": 6674,
+            "ordered_keys_sha256": "85a936470df0f933ecee924c2d0f4a06553970677576a91fa75933d8be2f7dc6",
+            "features_sha256": "300d01e4f14647bb7423aa44862e93c1f6d78927a02485843ca3bcbaa81651d4",
+            "target_sha256": "3c57d619e94ddc63800a4683db55a870ae308fc69c2349a43b495705749a9453",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 177
+          }
+        },
+        "model_artifact_sha256": "d6c4c436e33649ccc1992b32b0b8f6081a667c2771f17b47875d9d4a5bdb36f2",
+        "q90_c": 0.8150052717366005,
+        "calibration_prediction_sha256": "cf834c939af09e0acb7835db41efdea426df6f567382bf604e54e4765660ee5c",
+        "selection_prediction_sha256": "1e048a5e85a4094dd5f05ffeccb36f721450f953f8ba728986b7c173fec3afd5",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP5-h60",
+        "roles": {
+          "fit": {
+            "rows": 18211,
+            "ordered_keys_sha256": "941869e8bfe64740f68f9300ad5cabc0bc7a2c1d805e7cf76f69b3b4249a8710",
+            "features_sha256": "59ffacb88dc8538b488c1de3273df2c17118bb6923d124bd7a4906323303766b",
+            "target_sha256": "013e25d282333920deda786f3da1fb5c15c1999474ac7c8263ad45b3c9065a85",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 454
+          },
+          "calibration": {
+            "rows": 4689,
+            "ordered_keys_sha256": "f2e639060fed13a2456f308dcf14c837563f4856116d81a62a8bcf687a9d5fd6",
+            "features_sha256": "0ddb50cc6b3da0fce035f8af19590a92d669b2e71e7cb41038639dba77d6a995",
+            "target_sha256": "3f93134cf05242a5670522ae6d19ae972a54343b23ee6744b428e90bdb9aff13",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 162
+          },
+          "test": {
+            "rows": 11601,
+            "ordered_keys_sha256": "610cd9aa884f2cc9befe1c6d7f5c82884a548075dad8d495c5c73303f47f530f",
+            "features_sha256": "d9c91247896fc2161dffa4cfff274f10ba61de5476d8717dc42b0b58f33a67b8",
+            "target_sha256": "ea01ce12a953c378ebd1086294f8323667340c4001c8bb3cf958bf8001356558",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 292
+          },
+          "tuning": {
+            "rows": 5726,
+            "ordered_keys_sha256": "3ff7f03b1f9706022c1810d1ee03d0de802e72599c2de92d683f9e9bf14370a3",
+            "features_sha256": "5a95fad1696c039b05c7559798a7bbeda506b2a0c9f13d1307cbb273d40164fe",
+            "target_sha256": "d6a8643cac66bcc6595f8a15c67f4e8715cf4cc53f65a58bfbeab9ce33dfd73d",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 162
+          }
+        },
+        "model_artifact_sha256": "853ff4b4aaec260e9b6776dffd7a6eaeee42fd7cf52d0d08cd74f93af49787ce",
+        "q90_c": 1.0265244978936483,
+        "calibration_prediction_sha256": "8ff58db3f592ef155f3e4008c36df8da25cbd03ba43a23abe24176e54fa39d11",
+        "selection_prediction_sha256": "118fc42cea047954ea1af87280533c2300ca1225731409ed16c56ee95ed49e64",
+        "artifact_verified_in_execution": true
+      },
+      {
+        "run_id": "Thermal-CUP5-h120",
+        "roles": {
+          "fit": {
+            "rows": 14012,
+            "ordered_keys_sha256": "5394bdfb4fc8ad617a64136ac0d0d8a6cee75fb00013eba1b1eaf9c23c750d8a",
+            "features_sha256": "61ef4d980b94a4be540b8a6dc2833788774fa6ec574616acb8d9a9fea806ad21",
+            "target_sha256": "cda22cad00a96fcb3cc20ba1efa67afa9a030ec9f7b576aa8fe3316b321a4424",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 379
+          },
+          "calibration": {
+            "rows": 4175,
+            "ordered_keys_sha256": "3b9e8cff774fc019c36a7cf07fe2f49b0ec6b9fc302ec3a1c2de079f605b15a7",
+            "features_sha256": "22554bddddcc63948026c5d131677b4dde0f19ae0927cfb88e92083d3747a1a8",
+            "target_sha256": "6d55a07605c9a20afe924c7f5b1484daf93336c17bfb27b2cc7f8a806c0dd935",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 137
+          },
+          "test": {
+            "rows": 8927,
+            "ordered_keys_sha256": "1c2485998880704a6679efcde41d57b4b09a4c93d2a368f02b3edf8c337b487c",
+            "features_sha256": "6f45b0b73f40633ad47b85eed1462543d8275c72470fae670630ab8390e6ace6",
+            "target_sha256": "864546e34c00c6720726ee1fd31c9499231bd66f964adbc2ee340fedefaf4766",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 255
+          },
+          "tuning": {
+            "rows": 3454,
+            "ordered_keys_sha256": "06cb794eb441b3c452d1e6c4a66cd1d2b48209a29a96a32156f2d5e1d8f8bf1c",
+            "features_sha256": "40bb88722a63ca2f3859ed362f94da5903e436406947adf98cfd359cdd147945",
+            "target_sha256": "9e2c8981fbf954ee4691163b186ce51491d6613f242dd952739aac86471fb19b",
+            "feature_columns": [
+              "temp",
+              "slope",
+              "stator",
+              "speed",
+              "ambient",
+              "aux",
+              "air_delta",
+              "motor_delta"
+            ],
+            "target_column": "delta",
+            "key_columns": [
+              "asset_id",
+              "session_id",
+              "time",
+              "target_time"
+            ],
+            "numeric_encoding": "little-endian float64, contiguous row-major",
+            "group_count": 138
+          }
+        },
+        "model_artifact_sha256": "f32ddf637e1eec5a74304c15a1a18ad5279071a2231108c99c35afafe00d038f",
+        "q90_c": 1.4949759951492538,
+        "calibration_prediction_sha256": "4d656ae8c443c79b344003b2079ebcc412f20744d74c4bff9773b21b83233125",
+        "selection_prediction_sha256": "e91e5954ff757048dd91c4894220faab7367ee4d29ef563a80cb5736113c8857",
+        "artifact_verified_in_execution": true
+      }
+    ]
+  }
+}
