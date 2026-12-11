@@ -54,3 +54,7 @@ Use the [current 27-task ledger](BDAPP_P0_P3_STATUS_20261211.md) and [report Sec
 ## 11 December — external Battery evidence for slide 10 / questions
 
 If asked about external validation: "We checked 473 original Cao labels, one documented TUM defective vehicle recording, and 3,407 Li voltage snapshots. These are different observational units, not an independent fleet total. Physical nonoverlap, dated outcomes and compatible inputs have not yet been established, so we did not claim external validation or change the frozen model. Battery A v14 remains below the recall target on all three development profiles." See [decision matrix](P01_EXTERNAL_COHORT_DECISION_20261211.md) and [owner evidence requirements](P01_DATA_OWNER_ATTESTATION_TEMPLATE.md). This is a Q&A preparation note within the existing 600-second allocation; no new PPTX exported.
+
+### Latest Charging B evidence for slides 8/10 (11 December)
+
+[Evidence ledger](BDAPP_CHARGING_RESEARCH_INCREMENT_20261211.md): history LR five-minute AUC 0.7288, recall 32.97%, FPR 11.47%; expanded LightGBM AUC 0.7076, recall 27.60%, FPR 9.57%, same exposed Jiaxing holdout. Neither accepted. 53 synthetic OCPP checks and 8 owner-side checks show engineering feasibility only. No validated in-session measured-prefix predictor or independent network. Use as limitation/future work, not as a replacement of frozen historical performance. No new PPTX produced.
