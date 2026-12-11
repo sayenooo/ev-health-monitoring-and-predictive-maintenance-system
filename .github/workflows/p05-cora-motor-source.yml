@@ -1,0 +1,18 @@
+name: P0.5 CORA motor source audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_cora_motor_source.py'
+      - '.github/workflows/p05-cora-motor-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_cora_motor_source.py
