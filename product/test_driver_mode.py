@@ -11,7 +11,7 @@ def request(path, data=None):
 
 class DriverModeTests(unittest.TestCase):
     def test_routes(self):
-        for path,mime in [("/driver","text/html"),("/driver.css","text/css"),("/driver.js","application/javascript")]:
+        for path,mime in [("/driver","text/html"),("/driver.css","text/css"),("/driver.js","application/javascript"),("/driver-vehicle.webp","image/webp")]:
             (status,headers),body=request(path)
             self.assertEqual(status,"200 OK")
             self.assertTrue(headers["Content-Type"].startswith(mime))

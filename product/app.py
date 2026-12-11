@@ -155,11 +155,12 @@ def application(environ,start_response):
         status,data=live_request(environ,CHANNELS)
         return json_response(start_response,status,data)
     if method == "GET":
-        if path in ("/driver", "/driver.css", "/driver.js"):
+        if path in ("/driver", "/driver.css", "/driver.js", "/driver-vehicle.webp"):
             filename, mime = {"/driver": ("driver.html", "text/html"),
                               "/driver.css": ("driver.css", "text/css"),
-                              "/driver.js": ("driver.js", "application/javascript")}[path]
-            return response(start_response, "200 OK", (ROOT/filename).read_bytes(), mime+"; charset=utf-8")
+                              "/driver.js": ("driver.js", "application/javascript"),
+                              "/driver-vehicle.webp": ("driver-vehicle.webp", "image/webp")}[path]
+            return response(start_response, "200 OK", (ROOT/filename).read_bytes(), mime if mime.startswith("image/") else mime+"; charset=utf-8")
         if path == "/":
             return response(start_response,"200 OK",render_workspace(ROOT/"index.html","/"),"text/html; charset=utf-8")
         if path == "/workspace.css":
