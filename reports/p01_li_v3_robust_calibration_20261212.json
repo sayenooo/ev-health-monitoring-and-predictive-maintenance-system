@@ -1,0 +1,1944 @@
+{
+  "baseline_parity_blocks": 5,
+  "fault_onset_verified": false,
+  "folds": [
+    {
+      "block": 1,
+      "methods": {
+        "pooled_1_10": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.1,
+          "calibration_fp": 96,
+          "calibration_fpr": 0.093841642228739,
+          "calibration_groups": [
+            {
+              "fp": 15,
+              "n": 293
+            },
+            {
+              "fp": 16,
+              "n": 163
+            },
+            {
+              "fp": 40,
+              "n": 231
+            },
+            {
+              "fp": 25,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 368,
+              "n": 429,
+              "recall": 0.8578088578088578
+            },
+            "2": {
+              "detected": 72,
+              "n": 72,
+              "recall": 1
+            },
+            "3": {
+              "detected": 110,
+              "n": 128,
+              "recall": 0.859375
+            },
+            "4": {
+              "detected": 79,
+              "n": 79,
+              "recall": 1
+            }
+          },
+          "fn": 78,
+          "fp": 17,
+          "fpr": 0.11486486486486487,
+          "precision": 0.9640591966173362,
+          "recall": 0.8539325842696629,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 1.5,
+          "tn": 131,
+          "tp": 456
+        },
+        "pooled_1_20": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.05,
+          "calibration_fp": 51,
+          "calibration_fpr": 0.04985337243401759,
+          "calibration_groups": [
+            {
+              "fp": 9,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 14,
+              "n": 231
+            },
+            {
+              "fp": 16,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 303,
+              "n": 429,
+              "recall": 0.7062937062937062
+            },
+            "2": {
+              "detected": 65,
+              "n": 72,
+              "recall": 0.9027777777777778
+            },
+            "3": {
+              "detected": 98,
+              "n": 128,
+              "recall": 0.765625
+            },
+            "4": {
+              "detected": 79,
+              "n": 79,
+              "recall": 1
+            }
+          },
+          "fn": 151,
+          "fp": 12,
+          "fpr": 0.08108108108108109,
+          "precision": 0.9696202531645569,
+          "recall": 0.7172284644194756,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 1.8060829076949705,
+          "tn": 136,
+          "tp": 383
+        },
+        "pooled_3_40": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.075,
+          "calibration_fp": 68,
+          "calibration_fpr": 0.06647116324535679,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 293
+            },
+            {
+              "fp": 14,
+              "n": 163
+            },
+            {
+              "fp": 24,
+              "n": 231
+            },
+            {
+              "fp": 17,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 346,
+              "n": 429,
+              "recall": 0.8065268065268065
+            },
+            "2": {
+              "detected": 69,
+              "n": 72,
+              "recall": 0.9583333333333334
+            },
+            "3": {
+              "detected": 103,
+              "n": 128,
+              "recall": 0.8046875
+            },
+            "4": {
+              "detected": 79,
+              "n": 79,
+              "recall": 1
+            }
+          },
+          "fn": 106,
+          "fp": 14,
+          "fpr": 0.0945945945945946,
+          "precision": 0.9683257918552036,
+          "recall": 0.8014981273408239,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 1.6666666666666667,
+          "tn": 134,
+          "tp": 428
+        },
+        "worst_training_block_1_10": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.1,
+          "calibration_fp": 60,
+          "calibration_fpr": 0.05865102639296188,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 293
+            },
+            {
+              "fp": 14,
+              "n": 163
+            },
+            {
+              "fp": 16,
+              "n": 231
+            },
+            {
+              "fp": 17,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 336,
+              "n": 429,
+              "recall": 0.7832167832167832
+            },
+            "2": {
+              "detected": 68,
+              "n": 72,
+              "recall": 0.9444444444444444
+            },
+            "3": {
+              "detected": 101,
+              "n": 128,
+              "recall": 0.7890625
+            },
+            "4": {
+              "detected": 79,
+              "n": 79,
+              "recall": 1
+            }
+          },
+          "fn": 116,
+          "fp": 12,
+          "fpr": 0.08108108108108109,
+          "precision": 0.9720930232558139,
+          "recall": 0.7827715355805244,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 1.6925246826516238,
+          "tn": 136,
+          "tp": 418
+        },
+        "worst_training_block_1_20": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.05,
+          "calibration_fp": 26,
+          "calibration_fpr": 0.02541544477028348,
+          "calibration_groups": [
+            {
+              "fp": 3,
+              "n": 293
+            },
+            {
+              "fp": 7,
+              "n": 163
+            },
+            {
+              "fp": 7,
+              "n": 231
+            },
+            {
+              "fp": 9,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 197,
+              "n": 429,
+              "recall": 0.4592074592074592
+            },
+            "2": {
+              "detected": 34,
+              "n": 72,
+              "recall": 0.4722222222222222
+            },
+            "3": {
+              "detected": 71,
+              "n": 128,
+              "recall": 0.5546875
+            },
+            "4": {
+              "detected": 78,
+              "n": 79,
+              "recall": 0.9873417721518988
+            }
+          },
+          "fn": 277,
+          "fp": 6,
+          "fpr": 0.04054054054054054,
+          "precision": 0.9771863117870723,
+          "recall": 0.4812734082397004,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 2.3333333333333335,
+          "tn": 142,
+          "tp": 257
+        },
+        "worst_training_block_3_40": {
+          "average_precision": 0.972476797492973,
+          "budget": 0.075,
+          "calibration_fp": 54,
+          "calibration_fpr": 0.05278592375366569,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 15,
+              "n": 231
+            },
+            {
+              "fp": 16,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1023,
+          "code_present": {
+            "1": {
+              "detected": 315,
+              "n": 429,
+              "recall": 0.7342657342657343
+            },
+            "2": {
+              "detected": 65,
+              "n": 72,
+              "recall": 0.9027777777777778
+            },
+            "3": {
+              "detected": 100,
+              "n": 128,
+              "recall": 0.78125
+            },
+            "4": {
+              "detected": 79,
+              "n": 79,
+              "recall": 1
+            }
+          },
+          "fn": 138,
+          "fp": 12,
+          "fpr": 0.08108108108108109,
+          "precision": 0.9705882352941176,
+          "recall": 0.7415730337078652,
+          "roc_auc": 0.9291679319769207,
+          "threshold": 1.7700987306064895,
+          "tn": 136,
+          "tp": 396
+        }
+      },
+      "test_n": 682
+    },
+    {
+      "block": 2,
+      "methods": {
+        "pooled_1_10": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.1,
+          "calibration_fp": 81,
+          "calibration_fpr": 0.09225512528473805,
+          "calibration_groups": [
+            {
+              "fp": 14,
+              "n": 148
+            },
+            {
+              "fp": 16,
+              "n": 163
+            },
+            {
+              "fp": 27,
+              "n": 231
+            },
+            {
+              "fp": 24,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 213,
+              "n": 274,
+              "recall": 0.7773722627737226
+            },
+            "2": {
+              "detected": 41,
+              "n": 47,
+              "recall": 0.8723404255319149
+            },
+            "3": {
+              "detected": 41,
+              "n": 66,
+              "recall": 0.6212121212121212
+            },
+            "4": {
+              "detected": 65,
+              "n": 65,
+              "recall": 1
+            }
+          },
+          "fn": 86,
+          "fp": 14,
+          "fpr": 0.04778156996587031,
+          "precision": 0.9558359621451105,
+          "recall": 0.7789203084832905,
+          "roc_auc": 0.970406310045009,
+          "threshold": 1.5714285714285714,
+          "tn": 279,
+          "tp": 303
+        },
+        "pooled_1_20": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.05,
+          "calibration_fp": 43,
+          "calibration_fpr": 0.0489749430523918,
+          "calibration_groups": [
+            {
+              "fp": 10,
+              "n": 148
+            },
+            {
+              "fp": 10,
+              "n": 163
+            },
+            {
+              "fp": 10,
+              "n": 231
+            },
+            {
+              "fp": 13,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 142,
+              "n": 274,
+              "recall": 0.5182481751824818
+            },
+            "2": {
+              "detected": 31,
+              "n": 47,
+              "recall": 0.6595744680851063
+            },
+            "3": {
+              "detected": 19,
+              "n": 66,
+              "recall": 0.2878787878787879
+            },
+            "4": {
+              "detected": 65,
+              "n": 65,
+              "recall": 1
+            }
+          },
+          "fn": 172,
+          "fp": 6,
+          "fpr": 0.020477815699658702,
+          "precision": 0.9730941704035875,
+          "recall": 0.5578406169665809,
+          "roc_auc": 0.970406310045009,
+          "threshold": 2.028571428571427,
+          "tn": 287,
+          "tp": 217
+        },
+        "pooled_3_40": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.075,
+          "calibration_fp": 65,
+          "calibration_fpr": 0.07403189066059225,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 148
+            },
+            {
+              "fp": 13,
+              "n": 163
+            },
+            {
+              "fp": 18,
+              "n": 231
+            },
+            {
+              "fp": 21,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 193,
+              "n": 274,
+              "recall": 0.7043795620437956
+            },
+            "2": {
+              "detected": 39,
+              "n": 47,
+              "recall": 0.8297872340425532
+            },
+            "3": {
+              "detected": 32,
+              "n": 66,
+              "recall": 0.48484848484848486
+            },
+            "4": {
+              "detected": 65,
+              "n": 65,
+              "recall": 1
+            }
+          },
+          "fn": 110,
+          "fp": 13,
+          "fpr": 0.04436860068259386,
+          "precision": 0.9554794520547946,
+          "recall": 0.7172236503856041,
+          "roc_auc": 0.970406310045009,
+          "threshold": 1.6499999999999997,
+          "tn": 280,
+          "tp": 279
+        },
+        "worst_training_block_1_10": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.1,
+          "calibration_fp": 70,
+          "calibration_fpr": 0.07972665148063782,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 148
+            },
+            {
+              "fp": 14,
+              "n": 163
+            },
+            {
+              "fp": 21,
+              "n": 231
+            },
+            {
+              "fp": 22,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 203,
+              "n": 274,
+              "recall": 0.7408759124087592
+            },
+            "2": {
+              "detected": 40,
+              "n": 47,
+              "recall": 0.851063829787234
+            },
+            "3": {
+              "detected": 33,
+              "n": 66,
+              "recall": 0.5
+            },
+            "4": {
+              "detected": 65,
+              "n": 65,
+              "recall": 1
+            }
+          },
+          "fn": 100,
+          "fp": 14,
+          "fpr": 0.04778156996587031,
+          "precision": 0.9537953795379538,
+          "recall": 0.7429305912596401,
+          "roc_auc": 0.970406310045009,
+          "threshold": 1.6,
+          "tn": 279,
+          "tp": 289
+        },
+        "worst_training_block_1_20": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.05,
+          "calibration_fp": 23,
+          "calibration_fpr": 0.02619589977220957,
+          "calibration_groups": [
+            {
+              "fp": 6,
+              "n": 148
+            },
+            {
+              "fp": 5,
+              "n": 163
+            },
+            {
+              "fp": 4,
+              "n": 231
+            },
+            {
+              "fp": 8,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 107,
+              "n": 274,
+              "recall": 0.3905109489051095
+            },
+            "2": {
+              "detected": 21,
+              "n": 47,
+              "recall": 0.44680851063829785
+            },
+            "3": {
+              "detected": 10,
+              "n": 66,
+              "recall": 0.15151515151515152
+            },
+            "4": {
+              "detected": 64,
+              "n": 65,
+              "recall": 0.9846153846153847
+            }
+          },
+          "fn": 220,
+          "fp": 3,
+          "fpr": 0.010238907849829351,
+          "precision": 0.9825581395348837,
+          "recall": 0.43444730077120824,
+          "roc_auc": 0.970406310045009,
+          "threshold": 2.6,
+          "tn": 290,
+          "tp": 169
+        },
+        "worst_training_block_3_40": {
+          "average_precision": 0.9730027961842097,
+          "budget": 0.075,
+          "calibration_fp": 52,
+          "calibration_fpr": 0.05922551252847381,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 13,
+              "n": 231
+            },
+            {
+              "fp": 16,
+              "n": 336
+            }
+          ],
+          "calibration_n": 878,
+          "code_present": {
+            "1": {
+              "detected": 167,
+              "n": 274,
+              "recall": 0.6094890510948905
+            },
+            "2": {
+              "detected": 34,
+              "n": 47,
+              "recall": 0.723404255319149
+            },
+            "3": {
+              "detected": 21,
+              "n": 66,
+              "recall": 0.3181818181818182
+            },
+            "4": {
+              "detected": 65,
+              "n": 65,
+              "recall": 1
+            }
+          },
+          "fn": 145,
+          "fp": 8,
+          "fpr": 0.027303754266211604,
+          "precision": 0.9682539682539683,
+          "recall": 0.6272493573264781,
+          "roc_auc": 0.970406310045009,
+          "threshold": 1.8,
+          "tn": 285,
+          "tp": 244
+        }
+      },
+      "test_n": 682
+    },
+    {
+      "block": 3,
+      "methods": {
+        "pooled_1_10": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.1,
+          "calibration_fp": 92,
+          "calibration_fpr": 0.09126984126984126,
+          "calibration_groups": [
+            {
+              "fp": 16,
+              "n": 148
+            },
+            {
+              "fp": 14,
+              "n": 293
+            },
+            {
+              "fp": 37,
+              "n": 231
+            },
+            {
+              "fp": 25,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 298,
+              "n": 340,
+              "recall": 0.8764705882352941
+            },
+            "2": {
+              "detected": 92,
+              "n": 97,
+              "recall": 0.9484536082474226
+            },
+            "3": {
+              "detected": 54,
+              "n": 56,
+              "recall": 0.9642857142857143
+            },
+            "4": {
+              "detected": 104,
+              "n": 104,
+              "recall": 1
+            }
+          },
+          "fn": 48,
+          "fp": 17,
+          "fpr": 0.10429447852760736,
+          "precision": 0.9650924024640657,
+          "recall": 0.9073359073359073,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 1.595358955765048,
+          "tn": 146,
+          "tp": 470
+        },
+        "pooled_1_20": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.05,
+          "calibration_fp": 50,
+          "calibration_fpr": 0.0496031746031746,
+          "calibration_groups": [
+            {
+              "fp": 12,
+              "n": 148
+            },
+            {
+              "fp": 8,
+              "n": 293
+            },
+            {
+              "fp": 15,
+              "n": 231
+            },
+            {
+              "fp": 15,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 264,
+              "n": 340,
+              "recall": 0.7764705882352941
+            },
+            "2": {
+              "detected": 91,
+              "n": 97,
+              "recall": 0.9381443298969072
+            },
+            "3": {
+              "detected": 34,
+              "n": 56,
+              "recall": 0.6071428571428571
+            },
+            "4": {
+              "detected": 104,
+              "n": 104,
+              "recall": 1
+            }
+          },
+          "fn": 98,
+          "fp": 12,
+          "fpr": 0.0736196319018405,
+          "precision": 0.9722222222222222,
+          "recall": 0.8108108108108109,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 1.820159535895577,
+          "tn": 151,
+          "tp": 420
+        },
+        "pooled_3_40": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.075,
+          "calibration_fp": 75,
+          "calibration_fpr": 0.0744047619047619,
+          "calibration_groups": [
+            {
+              "fp": 14,
+              "n": 148
+            },
+            {
+              "fp": 12,
+              "n": 293
+            },
+            {
+              "fp": 27,
+              "n": 231
+            },
+            {
+              "fp": 22,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 281,
+              "n": 340,
+              "recall": 0.8264705882352941
+            },
+            "2": {
+              "detected": 92,
+              "n": 97,
+              "recall": 0.9484536082474226
+            },
+            "3": {
+              "detected": 49,
+              "n": 56,
+              "recall": 0.875
+            },
+            "4": {
+              "detected": 104,
+              "n": 104,
+              "recall": 1
+            }
+          },
+          "fn": 69,
+          "fp": 15,
+          "fpr": 0.09202453987730061,
+          "precision": 0.9676724137931034,
+          "recall": 0.8667953667953668,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 1.7186366932559807,
+          "tn": 148,
+          "tp": 449
+        },
+        "worst_training_block_1_10": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.1,
+          "calibration_fp": 65,
+          "calibration_fpr": 0.06448412698412699,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 148
+            },
+            {
+              "fp": 11,
+              "n": 293
+            },
+            {
+              "fp": 19,
+              "n": 231
+            },
+            {
+              "fp": 22,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 274,
+              "n": 340,
+              "recall": 0.8058823529411765
+            },
+            "2": {
+              "detected": 92,
+              "n": 97,
+              "recall": 0.9484536082474226
+            },
+            "3": {
+              "detected": 47,
+              "n": 56,
+              "recall": 0.8392857142857143
+            },
+            "4": {
+              "detected": 104,
+              "n": 104,
+              "recall": 1
+            }
+          },
+          "fn": 76,
+          "fp": 15,
+          "fpr": 0.09202453987730061,
+          "precision": 0.9671772428884027,
+          "recall": 0.8532818532818532,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 1.740391588107325,
+          "tn": 148,
+          "tp": 442
+        },
+        "worst_training_block_1_20": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.05,
+          "calibration_fp": 21,
+          "calibration_fpr": 0.020833333333333332,
+          "calibration_groups": [
+            {
+              "fp": 6,
+              "n": 148
+            },
+            {
+              "fp": 3,
+              "n": 293
+            },
+            {
+              "fp": 4,
+              "n": 231
+            },
+            {
+              "fp": 8,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 159,
+              "n": 340,
+              "recall": 0.4676470588235294
+            },
+            "2": {
+              "detected": 69,
+              "n": 97,
+              "recall": 0.711340206185567
+            },
+            "3": {
+              "detected": 15,
+              "n": 56,
+              "recall": 0.26785714285714285
+            },
+            "4": {
+              "detected": 102,
+              "n": 104,
+              "recall": 0.9807692307692307
+            }
+          },
+          "fn": 232,
+          "fp": 6,
+          "fpr": 0.03680981595092025,
+          "precision": 0.9794520547945206,
+          "recall": 0.5521235521235521,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 2.6,
+          "tn": 157,
+          "tp": 286
+        },
+        "worst_training_block_3_40": {
+          "average_precision": 0.9831312019010348,
+          "budget": 0.075,
+          "calibration_fp": 46,
+          "calibration_fpr": 0.04563492063492063,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 7,
+              "n": 293
+            },
+            {
+              "fp": 13,
+              "n": 231
+            },
+            {
+              "fp": 15,
+              "n": 336
+            }
+          ],
+          "calibration_n": 1008,
+          "code_present": {
+            "1": {
+              "detected": 256,
+              "n": 340,
+              "recall": 0.7529411764705882
+            },
+            "2": {
+              "detected": 91,
+              "n": 97,
+              "recall": 0.9381443298969072
+            },
+            "3": {
+              "detected": 32,
+              "n": 56,
+              "recall": 0.5714285714285714
+            },
+            "4": {
+              "detected": 104,
+              "n": 104,
+              "recall": 1
+            }
+          },
+          "fn": 108,
+          "fp": 11,
+          "fpr": 0.06748466257668712,
+          "precision": 0.9738717339667459,
+          "recall": 0.7915057915057915,
+          "roc_auc": 0.9574401307530142,
+          "threshold": 1.8854242204496023,
+          "tn": 152,
+          "tp": 410
+        }
+      },
+      "test_n": 681
+    },
+    {
+      "block": 4,
+      "methods": {
+        "pooled_1_10": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.1,
+          "calibration_fp": 94,
+          "calibration_fpr": 0.1,
+          "calibration_groups": [
+            {
+              "fp": 22,
+              "n": 148
+            },
+            {
+              "fp": 17,
+              "n": 293
+            },
+            {
+              "fp": 27,
+              "n": 163
+            },
+            {
+              "fp": 28,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 155,
+              "n": 160,
+              "recall": 0.96875
+            },
+            "2": {
+              "detected": 136,
+              "n": 146,
+              "recall": 0.9315068493150684
+            },
+            "3": {
+              "detected": 149,
+              "n": 152,
+              "recall": 0.9802631578947368
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 17,
+          "fp": 53,
+          "fpr": 0.22943722943722944,
+          "precision": 0.8909465020576132,
+          "recall": 0.9622222222222222,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 1.454849498327759,
+          "tn": 178,
+          "tp": 433
+        },
+        "pooled_1_20": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.05,
+          "calibration_fp": 47,
+          "calibration_fpr": 0.05,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 8,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 16,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 132,
+              "n": 160,
+              "recall": 0.825
+            },
+            "2": {
+              "detected": 117,
+              "n": 146,
+              "recall": 0.8013698630136986
+            },
+            "3": {
+              "detected": 117,
+              "n": 152,
+              "recall": 0.7697368421052632
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 86,
+          "fp": 13,
+          "fpr": 0.05627705627705628,
+          "precision": 0.9655172413793104,
+          "recall": 0.8088888888888889,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 1.9607843137254815,
+          "tn": 218,
+          "tp": 364
+        },
+        "pooled_3_40": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.075,
+          "calibration_fp": 70,
+          "calibration_fpr": 0.07446808510638298,
+          "calibration_groups": [
+            {
+              "fp": 15,
+              "n": 148
+            },
+            {
+              "fp": 14,
+              "n": 293
+            },
+            {
+              "fp": 16,
+              "n": 163
+            },
+            {
+              "fp": 25,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 143,
+              "n": 160,
+              "recall": 0.89375
+            },
+            "2": {
+              "detected": 132,
+              "n": 146,
+              "recall": 0.9041095890410958
+            },
+            "3": {
+              "detected": 141,
+              "n": 152,
+              "recall": 0.9276315789473685
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 41,
+          "fp": 33,
+          "fpr": 0.14285714285714285,
+          "precision": 0.9253393665158371,
+          "recall": 0.9088888888888889,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 1.6933115583584177,
+          "tn": 198,
+          "tp": 409
+        },
+        "worst_training_block_1_10": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.1,
+          "calibration_fp": 69,
+          "calibration_fpr": 0.07340425531914893,
+          "calibration_groups": [
+            {
+              "fp": 14,
+              "n": 148
+            },
+            {
+              "fp": 14,
+              "n": 293
+            },
+            {
+              "fp": 16,
+              "n": 163
+            },
+            {
+              "fp": 25,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 143,
+              "n": 160,
+              "recall": 0.89375
+            },
+            "2": {
+              "detected": 132,
+              "n": 146,
+              "recall": 0.9041095890410958
+            },
+            "3": {
+              "detected": 141,
+              "n": 152,
+              "recall": 0.9276315789473685
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 41,
+          "fp": 28,
+          "fpr": 0.12121212121212122,
+          "precision": 0.9359267734553776,
+          "recall": 0.9088888888888889,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 1.7142857142857142,
+          "tn": 203,
+          "tp": 409
+        },
+        "worst_training_block_1_20": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.05,
+          "calibration_fp": 22,
+          "calibration_fpr": 0.023404255319148935,
+          "calibration_groups": [
+            {
+              "fp": 6,
+              "n": 148
+            },
+            {
+              "fp": 3,
+              "n": 293
+            },
+            {
+              "fp": 5,
+              "n": 163
+            },
+            {
+              "fp": 8,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 43,
+              "n": 160,
+              "recall": 0.26875
+            },
+            "2": {
+              "detected": 81,
+              "n": 146,
+              "recall": 0.5547945205479452
+            },
+            "3": {
+              "detected": 71,
+              "n": 152,
+              "recall": 0.46710526315789475
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 249,
+          "fp": 5,
+          "fpr": 0.021645021645021644,
+          "precision": 0.9757281553398058,
+          "recall": 0.44666666666666666,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 2.745098039215674,
+          "tn": 226,
+          "tp": 201
+        },
+        "worst_training_block_3_40": {
+          "average_precision": 0.9656777629881389,
+          "budget": 0.075,
+          "calibration_fp": 47,
+          "calibration_fpr": 0.05,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 8,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 16,
+              "n": 336
+            }
+          ],
+          "calibration_n": 940,
+          "code_present": {
+            "1": {
+              "detected": 132,
+              "n": 160,
+              "recall": 0.825
+            },
+            "2": {
+              "detected": 117,
+              "n": 146,
+              "recall": 0.8013698630136986
+            },
+            "3": {
+              "detected": 117,
+              "n": 152,
+              "recall": 0.7697368421052632
+            },
+            "4": {
+              "detected": 19,
+              "n": 19,
+              "recall": 1
+            }
+          },
+          "fn": 86,
+          "fp": 13,
+          "fpr": 0.05627705627705628,
+          "precision": 0.9655172413793104,
+          "recall": 0.8088888888888889,
+          "roc_auc": 0.9512121212121212,
+          "threshold": 1.9607843137254815,
+          "tn": 218,
+          "tp": 364
+        }
+      },
+      "test_n": 681
+    },
+    {
+      "block": 5,
+      "methods": {
+        "pooled_1_10": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.1,
+          "calibration_fp": 83,
+          "calibration_fpr": 0.09940119760479042,
+          "calibration_groups": [
+            {
+              "fp": 16,
+              "n": 148
+            },
+            {
+              "fp": 14,
+              "n": 293
+            },
+            {
+              "fp": 19,
+              "n": 163
+            },
+            {
+              "fp": 34,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 159,
+              "n": 189,
+              "recall": 0.8412698412698413
+            },
+            "2": {
+              "detected": 54,
+              "n": 55,
+              "recall": 0.9818181818181818
+            },
+            "3": {
+              "detected": 93,
+              "n": 101,
+              "recall": 0.9207920792079208
+            },
+            "4": {
+              "detected": 3,
+              "n": 3,
+              "recall": 1
+            }
+          },
+          "fn": 38,
+          "fp": 26,
+          "fpr": 0.07738095238095238,
+          "precision": 0.9219219219219219,
+          "recall": 0.8898550724637682,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 1.429323917601896,
+          "tn": 310,
+          "tp": 307
+        },
+        "pooled_1_20": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.05,
+          "calibration_fp": 41,
+          "calibration_fpr": 0.04910179640718563,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 8,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 10,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 115,
+              "n": 189,
+              "recall": 0.6084656084656085
+            },
+            "2": {
+              "detected": 42,
+              "n": 55,
+              "recall": 0.7636363636363637
+            },
+            "3": {
+              "detected": 81,
+              "n": 101,
+              "recall": 0.801980198019802
+            },
+            "4": {
+              "detected": 2,
+              "n": 3,
+              "recall": 0.6666666666666666
+            }
+          },
+          "fn": 106,
+          "fp": 16,
+          "fpr": 0.047619047619047616,
+          "precision": 0.9372549019607843,
+          "recall": 0.6927536231884058,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 1.808988764044942,
+          "tn": 320,
+          "tp": 239
+        },
+        "pooled_3_40": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.075,
+          "calibration_fp": 62,
+          "calibration_fpr": 0.07425149700598803,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 148
+            },
+            {
+              "fp": 13,
+              "n": 293
+            },
+            {
+              "fp": 14,
+              "n": 163
+            },
+            {
+              "fp": 22,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 143,
+              "n": 189,
+              "recall": 0.7566137566137566
+            },
+            "2": {
+              "detected": 53,
+              "n": 55,
+              "recall": 0.9636363636363636
+            },
+            "3": {
+              "detected": 93,
+              "n": 101,
+              "recall": 0.9207920792079208
+            },
+            "4": {
+              "detected": 2,
+              "n": 3,
+              "recall": 0.6666666666666666
+            }
+          },
+          "fn": 55,
+          "fp": 23,
+          "fpr": 0.06845238095238096,
+          "precision": 0.9265175718849841,
+          "recall": 0.8405797101449275,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 1.5936555891238666,
+          "tn": 313,
+          "tp": 290
+        },
+        "worst_training_block_1_10": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.1,
+          "calibration_fp": 63,
+          "calibration_fpr": 0.07544910179640718,
+          "calibration_groups": [
+            {
+              "fp": 13,
+              "n": 148
+            },
+            {
+              "fp": 13,
+              "n": 293
+            },
+            {
+              "fp": 14,
+              "n": 163
+            },
+            {
+              "fp": 23,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 144,
+              "n": 189,
+              "recall": 0.7619047619047619
+            },
+            "2": {
+              "detected": 53,
+              "n": 55,
+              "recall": 0.9636363636363636
+            },
+            "3": {
+              "detected": 93,
+              "n": 101,
+              "recall": 0.9207920792079208
+            },
+            "4": {
+              "detected": 2,
+              "n": 3,
+              "recall": 0.6666666666666666
+            }
+          },
+          "fn": 54,
+          "fp": 23,
+          "fpr": 0.06845238095238096,
+          "precision": 0.9267515923566879,
+          "recall": 0.8434782608695652,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 1.5684793554884187,
+          "tn": 313,
+          "tp": 291
+        },
+        "worst_training_block_1_20": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.05,
+          "calibration_fp": 16,
+          "calibration_fpr": 0.019161676646706587,
+          "calibration_groups": [
+            {
+              "fp": 6,
+              "n": 148
+            },
+            {
+              "fp": 3,
+              "n": 293
+            },
+            {
+              "fp": 4,
+              "n": 163
+            },
+            {
+              "fp": 3,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 48,
+              "n": 189,
+              "recall": 0.25396825396825395
+            },
+            "2": {
+              "detected": 40,
+              "n": 55,
+              "recall": 0.7272727272727273
+            },
+            "3": {
+              "detected": 27,
+              "n": 101,
+              "recall": 0.26732673267326734
+            },
+            "4": {
+              "detected": 2,
+              "n": 3,
+              "recall": 0.6666666666666666
+            }
+          },
+          "fn": 229,
+          "fp": 7,
+          "fpr": 0.020833333333333332,
+          "precision": 0.943089430894309,
+          "recall": 0.336231884057971,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 2.6,
+          "tn": 329,
+          "tp": 116
+        },
+        "worst_training_block_3_40": {
+          "average_precision": 0.9360091386167128,
+          "budget": 0.075,
+          "calibration_fp": 42,
+          "calibration_fpr": 0.05029940119760479,
+          "calibration_groups": [
+            {
+              "fp": 11,
+              "n": 148
+            },
+            {
+              "fp": 8,
+              "n": 293
+            },
+            {
+              "fp": 12,
+              "n": 163
+            },
+            {
+              "fp": 11,
+              "n": 231
+            }
+          ],
+          "calibration_n": 835,
+          "code_present": {
+            "1": {
+              "detected": 115,
+              "n": 189,
+              "recall": 0.6084656084656085
+            },
+            "2": {
+              "detected": 42,
+              "n": 55,
+              "recall": 0.7636363636363637
+            },
+            "3": {
+              "detected": 81,
+              "n": 101,
+              "recall": 0.801980198019802
+            },
+            "4": {
+              "detected": 2,
+              "n": 3,
+              "recall": 0.6666666666666666
+            }
+          },
+          "fn": 106,
+          "fp": 16,
+          "fpr": 0.047619047619047616,
+          "precision": 0.9372549019607843,
+          "recall": 0.6927536231884058,
+          "roc_auc": 0.9546109385783299,
+          "threshold": 1.8,
+          "tn": 320,
+          "tp": 239
+        }
+      },
+      "test_n": 681
+    }
+  ],
+  "independent_vehicle_validation": false,
+  "model_promoted": false,
+  "physical_vehicle_identity_verified": false,
+  "policy_selected_for_deployment": false,
+  "raw_data_published": false,
+  "scope": "exploratory calibration-policy sensitivity on previously exposed release-order blocks",
+  "snapshot_count": 3407,
+  "source_sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+  "summary": {
+    "pooled_1_10": {
+      "blocks_meeting_all_three": 2,
+      "code_present": {
+        "1": {
+          "detected": 1193,
+          "n": 1392,
+          "recall": 0.8570402298850575
+        },
+        "2": {
+          "detected": 395,
+          "n": 417,
+          "recall": 0.947242206235012
+        },
+        "3": {
+          "detected": 447,
+          "n": 503,
+          "recall": 0.8886679920477137
+        },
+        "4": {
+          "detected": 270,
+          "n": 270,
+          "recall": 1
+        }
+      },
+      "fn": 267,
+      "fp": 127,
+      "fpr": 0.10845431255337319,
+      "max_block_fpr": 0.22943722943722944,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.7789203084832905,
+      "precision": 0.9394083969465649,
+      "recall": 0.8805903398926654,
+      "tn": 1044,
+      "tp": 1969
+    },
+    "pooled_1_20": {
+      "blocks_meeting_all_three": 3,
+      "code_present": {
+        "1": {
+          "detected": 956,
+          "n": 1392,
+          "recall": 0.6867816091954023
+        },
+        "2": {
+          "detected": 346,
+          "n": 417,
+          "recall": 0.829736211031175
+        },
+        "3": {
+          "detected": 349,
+          "n": 503,
+          "recall": 0.6938369781312127
+        },
+        "4": {
+          "detected": 269,
+          "n": 270,
+          "recall": 0.9962962962962963
+        }
+      },
+      "fn": 613,
+      "fp": 59,
+      "fpr": 0.05038428693424424,
+      "max_block_fpr": 0.08108108108108109,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.5578406169665809,
+      "precision": 0.964922711058264,
+      "recall": 0.7258497316636852,
+      "tn": 1112,
+      "tp": 1623
+    },
+    "pooled_3_40": {
+      "blocks_meeting_all_three": 4,
+      "code_present": {
+        "1": {
+          "detected": 1106,
+          "n": 1392,
+          "recall": 0.7945402298850575
+        },
+        "2": {
+          "detected": 385,
+          "n": 417,
+          "recall": 0.9232613908872902
+        },
+        "3": {
+          "detected": 418,
+          "n": 503,
+          "recall": 0.831013916500994
+        },
+        "4": {
+          "detected": 269,
+          "n": 270,
+          "recall": 0.9962962962962963
+        }
+      },
+      "fn": 381,
+      "fp": 98,
+      "fpr": 0.08368915456874466,
+      "max_block_fpr": 0.14285714285714285,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.7172236503856041,
+      "precision": 0.9498207885304659,
+      "recall": 0.8296064400715564,
+      "tn": 1073,
+      "tp": 1855
+    },
+    "worst_training_block_1_10": {
+      "blocks_meeting_all_three": 4,
+      "code_present": {
+        "1": {
+          "detected": 1100,
+          "n": 1392,
+          "recall": 0.7902298850574713
+        },
+        "2": {
+          "detected": 385,
+          "n": 417,
+          "recall": 0.9232613908872902
+        },
+        "3": {
+          "detected": 415,
+          "n": 503,
+          "recall": 0.8250497017892644
+        },
+        "4": {
+          "detected": 269,
+          "n": 270,
+          "recall": 0.9962962962962963
+        }
+      },
+      "fn": 387,
+      "fp": 92,
+      "fpr": 0.07856532877882152,
+      "max_block_fpr": 0.12121212121212122,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.7429305912596401,
+      "precision": 0.9526017516743946,
+      "recall": 0.8269230769230769,
+      "tn": 1079,
+      "tp": 1849
+    },
+    "worst_training_block_1_20": {
+      "blocks_meeting_all_three": 0,
+      "code_present": {
+        "1": {
+          "detected": 554,
+          "n": 1392,
+          "recall": 0.39798850574712646
+        },
+        "2": {
+          "detected": 245,
+          "n": 417,
+          "recall": 0.5875299760191847
+        },
+        "3": {
+          "detected": 194,
+          "n": 503,
+          "recall": 0.3856858846918489
+        },
+        "4": {
+          "detected": 265,
+          "n": 270,
+          "recall": 0.9814814814814815
+        }
+      },
+      "fn": 1207,
+      "fp": 27,
+      "fpr": 0.02305721605465414,
+      "max_block_fpr": 0.04054054054054054,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.336231884057971,
+      "precision": 0.9744318181818182,
+      "recall": 0.4601967799642218,
+      "tn": 1144,
+      "tp": 1029
+    },
+    "worst_training_block_3_40": {
+      "blocks_meeting_all_three": 3,
+      "code_present": {
+        "1": {
+          "detected": 985,
+          "n": 1392,
+          "recall": 0.7076149425287356
+        },
+        "2": {
+          "detected": 349,
+          "n": 417,
+          "recall": 0.8369304556354916
+        },
+        "3": {
+          "detected": 351,
+          "n": 503,
+          "recall": 0.6978131212723658
+        },
+        "4": {
+          "detected": 269,
+          "n": 270,
+          "recall": 0.9962962962962963
+        }
+      },
+      "fn": 583,
+      "fp": 60,
+      "fpr": 0.05123825789923143,
+      "max_block_fpr": 0.08108108108108109,
+      "mean_within_block_ap": 0.9660595394366138,
+      "mean_within_block_auc": 0.9525674865130789,
+      "min_block_recall": 0.6272493573264781,
+      "precision": 0.9649737302977233,
+      "recall": 0.7392665474060823,
+      "tn": 1111,
+      "tp": 1653
+    }
+  },
+  "synthetic_guards_passed": true,
+  "test_threshold_retuned": false
+}
