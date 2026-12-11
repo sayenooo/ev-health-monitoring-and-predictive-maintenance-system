@@ -1,4 +1,4 @@
-"""Verify frozen Charging B on sampled original held-out sessions without Parquet."""
+"""Verify frozen Charging B on all original held-out sessions without Parquet."""
 import argparse, hashlib, io, json, zipfile
 from pathlib import Path
 import numpy as np
@@ -40,8 +40,8 @@ def verify(archive, model):
     for k in b['categorical']:
         d[k]=d[k].astype(str).str.replace('\t','',regex=False).str.strip()
     d=d.set_index('row_id',drop=False)
-    # Fixed systematic sample over chronological archive, no outcome-based selection.
-    chosen=[refs[i] for i in np.linspace(0,len(refs)-1,2048,dtype=int)]
+    # Full retained cohort, no sampling.
+    chosen=refs
     bypost={k:g.sort_values(['end','row_id']) for k,g in d.reset_index(drop=True).groupby('Charging Post ID')}
     cache={}
     max_delta=0.; mismatches=0
