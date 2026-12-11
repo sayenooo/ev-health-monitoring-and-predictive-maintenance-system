@@ -1,0 +1,519 @@
+{
+  "status": "THERMAL_RAW_GRID_AUDIT",
+  "source_commit": "6bac2936e280b2d7f45607e5cb624a18b41b3faa",
+  "sources": [
+    {
+      "asset_id": "CUP2",
+      "bytes": 33653130,
+      "sha256": "e9d8419110ee32a202d1c66c048b850516bf636f587b6ff7401d9cdfcc4f69d2",
+      "source_url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP2.parquet"
+    },
+    {
+      "asset_id": "CUP3",
+      "bytes": 8814552,
+      "sha256": "38efe95854cfcd4014c4b5d96168e7d3d6a419d1daf7a45468772ee14ba38e26",
+      "source_url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP3.parquet"
+    },
+    {
+      "asset_id": "CUP4",
+      "bytes": 44228022,
+      "sha256": "258fad717246e0854ecff706d809749e007c636df7eefe023fbf7db0ea504b59",
+      "source_url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP4.parquet"
+    },
+    {
+      "asset_id": "CUP5",
+      "bytes": 29807276,
+      "sha256": "d3f33e96fd490bbe39bbb7cabd002341a0d289a249e5d5fba3b34235bea1820d",
+      "source_url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP5.parquet"
+    }
+  ],
+  "raw_rows": 12979804,
+  "grid_rows": 90579,
+  "sessions": 1683,
+  "historical_session_grid_bounds_match": true,
+  "grid_sha256": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+  "expected_grid_sha256": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+  "grid_byte_match": true,
+  "target_eligible_samples": 169208,
+  "samples_by_horizon": {
+    "10": 51709,
+    "30": 46704,
+    "60": 40227,
+    "120": 30568
+  },
+  "source_audit": [
+    {
+      "asset_id": "CUP2",
+      "raw_rows": 3743488,
+      "source_sorted": false,
+      "source_min": "2022-11-21 08:43:12.514",
+      "source_max": "2023-05-04 21:36:48.278",
+      "sessions": 463,
+      "grid_rows": 27109,
+      "complete_rows": 16614
+    },
+    {
+      "asset_id": "CUP3",
+      "raw_rows": 986864,
+      "source_sorted": false,
+      "source_min": "2022-11-17 09:35:16.957",
+      "source_max": "2023-04-23 12:23:51.029",
+      "sessions": 158,
+      "grid_rows": 6958,
+      "complete_rows": 4573
+    },
+    {
+      "asset_id": "CUP4",
+      "raw_rows": 4943471,
+      "source_sorted": false,
+      "source_min": "2022-11-15 09:42:31.880",
+      "source_max": "2023-04-14 14:23:20.269",
+      "sessions": 636,
+      "grid_rows": 34934,
+      "complete_rows": 23797
+    },
+    {
+      "asset_id": "CUP5",
+      "raw_rows": 3305981,
+      "source_sorted": false,
+      "source_min": "2022-11-10 17:06:10.156",
+      "source_max": "2023-04-23 18:38:08.398",
+      "sessions": 426,
+      "grid_rows": 21578,
+      "complete_rows": 17638
+    }
+  ],
+  "signal_audit": [
+    {
+      "asset_id": "CUP2",
+      "signal": "temp",
+      "source_rows": 51490,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -24.22,
+      "maximum": 30.96,
+      "ttl_s": 7.5
+    },
+    {
+      "asset_id": "CUP2",
+      "signal": "stator",
+      "source_rows": 51644,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -4.47,
+      "maximum": 52.54,
+      "ttl_s": 15
+    },
+    {
+      "asset_id": "CUP2",
+      "signal": "speed",
+      "source_rows": 756739,
+      "invalid_range_or_conflict": 1,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 361.47,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP2",
+      "signal": "ambient",
+      "source_rows": 25437,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -5,
+      "maximum": 22,
+      "ttl_s": 30
+    },
+    {
+      "asset_id": "CUP2",
+      "signal": "aux",
+      "source_rows": 251621,
+      "invalid_range_or_conflict": 55,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 25400,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP3",
+      "signal": "temp",
+      "source_rows": 13256,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 31.4,
+      "ttl_s": 7.5
+    },
+    {
+      "asset_id": "CUP3",
+      "signal": "stator",
+      "source_rows": 13252,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 44.11,
+      "ttl_s": 15
+    },
+    {
+      "asset_id": "CUP3",
+      "signal": "speed",
+      "source_rows": 217344,
+      "invalid_range_or_conflict": 2,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 375.45,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP3",
+      "signal": "ambient",
+      "source_rows": 6434,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 19.5,
+      "ttl_s": 30
+    },
+    {
+      "asset_id": "CUP3",
+      "signal": "aux",
+      "source_rows": 64713,
+      "invalid_range_or_conflict": 11,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 25400,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP4",
+      "signal": "temp",
+      "source_rows": 66413,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 31.05,
+      "ttl_s": 7.5
+    },
+    {
+      "asset_id": "CUP4",
+      "signal": "stator",
+      "source_rows": 66362,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -1.55,
+      "maximum": 45.6,
+      "ttl_s": 15
+    },
+    {
+      "asset_id": "CUP4",
+      "signal": "speed",
+      "source_rows": 1079914,
+      "invalid_range_or_conflict": 3,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 425.98,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP4",
+      "signal": "ambient",
+      "source_rows": 32869,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -6.5,
+      "maximum": 20.5,
+      "ttl_s": 30
+    },
+    {
+      "asset_id": "CUP4",
+      "signal": "aux",
+      "source_rows": 324957,
+      "invalid_range_or_conflict": 39,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 25400,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP5",
+      "signal": "temp",
+      "source_rows": 41142,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -1.53,
+      "maximum": 30.95,
+      "ttl_s": 7.5
+    },
+    {
+      "asset_id": "CUP5",
+      "signal": "stator",
+      "source_rows": 41139,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -2.48,
+      "maximum": 41.58,
+      "ttl_s": 15
+    },
+    {
+      "asset_id": "CUP5",
+      "signal": "speed",
+      "source_rows": 841741,
+      "invalid_range_or_conflict": 1,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 327.68,
+      "ttl_s": 3
+    },
+    {
+      "asset_id": "CUP5",
+      "signal": "ambient",
+      "source_rows": 20288,
+      "invalid_range_or_conflict": 0,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": -11,
+      "maximum": 19.5,
+      "ttl_s": 30
+    },
+    {
+      "asset_id": "CUP5",
+      "signal": "aux",
+      "source_rows": 200807,
+      "invalid_range_or_conflict": 45,
+      "duplicate_timestamps": 0,
+      "conflicting_timestamps": 0,
+      "missing_time": 0,
+      "minimum": 0,
+      "maximum": 25400,
+      "ttl_s": 3
+    }
+  ],
+  "causal_checks": [
+    {
+      "check": "CUP2 raw hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 no future temp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 no future stator",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 no future speed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 no future ambient",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP2 no future aux",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 raw hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 no future temp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 no future stator",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 no future speed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 no future ambient",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP3 no future aux",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 raw hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 no future temp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 no future stator",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 no future speed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 no future ambient",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP4 no future aux",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 raw hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 no future temp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 no future stator",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 no future speed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 no future ambient",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CUP5 no future aux",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "horizon exact 10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "labels future 10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "horizon exact 30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "labels future 30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "horizon exact 60",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "labels future 60",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "horizon exact 120",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "labels future 120",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "historical_model_predictions_recomputed": false,
+  "models_retrained": false,
+  "verified_cooling_fault_labels": false,
+  "field_fault_validation": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48715727214,
+  "job_id": 149749644189,
+  "executed_commit": "0ddf94e7301a24fba0790ac6ee83668fc6fc1f9b",
+  "evidence_source": "actual hosted job stdout"
+}
