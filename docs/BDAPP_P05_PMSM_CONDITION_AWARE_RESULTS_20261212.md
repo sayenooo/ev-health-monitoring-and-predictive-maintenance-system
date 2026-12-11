@@ -13,3 +13,8 @@ All 36 exposed bins from six records of one motor. Hold out each load, use 24 tr
 | Absolute load-speed residual | 12/6/0/18 | 100% | 33.33% | 1.000000 | 0.777778 | 2/3 |
 
 Absolute range per held-out load 0/20/35 Nm: TN/FP/FN/TP 6/0/1/5, 6/0/0/6, 2/4/0/6. All 15 training threshold caps satisfied. The two-point linear references interpolate both training normal points exactly per speed, making residual thresholds effectively zero (order 1e-17 to 1e-16). Their apparent calibration is degenerate; negative transfer and floating-point sensitivity are retained, not fixed by tuning on the test set. No method meets all pooled illustrative numerical targets. AUC 1.0 reflects within-fold ranking of six normal and six fault bins, not validated operational detection. No independent motor, no selected model/threshold, no scientific acceptance. P0.5 WAITING_ACCESS. Need replicated motor-disjoint normal reference and calibration cohorts rather than additional threshold tuning on these exposed bins.
+
+
+## Hosted reproduction receipt
+
+[Run 48838010375](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48838010375): Hosted reproduction completed SUCCESS; all five method summaries match the local report. This does not establish independent motor validation.
