@@ -41,6 +41,7 @@ jobs:
                   print(cell,len(data),got,hashlib.sha256(data).hexdigest(),flush=True)
                   z.writestr(cell+".mat",data)
           PY
+      # Evaluate discrete loaded cutoff hypothesis separately from earlier interpolation.
       - name: Integrate raw measured current and compare published capacity
         run: python scripts/audit_nasa_current_integration.py "$RUNNER_TEMP/nasa-mirror/mirror.zip" --output "$RUNNER_TEMP/nasa-current-integration.json"
       - uses: actions/upload-artifact@v4
