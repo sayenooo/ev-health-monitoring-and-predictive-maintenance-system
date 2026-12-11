@@ -1,0 +1,2981 @@
+{
+  "scope": "exploratory same-bench leave-one-frequency-setpoint-out",
+  "source_waveforms": 79,
+  "full_repeat_records": 40,
+  "missing_key": "60/H/1",
+  "independent_ev_validation": false,
+  "model_promoted": false,
+  "cohorts": {
+    "complete_case": {
+      "n": 39,
+      "models": {
+        "majority": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.5172413793103449,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3076923076923077,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.3269230769230769,
+          "mean_fold_balanced_accuracy": 0.5,
+          "mean_fold_auc": 0.5
+        },
+        "crest": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 5,
+                "fn": 2,
+                "macro_f1": 0.23076923076923078,
+                "balanced_accuracy": 0.3,
+                "auc": 0.56
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.7914676513770426,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.6646662970911436,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.4976012863407751,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.8055319649534414,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.4942837585051797,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.7305427590096398,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.5660284795170877,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.5560037822943393,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.5614333408025107,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.5526860133441843,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 1,
+                "fp": 4,
+                "fn": 0,
+                "macro_f1": 0.5238095238095238,
+                "balanced_accuracy": 0.6,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.5742715836531547,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.7150724786486212,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.6333294290868606,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.7052154248086606,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.6985342445110581,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.44832229050905326,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.5359079198864002,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.5330486983483493,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.8891214348159654,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.5284757934754043,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.5575154299990674,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.5909716186512594,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.5611334298567748,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.5363948391275419,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.5358382070006773,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.44173723380900864,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.3432612690708786,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.3963403111729075,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.4137240973938912,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.4291957302185977,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3076923076923077,
+                "balanced_accuracy": 0.5,
+                "auc": 0.7
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.35677338775302964,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.40809859113322966,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.32826710198492914,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.41155515534473364,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.34940721720858686,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.38465603887238103,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.31970509361857385,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.40608151221214644,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.3013872762179258,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.5155677655677655,
+          "mean_fold_balanced_accuracy": 0.6,
+          "mean_fold_auc": 0.7650000000000001
+        },
+        "vibration": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.24
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.9955054370928601,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.9924575372495509,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.9847490100517833,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.996674776227008,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.9874263836436152,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.9969342314000084,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.9978969051969616,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.9959914208050464,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.9917641330727243,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.9937550865309792,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 4,
+                "fp": 1,
+                "fn": 2,
+                "macro_f1": 0.696969696969697,
+                "balanced_accuracy": 0.7,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.3770933742794219,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.5728244255547666,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.46298838870425435,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.5545395528581546,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.536329852699838,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.26192376262618666,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.3329341736987939,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.33290135759490913,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.8155128272204102,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.32843489885230365,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.657452421797787,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.7013110171741125,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.6657980700196268,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.6334118174161575,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.6272444924677083,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.4628887390086444,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.31783658728098735,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.39893605928953363,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.4334665204862075,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.4615186541807401,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3076923076923077,
+                "balanced_accuracy": 0.5,
+                "auc": 0.75
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.4384386560510841,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.47207480061579554,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.39701484820550415,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.48300795832803367,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.4134972481629539,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.42644103475805056,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.3606690305598601,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.44191018517443553,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.3385514828193336,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.5844988344988344,
+          "mean_fold_balanced_accuracy": 0.675,
+          "mean_fold_auc": 0.6975
+        },
+        "fusion": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.24
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.9923668793506436,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.9871146395014182,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.9737093950880367,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.9937918769390569,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.9781745236975075,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.9946667381363722,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.9957333522143963,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.9934399987068235,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.9843210939899493,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.9907617268019707,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 4,
+                "tn": 4,
+                "fp": 1,
+                "fn": 1,
+                "macro_f1": 0.8,
+                "balanced_accuracy": 0.8,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.4304190018167229,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.6199887551864757,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.5174034695066224,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.6265388428961591,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.648659803519043,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.2825282615137606,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.35391270595484403,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.35933250168419484,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.8465089996130394,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.3364188116139415,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.7122412523875651,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.8443430609544693,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.7476180966418113,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.6851805045553773,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.6827117452544186,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.41934406331814444,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.3192805758338063,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.40454585080618083,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.40657279560870696,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.4247950000383713,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 2,
+                "tn": 3,
+                "fp": 1,
+                "fn": 3,
+                "macro_f1": 0.55,
+                "balanced_accuracy": 0.575,
+                "auc": 0.7
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.48431119622054397,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.5062422698778776,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.4831107428950914,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.5121934949593544,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.4476059753357488,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.440757756703166,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.40469245617484156,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.476538553688542,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.5305041914015918,
+                  "pred": 1
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.6708333333333334,
+          "mean_fold_balanced_accuracy": 0.71875,
+          "mean_fold_auc": 0.685
+        },
+        "fusion_frequency": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.24
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.9912709593867437,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.9856467036243654,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.9712504019114938,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.992941434052274,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.9761829189106518,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.9939233195315498,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.9952916411527282,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.9927081263493703,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.9825757019573846,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.9896162053780915,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 4,
+                "fp": 1,
+                "fn": 2,
+                "macro_f1": 0.696969696969697,
+                "balanced_accuracy": 0.7,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.41094398354193734,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.604994184640163,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.49987765378744164,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.6092656344247088,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.6285230759518312,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.2669583234163016,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.335521289442451,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.34075902324051716,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.8358694520513914,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.3195202963624121,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.7110746717453402,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.8443681133882365,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.7470146343859216,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.6843478147329198,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.6821005385365865,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.4193215255724776,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.321093070421487,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.4058843631607859,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.40735757693947244,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.4254116963097846,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 2,
+                "tn": 3,
+                "fp": 1,
+                "fn": 3,
+                "macro_f1": 0.55,
+                "balanced_accuracy": 0.575,
+                "auc": 0.7
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.4995700986650973,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.5219395805493842,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.497186384487682,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.5280943152294765,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.46226238129835034,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.4601468774311553,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.4227962061042946,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.4962488769065945,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.5479372828998108,
+                  "pred": 1
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.6450757575757575,
+          "mean_fold_balanced_accuracy": 0.6937500000000001,
+          "mean_fold_auc": 0.685
+        },
+        "fusion_frequency_interactions": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.24
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.9899970732234021,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.984035990276092,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.9686336745963114,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.9919560929601017,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.9740690524398895,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.9930517998647961,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.9948056411014068,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.9918949620141321,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.9806657632378816,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.9883205655649013,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 4,
+                "fp": 1,
+                "fn": 2,
+                "macro_f1": 0.696969696969697,
+                "balanced_accuracy": 0.7,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.34134398405370575,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.5453826811642224,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.433719729231659,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.5417282240982348,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.5497502985667537,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.2143921653589838,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.2724508605815117,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.2770499624783131,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.791316800650358,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.2613103525456784,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 29,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.7050809630736439,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.8409933736376217,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.7428218775863598,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.6798133056707325,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.6780879525996694,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.4182332718616022,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.31961261988075734,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.4053497939606428,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.4080703934227514,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.4273429284647793,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 9,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 4,
+                "tn": 1,
+                "fp": 3,
+                "fn": 1,
+                "macro_f1": 0.5,
+                "balanced_accuracy": 0.525,
+                "auc": 0.55
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.5282585084026408,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.5516386986608021,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.5180654756169495,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.5578093847839543,
+                  "pred": 1
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.4836481083663209,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.5053554137634317,
+                  "pred": 1
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.45903720602440207,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.5396599883230063,
+                  "pred": 1
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.576497866145189,
+                  "pred": 1
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.6325757575757576,
+          "mean_fold_balanced_accuracy": 0.68125,
+          "mean_fold_auc": 0.6475
+        }
+      }
+    },
+    "vibration_all": {
+      "n": 40,
+      "models": {
+        "majority": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.5
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/1",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.5,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.3333333333333333,
+          "mean_fold_balanced_accuracy": 0.5,
+          "mean_fold_auc": 0.5
+        },
+        "crest": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 5,
+                "fn": 2,
+                "macro_f1": 0.23076923076923078,
+                "balanced_accuracy": 0.3,
+                "auc": 0.56
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.7900107089471081,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.6570273607491495,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.4823386699872179,
+                  "pred": 0
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.8046842922142948,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.47889700172859767,
+                  "pred": 0
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.7262108857968271,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.5536172549847601,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.543144037994165,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.5488153859549226,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.5396798877476792,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 1,
+                "fp": 4,
+                "fn": 0,
+                "macro_f1": 0.5238095238095238,
+                "balanced_accuracy": 0.6,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.5622376966554211,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.7096677086128884,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.6239864809145118,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.6993345725850184,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.6923298668840054,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.43167736721752953,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.5222730233078965,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.5193003685559587,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.8906934707284558,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.514547901159911,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.5526101779741319,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.5940670865822881,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.5571011983479079,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.5263813445639374,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.5256900861390282,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.4097407302187219,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.2934437293402655,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.3552103270543463,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.37593369459408416,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.3945475998660653,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.76
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.35677338775302964,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.40809859113322966,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.32826710198492914,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.41155515534473364,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.34940721720858686,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/1",
+                  "label": 0,
+                  "score": 0.3141717621512423,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.38465603887238103,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.31970509361857385,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.40608151221214644,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.3013872762179258,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.521978021978022,
+          "mean_fold_balanced_accuracy": 0.6,
+          "mean_fold_auc": 0.78
+        },
+        "vibration": {
+          "folds": [
+            {
+              "test_setpoint": 5,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                15,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 5,
+                "fn": 0,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.24
+              },
+              "predictions": [
+                {
+                  "key": "5/BD/1",
+                  "label": 1,
+                  "score": 0.9955581399060663,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/2",
+                  "label": 1,
+                  "score": 0.9923817508953444,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/3",
+                  "label": 1,
+                  "score": 0.9842282222801433,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/4",
+                  "label": 1,
+                  "score": 0.9967266361588819,
+                  "pred": 1
+                },
+                {
+                  "key": "5/BD/5",
+                  "label": 1,
+                  "score": 0.9869997268755077,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/1",
+                  "label": 0,
+                  "score": 0.9969445902787037,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/2",
+                  "label": 0,
+                  "score": 0.9978593015893946,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/3",
+                  "label": 0,
+                  "score": 0.9959045447969324,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/4",
+                  "label": 0,
+                  "score": 0.9915696426622731,
+                  "pred": 1
+                },
+                {
+                  "key": "5/H/5",
+                  "label": 0,
+                  "score": 0.9936066807955592,
+                  "pred": 1
+                }
+              ]
+            },
+            {
+              "test_setpoint": 15,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                50,
+                60
+              ],
+              "metrics": {
+                "tp": 3,
+                "tn": 4,
+                "fp": 1,
+                "fn": 2,
+                "macro_f1": 0.696969696969697,
+                "balanced_accuracy": 0.7,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "15/BD/1",
+                  "label": 1,
+                  "score": 0.3554397953432089,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/2",
+                  "label": 1,
+                  "score": 0.5564280123709825,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/3",
+                  "label": 1,
+                  "score": 0.4436999140308259,
+                  "pred": 0
+                },
+                {
+                  "key": "15/BD/4",
+                  "label": 1,
+                  "score": 0.5368990127597798,
+                  "pred": 1
+                },
+                {
+                  "key": "15/BD/5",
+                  "label": 1,
+                  "score": 0.5169549412776476,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/1",
+                  "label": 0,
+                  "score": 0.2421443949842771,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/2",
+                  "label": 0,
+                  "score": 0.30988706645304587,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/3",
+                  "label": 0,
+                  "score": 0.31019994918301846,
+                  "pred": 0
+                },
+                {
+                  "key": "15/H/4",
+                  "label": 0,
+                  "score": 0.805116239149499,
+                  "pred": 1
+                },
+                {
+                  "key": "15/H/5",
+                  "label": 0,
+                  "score": 0.30579845219159413,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 50,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                60
+              ],
+              "metrics": {
+                "tp": 5,
+                "tn": 5,
+                "fp": 0,
+                "fn": 0,
+                "macro_f1": 1,
+                "balanced_accuracy": 1,
+                "auc": 1
+              },
+              "predictions": [
+                {
+                  "key": "50/BD/1",
+                  "label": 1,
+                  "score": 0.6428037849112845,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/2",
+                  "label": 1,
+                  "score": 0.6913710540415776,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/3",
+                  "label": 1,
+                  "score": 0.6506821330634166,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/4",
+                  "label": 1,
+                  "score": 0.6136602026801348,
+                  "pred": 1
+                },
+                {
+                  "key": "50/BD/5",
+                  "label": 1,
+                  "score": 0.6064875155724111,
+                  "pred": 1
+                },
+                {
+                  "key": "50/H/1",
+                  "label": 0,
+                  "score": 0.4208938023292403,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/2",
+                  "label": 0,
+                  "score": 0.2685843789699819,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/3",
+                  "label": 0,
+                  "score": 0.35141180030014263,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/4",
+                  "label": 0,
+                  "score": 0.38704440022931785,
+                  "pred": 0
+                },
+                {
+                  "key": "50/H/5",
+                  "label": 0,
+                  "score": 0.41632095540853803,
+                  "pred": 0
+                }
+              ]
+            },
+            {
+              "test_setpoint": 60,
+              "train_count": 30,
+              "test_count": 10,
+              "train_setpoints": [
+                5,
+                15,
+                50
+              ],
+              "metrics": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 5,
+                "macro_f1": 0.3333333333333333,
+                "balanced_accuracy": 0.5,
+                "auc": 0.8
+              },
+              "predictions": [
+                {
+                  "key": "60/BD/1",
+                  "label": 1,
+                  "score": 0.4384386560510841,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/2",
+                  "label": 1,
+                  "score": 0.47207480061579554,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/3",
+                  "label": 1,
+                  "score": 0.39701484820550415,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/4",
+                  "label": 1,
+                  "score": 0.48300795832803367,
+                  "pred": 0
+                },
+                {
+                  "key": "60/BD/5",
+                  "label": 1,
+                  "score": 0.4134972481629539,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/1",
+                  "label": 0,
+                  "score": 0.3407207565673984,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/2",
+                  "label": 0,
+                  "score": 0.42644103475805056,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/3",
+                  "label": 0,
+                  "score": 0.3606690305598601,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/4",
+                  "label": 0,
+                  "score": 0.44191018517443553,
+                  "pred": 0
+                },
+                {
+                  "key": "60/H/5",
+                  "label": 0,
+                  "score": 0.3385514828193336,
+                  "pred": 0
+                }
+              ]
+            }
+          ],
+          "mean_fold_macro_f1": 0.5909090909090909,
+          "mean_fold_balanced_accuracy": 0.675,
+          "mean_fold_auc": 0.71
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "reports/p05_cora_repeat_features_20261211.json": "dc7bbd26790bc09621ca82d55e98f058e9615094fb522ef6ef0588a9870345b1",
+    "reports/p05_cora_speed_robustness_20261211.json": "9434ce4b94a0929d57a6165cc88dca44a985e9154346f7ae60bcd9f8b7795d44"
+  },
+  "workflow": {
+    "run_id": 48806433716,
+    "job_id": 150057946483,
+    "source_revision": "4704b65202f2b853c66a42e5589531756a0e862f",
+    "observed_at_utc": "2026-12-11T14:49:29.7648913Z"
+  },
+  "audit": {
+    "model_fold_variants": 36,
+    "logistic_fits": 28,
+    "prevalence_baseline_folds": 8,
+    "heldout_predictions_cover_each_cohort_once_per_variant": true,
+    "complete_case_macro_f1_reproduction_absolute_tolerance": 1e-12
+  },
+  "disposition": "EXPLORATORY_LAB_ONLY"
+}
