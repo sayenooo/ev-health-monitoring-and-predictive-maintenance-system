@@ -149,3 +149,7 @@ Validated, aligned saved-report display series (up to 401 points, potentially do
 ## v3.7 candidate — cockpit alert context
 
 Sixth cockpit view integrates existing validated saved-report review groups, filters, exact report/component inspection, retained displayed deviation timestamps and linked task creation. No duplicate event store; display-point count is not the full deviation count. Preview/live data excluded. Export omits internal report IDs and notes. No physical fault alerts or background notifications. Unit/browser tests; depends on v3.6 CI.
+
+## v3.8 candidate — source-separated vehicle overview
+
+Compact vehicle overview with available channel count, selected report deviation count, linked active tasks and local extrapolation availability. Context switches explicitly for no data, preview, historical point and temporary live stream. Historical point deviations count channels, not full-report records; live has no limit assessment. Separate model catalog readiness, no overall health or safety score. Quick navigation to relevant existing panels. Unit/browser tests; depends on v3.7 acceptance.
