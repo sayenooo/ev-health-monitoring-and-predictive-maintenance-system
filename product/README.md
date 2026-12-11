@@ -113,3 +113,7 @@ Cockpit disclosure panel with selected report local trend and persistence, no in
 ## v2.8 candidate — Maintenance Assistant
 
 Local-vehicle worklist of validated saved-report deviations, linked status and task records with report provenance. Selected report first; then latest recorded deviation, latest missing with earlier deviations, earlier deviation, and saved time. Not physical urgency/severity. Invalid reports excluded; retained orphan task count references labeled. Filter by component, inspect exact report, export notes-free JSON, existing Maintenance Center manages changes. Synthetic preview hides all saved-vehicle worklist data. No LLM or new vehicle diagnosis, no actual service completion history. Added unit/browser tests; await CI.
+
+## v2.9 candidate — cockpit UX redesign
+
+Five dedicated in-page views with sticky touch navigation, shared vehicle/report/source context, enlarged 3D area, compact component measurement badges, separate predictions, check, worklist and data panels. Review-to-component links return to Vehicle without reloading; engineering tools remain in the dock. Responsive checks exercise all five views at three widths. Existing source separation and limitations unchanged. Await CI; visual quality and usability on real automotive displays have not been validated.
