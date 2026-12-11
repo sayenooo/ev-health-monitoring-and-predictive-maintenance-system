@@ -2,7 +2,7 @@ name: PRONOSTIA raw mirror feature parity
 on:
   push:
     branches: [research/motor-primary-provenance-20261211]
-    paths: ['.github/workflows/pronostia-raw-parity.yml']
+    paths: ['.github/workflows/pronostia-raw-parity.yml', 'scripts/audit_pronostia_raw_parity.py', 'tests/test_audit_pronostia_raw_parity.py']
   workflow_dispatch:
 permissions:
   contents: read
