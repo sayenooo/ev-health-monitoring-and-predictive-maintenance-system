@@ -137,3 +137,7 @@ Original conceptual battery tray/modules/rails, motor housing/ribs/shaft, invert
 ## v3.4 candidate — technical visualization
 
 Switch between the existing 3D scene and static conceptual electrical/thermal relationship diagrams. Five interactive keyboard-accessible component nodes select the existing measurement detail panel; source-labeled latest readings are independent channel values. Links contain no measured magnitude, flow or direction, and are not OEM topology. Tests cover source separation, diagram navigation and screenshots. Await CI.
+
+## v3.5 candidate — live cockpit integration
+
+Separate temporary telemetry mode in cockpit, illustrative stream creation and read-only attachment to an existing session. In-memory keys, bounded request timeout, two-second polling and local age watchdog hide latest values and plots after >10 seconds or request failure. Live labels and technical diagrams read only the latest sample, no carry-forward, no report conversion, tasks, limits or model inference; report/check/prediction/maintenance context disabled while streaming. Owned sessions explicitly delete; attached sessions detach without mutation. Creation/deletion ambiguity remains bounded by server expiry. Unit/browser acceptance includes missing/stale data, owned deletion and reader detach. Await CI.
