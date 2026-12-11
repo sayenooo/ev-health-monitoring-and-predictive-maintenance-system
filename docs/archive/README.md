@@ -10,6 +10,7 @@
 | October Iteration 20 | [Archived materials](release20/README.md) · [Original full snapshot](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/research-release-v20-full-20261019) |
 | Earlier GitHub front page | [README before the navigation rewrite](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/fc91ec341367cebbe830cf47870c80ec9fe8317b/README.md) |
 | Historical research and superseded PRs | [Research catalog and immutable report links](../BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) |
+| Retired CI definitions | [Workflow archive and current replacements](workflows/README.md) |
 | Evidence and source provenance | [Data notes](../../data/README_data.md) · [Replay procedure](../BDAPP_FINAL_RUN_GUIDE_20261210.md) |
 
 At the audit snapshot, the full Iteration 20 branch matched all 100 SHA-256 entries in its manifest. The shorter namesake is a separate, partial snapshot. All 32 unique compressed and packaged blobs found across remote branch tips passed integrity reads (25 gzip, 4 PowerPoint, 3 NumPy ZIP containers). The original five research ZIPs are externally held inputs listed in the replay guide. GitHub Actions downloads expire. The RC4 kit and screenshots are listed through 12 March 2027 KST. Its same-run verification receipt includes checksums and offline instructions.
