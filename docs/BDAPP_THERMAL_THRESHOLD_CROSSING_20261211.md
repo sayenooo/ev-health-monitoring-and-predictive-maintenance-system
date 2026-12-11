@@ -39,3 +39,13 @@ Total: 54,391 at-risk origins, 30,568 evaluable, 23,823 unknown future (43.8%), 
 - Volkswagen TSB 2072064/3, dated 26 March 2025, publicly accessible via NHTSA https://static.nhtsa.gov/odi/tsbs/2025/MC-11016581-0001.pdf. Text describes field coolant flow restrictions and JX1 inverter overheating diagnostic code P0A3C00 (symptoms 41544/41734) for ID.4 MY2023–2025 and ID.Buzz MY2025. No numerical threshold, no CUPRA Born applicability and no linked event-level telemetry. PDF text reviewed; screenshot retrieval failed. No bulletin copy redistributed.
 
 No reviewed source establishes the exact CUPRA Born inlet-channel OEM trigger, operating mode, persistence/hysteresis or software applicability. No threshold chosen post hoc. A manufacturer query should request these details and independent dated crossing/repair records with anonymized matched telemetry. TUM source custodian query should request physical vehicle/channel mapping, firmware, outcome evidence and data rights. No new threshold model or score. P0.7 remains PARTIAL.
+
+
+## Targeted OEM and custodian access inquiries
+
+Two drafts prepared, not sent: CUPRA Spain customer service (official contact page https://www.cupraofficial.es/contacto.html), requesting technical engineering referral and citable threshold documentation; TUM dataset primary contact with preprocessing author copied (https://github.com/TUMFTM/electric-vehicle-uds-dataset). Both ask for exact `COOLANT_TEMP_INVERTER_INLET` measurement semantics, operating conditions and software applicability, independently dated confirmed thermal events and matched anonymous control telemetry. Dataset source DOI 10.1016/j.etran.2025.100518. No raw files, thresholds, new labels or approval obtained. Do not treat a contact draft as an actual access request. P0.7 PARTIAL.
+
+
+## Outreach dispatch update
+
+Both targeted CUPRA and TUM inquiries were sent on 11 December 2026 after explicit user authorization; Gmail returned SENT for both. No confirmation of OEM threshold, applicability, data permission or event cohort yet. P0.7 remains PARTIAL. No private correspondence copied here.
