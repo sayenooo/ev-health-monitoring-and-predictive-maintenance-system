@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import urllib.request
+import urllib.error
 from pathlib import Path
 
 import pandas as pd
@@ -46,12 +48,46 @@ def run(output):
             shutil.copytree(COMPONENT / folder, work / folder)
         def execute(script):
             subprocess.run([sys.executable, str(work / "scripts" / script)], check=True)
-        execute("fetch_inverter_source.py")
         outer = work / "data/raw/NASA_IGBT_Mirror.zip"
         inner = work / "data/raw/IGBTAgingData_04022009.zip"
-        if outer.stat().st_size != manifest["bytes"] or sha(outer) != manifest["sha256"] or sha(inner) != INNER_SHA:
-            raise ValueError("source archive identity mismatch")
-        outer_count = check_inventory(outer, work / "sources/archive_inventory.json")
+        inner.parent.mkdir(parents=True, exist_ok=True)
+        official = "https://data.nasa.gov/docs/legacy/IGBTAgingData_04022009.zip"
+        failures = []
+        outer_count = None
+        source_url = manifest["source_url"]
+        outer_digest = None
+        # Try the historical URL and the equivalent percent-encoded S3 key.
+        candidates = [source_url, source_url.replace("+", "%20"), official]
+        for url in candidates:
+            target = inner if url == official else outer
+            try:
+                with urllib.request.urlopen(url, timeout=90) as src, target.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                failures.append({"url": url, "error": str(exc)})
+                target.unlink(missing_ok=True)
+                continue
+            source_url = url
+            if target == outer:
+                if outer.stat().st_size != manifest["bytes"] or sha(outer) != manifest["sha256"]:
+                    raise ValueError("historical outer archive identity mismatch")
+                outer_digest = sha(outer)
+                outer_count = check_inventory(outer, work / "sources/archive_inventory.json")
+                with zipfile.ZipFile(outer) as z:
+                    name = next(n for n in z.namelist() if n.endswith("IGBTAgingData_04022009.zip"))
+                    with z.open(name) as src, inner.open("wb") as dst:
+                        shutil.copyfileobj(src, dst)
+            if sha(inner) != INNER_SHA:
+                raise ValueError("historical inner archive identity mismatch")
+            break
+        else:
+            receipt = dict(status="SOURCE_ACQUISITION_BLOCKED", failures=failures,
+                           archive_identity_matches=False, models_retrained=False,
+                           scientific_acceptance=False)
+            with output.open("x") as f:
+                json.dump(receipt, f, indent=2)
+            print(json.dumps(receipt, indent=2), flush=True)
+            raise SystemExit(3)
         inner_count = check_inventory(inner, work / "sources/inner_inventory.json")
         execute("audit_inverter_data.py")
         execute("prepare_inverter_tasks.py")
@@ -78,8 +114,8 @@ def run(output):
             records=("epoch", "size"), start_epoch=("epoch", "min")).reset_index()
         expected_sessions = {(x["device_id"], x["session_id"]): x["start_epoch"] for x in frozen["sessions"]}
         actual_sessions = {(x.device_id, x.session_id): x.start_epoch for x in sessions.itertuples()}
-        receipt = dict(status="INVERTER_RAW_PREPARATION_AUDIT", source_url=manifest["source_url"],
-                       outer_sha256=sha(outer), inner_sha256=sha(inner), outer_inventory_entries=outer_count,
+        receipt = dict(status="INVERTER_RAW_PREPARATION_AUDIT", source_url=source_url, acquisition_failures=failures,
+                       outer_sha256=outer_digest, outer_archive_identity_matches=outer_digest is not None, inner_sha256=sha(inner), outer_inventory_entries=outer_count,
                        inner_inventory_entries=inner_count, archive_identity_matches=True,
                        observed_counts=observed, expected_counts=EXPECTED, counts_match=observed == EXPECTED,
                        audit_summary=audit, preparation_summary=prep, source_members=members,
