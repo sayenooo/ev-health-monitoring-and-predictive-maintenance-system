@@ -21,3 +21,8 @@ Do not join distinct providers by row position, fabricate report timestamps, tre
 - Real model fitting, independent network evaluation and physical fault interpretation remain blocked until admission. The prefix implementation and tests use only synthetic inputs.
 
 Reproduce synthetic tests: `python -m pytest -q tests/test_charging_prefix_features.py`.
+
+
+## Landmark target construction extension
+
+New `components/charging/scripts/charging_prefix_target.py` constructs outcome targets separately from causal prefix features. It preserves the existing six termination-code fields, with exactly three technical codes, and the fixed start+30-minute horizon. Requires independently known active status, explicit time zone, session-matched completion, actual report time and observation cutoff; incomplete follow-up, delayed reports and ambiguous codes yield unknown, not normal. Synthetic parameterized boundary tests in `tests/test_charging_prefix_target.py` and the focused CI workflow are committed. No model fit, new source outcome or external acceptance claimed. Korean commercial charging dataset DOI 10.1038/s41597-024-02942-9 contains 72,856 sessions, 2,119 chargers, but its published 16 columns omit termination reason and measured prefixes despite upstream OCPP alarm collection. Autosun release DOI 10.17632/c7gg94tmvz.3 has minute-level measurement prefixes and mixed battery-fault/thermal-disconnection labels, not exact 30-minute technical termination timestamps. Neither admitted. No substitution of targets. P0.8 and P0.9 PARTIAL.
