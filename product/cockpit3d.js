@@ -12,9 +12,9 @@ function shades(f){const flat=shadeNormal(normal(f.vertices));return f.vertices.
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
 const wrap=a=>((a+180)%360+360)%360-180;
-function cameraBetween(a,b,t){const q=ease(t);return {yaw:t>=1?b.yaw:wrap(a.yaw+wrap(b.yaw-a.yaw)*q),tilt:lerp(a.tilt,b.tilt,q),zoom:lerp(a.zoom,b.zoom,q)}}
+function cameraBetween(a,b,t){if(t<=0)return {...a};if(t>=1)return {...b};const q=ease(t);return {yaw:t>=1?b.yaw:wrap(a.yaw+wrap(b.yaw-a.yaw)*q),tilt:lerp(a.tilt,b.tilt,q),zoom:lerp(a.zoom,b.zoom,q)}}
 function pose(mode){return {body:mode==="exterior"?1:mode==="xray"?.17:0,glass:mode==="exterior"?1:mode==="xray"?.12:0,trim:mode==="exterior"?1:mode==="xray"?.5:0,internals:mode==="exterior"?0:1,base:mode==="detail"?0:1,focus:mode==="detail"?1:0,lift:mode==="systems"?.9:0}}
-function blendPose(a,b,t){const q=ease(t);return Object.fromEntries(Object.keys(a).map(k=>[k,lerp(a[k],b[k],q)]))}
+function blendPose(a,b,t){if(t<=0)return {...a};if(t>=1)return {...b};const q=ease(t);return Object.fromEntries(Object.keys(a).map(k=>[k,lerp(a[k],b[k],q)]))}
 function scene({yaw=-30,tilt=32,zoom=1,mode="xray",selected="battery_v",transitionPose=null}={}){
  if(![yaw,tilt,zoom].every(finite)||tilt<10||tilt>75||zoom<.65||zoom>1.35||!MODES.includes(mode)||!keys.includes(selected))throw Error("Invalid cockpit camera");
  if(mode==="top")return [];
