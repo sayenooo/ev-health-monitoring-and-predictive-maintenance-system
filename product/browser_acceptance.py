@@ -147,6 +147,21 @@ def run():
                 expect(page.locator("#component-construction")).to_contain_text("radiator fin")
                 expect(page.locator("#motion-status")).to_have_attribute("data-state","idle")
                 snap("16-component-inspection")
+                page.locator("#cockpit-nav [data-view=alerts]").click()
+                expect(page.locator("#cockpit-alert-panel")).to_be_visible()
+                page.locator("#cockpit-alert-channel").select_option("coolant_temp_c")
+                expect(page.locator("#cockpit-alert-list article")).to_have_count(1)
+                expect(page.locator("#cockpit-alert-list article")).to_contain_text("Last displayed deviation")
+                with page.expect_download() as alert_download:
+                    page.locator("#cockpit-alert-export").click()
+                alert_data=json.loads(Path(alert_download.value.path()).read_text())
+                assert alert_data["field_validated"] is False and all("report_id" not in g for g in alert_data["groups"])
+                snap("26-cockpit-alert-center")
+                page.locator("#cockpit-alert-list").get_by_role("button",name="View deviation").click()
+                expect(page.locator("#timeline-controls")).to_be_visible()
+                expect(page.locator("#state")).to_contain_text("Displayed deviation")
+                expect(page.locator("#source")).to_contain_text("historical point")
+                page.locator("#timeline-exit").click()
                 page.locator("#visual-electrical").click()
                 expect(page.locator("#technical-panel")).to_be_visible()
                 expect(page.locator("#technical-graph g[role=button]")).to_have_count(5)
@@ -416,7 +431,7 @@ def run():
                     assert response.status==200
                     expect(page.locator("#components button")).to_have_count(5)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,"/cockpit")
-                    for view in ("check","prediction","maintenance","data","vehicle"):
+                    for view in ("check","prediction","maintenance","alerts","data","vehicle"):
                         page.locator(f"#cockpit-nav button[data-view={view}]").click()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,view)
                     if width==390:
@@ -492,6 +507,7 @@ def run():
                 page.locator("#live-start").click()
                 expect(page.locator("#source")).to_contain_text("Receiving measurements",timeout=20000)
                 expect(page.locator("#timeline-open")).to_be_disabled()
+                expect(page.locator("#cockpit-nav [data-view=alerts]")).to_be_disabled()
                 expect(page.locator("#value")).to_contain_text("V")
                 expect(page.locator("#create-task")).to_be_disabled()
                 expect(page.locator("#cockpit-nav [data-view=check]")).to_be_disabled()

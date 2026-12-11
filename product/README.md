@@ -145,3 +145,7 @@ Separate temporary telemetry mode in cockpit, illustrative stream creation and r
 ## v3.6 candidate — intelligent monitoring
 
 Validated, aligned saved-report display series (up to 401 points, potentially downsampled), exact point scrub/play/step and next displayed deviation; five component values and technical diagrams synchronize to selected timestamp. No interpolation, no full-event reconstruction; explicit display/full report counts. Playback is fixed 600 ms per displayed point, not original time. Source reset and navigation stop playback; tasks and live mixing prevented. Unit/browser tests; await CI.
+
+## v3.7 candidate — cockpit alert context
+
+Sixth cockpit view integrates existing validated saved-report review groups, filters, exact report/component inspection, retained displayed deviation timestamps and linked task creation. No duplicate event store; display-point count is not the full deviation count. Preview/live data excluded. Export omits internal report IDs and notes. No physical fault alerts or background notifications. Unit/browser tests; depends on v3.6 CI.
