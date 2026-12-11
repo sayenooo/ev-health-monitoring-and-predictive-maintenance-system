@@ -27,6 +27,14 @@ HealthCar integrates component-specific EV research into a reproducible evidence
 
 **Public cockpit:** load explicitly illustrative measurements, inspect component views and explore review flags, historical model examples and retained outputs. The offline research dashboard is a separate evidence viewer, verified with Chromium without external HTTP requests.
 
+<img src="docs/portfolio/desktop-overview.png" alt="Actual RC4 offline research dashboard screenshot" width="100%"/>
+
+<table>
+<tr><td width="50%"><b>Thermal analytics</b><br/><img src="docs/portfolio/thermal-analytics.png" alt="Actual thermal analytics screen"/></td><td width="50%"><b>Source-aware event history</b><br/><img src="docs/portfolio/notification-center.png" alt="Actual notification center screen"/></td></tr>
+</table>
+
+*Actual Chromium screenshots of the extracted RC4 offline viewer, not mockups or live vehicle telemetry. [Screenshot provenance](docs/portfolio/README.md).*
+
 [Open guided demo](product/DEFENSE_DEMO.md) · [Verified screenshot gallery and offline kit](reports/defense_extracted_kit_acceptance_20261212.md)
 
 ## Architecture
