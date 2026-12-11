@@ -1,0 +1,45 @@
+{
+  "version": "2026-12-11",
+  "scope": "retained_receipt_consistency_only",
+  "fit_calls": {
+    "battery": 4,
+    "motor": 22,
+    "inverter": 8,
+    "thermal": 12,
+    "charging": 4
+  },
+  "fit_calls_total": 50,
+  "charging_calibrator_fit_calls_included": 2,
+  "autosun": {
+    "sessions": 31449,
+    "clean_sensitivity": 31448,
+    "prefixes": [
+      25498,
+      24208,
+      22935
+    ]
+  },
+  "korean": {
+    "rows": 72856,
+    "charger_ids": 2119,
+    "technical_outcome": false
+  },
+  "sfu": {
+    "rows": 34944,
+    "station_ids": 13,
+    "alarm_payload": false
+  },
+  "independent_cohort_admitted": false,
+  "scientific_acceptance": false,
+  "source_git_blobs": {
+    "reports/nasa_prospective_fit_receipts_20261211.json": "fe360e64bff51cf87d01fc32763fe5ed070dc7b1",
+    "reports/motor_prospective_fit_receipts_20261211.json": "1ce0aab4f22c397ed770c38c02a8084362c1d901",
+    "reports/inverter_prospective_fit_receipts_20261211.json": "42a05523af9451aa46a2aad86df288d2675cc219",
+    "reports/thermal_prospective_fit_receipts_20261211.json": "bd2ea1aaa9b04e4020e329b2a5ecf979bad0cfff",
+    "reports/charging_b_prospective_fit_receipts_20261211.json": "fe03ea17e249b1b85092d758a107a65b0120e1fa",
+    "reports/charging_a_prospective_fit_receipts_20261211.json": "e4b69d7722e3a1fbd8df3ace3408a949167d989f",
+    "reports/autosun_duplicate_clocks_20261211.json": "dc0f8e3831485111bf634d4f9e4edfff8fc7938f",
+    "reports/korean_charging_public_release_20261211.json": "8d27e424bc44d92b671a31c6e3812c8b8cad1631",
+    "reports/sfu_public_sessions_20261211.json": "4799240e81b9be533fe52769044720e2e041ce2e"
+  }
+}
