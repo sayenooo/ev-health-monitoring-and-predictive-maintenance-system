@@ -1,5 +1,7 @@
 """Bounded central-directory audit of KAIST archives; no waveform extraction."""
 import json
+import urllib.request
+import urllib.error
 import zipfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
@@ -13,7 +15,33 @@ PINS = {
     "3.0kW.zip": (2660440511, "dcffc2475afedef8d65609f90c4f8df43c77a7bd73907f035cd8d55adf8fad28"),
 }
 
-def inspect(entry):
+def range_diagnostic(url, size):
+    """Probe header and ZIP tail, retaining status without reading full bodies."""
+    report = []
+    for start, end in ((0, 15), (size - 65557, size - 1)):
+        expected = f"bytes {start}-{end}/{size}"
+        item = {"start": start, "end": end, "expected_content_range": expected}
+        req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=45) as res:
+                item.update(http=res.status, content_range=res.headers.get("Content-Range"),
+                            accept_ranges=res.headers.get("Accept-Ranges"), content_type=res.headers.get("Content-Type"),
+                            content_length=res.headers.get("Content-Length"))
+                if res.status == 206 and res.headers.get("Content-Range") == expected:
+                    data = res.read(end-start+2)
+                    item.update(bytes_read=len(data), exact_length=len(data)==end-start+1,
+                                zip_local_header=data.startswith(bytes([80,75,3,4])),
+                                zip_end_marker=bytes([80,75,5,6]) in data)
+                else:
+                    item["bytes_read"] = 0
+        except urllib.error.HTTPError as exc:
+            item["http"] = exc.code
+        except Exception as exc:
+            item["error_type"] = type(exc).__name__
+        report.append(item)
+    return report
+
+def inspect(entry, diagnostics):
     name = entry.get("filename", entry.get("name"))
     desc = entry["content_details"]
     size, checksum = PINS[name]
@@ -22,7 +50,11 @@ def inspect(entry):
     url = desc["download_url"]
     if urlparse(url).scheme != "https":
         raise ValueError("expected HTTPS publisher download")
-    stream = RemoteZip(url, size, budget=4*1024*1024)
+    diagnostic = range_diagnostic(url, size)
+    diagnostics[name] = diagnostic
+    if not all(x.get('exact_length') for x in diagnostic):
+        raise ValueError('publisher range probe rejected')
+    stream = RemoteZip(url, size, budget=4*1024*1024-65573)
     with zipfile.ZipFile(stream) as z:
         members = [x for x in z.infolist() if not x.is_dir()]
         names = [x.filename for x in members]
@@ -42,14 +74,14 @@ def main():
     by_name = {x.get("filename", x.get("name")): x for x in entries}
     if set(by_name) != set(PINS) or len(entries) != len(PINS):
         raise ValueError("unexpected publisher archive inventory")
-    results, errors = [], []
+    results, errors, diagnostics = [], [], {}
     for name in PINS:
         try:
-            results.append(inspect(by_name[name]))
+            results.append(inspect(by_name[name], diagnostics))
         except Exception as exc:
             errors.append(dict(name=name, error_type=type(exc).__name__, http=getattr(exc, "code", None)))
     report = dict(status="PASS_INVENTORY" if not errors else "BLOCKED_OR_PARTIAL",
-                  archives=results, errors=errors, raw_waveforms_read=False,
+                  archives=results, errors=errors, range_diagnostics=diagnostics, raw_waveforms_read=False,
                   physical_identity_verified=False, scientific_acceptance=False)
     text = json.dumps(report, indent=2, sort_keys=True)
     Path("p05_kaist_zip_inventory.json").write_text(text+"\n")
