@@ -1,0 +1,262 @@
+{
+  "workflow_run_id": 48733711156,
+  "executed_commit": "fc3717a6eb423092f68c06adf612e0bbc1b9e111",
+  "evidence_source": "actual hosted job stdout",
+  "cells": [
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 36,
+      "archive_sha256": "2e674f58bb6dc005c73bef10e87edbbd97afd041dde77a1d461a3c4ecac1b027",
+      "counts": {
+        "workbooks": 26,
+        "rows": 269656,
+        "missing_cycle_rows": 0,
+        "local_cycles": 976,
+        "compared_cycles": 973,
+        "within_1mAh": 973,
+        "within_10mAh": 973,
+        "too_short_step7": 3,
+        "cycles_with_negative_current_outside_step7": 1
+      },
+      "negative_current_outside_step7_rows_by_step": {
+        "4": 1
+      },
+      "absolute_difference_ah": {
+        "n": 973,
+        "mean": 0.000006950256908523062,
+        "median": 0.000005815503081652018,
+        "maximum": 0.0000288295787118642
+      },
+      "signed_difference_ah": {
+        "n": 973,
+        "mean": 2.1713368296503263e-8,
+        "median": -9.585002169743007e-8,
+        "maximum": 0.0000288295787118642
+      },
+      "step7_median_current_a": {
+        "n": 973,
+        "mean": -1.0999086992346125,
+        "median": -1.0998904705047607,
+        "maximum": -1.0997085571289062
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891369
+    },
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 37,
+      "archive_sha256": "8ed8aecbcbea2bcb17f455923a974be01ea21d7389210e1912d177de5b6af4a5",
+      "counts": {
+        "workbooks": 27,
+        "rows": 290998,
+        "missing_cycle_rows": 0,
+        "local_cycles": 1043,
+        "compared_cycles": 1038,
+        "within_1mAh": 1038,
+        "within_10mAh": 1038,
+        "too_short_step7": 5
+      },
+      "negative_current_outside_step7_rows_by_step": {},
+      "absolute_difference_ah": {
+        "n": 1038,
+        "mean": 0.0000074914244810300774,
+        "median": 0.000006375158056515229,
+        "maximum": 0.000029483834286248012
+      },
+      "signed_difference_ah": {
+        "n": 1038,
+        "mean": 2.5796050798966033e-7,
+        "median": 3.345035625157422e-7,
+        "maximum": 0.000029483834286248012
+      },
+      "step7_median_current_a": {
+        "n": 1038,
+        "mean": -1.0996823228163526,
+        "median": -1.0996125936508179,
+        "maximum": -1.0996125936508179
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891817
+    },
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 34,
+      "archive_sha256": "229dcdc836f140f746c26316569c357b346994fddd3be1223b1e457805c484b4",
+      "counts": {
+        "workbooks": 23,
+        "rows": 312131,
+        "missing_cycle_rows": 0,
+        "local_cycles": 781,
+        "compared_cycles": 775,
+        "within_1mAh": 775,
+        "within_10mAh": 775,
+        "too_short_step7": 6
+      },
+      "negative_current_outside_step7_rows_by_step": {},
+      "absolute_difference_ah": {
+        "n": 775,
+        "mean": 0.000011619904145660623,
+        "median": 0.000009723961819751992,
+        "maximum": 0.00005528069290594573
+      },
+      "signed_difference_ah": {
+        "n": 775,
+        "mean": -5.066704020756911e-7,
+        "median": -2.7323379936383674e-7,
+        "maximum": 0.00004576111220522261
+      },
+      "step7_median_current_a": {
+        "n": 775,
+        "mean": -0.5498019341499575,
+        "median": -0.549837589263916,
+        "maximum": -0.5496563911437988
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891825
+    },
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 33,
+      "archive_sha256": "ce375e3826e840ff0986ceade0d324ba6515f0446697c947353aca097f232505",
+      "counts": {
+        "workbooks": 23,
+        "rows": 324534,
+        "missing_cycle_rows": 0,
+        "local_cycles": 868,
+        "compared_cycles": 866,
+        "within_1mAh": 866,
+        "within_10mAh": 866,
+        "too_short_step7": 2
+      },
+      "negative_current_outside_step7_rows_by_step": {},
+      "absolute_difference_ah": {
+        "n": 866,
+        "mean": 0.00000980713234406742,
+        "median": 0.000008127622163123238,
+        "maximum": 0.00004405972153898041
+      },
+      "signed_difference_ah": {
+        "n": 866,
+        "mean": 4.0847330806865865e-8,
+        "median": -5.955306386917769e-8,
+        "maximum": 0.00004405972153898041
+      },
+      "step7_median_current_a": {
+        "n": 866,
+        "mean": -0.5501638128493179,
+        "median": -0.5501731634140015,
+        "maximum": -0.5499932169914246
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891831
+    },
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 38,
+      "archive_sha256": "98787427c10478425efd4f54d823805724daff1d2fcbd822b3a2d7006a1051d8",
+      "counts": {
+        "workbooks": 28,
+        "rows": 303295,
+        "missing_cycle_rows": 0,
+        "local_cycles": 1082,
+        "compared_cycles": 1078,
+        "within_1mAh": 1078,
+        "within_10mAh": 1078,
+        "too_short_step7": 4
+      },
+      "negative_current_outside_step7_rows_by_step": {},
+      "absolute_difference_ah": {
+        "n": 1078,
+        "mean": 0.000006638067461986872,
+        "median": 0.0000056074914286941,
+        "maximum": 0.000029682817264120587
+      },
+      "signed_difference_ah": {
+        "n": 1078,
+        "mean": -2.574815701966465e-7,
+        "median": -2.543948388056272e-7,
+        "maximum": 0.000029682817264120587
+      },
+      "step7_median_current_a": {
+        "n": 1078,
+        "mean": -1.0994259841145744,
+        "median": -1.0993553400039673,
+        "maximum": -1.0993553400039673
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891849
+    },
+    {
+      "status": "CALCE_DISCHARGE_COUNTER_DIAGNOSTIC",
+      "cell": 35,
+      "archive_sha256": "84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",
+      "counts": {
+        "workbooks": 25,
+        "rows": 266914,
+        "missing_cycle_rows": 0,
+        "local_cycles": 936,
+        "compared_cycles": 932,
+        "within_1mAh": 931,
+        "within_10mAh": 932,
+        "too_short_step7": 4
+      },
+      "negative_current_outside_step7_rows_by_step": {},
+      "absolute_difference_ah": {
+        "n": 932,
+        "mean": 0.000011092228150642553,
+        "median": 0.000005977598265038964,
+        "maximum": 0.0036422911713382966
+      },
+      "signed_difference_ah": {
+        "n": 932,
+        "mean": 0.000005021636959486787,
+        "median": 0.000001150627417789707,
+        "maximum": 0.0036422911713382966
+      },
+      "step7_median_current_a": {
+        "n": 932,
+        "mean": -1.099624197690272,
+        "median": -1.099568486213684,
+        "maximum": -1.0993878841400146
+      },
+      "counter_comparison": "last minus first recorded Discharge_Capacity(Ah), same Step7 samples",
+      "diagnostic_only": true,
+      "counter_independent_instrument_not_established": true,
+      "no_policy_selection": true,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149808891859
+    }
+  ]
+}
