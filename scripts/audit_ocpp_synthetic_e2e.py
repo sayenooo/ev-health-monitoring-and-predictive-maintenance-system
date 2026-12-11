@@ -76,7 +76,7 @@ def self_test():
     c,i,r,a,e=scenario()
     def go(c=c,i=i,r=r,a=a,e=e):return evaluate(c,i,r,a,e)
     z=go()
-    check("regression_suites",sum(x["passed"] for x in previous)==37)
+    check("regression_suites",sum(x["passed"] for x in previous)==38)
     check("raw_messages_to_two_lifecycles",z["qc"]["complete_recorded_lifecycle"]==2)
     check("three_landmarks_two_candidates",all(x["counts"]["structural_review_candidate"]==2 for x in z["landmarks"].values()))
     check("unmapped_outcomes_not_labels",z["training_labels_created"]==0)
@@ -96,7 +96,7 @@ def self_test():
     incomplete=dict(c);incomplete["a"]=fixture("A",stop=False)
     check("incomplete_capture_blocks",go(c=incomplete)["landmarks"]["5"]["counts"]["blocked"]==1)
     check("no_real_authorization",not z["real_source_authorized"] and not z["scientific_acceptance"])
-    return dict(status="OCPP_SYNTHETIC_E2E",passed=len(checks),checks=checks,previous_guard_checks=37,
+    return dict(status="OCPP_SYNTHETIC_E2E",passed=len(checks),checks=checks,previous_guard_checks=38,
       synthetic_example=z,real_payload_read=False,real_sessions_scored=0,scientific_acceptance=False)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);a=p.parse_args();z=self_test()
