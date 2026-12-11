@@ -43,7 +43,13 @@ def integrate(t,i,v):
     # External CellTwin hypothesis: include the first loaded observed sample below 2.7 V.
     loaded=np.flatnonzero((v<2.7)&(i<0))
     discrete=float(areas[:int(loaded[0])].sum()) if len(loaded) else None
-    return dict(first_loaded_below_2p7v_net_ah=discrete,samples=len(t),first_time_s=float(t[0]),duration_s=float(t[-1]-t[0]),
+    # Reproduce the documented third-party convention: discharge-only throughput,
+    # 1 mA rest threshold, first strictly sub-2.7 V loaded sample included.
+    discharge=np.maximum(-i,0.)
+    loaded_exact=np.flatnonzero((v<2.7)&(discharge>0.001))
+    end=int(loaded_exact[0]) if len(loaded_exact) else len(t)-1
+    throughput=float(((discharge[:end]+discharge[1:end+1])*dt[:end]/7200).sum())
+    return dict(celltwin_style_ah=throughput,celltwin_cutoff_reached=bool(len(loaded_exact)),first_loaded_below_2p7v_net_ah=discrete,samples=len(t),first_time_s=float(t[0]),duration_s=float(t[-1]-t[0]),
         duplicate_time_steps=int((dt==0).sum()),max_gap_s=float(dt.max()),
         positive_current_samples=int((i>0).sum()),negative_current_samples=int((i<0).sum()),
         full_net_ah=full,first_2p7v_net_ah=cutoff,voltage_final_v=float(v[-1]))
@@ -81,6 +87,7 @@ def audit(path):
         summaries.append(dict(cell=cell,expected=idx,valid=len(valid),invalid=idx-len(valid),
             full=stats(valid,"full_net_ah"),cutoff_2p7v=stats(valid,"first_2p7v_net_ah"),
             discrete_loaded_2p7v=stats(valid,"first_loaded_below_2p7v_net_ah"),
+            celltwin_style=stats(valid,"celltwin_style_ah"),celltwin_cutoff_count=sum(r["celltwin_cutoff_reached"] for r in valid),
             duplicate_time_steps=sum(r["duplicate_time_steps"] for r in valid),
             positive_current_samples=sum(r["positive_current_samples"] for r in valid)))
         allrows.extend(rows)
@@ -89,10 +96,12 @@ def audit(path):
         method="negative signed trapezoidal measured current, no sorting, clipping or extrapolation",
         cutoff_method="secondary diagnostic: first measured crossing of 2.7 V, linear interpolation",
         discrete_method="first sample with voltage strictly below 2.7 V and measured current negative; include the entire interval, no interpolation; hypothesis from https://pypi.org/project/celltwin/",
+        external_method="discharge-only trapezoid, 1 mA rest threshold, strict sub-2.7 V loaded sample included; no cutoff uses full trace; CellTwin revision 7f8836785667541ec0128d911770781d4e7b4de1",
         thresholds="1 and 10 mAh and 20 ppm descriptive only; not instrument accuracy or acceptance criteria",
         expected=sum(CELLS.values()),valid=len(valid),invalid=len(allrows)-len(valid),
         full=stats(valid,"full_net_ah"),cutoff_2p7v=stats(valid,"first_2p7v_net_ah"),
             discrete_loaded_2p7v=stats(valid,"first_loaded_below_2p7v_net_ah"),
+            celltwin_style=stats(valid,"celltwin_style_ah"),celltwin_cutoff_count=sum(r["celltwin_cutoff_reached"] for r in valid),
         cells=summaries,rows=allrows,publisher_zip_verified=False,
         historical_csv_modified=False,model_retrained=False,scientific_acceptance=False)
 
