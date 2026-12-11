@@ -61,3 +61,7 @@ Crossref run 48760419233 SUCCESS: 75 captured metadata records, 73 unique DOIs, 
 ## Supplementary title screening
 
 [Screening report](CROSSREF_SCREENING_20261211.md): 73/73 unique DOI titles/types screened, 52 excluded and 21 retained for abstract review. Six targeted follow-ups, 15 pending. Original response archive independently verified. No combined flow or new full-text inclusion count.
+
+## Latest supplementary access and appraisal
+
+All 21 Crossref candidates targeted: 7 accessible texts, 2 publisher abstracts, 7 secondary abstracts, 5 indexed-only. Six scoped descriptive retentions, one empirical-scope exclusion, fourteen unresolved final eligibility decisions. [Appraisal](crossref_methodological_appraisal_20261211.csv) and [extraction ledger](crossref_candidate_extraction_20261211.csv). Historical initial pool remains separate; no exhaustive review claim.
