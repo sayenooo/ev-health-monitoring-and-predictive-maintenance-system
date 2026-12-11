@@ -1,0 +1,165 @@
+{
+  "run": 48723486195,
+  "job": 149775311404,
+  "revision": "1b8fae876172be709f84ea4666ca094af3799f59",
+  "source": "decoded completed job log",
+  "result": {
+    "status": "PASS_SCOPED",
+    "verified_frozen_tables": 5,
+    "A_source_rows": 952,
+    "A_prediction_rows": 2856,
+    "A_folds": [
+      {
+        "fold": 1,
+        "role_counts": {
+          "test": 4,
+          "tuning": 2,
+          "calibration": 2,
+          "fit": 4
+        },
+        "test_bearings": [
+          "K001",
+          "K002",
+          "KA04",
+          "KA15"
+        ]
+      },
+      {
+        "fold": 2,
+        "role_counts": {
+          "test": 4,
+          "tuning": 2,
+          "calibration": 2,
+          "fit": 4
+        },
+        "test_bearings": [
+          "K003",
+          "K004",
+          "KA16",
+          "KI04"
+        ]
+      },
+      {
+        "fold": 3,
+        "role_counts": {
+          "test": 4,
+          "tuning": 2,
+          "calibration": 2,
+          "fit": 4
+        },
+        "test_bearings": [
+          "K005",
+          "K006",
+          "KI14",
+          "KI16"
+        ]
+      }
+    ],
+    "B_source_rows": 7532,
+    "B_eligible_origins": 7315,
+    "B_prediction_rows": 7315,
+    "B_folds": [
+      {
+        "fold": 1,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing1_1"
+        ]
+      },
+      {
+        "fold": 2,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing1_2"
+        ]
+      },
+      {
+        "fold": 3,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing2_1"
+        ]
+      },
+      {
+        "fold": 4,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing2_2"
+        ]
+      },
+      {
+        "fold": 5,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing3_1"
+        ]
+      },
+      {
+        "fold": 6,
+        "role_counts": {
+          "test": 1,
+          "fit": 3,
+          "tuning": 1,
+          "calibration": 1
+        },
+        "test_bearings": [
+          "Bearing3_2"
+        ]
+      }
+    ],
+    "B_features": 18,
+    "B_feature_values_checked": 131670,
+    "B_max_errors": {
+      "horizontal_centered_rms": 4.440892098500626e-16,
+      "vertical_centered_rms": 0,
+      "horizontal_kurtosis": 3.552713678800501e-15,
+      "vertical_kurtosis": 2.842170943040401e-14,
+      "horizontal_crest_factor": 8.881784197001252e-16,
+      "vertical_crest_factor": 3.552713678800501e-15,
+      "rpm": 0,
+      "force_n": 0,
+      "horizontal_log_rms_lag1": 2.220446049250313e-16,
+      "horizontal_log_rms_lag3": 2.220446049250313e-16,
+      "horizontal_log_rms_lag5": 2.220446049250313e-16,
+      "vertical_log_rms_lag1": 2.220446049250313e-16,
+      "vertical_log_rms_lag3": 2.220446049250313e-16,
+      "vertical_log_rms_lag5": 2.220446049250313e-16,
+      "horizontal_log_rms_slope50s": 9.996344030316351e-17,
+      "horizontal_log_rms_std6": 5.363808355807187e-14,
+      "vertical_log_rms_slope50s": 9.996344030316351e-17,
+      "vertical_log_rms_std6": 2.7299039764838717e-13,
+      "target_log_rms": 2.220446049250313e-16,
+      "target_time_s": 0
+    },
+    "role_overlap": 0,
+    "model_retrained": false,
+    "physical_EV_independence_verified": false,
+    "actual_serialized_model_training_membership_attested": false,
+    "scope": "retained source keys, declared split and heldout outputs; independent causal feature recomputation"
+  }
+}
