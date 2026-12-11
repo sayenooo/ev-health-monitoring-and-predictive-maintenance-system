@@ -5,6 +5,12 @@ import json
 import os
 from wsgiref.simple_server import make_server
 from numeric_runtime import load, charging
+from charging_history import predict_history
+
+FEATURE_PATH = "/api/research/charging-b"
+HISTORY_PATH = FEATURE_PATH + "/history"
+MAX_HISTORY_ROWS = 5000
+MAX_HISTORY_BYTES = 2_000_000
 
 
 def create_app(model_path, token):
@@ -20,7 +26,8 @@ def create_app(model_path, token):
                            ('Cache-Control', 'no-store')])
             return [body]
 
-        if env.get('PATH_INFO') != '/api/research/charging-b':
+        path = env.get('PATH_INFO')
+        if path not in (FEATURE_PATH, HISTORY_PATH):
             return reply('404 Not Found', {'error': 'Not found'})
         auth = env.get('HTTP_AUTHORIZATION', '')
         if not auth.isascii() or not hmac.compare_digest(auth, 'Bearer ' + token):
@@ -33,15 +40,31 @@ def create_app(model_path, token):
             n = int(env.get('CONTENT_LENGTH', '0'))
         except ValueError:
             n = 0
-        if not 0 < n <= 8192:
+        if not 0 < n <= (MAX_HISTORY_BYTES if path == HISTORY_PATH else 8192):
             return reply('413 Payload Too Large', {'error': 'Invalid body size'})
         try:
-            payload = json.loads(env['wsgi.input'].read(n))
-            if not isinstance(payload, dict) or set(payload) != {'features'} or not isinstance(payload['features'], dict):
-                raise ValueError('Expected prepared features')
-            result = charging(bundle, payload['features'])
-        except (ValueError, TypeError, OverflowError):
-            return reply('400 Bad Request', {'error': 'Invalid prepared research features'})
+            raw = env['wsgi.input'].read(n)
+            if len(raw) != n:
+                raise ValueError('Incomplete body')
+            payload = json.loads(raw)
+            if path == HISTORY_PATH:
+                if not isinstance(payload, dict) or set(payload) != {'start', 'completions', 'complete_through'}:
+                    raise ValueError('Expected historical session and completions')
+                origin, records = payload['start'], payload['completions']
+                if not isinstance(origin, dict) or set(origin) != {'row_id', 'start', *bundle['categorical']}:
+                    raise ValueError('Invalid origin fields')
+                if not isinstance(records, list) or len(records) > MAX_HISTORY_ROWS:
+                    raise ValueError('Invalid completion inventory')
+                for record in records:
+                    if not isinstance(record, dict) or set(record) != {'row_id', 'start', 'end', 'reported_at', 'technical', 'Charging Post ID'} or type(record['Charging Post ID']) is not str:
+                        raise ValueError('Invalid completion fields')
+                result = predict_history(bundle, origin, records, payload['complete_through'])
+            else:
+                if not isinstance(payload, dict) or set(payload) != {'features'} or not isinstance(payload['features'], dict):
+                    raise ValueError('Expected prepared features')
+                result = charging(bundle, payload['features'])
+        except (ValueError, TypeError, KeyError, OverflowError, RecursionError):
+            return reply('400 Bad Request', {'error': 'Invalid historical research input'})
         result.update(trained_model_inference=True, historical_research_only=True,
                       causal_history_verified=False, horizon_minutes=30)
         return reply('200 OK', result)
