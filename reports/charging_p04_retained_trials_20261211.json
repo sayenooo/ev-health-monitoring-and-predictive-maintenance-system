@@ -1,0 +1,43 @@
+{
+  "run": 48738634394,
+  "job": 149825118813,
+  "revision": "cd3fbdbf7b805e4665389c5f6757d6bd5abd3dad",
+  "result": {
+    "source_sha256": "e5598a49be5c4584e7c1329a38712ffbb53dc8a7a88cf127e50d1174bf198cd3",
+    "raw_trials": 313,
+    "retained_trials": 238,
+    "trial_counts_by_fold": {
+      "0": 66,
+      "1": 70,
+      "2": 57,
+      "3": 45
+    },
+    "retained_duplicate_core_fingerprints": 0,
+    "reconstructed_samples": 200727,
+    "feature_values_checked": 1605816,
+    "feature_target_max_abs_error": {
+      "current": 0,
+      "voltage": 0,
+      "current_lag1": 0,
+      "current_lag3": 0,
+      "current_lag5": 0,
+      "current_slope_05s": 0,
+      "current_std_06": 0,
+      "voltage_delta_05s": 0,
+      "truth": 0,
+      "target_time_s": 0,
+      "target_source_s": 0
+    },
+    "complete_six_snapshot_windows": 200966,
+    "constant_windows_excluded": 3513,
+    "distinct_dynamic_window_patterns": 168300,
+    "cross_fold_exact_dynamic_patterns": 5292,
+    "archived_condition_manifest_verified": false,
+    "actual_fitted_membership_attested": false,
+    "physical_ev_evse_identity_verified": false,
+    "upstream_interpolation_resolved": false,
+    "scientific_acceptance": false,
+    "models_retrained": false,
+    "scope": "retained pinned trial identities and independently reconstructed arithmetic; exact dynamic window matches are screening flags, not proof of same physical EV"
+  }
+}
