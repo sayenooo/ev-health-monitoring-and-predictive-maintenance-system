@@ -47,3 +47,7 @@ The selected records illustrate heterogeneous data and outcome definitions: labo
 ## Suggested defense wording (45 seconds)
 
 "We conducted a targeted PRISMA-style rapid evidence review to contextualize the five component domains. Forty retrieved web records were reduced to twenty-five unique evidence records after grouping duplicate and linked sources. Eight were excluded by the defined scope; seventeen were retained for descriptive evidence mapping. The literature spans real EV battery and thermal telemetry, laboratory bearings and IGBTs, controlled charging measurements and transaction termination codes. These different outcomes cannot be combined into one validated failure probability. HealthCar therefore uses task-specific models, explicit uncertainty and unavailable states, and a common traceable result contract. This is a limited metadata and abstract-based review, not an exhaustive systematic review."
+
+## 11 December follow-up
+
+[Retrieval and extraction follow-up](FULL_TEXT_FOLLOWUP_20261211.md) and [17-record access ledger](full_text_followup_20261211.csv): 8 article texts accessible, selected sections inspected; 3 primary catalogues, 1 abstract-only, 5 full texts unretrieved. Original flow counts unchanged. No exhaustive systematic review claim.
