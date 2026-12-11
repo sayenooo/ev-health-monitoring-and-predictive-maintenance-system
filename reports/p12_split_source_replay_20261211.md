@@ -1,0 +1,5 @@
+# P1.2 split source-adapter replay — 11 December 2026
+
+Status: PASS_SCOPED, not a continuous final replay. Revision tested: `d7b62c8f0b242d6188702d83113424fb96a512fb`; source-only CI run 48749807299. Five original archive SHA-256 checks passed before/after the split verification. The combined retry timed out after 13 verified streams; the five remaining scenarios were executed separately with the original scripts: Bearing3_2, motor K001, inverter Device2, thermal CUP2, charging trial cf63023d81cb5eab. All 18 JSONL hashes matched `reports/g5_source_scenario_20261204/clean_checkout_replay.json` and all 18 source summaries reported passed. Recounted 10,957 records (10,729 available, 228 unavailable), 80 review flags, 4 original notifications. No physical failure probability emitted. No raw data committed.
+
+Local aggregate JSON receipt SHA-256: `950ab0613f53aa2c032907f85dd1d6a17fff20f14ead1487afd52645caaf955f` (local receipt, not uploaded in this commit). NASA policy replay, full Charging A/B replay and journal audit not completed in this increment. No continuous final receipt. P1.2 remains PARTIAL; G5/G6 and independent EV scientific acceptance remain false.
