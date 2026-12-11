@@ -1,0 +1,92 @@
+{
+  "status": "NASA_PRIMARY_CAPACITY_PARITY_AUDIT",
+  "archive_sha256": "ed4502596ccbb5017b61c660d4fa5e54f9188564e954eee8979d33667482d1b8",
+  "archive_bytes": 56537109,
+  "historical_csv_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+  "historical_root_csv_sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
+  "historical_passport_sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
+  "historical_passport_matches_root": true,
+  "historical_reference_git_blobs_verified": true,
+  "historical_logical_contents_equal": true,
+  "source_hash_previously_pinned": false,
+  "source_origin": "revision_pinned_mirror",
+  "publisher_archive_identity_verified": false,
+  "all_cells_match_at_historical_precision": true,
+  "cells": [
+    {
+      "cell": "B0005",
+      "primary_discharges": 168,
+      "historical_discharges": 168,
+      "same_count": true,
+      "exact_at_six_decimal_precision": true,
+      "max_abs_difference_ah": 4.996485210018164e-7,
+      "rows_within_half_micro_ah": 168,
+      "first_primary_capacity_ah": 1.8564874208181574,
+      "last_primary_capacity_ah": 1.3250793286429356,
+      "mat_sha256": "0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0",
+      "mat_bytes": 15956874,
+      "operation_counts": {
+        "charge": 170,
+        "discharge": 168,
+        "impedance": 278
+      }
+    },
+    {
+      "cell": "B0006",
+      "primary_discharges": 168,
+      "historical_discharges": 168,
+      "same_count": true,
+      "exact_at_six_decimal_precision": true,
+      "max_abs_difference_ah": 4.962267421415589e-7,
+      "rows_within_half_micro_ah": 168,
+      "first_primary_capacity_ah": 2.035337591005598,
+      "last_primary_capacity_ah": 1.1856752327929356,
+      "mat_sha256": "fa818ab4db5db8ab21e910b6dd6c3e20d3761bb9672089e1a4de8f96074616c5",
+      "mat_bytes": 16028159,
+      "operation_counts": {
+        "charge": 170,
+        "discharge": 168,
+        "impedance": 278
+      }
+    },
+    {
+      "cell": "B0007",
+      "primary_discharges": 168,
+      "historical_discharges": 168,
+      "same_count": true,
+      "exact_at_six_decimal_precision": true,
+      "max_abs_difference_ah": 4.998422700186467e-7,
+      "rows_within_half_micro_ah": 168,
+      "first_primary_capacity_ah": 1.89105229539079,
+      "last_primary_capacity_ah": 1.4324552720625434,
+      "mat_sha256": "d022afa086efaf54ab5b63f05220f5be178c8027e2fa8d68589db0e85a441a3b",
+      "mat_bytes": 16049460,
+      "operation_counts": {
+        "charge": 170,
+        "discharge": 168,
+        "impedance": 278
+      }
+    },
+    {
+      "cell": "B0018",
+      "primary_discharges": 132,
+      "historical_discharges": 132,
+      "same_count": true,
+      "exact_at_six_decimal_precision": true,
+      "max_abs_difference_ah": 4.801917123931077e-7,
+      "rows_within_half_micro_ah": 132,
+      "first_primary_capacity_ah": 1.8550045207910817,
+      "last_primary_capacity_ah": 1.341051440640485,
+      "mat_sha256": "d1e6c923a43ea1c9666b3a90bbb521757a067fd60b4d17dbfaa49c50b179da69",
+      "mat_bytes": 8502218,
+      "operation_counts": {
+        "charge": 134,
+        "impedance": 53,
+        "discharge": 132
+      }
+    }
+  ],
+  "model_retrained": false,
+  "field_pack_validation": false,
+  "scientific_acceptance": false
+}

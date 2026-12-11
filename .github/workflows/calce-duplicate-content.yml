@@ -1,0 +1,40 @@
+name: CALCE duplicate channel content
+on:
+  push:
+    branches: [research/battery-primary-capacity-audit-20261211]
+    paths: ['.github/workflows/calce-duplicate-content.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  duplicate-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [35,38]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt pytest==8.4.2 openpyxl==3.1.5 xlrd==2.0.2
+      - run: python -m pytest -q tests/test_audit_calce_duplicate_content.py tests/test_audit_calce_primary_capacity.py
+      - name: Compare every parsed Channel table within source archive
+        env:
+          CELL: ${{ matrix.cell }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 --connect-timeout 60 --max-time 600 --max-filesize 2147483648 --output "$RUNNER_TEMP/calce.zip" "https://web.calce.umd.edu/batteries/data/CS2_$CELL.zip"
+          python scripts/audit_calce_duplicate_content.py "$RUNNER_TEMP/calce.zip" --cell "CS2-$CELL" --output "$RUNNER_TEMP/calce-duplicate-content.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-duplicate-content-CS2-${{ matrix.cell }}
+          path: ${{ runner.temp }}/calce-duplicate-content.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/calce.zip"

@@ -1,0 +1,32 @@
+name: CALCE CS2-38 chronology diagnostic
+on:
+  push:
+    branches: [research/battery-primary-capacity-audit-20261211]
+    paths: ['.github/workflows/calce-cs2-38-chronology.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chronology-cs2-38:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r components/battery/ev_validation/requirements.txt openpyxl==3.1.5 xlrd==2.0.2
+      - name: Inspect chronology only
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 1 --connect-timeout 60 --max-time 600 --max-filesize 2147483648 --output "$RUNNER_TEMP/calce38.zip" 'https://web.calce.umd.edu/batteries/data/CS2_38.zip'
+          python scripts/audit_calce_cs2_35_chronology.py "$RUNNER_TEMP/calce38.zip" --cell CS2-38 --output "$RUNNER_TEMP/calce38-chronology.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-CS2-38-chronology
+          path: ${{ runner.temp }}/calce38-chronology.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/calce38.zip"
