@@ -30,6 +30,8 @@ The diagram summarizes the research workflow, not a live vehicle deployment. Sou
 
 ## Start here — defense submission
 
+**Offline defense kit:** [download verified ZIP artifact](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48835824842/artifacts/16549978681) · [build and offline browser receipt](reports/defense_offline_kit_receipt_20261212.md) · [defense-day runbook](docs/BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md). Download locally before the defense; artifact expiry 11 March 2027 UTC.
+
 **[RC4 academic submission index](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md)** — pinned candidate with 1279 tests passed on each Python 3.11/3.12 lane, zero pytest warnings; verified post-merge CI. The [candidate original-archive source-kit replay](reports/defense_candidate_source_kit_replay_20261212.md) passed in 137.44 s parent wall time on the earlier exported checkout, not a complete RC4 Git checkout. The public application is a separate deployed v3.9.0 candidate.
 
 [12 December research addendum and defense Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) summarizes later auxiliary evidence without changing the frozen presentation or original acceptance gates. [Five-component evidence crosswalk](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) separates original outcomes from later auxiliary experiments.
