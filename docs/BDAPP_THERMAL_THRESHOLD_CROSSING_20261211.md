@@ -44,3 +44,8 @@ No reviewed source establishes the exact CUPRA Born inlet-channel OEM trigger, o
 ## Targeted OEM and custodian access inquiries
 
 Two drafts prepared, not sent: CUPRA Spain customer service (official contact page https://www.cupraofficial.es/contacto.html), requesting technical engineering referral and citable threshold documentation; TUM dataset primary contact with preprocessing author copied (https://github.com/TUMFTM/electric-vehicle-uds-dataset). Both ask for exact `COOLANT_TEMP_INVERTER_INLET` measurement semantics, operating conditions and software applicability, independently dated confirmed thermal events and matched anonymous control telemetry. Dataset source DOI 10.1016/j.etran.2025.100518. No raw files, thresholds, new labels or approval obtained. Do not treat a contact draft as an actual access request. P0.7 PARTIAL.
+
+
+## Outreach dispatch update
+
+Both targeted CUPRA and TUM inquiries were sent on 11 December 2026 after explicit user authorization; Gmail returned SENT for both. No confirmation of OEM threshold, applicability, data permission or event cohort yet. P0.7 remains PARTIAL. No private correspondence copied here.
