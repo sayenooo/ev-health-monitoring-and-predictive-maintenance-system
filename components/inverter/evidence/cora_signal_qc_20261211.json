@@ -1,0 +1,418 @@
+{
+  "workflow_run_id": 48720135598,
+  "executed_commit": "3a87059bb0364cbe71ba4565196f59b6b5d8b9fc",
+  "evidence_source": "actual hosted job stdout",
+  "devices": [
+    {
+      "status": "CORA_SIGNAL_QC",
+      "device": "DUT1",
+      "source": {
+        "file_id": 449961,
+        "bytes": 118924316,
+        "md5": "560033ed560ec6de17e9d19954173832",
+        "sha256": "f0695cf3aa02e9fde5d61107d88c6e48477de74501dd62a90a6903abbe60153a"
+      },
+      "groups": {
+        "Electric": {
+          "clock": {
+            "n": 8992484,
+            "finite": 8992484,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 179859.68,
+            "start_s": 0,
+            "end_s": 179859.68,
+            "duration_s": 179859.68,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.020001114262413466,
+            "max_positive_step_s": 0.020001114287879318
+          },
+          "fields": {
+            "E_time": {
+              "n": 8992484,
+              "finite": 8992484,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 179859.68
+            },
+            "Ic": {
+              "n": 8992484,
+              "finite": 8992484,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -10.030283154039825,
+              "maximum": 35.6883331372549
+            },
+            "Vce": {
+              "n": 8992484,
+              "finite": 8992484,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -0.960511,
+              "maximum": 4
+            },
+            "Pce": {
+              "n": 8992484,
+              "finite": 8992484,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 59.3917641559192,
+              "maximum": 63.8442604661903
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        },
+        "Thermal": {
+          "clock": {
+            "n": 359351,
+            "finite": 359351,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 179859.68,
+            "start_s": 0,
+            "end_s": 179859.68,
+            "duration_s": 179859.68,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.5005139279237483,
+            "max_positive_step_s": 0.5005139279528521
+          },
+          "fields": {
+            "T_time": {
+              "n": 359351,
+              "finite": 359351,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 179859.68
+            },
+            "Tj": {
+              "n": 359351,
+              "finite": 359351,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 178.75,
+              "maximum": 228.5
+            },
+            "Tc": {
+              "n": 359351,
+              "finite": 359351,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 136.5,
+              "maximum": 158
+            },
+            "Tamb": {
+              "n": 359351,
+              "finite": 359351,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 21,
+              "maximum": 24.5
+            },
+            "Rth_jc": {
+              "n": 359351,
+              "finite": 359351,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0.7901812147776813,
+              "maximum": 1.0271727645326845
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        }
+      },
+      "modified_device": false,
+      "derived_fields": [
+        "Pce",
+        "Rth_jc"
+      ],
+      "independent_identity_adjudicated": false,
+      "endpoint_verified": false,
+      "no_training": true,
+      "whole_ev_inverter_validation": false,
+      "scientific_acceptance": false,
+      "job_id": 149764251077
+    },
+    {
+      "status": "CORA_SIGNAL_QC",
+      "device": "DUT2",
+      "source": {
+        "file_id": 449966,
+        "bytes": 98840161,
+        "md5": "2e8011c8793682d8e36bf6e3c9194f7f",
+        "sha256": "a004d0e4c70042208c3cc917964fd0525b12a4badb26bd981f264c825e507c93"
+      },
+      "groups": {
+        "Electric": {
+          "clock": {
+            "n": 7465220,
+            "finite": 7465220,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 149312.4,
+            "start_s": 0,
+            "end_s": 149312.4,
+            "duration_s": 149312.4,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.020001074313768186,
+            "max_positive_step_s": 0.02000107435742393
+          },
+          "fields": {
+            "E_time": {
+              "n": 7465220,
+              "finite": 7465220,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 149312.4
+            },
+            "Ic": {
+              "n": 7465220,
+              "finite": 7465220,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -10.02952020294499,
+              "maximum": 35.68680723506523
+            },
+            "Vce": {
+              "n": 7465220,
+              "finite": 7465220,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -0.96368,
+              "maximum": 4
+            },
+            "Pce": {
+              "n": 7465220,
+              "finite": 7465220,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 59.648155463929115,
+              "maximum": 64.71219939002998
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        },
+        "Thermal": {
+          "clock": {
+            "n": 298307,
+            "finite": 298307,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 149312.4,
+            "start_s": 0,
+            "end_s": 149312.4,
+            "duration_s": 149312.4,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.5005343506345525,
+            "max_positive_step_s": 0.5005343506636564
+          },
+          "fields": {
+            "T_time": {
+              "n": 298307,
+              "finite": 298307,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 149312.4
+            },
+            "Tj": {
+              "n": 298307,
+              "finite": 298307,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 178.5,
+              "maximum": 230.5
+            },
+            "Tc": {
+              "n": 298307,
+              "finite": 298307,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 133.75,
+              "maximum": 161
+            },
+            "Tamb": {
+              "n": 298307,
+              "finite": 298307,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 19.5,
+              "maximum": 23.5
+            },
+            "Rth_jc": {
+              "n": 298307,
+              "finite": 298307,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0.8044644997184964,
+              "maximum": 0.9847147718514689
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        }
+      },
+      "modified_device": true,
+      "derived_fields": [
+        "Pce",
+        "Rth_jc"
+      ],
+      "independent_identity_adjudicated": false,
+      "endpoint_verified": false,
+      "no_training": true,
+      "whole_ev_inverter_validation": false,
+      "scientific_acceptance": false,
+      "job_id": 149764251488
+    },
+    {
+      "status": "CORA_SIGNAL_QC",
+      "device": "DUT3",
+      "source": {
+        "file_id": 449963,
+        "bytes": 83111305,
+        "md5": "35765272d0ab3f0078e4ce375791212e",
+        "sha256": "9009919ccce679a686a4ef50ec51a570555f052a3fedc83002556702570c426f"
+      },
+      "groups": {
+        "Electric": {
+          "clock": {
+            "n": 6263330,
+            "finite": 6263330,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 125273.6,
+            "start_s": 0,
+            "end_s": 125273.6,
+            "duration_s": 125273.6,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.02000112080713734,
+            "max_positive_step_s": 0.02000112083624117
+          },
+          "fields": {
+            "E_time": {
+              "n": 6263330,
+              "finite": 6263330,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 125273.6
+            },
+            "Ic": {
+              "n": 6263330,
+              "finite": 6263330,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -10.02952020294499,
+              "maximum": 35.6883331372549
+            },
+            "Vce": {
+              "n": 6263330,
+              "finite": 6263330,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": -0.96324,
+              "maximum": 4
+            },
+            "Pce": {
+              "n": 6263330,
+              "finite": 6263330,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 59.218991590412266,
+              "maximum": 64.24259803224224
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        },
+        "Thermal": {
+          "clock": {
+            "n": 250319,
+            "finite": 250319,
+            "nan": 0,
+            "infinite": 0,
+            "minimum": 0,
+            "maximum": 125273.6,
+            "start_s": 0,
+            "end_s": 125273.6,
+            "duration_s": 125273.6,
+            "reversals": 0,
+            "equal_steps": 0,
+            "median_positive_step_s": 0.5004578176562973,
+            "max_positive_step_s": 0.5004578176740324
+          },
+          "fields": {
+            "T_time": {
+              "n": 250319,
+              "finite": 250319,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0,
+              "maximum": 125273.6
+            },
+            "Tj": {
+              "n": 250319,
+              "finite": 250319,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 177.25,
+              "maximum": 229.75
+            },
+            "Tc": {
+              "n": 250319,
+              "finite": 250319,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 133.75,
+              "maximum": 159.75
+            },
+            "Tamb": {
+              "n": 250319,
+              "finite": 250319,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 18.5,
+              "maximum": 22.5
+            },
+            "Rth_jc": {
+              "n": 250319,
+              "finite": 250319,
+              "nan": 0,
+              "infinite": 0,
+              "minimum": 0.7816088483567742,
+              "maximum": 1.0106155961828056
+            }
+          },
+          "all_fields_aligned": true,
+          "extra_fields": []
+        }
+      },
+      "modified_device": false,
+      "derived_fields": [
+        "Pce",
+        "Rth_jc"
+      ],
+      "independent_identity_adjudicated": false,
+      "endpoint_verified": false,
+      "no_training": true,
+      "whole_ev_inverter_validation": false,
+      "scientific_acceptance": false,
+      "job_id": 149764251505
+    }
+  ]
+}

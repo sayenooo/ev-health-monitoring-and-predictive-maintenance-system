@@ -1,0 +1,77 @@
+{
+  "status": "CORA_IGBT_RAW_INVENTORY",
+  "doi": "10.34810/data3204",
+  "publisher_version": "1.1",
+  "files": {
+    "DUT1.mat": {
+      "file_id": 449961,
+      "bytes": 118924316,
+      "md5": "560033ed560ec6de17e9d19954173832",
+      "sha256": "f0695cf3aa02e9fde5d61107d88c6e48477de74501dd62a90a6903abbe60153a",
+      "format": "MATLAB classic",
+      "variables": [
+        {
+          "name": "DUT1",
+          "shape": [
+            1,
+            1
+          ],
+          "matlab_class": "struct"
+        }
+      ]
+    },
+    "DUT2.mat": {
+      "file_id": 449966,
+      "bytes": 98840161,
+      "md5": "2e8011c8793682d8e36bf6e3c9194f7f",
+      "sha256": "a004d0e4c70042208c3cc917964fd0525b12a4badb26bd981f264c825e507c93",
+      "format": "MATLAB classic",
+      "variables": [
+        {
+          "name": "DUT2",
+          "shape": [
+            1,
+            1
+          ],
+          "matlab_class": "struct"
+        }
+      ]
+    },
+    "DUT3.mat": {
+      "file_id": 449963,
+      "bytes": 83111305,
+      "md5": "35765272d0ab3f0078e4ce375791212e",
+      "sha256": "9009919ccce679a686a4ef50ec51a570555f052a3fedc83002556702570c426f",
+      "format": "MATLAB classic",
+      "variables": [
+        {
+          "name": "DUT3",
+          "shape": [
+            1,
+            1
+          ],
+          "matlab_class": "struct"
+        }
+      ]
+    },
+    "Readme.txt": {
+      "file_id": 450091,
+      "bytes": 10036,
+      "md5": "6f7b617d1eeaf53d1aaf790f014113f9",
+      "sha256": "34454319a0dc7dc448ebc1c5ad74a250d299c925d82828234151c3cea91489f3",
+      "readme_lines": 197
+    }
+  },
+  "device_files": 3,
+  "publisher_checksums_match": true,
+  "raw_values_scored": false,
+  "physical_object_identity_verified": false,
+  "model_trained": false,
+  "whole_ev_inverter_validation": false,
+  "scientific_acceptance": false,
+  "raw_records_published": false,
+  "workflow_run_id": 48719127804,
+  "job_id": 149760917323,
+  "executed_commit": "c2f53b72fb7a720e51a8487515d396a32502ec41",
+  "evidence_source": "actual hosted job stdout"
+}

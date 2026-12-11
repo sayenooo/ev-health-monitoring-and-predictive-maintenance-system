@@ -1,0 +1,45 @@
+{
+  "status": "REFERENCE_CONTROL_ONLY",
+  "metrics": {
+    "fine": {
+      "positive_pairs": 49,
+      "positive_pairs_any_hit": 2,
+      "positive_pairs_at_least_3_keys": 1,
+      "positive_total_shared_keys": 5,
+      "negative_reference_pairs": 49,
+      "negative_pairs_any_hit": 0,
+      "negative_pairs_at_least_3_keys": 0,
+      "negative_total_shared_keys": 0,
+      "left_vehicles_with_keys": 46,
+      "right_vehicles_with_keys": 45
+    },
+    "coarse": {
+      "positive_pairs": 49,
+      "positive_pairs_any_hit": 28,
+      "positive_pairs_at_least_3_keys": 26,
+      "positive_total_shared_keys": 7249,
+      "negative_reference_pairs": 49,
+      "negative_pairs_any_hit": 3,
+      "negative_pairs_at_least_3_keys": 2,
+      "negative_total_shared_keys": 11,
+      "left_vehicles_with_keys": 46,
+      "right_vehicles_with_keys": 45
+    }
+  },
+  "source_snippets": [
+    176327,
+    194245
+  ],
+  "sample_per_vehicle": 128,
+  "stride": 3,
+  "frames": 8,
+  "control_is_public_reference_not_vin_proof": true,
+  "candidate_qas_accessed": false,
+  "labels_used": false,
+  "physical_independence_verified": false,
+  "model_scored": false,
+  "workflow_run_id": 48728421639,
+  "job_id": 149791555004,
+  "executed_commit": "ad8d5ef91ba43876335bd21f66e7c21da6d7af4c",
+  "evidence_source": "actual hosted job stdout"
+}

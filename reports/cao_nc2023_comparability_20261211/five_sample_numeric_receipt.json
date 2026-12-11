@@ -1,0 +1,286 @@
+{
+  "workflow_run_id": 48727531904,
+  "executed_commit": "804153f81892e127f533fae51a338281e5cf1673",
+  "samples": [
+    {
+      "status": "QAS_SAMPLE_NUMERIC_QC",
+      "archive": "QAS_4.zip",
+      "release_groups": 70,
+      "member_sha256": "607935ad5a1b953acc8c5eedc34c2099ccae210dd27001a27ea59f471afc4323",
+      "member_bytes": 48175616,
+      "member_crc_verified": true,
+      "range_bytes": 21472709,
+      "serialized_device_tag": "cuda:0",
+      "qc": {
+        "rows": 26764,
+        "columns": 225,
+        "voltage": {
+          "values": 2944040,
+          "finite": 2944040,
+          "minimum": 3.021,
+          "maximum": 3.418
+        },
+        "temperature_scalar": {
+          "values": 26764,
+          "finite": 26764,
+          "minimum": 6,
+          "maximum": 33
+        },
+        "soc_fraction": {
+          "values": 26764,
+          "finite": 26764,
+          "minimum": 0.06,
+          "maximum": 1
+        },
+        "current_native": {
+          "values": 26764,
+          "finite": 26764,
+          "minimum": -1004.8,
+          "maximum": 140.20000000000005
+        },
+        "finite_cell_rows": 26764,
+        "voltage_screen_rows": 26764,
+        "below_2V_rows": 0,
+        "current_screen_rows": 22882,
+        "soc_screen_rows": 26764,
+        "temp_screen_rows": 26764,
+        "joint_descriptive_rows": 22882,
+        "source_temperature_extrema_available": false,
+        "source_clock_available": false,
+        "channel_mapping_verified": false
+      },
+      "sampling": "smallest tensor per archive",
+      "full_archive_hash_verified": false,
+      "pickle_executed": false,
+      "labels_opened": false,
+      "physical_independence_verified": false,
+      "model_scored": false,
+      "nc2023_overlap_tested": false,
+      "job_id": 149788598529
+    },
+    {
+      "status": "QAS_SAMPLE_NUMERIC_QC",
+      "archive": "QAS_5.zip",
+      "release_groups": 82,
+      "member_sha256": "0393e2f3aab9302de638d560ecf399e562f46716e4e773b8faa2cf79d14e270c",
+      "member_bytes": 13586816,
+      "member_crc_verified": true,
+      "range_bytes": 6432950,
+      "serialized_device_tag": "cuda:0",
+      "qc": {
+        "rows": 7548,
+        "columns": 225,
+        "voltage": {
+          "values": 830280,
+          "finite": 830280,
+          "minimum": 1.676,
+          "maximum": 3.6350000000000002
+        },
+        "temperature_scalar": {
+          "values": 7548,
+          "finite": 7548,
+          "minimum": 6,
+          "maximum": 37
+        },
+        "soc_fraction": {
+          "values": 7548,
+          "finite": 7548,
+          "minimum": 0.43,
+          "maximum": 1
+        },
+        "current_native": {
+          "values": 7548,
+          "finite": 7548,
+          "minimum": -36.799999999999955,
+          "maximum": 159
+        },
+        "finite_cell_rows": 7548,
+        "voltage_screen_rows": 7546,
+        "below_2V_rows": 2,
+        "current_screen_rows": 7548,
+        "soc_screen_rows": 7548,
+        "temp_screen_rows": 7548,
+        "joint_descriptive_rows": 7546,
+        "source_temperature_extrema_available": false,
+        "source_clock_available": false,
+        "channel_mapping_verified": false
+      },
+      "sampling": "smallest tensor per archive",
+      "full_archive_hash_verified": false,
+      "pickle_executed": false,
+      "labels_opened": false,
+      "physical_independence_verified": false,
+      "model_scored": false,
+      "nc2023_overlap_tested": false,
+      "job_id": 149788598833
+    },
+    {
+      "status": "QAS_SAMPLE_NUMERIC_QC",
+      "archive": "QAS_1.zip",
+      "release_groups": 81,
+      "member_sha256": "0262b1c68e09435bf4d94550dec8cb0ae9b911c8f24d3626cfc89616dbcca7f5",
+      "member_bytes": 47894816,
+      "member_crc_verified": true,
+      "range_bytes": 21984860,
+      "serialized_device_tag": "cuda:0",
+      "qc": {
+        "rows": 26608,
+        "columns": 225,
+        "voltage": {
+          "values": 2926880,
+          "finite": 2926880,
+          "minimum": 2.809,
+          "maximum": 3.4210000000000003
+        },
+        "temperature_scalar": {
+          "values": 26608,
+          "finite": 26608,
+          "minimum": 5,
+          "maximum": 29
+        },
+        "soc_fraction": {
+          "values": 26608,
+          "finite": 26608,
+          "minimum": 0.26,
+          "maximum": 1
+        },
+        "current_native": {
+          "values": 26608,
+          "finite": 26608,
+          "minimum": -1004.8,
+          "maximum": 137.5
+        },
+        "finite_cell_rows": 26608,
+        "voltage_screen_rows": 26608,
+        "below_2V_rows": 0,
+        "current_screen_rows": 22889,
+        "soc_screen_rows": 26608,
+        "temp_screen_rows": 26608,
+        "joint_descriptive_rows": 22889,
+        "source_temperature_extrema_available": false,
+        "source_clock_available": false,
+        "channel_mapping_verified": false
+      },
+      "sampling": "smallest tensor per archive",
+      "full_archive_hash_verified": false,
+      "pickle_executed": false,
+      "labels_opened": false,
+      "physical_independence_verified": false,
+      "model_scored": false,
+      "nc2023_overlap_tested": false,
+      "job_id": 149788598862
+    },
+    {
+      "status": "QAS_SAMPLE_NUMERIC_QC",
+      "archive": "QAS_2.zip",
+      "release_groups": 80,
+      "member_sha256": "7331c193c7f94a89567daa155358b9f1b5937bbadbd50769ed23ec6c9c6643f3",
+      "member_bytes": 47981216,
+      "member_crc_verified": true,
+      "range_bytes": 22103408,
+      "serialized_device_tag": "cuda:0",
+      "qc": {
+        "rows": 26656,
+        "columns": 225,
+        "voltage": {
+          "values": 2932160,
+          "finite": 2932160,
+          "minimum": 2.845,
+          "maximum": 3.649
+        },
+        "temperature_scalar": {
+          "values": 26656,
+          "finite": 26656,
+          "minimum": 5,
+          "maximum": 39
+        },
+        "soc_fraction": {
+          "values": 26656,
+          "finite": 26656,
+          "minimum": 0.26,
+          "maximum": 1
+        },
+        "current_native": {
+          "values": 26656,
+          "finite": 26656,
+          "minimum": -1004.9,
+          "maximum": 138.9000000000001
+        },
+        "finite_cell_rows": 26656,
+        "voltage_screen_rows": 26656,
+        "below_2V_rows": 0,
+        "current_screen_rows": 21073,
+        "soc_screen_rows": 26656,
+        "temp_screen_rows": 26656,
+        "joint_descriptive_rows": 21073,
+        "source_temperature_extrema_available": false,
+        "source_clock_available": false,
+        "channel_mapping_verified": false
+      },
+      "sampling": "smallest tensor per archive",
+      "full_archive_hash_verified": false,
+      "pickle_executed": false,
+      "labels_opened": false,
+      "physical_independence_verified": false,
+      "model_scored": false,
+      "nc2023_overlap_tested": false,
+      "job_id": 149788598867
+    },
+    {
+      "status": "QAS_SAMPLE_NUMERIC_QC",
+      "archive": "QAS_3.zip",
+      "release_groups": 80,
+      "member_sha256": "7f9231f09a22b40e19775de0f49c6e5b08334d337821cea8f83291a42b43b8fb",
+      "member_bytes": 48163016,
+      "member_crc_verified": true,
+      "range_bytes": 22861517,
+      "serialized_device_tag": "cuda:0",
+      "qc": {
+        "rows": 26757,
+        "columns": 225,
+        "voltage": {
+          "values": 2943270,
+          "finite": 2943270,
+          "minimum": 2.9170000000000003,
+          "maximum": 3.649
+        },
+        "temperature_scalar": {
+          "values": 26757,
+          "finite": 26757,
+          "minimum": 0,
+          "maximum": 40
+        },
+        "soc_fraction": {
+          "values": 26757,
+          "finite": 26757,
+          "minimum": 0.19,
+          "maximum": 1
+        },
+        "current_native": {
+          "values": 26757,
+          "finite": 26757,
+          "minimum": -1004.9,
+          "maximum": 120
+        },
+        "finite_cell_rows": 26757,
+        "voltage_screen_rows": 26757,
+        "below_2V_rows": 0,
+        "current_screen_rows": 22960,
+        "soc_screen_rows": 26757,
+        "temp_screen_rows": 26757,
+        "joint_descriptive_rows": 22960,
+        "source_temperature_extrema_available": false,
+        "source_clock_available": false,
+        "channel_mapping_verified": false
+      },
+      "sampling": "smallest tensor per archive",
+      "full_archive_hash_verified": false,
+      "pickle_executed": false,
+      "labels_opened": false,
+      "physical_independence_verified": false,
+      "model_scored": false,
+      "nc2023_overlap_tested": false,
+      "job_id": 149788598893
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "status": "QAS_FULL_STATIC_TENSOR_PROBE",
+  "archive": "QAS_5.zip",
+  "member_bytes": 13586816,
+  "member_sha256": "0393e2f3aab9302de638d560ecf399e562f46716e4e773b8faa2cf79d14e270c",
+  "member_crc_verified": true,
+  "range_bytes": 6432950,
+  "outer_opcodes": [
+    {
+      "op": "PROTO",
+      "integer": 4
+    },
+    {
+      "op": "FRAME",
+      "integer": 76
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "torch._utils"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "_rebuild_tensor_v2"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "STACK_GLOBAL"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "MARK"
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "torch.storage"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "_load_from_bytes"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "STACK_GLOBAL"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "BINBYTES",
+      "bytes": 13586656
+    },
+    {
+      "op": "FRAME",
+      "integer": 59
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "TUPLE1"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "REDUCE"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "BININT1",
+      "integer": 0
+    },
+    {
+      "op": "BININT2",
+      "integer": 7548
+    },
+    {
+      "op": "BININT1",
+      "integer": 225
+    },
+    {
+      "op": "TUPLE2"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "BININT1",
+      "integer": 225
+    },
+    {
+      "op": "BININT1",
+      "integer": 1
+    },
+    {
+      "op": "TUPLE2"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "NEWFALSE"
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "collections"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "SHORT_BINUNICODE",
+      "token": "OrderedDict"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "STACK_GLOBAL"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "EMPTY_TUPLE"
+    },
+    {
+      "op": "REDUCE"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "TUPLE"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "REDUCE"
+    },
+    {
+      "op": "MEMOIZE"
+    },
+    {
+      "op": "STOP"
+    }
+  ],
+  "embedded_storage_headers": [
+    {
+      "bytes": 13586656,
+      "header_streams": [
+        [
+          {
+            "op": "PROTO",
+            "integer": 2
+          },
+          {
+            "op": "LONG1",
+            "integer": 1.195470371460388e+23
+          },
+          {
+            "op": "STOP"
+          }
+        ],
+        [
+          {
+            "op": "PROTO",
+            "integer": 2
+          },
+          {
+            "op": "BININT2",
+            "integer": 1001
+          },
+          {
+            "op": "STOP"
+          }
+        ],
+        [
+          {
+            "op": "PROTO",
+            "integer": 2
+          },
+          {
+            "op": "EMPTY_DICT"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 0
+          },
+          {
+            "op": "MARK"
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "protocol_version"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 1
+          },
+          {
+            "op": "BININT2",
+            "integer": 1001
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "little_endian"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 2
+          },
+          {
+            "op": "NEWTRUE"
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "type_sizes"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 3
+          },
+          {
+            "op": "EMPTY_DICT"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 4
+          },
+          {
+            "op": "MARK"
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "short"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 5
+          },
+          {
+            "op": "BININT1",
+            "integer": 2
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "int"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 6
+          },
+          {
+            "op": "BININT1",
+            "integer": 4
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "long"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 7
+          },
+          {
+            "op": "BININT1",
+            "integer": 4
+          },
+          {
+            "op": "SETITEMS"
+          },
+          {
+            "op": "SETITEMS"
+          },
+          {
+            "op": "STOP"
+          }
+        ],
+        [
+          {
+            "op": "PROTO",
+            "integer": 2
+          },
+          {
+            "op": "MARK"
+          },
+          {
+            "op": "BINUNICODE",
+            "token": "storage"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 0
+          },
+          {
+            "op": "GLOBAL",
+            "string_length": 19
+          },
+          {
+            "op": "BINPUT",
+            "integer": 1
+          },
+          {
+            "op": "BINUNICODE",
+            "string_length": 13
+          },
+          {
+            "op": "BINPUT",
+            "integer": 2
+          },
+          {
+            "op": "BINUNICODE",
+            "string_length": 6
+          },
+          {
+            "op": "BINPUT",
+            "integer": 3
+          },
+          {
+            "op": "BININT",
+            "integer": 1698300
+          },
+          {
+            "op": "NONE"
+          },
+          {
+            "op": "TUPLE"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 4
+          },
+          {
+            "op": "BINPERSID"
+          },
+          {
+            "op": "STOP"
+          }
+        ],
+        [
+          {
+            "op": "PROTO",
+            "integer": 2
+          },
+          {
+            "op": "EMPTY_LIST"
+          },
+          {
+            "op": "BINPUT",
+            "integer": 0
+          },
+          {
+            "op": "BINUNICODE",
+            "string_length": 13
+          },
+          {
+            "op": "BINPUT",
+            "integer": 1
+          },
+          {
+            "op": "APPEND"
+          },
+          {
+            "op": "STOP"
+          }
+        ]
+      ],
+      "header_bytes": 248,
+      "remaining_bytes": 13586408
+    }
+  ],
+  "pickle_executed": false,
+  "labels_opened": false,
+  "numeric_values_compared": false,
+  "physical_independence_verified": false,
+  "workflow_run_id": 48726622721,
+  "job_id": 149785566214,
+  "executed_commit": "84e740f7ad8ebd92f3b17cf991fdd7832c8dc80b",
+  "evidence_source": "actual hosted job stdout"
+}

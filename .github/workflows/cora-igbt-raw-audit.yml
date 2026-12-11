@@ -1,0 +1,28 @@
+name: CORA IGBT raw source inventory
+on:
+  push:
+    branches: [research/cora-igbt-raw-audit-20261211]
+    paths: ['scripts/audit_cora_igbt_source.py', '.github/workflows/cora-igbt-raw-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raw-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 h5py
+      - run: python scripts/audit_cora_igbt_source.py --output "$RUNNER_TEMP/cora-inventory.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cora-inventory
+          path: ${{ runner.temp }}/cora-inventory.json
+          if-no-files-found: warn
+          retention-days: 7
