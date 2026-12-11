@@ -5,3 +5,15 @@ test("single vehicle context",()=>{let s=summarize([a,b],"a");assert.equal(s.nam
 test("missing and no selected vehicle",()=>{let s=summarize([a,b],null);assert.equal(s.name,null);assert.equal(s.breaches,null);assert.equal(s.components.battery_v.state,"unavailable");assert.equal(summarize([b],"b").channels,null)});
 test("provenance must be accepted",()=>{let s=summarize([{...a,reports:[{report:{...r,source:"unknown"}}]}],"a");assert.equal(s.source,null);assert.equal(s.breaches,null)});
 test("no carry forward from older report",()=>{let s=summarize([{...a,reports:[{savedAt:200,report:{...r,channels:{}}},...a.reports]}],"a");assert.equal(s.components.battery_v.value,null);assert.equal(s.channels,0)});
+
+test("driver next step prioritizes actual records and preserves uncertainty",()=>{
+ const {nextStep}=require("./workspace.js");
+ assert.equal(nextStep({name:null}).href,"#garage");
+ assert.equal(nextStep({name:"A",source:null}).href,"#ingestion");
+ assert.equal(nextStep({name:"A",source:"sample",breaches:null}).href,"/reports");
+ assert.equal(nextStep({name:"A",source:"sample",breaches:2}).href,"/alerts");
+ assert.equal(nextStep({name:"A",source:"sample",breaches:0,openTasks:1}).href,"/maintenance");
+ const done=nextStep({name:"A",source:"sample",breaches:0,openTasks:0});
+ assert.equal(done.href,"/reports");
+ assert.ok(done.note.includes("does not certify"));
+});

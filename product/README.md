@@ -168,3 +168,8 @@ Three view-only orderings: review workflow (task status, then recorded measureme
 ## Guided cockpit demo candidate (defense consolidation)
 
 Explicit opt-in six-step guided walkthrough of the existing synthetic analysis API, component inspection, measurement review, retained timeline, research predictions and maintenance guidance. No automatic research inference, physical diagnosis, live connection or persisted preview records. Exit and source reset; disabled during live mode. Ported narrowly from #155; current version and newer product features remain intact. Require new product/browser CI. Public smoke remains version-scoped to the previously deployed product until a new deployment is verified.
+
+
+## Defense product branch reconciliation (11 December 2026)
+
+Preserve the 22 public-only workspace/Drive edition and conceptual geometry files exactly from deployed `9edd07b`, together with current main alert ordering and guided demo. The cockpit overlap was styling-only on the deployed side (verified by removing the CSS block and matching the common ancestor byte-for-byte); browser acceptance combines the deployed workspace navigation checks and current guided-tour assertions. This is an integration candidate, not a new deployment until CI and Render verification. No changes to API, models, cloud configuration or dependencies.
