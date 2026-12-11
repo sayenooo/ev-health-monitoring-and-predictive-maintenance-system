@@ -58,7 +58,14 @@ def main():
                 if len(sheets)!=1 or brand in labels or sheets[0].file_size>1024**2:raise ValueError("unexpected label sheet")
                 raw=z.read(sheets[0])
                 book=xlrd.open_workbook(file_contents=raw,on_demand=True)
-                if book.nsheets!=1:raise ValueError("unexpected workbook sheets")
+                # The published curator reads the first worksheet, not a one-sheet workbook.
+                # Inventory every worksheet, but require exact folder coverage for the first.
+                if book.nsheets<1:raise ValueError("missing workbook sheet")
+                sheet_inventory=[]
+                for si in range(book.nsheets):
+                    ws=book.sheet_by_index(si)
+                    nonempty=sum(any(str(v).strip() for v in ws.row_values(ri)) for ri in range(ws.nrows))
+                    sheet_inventory.append(dict(index=si,rows=ws.nrows,columns=ws.ncols,nonempty_rows=nonempty))
                 sheet=book.sheet_by_index(0);mapping={}
                 for i in range(sheet.nrows):
                     v,y=sheet.row_values(i)[:2]
@@ -66,16 +73,16 @@ def main():
                     ident=norm(v)
                     if ident in mapping or y not in (0,1):raise ValueError("invalid binary label inventory")
                     mapping[ident]=int(y)
-                labels[brand]=(mapping,hashlib.sha256(raw).hexdigest())
+                labels[brand]=(mapping,hashlib.sha256(raw).hexdigest(),sheet_inventory)
                 book.release_resources()
         total+=stream.downloaded
     summary={}
     for brand,ids in folders.items():
         if brand not in labels:
             summary[brand]=dict(folders=len(ids),labelled=0,unlabelled=len(ids));continue
-        m,h=labels[brand]
+        m,h,sheet_inventory=labels[brand]
         counts=Counter(m.values())
-        summary[brand]=dict(folders=len(ids),labelled=len(m),label0=counts[0],label1=counts[1],missing_labels=len(ids-set(m)),orphan_labels=len(set(m)-ids),label_member_sha256=h)
+        summary[brand]=dict(folders=len(ids),labelled=len(m),label0=counts[0],label1=counts[1],missing_labels=len(ids-set(m)),orphan_labels=len(set(m)-ids),label_member_sha256=h,workbook_sheets=sheet_inventory,label_sheet_index=0)
         if set(m)!=ids:raise ValueError("label-folder mismatch")
     d=dict(record=RECORD,aggregate_label_inventory=summary,blinded_samples=samples,range_bytes_retrieved=total,
       individual_outcomes_processed_in_runner=True,individual_outcomes_disclosed=False,labels_used_for_selection=False,
