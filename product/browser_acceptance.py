@@ -472,6 +472,38 @@ def run():
                 expect(page.locator("#assistant-export")).to_be_disabled()
                 expect(page.locator("#assistant-queue article")).to_have_count(0)
                 page.evaluate("localStorage.removeItem('healthcar.garage.v1')")
+                page.goto(base+"/cockpit")
+                page.locator("#quick-data").click()
+                page.locator("#live-start").click()
+                expect(page.locator("#source")).to_contain_text("Receiving measurements",timeout=20000)
+                expect(page.locator("#value")).to_contain_text("V")
+                expect(page.locator("#create-task")).to_be_disabled()
+                expect(page.locator("#cockpit-nav [data-view=check]")).to_be_disabled()
+                page.locator("#visual-electrical").click()
+                expect(page.locator("#technical-source")).to_contain_text("Illustrative generated stream")
+                snap("24-live-cockpit")
+                page.locator("#live-stop-hero").click()
+                expect(page.locator("#live-status")).to_have_text("Session deleted.")
+                session=page.request.post(base+"/api/live/sessions",data={"kind":"external_unverified"}).json()
+                url=base+"/api/live/sessions/"+session["session_id"]
+                try:
+                    sent=page.request.post(url+"/samples",headers={"Authorization":"Bearer "+session["write_key"]},data={"t_s":0,"values":{"battery_v":370}})
+                    assert sent.status==201
+                    page.locator("#live-id").fill(session["session_id"])
+                    page.locator("#live-key").fill(session["read_key"])
+                    page.locator("#live-attach").click()
+                    expect(page.locator("#source")).to_contain_text("External sender")
+                    expect(page.locator("#value")).to_have_text("370 V")
+                    page.locator("#components").get_by_role("button",name="Thermal").click()
+                    expect(page.locator("#value")).to_have_text("—")
+                    page.locator("#components").get_by_role("button",name="Battery").click()
+                    expect(page.locator("#value")).to_have_text("—",timeout=16000)
+                    expect(page.locator("#source")).to_contain_text("Stream stale")
+                    page.locator("#live-stop-hero").click()
+                    expect(page.locator("#live-status")).to_contain_text("Detached")
+                    assert page.request.get(url+"/samples",headers={"Authorization":"Bearer "+session["read_key"]}).status==200
+                finally:
+                    page.request.delete(url,headers={"Authorization":"Bearer "+session["write_key"]})
                 assert not errors,errors
                 ctx.close()
                 browser.close()
