@@ -540,6 +540,7 @@ def run():
                         snap("07-mobile")
                 go("/")
                 page.once("dialog", lambda dialog: dialog.accept())
+                page.locator(".hc-danger-zone summary").click()
                 page.locator("#clear-garage").click()
                 expect(page.locator("#hc-reports")).to_have_text("—")
                 response=page.goto(base+"/cockpit")
