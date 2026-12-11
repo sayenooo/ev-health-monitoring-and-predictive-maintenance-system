@@ -1,0 +1,24 @@
+{
+  "schema": "healthcar.external_ev_gate.v1",
+  "candidate": {
+    "source_id": "evbattery_figshare_23301881",
+    "partition": "battery_dataset2"
+  },
+  "task": "battery_a_fault",
+  "claims": {
+    "data_access": "sample_inspected",
+    "license": "reviewed_permitted",
+    "domain": "passenger_ev",
+    "physical_ev_ids": "unknown",
+    "physical_pack_ids": "unknown",
+    "development_overlap": "unknown",
+    "clock": "unknown",
+    "measured_inputs": "unknown",
+    "derived_inputs": "unknown",
+    "label_provenance": "vehicle_binary",
+    "fault_event_dates": "absent",
+    "negative_controls": "unknown",
+    "capacity_reference": "unknown",
+    "target_horizon": "not_frozen"
+  }
+}
