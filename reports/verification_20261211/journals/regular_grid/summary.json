@@ -1,0 +1,116 @@
+{
+  "full_g6_acceptance": false,
+  "groups": [
+    {
+      "component": "charging",
+      "horizon": 0.1,
+      "input_stream_sha256": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1",
+      "journal_sha256": "5ffdfbc8d82c5dae81b70d221712d718f62a0c3e2263b8231a37aacf6bc008c0",
+      "max_gap_seconds": 0.100000001,
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 515,
+      "rollback_exercised": true,
+      "task": "charging_current_response_expectation",
+      "transitions": {
+        "no_review_observed": 510,
+        "unavailable": 5
+      }
+    },
+    {
+      "component": "charging",
+      "horizon": 0,
+      "input_stream_sha256": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1",
+      "journal_sha256": "ae9663c55e525a55b663b78ea6862858b34f633e231f7f0f7be2e5fd44b154a2",
+      "max_gap_seconds": 0.100000001,
+      "original_notifications": 0,
+      "original_reviews": 8,
+      "records": 515,
+      "rollback_exercised": true,
+      "task": "charging_current_response_monitoring",
+      "transitions": {
+        "no_review_observed": 487,
+        "reassessing": 7,
+        "review_closed": 7,
+        "review_continues": 1,
+        "review_opened": 7,
+        "unavailable": 6
+      }
+    },
+    {
+      "component": "thermal",
+      "horizon": 30,
+      "input_stream_sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+      "journal_sha256": "6bc215646d01445372eabad60448049dd72c08d87ca11405ceb1ce612f274f35",
+      "max_gap_seconds": 10,
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 406,
+      "rollback_exercised": true,
+      "task": "coolant_inlet_temperature_forecast",
+      "transitions": {
+        "no_review_observed": 366,
+        "unavailable": 40
+      }
+    },
+    {
+      "component": "thermal",
+      "horizon": 60,
+      "input_stream_sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+      "journal_sha256": "f855bee169f8b9aacfe04b8113174c1960e4c4f77dd7e711463038387c25ab37",
+      "max_gap_seconds": 10,
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 406,
+      "rollback_exercised": true,
+      "task": "coolant_inlet_temperature_forecast",
+      "transitions": {
+        "no_review_observed": 366,
+        "unavailable": 40
+      }
+    },
+    {
+      "component": "thermal",
+      "horizon": 120,
+      "input_stream_sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+      "journal_sha256": "8fbb1831e7e1a690dc716b6f6586a9f841593eba0e1b70db2054903d84d93854",
+      "max_gap_seconds": 10,
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 406,
+      "rollback_exercised": true,
+      "task": "coolant_inlet_temperature_forecast",
+      "transitions": {
+        "no_review_observed": 366,
+        "unavailable": 40
+      }
+    },
+    {
+      "component": "thermal",
+      "horizon": 0,
+      "input_stream_sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+      "journal_sha256": "5b36b23dc88143c77006b4510ddd1b029943084840f16a933888672a5a459bbb",
+      "max_gap_seconds": 10,
+      "original_notifications": 0,
+      "original_reviews": 44,
+      "records": 406,
+      "rollback_exercised": true,
+      "task": "coolant_inlet_temperature_monitoring",
+      "transitions": {
+        "no_review_observed": 240,
+        "reassessing": 41,
+        "review_closed": 31,
+        "review_continues": 13,
+        "review_opened": 31,
+        "suspended_unavailable": 25,
+        "unavailable": 25
+      }
+    }
+  ],
+  "independent_ev_validation": false,
+  "records": 2654,
+  "reference_sha256": "48c9326040277c72193d3c7f28df4fcb9f1fc10b65c029b4808df34f09e7cc61",
+  "scope": "pinned Thermal and Charging A sessions only; uncalibrated review grouping",
+  "source_receipt_sha256": "98b0e2b4f7ea965ec838040093cca2952ccadb96ea23bb656ffba7bbe4e4b07d",
+  "status": "passed"
+}

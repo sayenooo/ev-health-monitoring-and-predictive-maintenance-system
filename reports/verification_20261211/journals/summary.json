@@ -1,0 +1,243 @@
+{
+  "components": {
+    "battery": {
+      "original_notifications": 4,
+      "original_reviews": 20,
+      "records": 555,
+      "unavailable": 8
+    },
+    "charging": {
+      "original_notifications": 0,
+      "original_reviews": 8,
+      "records": 1030,
+      "unavailable": 11
+    },
+    "inverter": {
+      "original_notifications": 0,
+      "original_reviews": 7,
+      "records": 196,
+      "unavailable": 4
+    },
+    "motor": {
+      "original_notifications": 0,
+      "original_reviews": 1,
+      "records": 7552,
+      "unavailable": 35
+    },
+    "thermal": {
+      "original_notifications": 0,
+      "original_reviews": 44,
+      "records": 1624,
+      "unavailable": 170
+    }
+  },
+  "do_not_consume": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "journal_inventory": [
+    {
+      "component": "battery",
+      "journal_sha256": "cf59b8dd778798109305156e5f0347e3a08f0f3a024c6057221fb95b892917e6",
+      "path": "battery/TripA01.sqlite",
+      "records": 100,
+      "source": "TripA01"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "2aac45c05458c2f1f2f115b364506fae54c92e7458b58647fa4195f0ab16a3af",
+      "path": "battery/TripA03.sqlite",
+      "records": 67,
+      "source": "TripA03"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "e68ace95c3ef6547650a71fa88053a585fab65f5297a0ace16492a210186e153",
+      "path": "battery/TripA04.sqlite",
+      "records": 41,
+      "source": "TripA04"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "6d2d960d286fc41261c9b91f0e35750fdf2055f368fce0d61a739aa0d855e2fb",
+      "path": "battery/TripA13.sqlite",
+      "records": 71,
+      "source": "TripA13"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "84dbd18542762c577f1d223c5bc41b1538181255d6e3dd4c32d6b8334879384b",
+      "path": "battery/TripA14.sqlite",
+      "records": 69,
+      "source": "TripA14"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "310509bcdbf04e582f79d82da4556a453bb73c60398eddc3347770ff1767055e",
+      "path": "battery/TripA17.sqlite",
+      "records": 66,
+      "source": "TripA17"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "f3b46d5dfe59a4000203c6e26d1bd2d232c5d0605946bf2f05aff481ea9fd766",
+      "path": "battery/TripA18.sqlite",
+      "records": 88,
+      "source": "TripA18"
+    },
+    {
+      "component": "battery",
+      "journal_sha256": "3836520a1b3b7ffb7e6fa8ccc9dbad26c79c5896571fbbe43c44db6a5031ff7a",
+      "path": "battery/TripA24.sqlite",
+      "records": 53,
+      "source": "TripA24"
+    },
+    {
+      "component": "charging",
+      "journal_sha256": "5ffdfbc8d82c5dae81b70d221712d718f62a0c3e2263b8231a37aacf6bc008c0",
+      "path": "regular_grid/charging-charging_current_response_expectation-0.1.sqlite",
+      "records": 515,
+      "source": "charging"
+    },
+    {
+      "component": "charging",
+      "journal_sha256": "ae9663c55e525a55b663b78ea6862858b34f633e231f7f0f7be2e5fd44b154a2",
+      "path": "regular_grid/charging-charging_current_response_monitoring-0.sqlite",
+      "records": 515,
+      "source": "charging"
+    },
+    {
+      "component": "thermal",
+      "journal_sha256": "8fbb1831e7e1a690dc716b6f6586a9f841593eba0e1b70db2054903d84d93854",
+      "path": "regular_grid/thermal-coolant_inlet_temperature_forecast-120.sqlite",
+      "records": 406,
+      "source": "thermal"
+    },
+    {
+      "component": "thermal",
+      "journal_sha256": "6bc215646d01445372eabad60448049dd72c08d87ca11405ceb1ce612f274f35",
+      "path": "regular_grid/thermal-coolant_inlet_temperature_forecast-30.sqlite",
+      "records": 406,
+      "source": "thermal"
+    },
+    {
+      "component": "thermal",
+      "journal_sha256": "f855bee169f8b9aacfe04b8113174c1960e4c4f77dd7e711463038387c25ab37",
+      "path": "regular_grid/thermal-coolant_inlet_temperature_forecast-60.sqlite",
+      "records": 406,
+      "source": "thermal"
+    },
+    {
+      "component": "thermal",
+      "journal_sha256": "5b36b23dc88143c77006b4510ddd1b029943084840f16a933888672a5a459bbb",
+      "path": "regular_grid/thermal-coolant_inlet_temperature_monitoring-0.sqlite",
+      "records": 406,
+      "source": "thermal"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "91ffce5426beca36d088370151a469920ef94221b206914799b8e71220ba47c5",
+      "path": "sparse/Bearing1_1.sqlite",
+      "records": 2801,
+      "source": "Bearing1_1"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "ea6bf2fbb46a2c23ff2177dddcccff5790ba9fdbfa430afe56829d05703dd4ca",
+      "path": "sparse/Bearing1_2.sqlite",
+      "records": 871,
+      "source": "Bearing1_2"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "af15a41c2060fd9f9dd285de07fe13dbd4c39685ddcbc6092db5a25cc2b3f352",
+      "path": "sparse/Bearing2_1.sqlite",
+      "records": 911,
+      "source": "Bearing2_1"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "d495dd0aec6fa6abc2597d733ce3d0abcb7fa00b7f4287b022a824685fd2fe9b",
+      "path": "sparse/Bearing2_2.sqlite",
+      "records": 797,
+      "source": "Bearing2_2"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "3bc500e540eef266af157f1286418a10d661586407c98817fd6c6c8faa1471e7",
+      "path": "sparse/Bearing3_1.sqlite",
+      "records": 515,
+      "source": "Bearing3_1"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "c42daa12fcd474265535614ff648111468bb8ae030de6843546a484d29bf51d6",
+      "path": "sparse/Bearing3_2.sqlite",
+      "records": 1637,
+      "source": "Bearing3_2"
+    },
+    {
+      "component": "inverter",
+      "journal_sha256": "a682fc28c79afe7230a8473f76117049b01196c5856ba688f69ee0be8c0a6723",
+      "path": "sparse/inverter.sqlite",
+      "records": 196,
+      "source": "inverter"
+    },
+    {
+      "component": "motor",
+      "journal_sha256": "7eca13fe41d5262ec7b3efbd9745796f64543f8568d493733829f37464c5149d",
+      "path": "sparse/motor.sqlite",
+      "records": 20,
+      "source": "motor"
+    }
+  ],
+  "journals": 22,
+  "reference_sha256": "48c9326040277c72193d3c7f28df4fcb9f1fc10b65c029b4808df34f09e7cc61",
+  "schema_version": "healthcar.unified_journal_audit.v1",
+  "scope": "18 pinned source streams; 14 regular-grid journals and 8 sparse histories",
+  "source_hashes": {
+    "Bearing1_1": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e",
+    "Bearing1_2": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2",
+    "Bearing2_1": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45",
+    "Bearing2_2": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe",
+    "Bearing3_1": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966",
+    "Bearing3_2": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f",
+    "TripA01": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07",
+    "TripA03": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f",
+    "TripA04": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37",
+    "TripA13": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a",
+    "TripA14": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36",
+    "TripA17": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02",
+    "TripA18": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a",
+    "TripA24": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20",
+    "charging": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1",
+    "inverter": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024",
+    "motor": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448",
+    "thermal": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179"
+  },
+  "source_receipt_sha256": "98b0e2b4f7ea965ec838040093cca2952ccadb96ea23bb656ffba7bbe4e4b07d",
+  "source_streams": 18,
+  "stages": {
+    "battery": {
+      "journals": 8,
+      "receipt_sha256": "34e90dfb348fdbf8f39877d75306ef83de011dd05a338950b6bd9c8d659e140a",
+      "records": 555
+    },
+    "regular_grid": {
+      "journals": 6,
+      "receipt_sha256": "994a5027fa2b7f3c370da3e67aa637f6fd52b7c262ae9d40af6ff46f091805cc",
+      "records": 2654
+    },
+    "sparse": {
+      "journals": 8,
+      "receipt_sha256": "7e41ba386ae8b1e0a9e223fc7b5cbb18b31d0a3b4e555031a74c4b41e3cbbea4",
+      "records": 7748
+    }
+  },
+  "status": "passed",
+  "totals": {
+    "original_notifications": 4,
+    "original_reviews": 80,
+    "records": 10957,
+    "unavailable": 228
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip",
+    "status": 403,
+    "length": null,
+    "type": "application/xml"
+  },
+  {
+    "url": "https://web.calce.umd.edu/batteries/data/CS2_35.zip",
+    "status": 200,
+    "length": "37056519",
+    "type": "application/zip"
+  },
+  {
+    "url": "https://web.calce.umd.edu/batteries/data/CS2_36.zip",
+    "status": 200,
+    "length": "37881685",
+    "type": "application/zip"
+  }
+]

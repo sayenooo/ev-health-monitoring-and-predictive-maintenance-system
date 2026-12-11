@@ -4,12 +4,20 @@
 
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
+## Submission for instructor review
+
+Start with the [submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) for the report, original plans, demo code, reproduction commands and remaining delivery items.
+
+The [11 December evidence package](reports/verification_20261211/README.md) contains actual logs and hash-linked receipts from revision `2517bbc`. It records 1,132 Python tests, 91 dashboard checks, 12 browser groups, and a passed five-archive run with 18 source streams and 22 journals. Later product revisions have their own CI records.
+
+Battery B acceptance is partial. INL meets its scoped criteria on four VINs. NASA equals drift at +1 cycle and has higher MAE at +5/+10 cycles. Full G5/G6 and independent EV acceptance remain open.
+
 ## Start here — research prototype · reviewed 10 December 2026
 
 | Deliverable | Link |
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
-| Academic research report | [Final academic report candidate (English · 10 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Academic research report | [Final academic report candidate (English · 11 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
 | Final defense presentation | [Historical PowerPoint (10 slides; update pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |

@@ -1,0 +1,741 @@
+{
+  "do_not_consume": false,
+  "g5_full_acceptance": false,
+  "independent_ev_validation": false,
+  "parent_workflow_sha256": "777164ae1df0f73de30994e7538ab94849999f8aadc9f4dd39a0c43e3c169eb5",
+  "provenance": "derived from completed pinned combined workflow; byte-preserving bridge, not a new inference run",
+  "schema_version": "healthcar.source_scenario_result.v1",
+  "sources": [
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing1_1",
+      "receipt": {
+        "available": 2791,
+        "bearing_id": "Bearing1_1",
+        "calibration_bearings": [
+          "Bearing3_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "8b4147eb0313053554abb37bbfea2b1da5a8c2e78e1c3d4265bd7474712ebfce",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.054738020823429795,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 2801,
+        "result_jsonl_sha256": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "e7ae7270e022d550fa20862a7db168d54e74173398bfa98389cf65738a8db961",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 10
+      },
+      "receipt_sha256": "1144bf4746ddce45672994d87dc851b271fb5cd2fc8e53e79b00f54d20a92cf0",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e"
+      }
+    },
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing1_2",
+      "receipt": {
+        "available": 866,
+        "bearing_id": "Bearing1_2",
+        "calibration_bearings": [
+          "Bearing3_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "1b109afa4678ee405311a23e928f1a810dce91022ea7bea4fe39523b629627b5",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.054738020823429795,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 871,
+        "result_jsonl_sha256": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "a87d47bca3ad8cace3fe5eee13ae6a82f91d9c912f829c79c56ee8b5bc49de9f",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 5
+      },
+      "receipt_sha256": "8344d1854e99c64a6b78470d9c81f9177163bdc9d86cf1b2bb34e578518a3c13",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2"
+      }
+    },
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing2_1",
+      "receipt": {
+        "available": 906,
+        "bearing_id": "Bearing2_1",
+        "calibration_bearings": [
+          "Bearing3_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "d00c79ad33e076363ad3d2a4639c06bedba4a952b68743956beaf102b6621673",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.054738020823429795,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 911,
+        "result_jsonl_sha256": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "3c916500b1e3a2d23b6b9c61b8eb536950c7f09819472b4bf669630b4a325202",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 5
+      },
+      "receipt_sha256": "2c39e61fa7b520521158c74321307d4a261e1240c83069e828bdc4a18611bb2e",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45"
+      }
+    },
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing2_2",
+      "receipt": {
+        "available": 792,
+        "bearing_id": "Bearing2_2",
+        "calibration_bearings": [
+          "Bearing3_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "a8c379902f4352e19da73193f8c9760c99c943236839d866ef5dc6b335124df6",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.054738020823429795,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 797,
+        "result_jsonl_sha256": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "cd2e45ee0e532ce540dd9a9a974970ac81d34c26578db8398e268fdf36931ee6",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 5
+      },
+      "receipt_sha256": "18afa4308bc4cd2a94eb2004b0f5316faae06481162803bee418dcffd498513f",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe"
+      }
+    },
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing3_1",
+      "receipt": {
+        "available": 510,
+        "bearing_id": "Bearing3_1",
+        "calibration_bearings": [
+          "Bearing2_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "65f6781ad427339845a01d9bb2c5236680c9475c120708999874c452bddb8862",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.06974329374974486,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 515,
+        "result_jsonl_sha256": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "af3cd0bd3e7415944db0b59531cc852ff4dbeab475341d3f1b1a85f9b0572b6f",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 5
+      },
+      "receipt_sha256": "6e435a55974a78a6c01195dd0f9fa1a8f6d7fd1ce35fc2c25e2ce6fb38e6c043",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966"
+      }
+    },
+    {
+      "adapter": "motor_persistence",
+      "id": "Bearing3_2",
+      "receipt": {
+        "available": 1632,
+        "bearing_id": "Bearing3_2",
+        "calibration_bearings": [
+          "Bearing2_2"
+        ],
+        "forecast_policy": "persistence",
+        "future_vibration_truth_as_input": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "original_frozen_model_sha256_verified": "b3a350a9a2a684943c09ee6190a3b4b1d337b87263f3b7178f61b38e5d90ceb9",
+        "original_motor_zip_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "original_source_table_sha256_verified": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+        "persistence_radius_log": 0.06974329374974486,
+        "physically_validated_EV_failure_probability": false,
+        "raw_waveforms_independently_reprocessed": false,
+        "records": 1637,
+        "result_jsonl_sha256": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f",
+        "schema_version": "healthcar.g5_motor_pronostia_new_input_result.v1",
+        "source_bearing_is_road_EV_motor": false,
+        "source_csv_sha256_verified": "8f2766d6a4423ad3ab86eed6498eaada657631be7562e01bf1229ab6e213cda8",
+        "status": "passed",
+        "task": "future_vibration_indicator",
+        "unavailable": 5
+      },
+      "receipt_sha256": "ba10aa2081b70f815ba598aa050e794deb4a84d6384987cd31cd9634be32ddfa",
+      "streams": {
+        "pronostia_new_input_results.jsonl": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA01",
+      "receipt": {
+        "available": 99,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 100,
+          "verified_original_complete_10s_windows": 100,
+          "verified_original_git_blob_sha": "f03f283b51ab4bbdf6980f2d27eebd8251b0ed54",
+          "verified_original_raw_sample_rows": 10090,
+          "verified_raw_trip": "TripA01"
+        },
+        "records": 100,
+        "research_notifications": 0,
+        "runtime_results_sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "ddfd4b4105d6d8bf755f2562496fc108239706d5c8efea2a00de9a4966a14e45",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA01",
+        "unavailable": 1
+      },
+      "receipt_sha256": "a6b6e5d9d21b31bc198b2380c209972a8f8a19a99f92cf289c7502cf03be286c",
+      "streams": {
+        "battery_new_input_results.jsonl": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA03",
+      "receipt": {
+        "available": 66,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 67,
+          "verified_original_complete_10s_windows": 67,
+          "verified_original_git_blob_sha": "f437ea8302876b75bedabd867892f15a5d779a24",
+          "verified_original_raw_sample_rows": 6706,
+          "verified_raw_trip": "TripA03"
+        },
+        "records": 67,
+        "research_notifications": 1,
+        "runtime_results_sha256": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "4ee3d40c3802ff9690d7ea54f64ecf0cdff7e9375ddd0dde2ac782d54ce4c7a0",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA03",
+        "unavailable": 1
+      },
+      "receipt_sha256": "828acedfa8455169c6204efc682ea861c66fa50ed3021457fded95dd55690bfd",
+      "streams": {
+        "battery_new_input_results.jsonl": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA04",
+      "receipt": {
+        "available": 40,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 41,
+          "verified_original_complete_10s_windows": 41,
+          "verified_original_git_blob_sha": "9792bf140ab772686d9e156b3d975ee3b754c623",
+          "verified_original_raw_sample_rows": 4124,
+          "verified_raw_trip": "TripA04"
+        },
+        "records": 41,
+        "research_notifications": 1,
+        "runtime_results_sha256": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "6b800f970e67dd7f52a574a0afbb98387188b86a4e6a0107dfc7b3f4415d9be7",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA04",
+        "unavailable": 1
+      },
+      "receipt_sha256": "b94546aaf7cc201cf3c0424b84c03cfb27cba2bc782d64d96b8d43288e98f486",
+      "streams": {
+        "battery_new_input_results.jsonl": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA13",
+      "receipt": {
+        "available": 70,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 71,
+          "verified_original_complete_10s_windows": 71,
+          "verified_original_git_blob_sha": "eb529c1a99f511620c73a59ba91118233bfba7c6",
+          "verified_original_raw_sample_rows": 7160,
+          "verified_raw_trip": "TripA13"
+        },
+        "records": 71,
+        "research_notifications": 0,
+        "runtime_results_sha256": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "dca17db32c232614d7a148cf156c87b16d7e4b2ba7c86336d5c67516e0925eab",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA13",
+        "unavailable": 1
+      },
+      "receipt_sha256": "d11082c5e51896433c18d9a9a234e8c488def4fbd41833f02008ddb1374812e3",
+      "streams": {
+        "battery_new_input_results.jsonl": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA14",
+      "receipt": {
+        "available": 68,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 69,
+          "verified_original_complete_10s_windows": 69,
+          "verified_original_git_blob_sha": "490a642805d4705401c302ce4b74dc072feae00e",
+          "verified_original_raw_sample_rows": 6946,
+          "verified_raw_trip": "TripA14"
+        },
+        "records": 69,
+        "research_notifications": 0,
+        "runtime_results_sha256": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "a67f0adee96284cfb49fe580bb4c3ddc62e47ae7f7358f6c01c99d2e27fd7754",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA14",
+        "unavailable": 1
+      },
+      "receipt_sha256": "98344a568b0ff86bf32a9b5a03ec5709c4cc06aacbad5d73e81edcb7cda3b7aa",
+      "streams": {
+        "battery_new_input_results.jsonl": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA17",
+      "receipt": {
+        "available": 65,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 66,
+          "verified_original_complete_10s_windows": 66,
+          "verified_original_git_blob_sha": "87940268b5d8827ca9020e1210e569ea81c7f9b2",
+          "verified_original_raw_sample_rows": 6687,
+          "verified_raw_trip": "TripA17"
+        },
+        "records": 66,
+        "research_notifications": 1,
+        "runtime_results_sha256": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "959daa6be718e7f3f5f5db64c7027d3d4cad80fe5bada5bfdba07346f63a1050",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA17",
+        "unavailable": 1
+      },
+      "receipt_sha256": "071370b9605196505013c39e0a23895825c595b56a76ee19f65ebe2b5a36546c",
+      "streams": {
+        "battery_new_input_results.jsonl": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA18",
+      "receipt": {
+        "available": 87,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 88,
+          "verified_original_complete_10s_windows": 88,
+          "verified_original_git_blob_sha": "4c2d8dd2307bdab591cf14126aa1ff29d1e388d6",
+          "verified_original_raw_sample_rows": 8808,
+          "verified_raw_trip": "TripA18"
+        },
+        "records": 88,
+        "research_notifications": 0,
+        "runtime_results_sha256": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "26566c721235ab03fd082963e6ba442901e31b5e46c7c808d9dec30a31f4532f",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA18",
+        "unavailable": 1
+      },
+      "receipt_sha256": "0c7e7926e075d0644fef85f1b6fc82d28e64108547140315416f22285bc6e2b4",
+      "streams": {
+        "battery_new_input_results.jsonl": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a"
+      }
+    },
+    {
+      "adapter": "battery_electrical",
+      "id": "TripA24",
+      "receipt": {
+        "available": 52,
+        "component": "battery",
+        "frozen_model_artifact_sha256": "6a3016bd324d38681d99fb69709836741387b2b9f0b0793953a5e5c392dd15b2",
+        "fully_integrated": false,
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_means_raw_sample_provenance_verified": true,
+        "model_version": "battery_execution_v1",
+        "no_automated_physical_fault_diagnosis": true,
+        "not_supported": [
+          "arbitrary EV/VIN",
+          "raw 10Hz ingestion",
+          "lab SOH",
+          "other component models",
+          "fault probability"
+        ],
+        "original_model_package_sha256_verified": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+        "raw_source_window_audit": {
+          "comparison_absolute_tolerance": 1e-09,
+          "comparison_relative_tolerance": 1e-12,
+          "independent_ev_validation": false,
+          "input_means_raw_sample_provenance_verified": true,
+          "input_physical_ev_identity_independently_verified": false,
+          "matched_submitted_windows": 53,
+          "verified_original_complete_10s_windows": 53,
+          "verified_original_git_blob_sha": "fe44129362d10c170a2d8a866263eb77afc0e963",
+          "verified_original_raw_sample_rows": 5322,
+          "verified_raw_trip": "TripA24"
+        },
+        "records": 53,
+        "research_notifications": 1,
+        "runtime_results_sha256": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20",
+        "same_physical_ev_across_sources": false,
+        "schema_version": "healthcar.g5_bmw_new_input_result.v1",
+        "source_asset_id_unverified": true,
+        "source_input_bytes_sha256_verified": "01f22f7defd13fa3c48d4cb5664d5795d94ded6ccdf9374b53417f49b80b76aa",
+        "status": "passed",
+        "task": "voltage_monitoring",
+        "trip_id": "TripA24",
+        "unavailable": 1
+      },
+      "receipt_sha256": "d5c27514efa70cc96accc4df263b747352963a918a81c843df7519d5e03dd215",
+      "streams": {
+        "battery_new_input_results.jsonl": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20"
+      }
+    },
+    {
+      "adapter": "charging",
+      "id": "charging",
+      "receipt": {
+        "available": 1019,
+        "charging_session_technical_risk_included": false,
+        "completed_snapshots": 515,
+        "frozen_model_member_sha256_verified": "5163093cd6f0f9b1dc690ffaba309d8471bfbb0a2d4a5d2a3125c017e5932af1",
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "independent_ev_fault_validation": false,
+        "input_quality_states": {
+          "ok": 510,
+          "warmup": 5
+        },
+        "input_sha256_verified": "b3cb11da0e8e9af26839f44851fac67619571d62753d53daf1a47d1ce00bbd53",
+        "normalized_results": 1030,
+        "original_charging_zip_sha256_verified": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+        "original_grid_sha256_verified": "e5598a49be5c4584e7c1329a38712ffbb53dc8a7a88cf127e50d1174bf198cd3",
+        "physical_ev_battery_or_charger_failure_probability": false,
+        "research_notifications": 0,
+        "result_jsonl_bytes": 1549499,
+        "result_jsonl_sha256": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1",
+        "schema_version": "healthcar.g5_charging_current_new_input_result.v1",
+        "source_id": "OSF94gkc:a190794aa4b97dcfacbcf5f4a9e90744b995c4573ad49617b143b036f4284da0",
+        "source_output_atomically_committed": true,
+        "status": "passed",
+        "trial_id": "cf63023d81cb5eab",
+        "unavailable": 11
+      },
+      "receipt_sha256": "1b571c4590e10f49b9ef256d99f170aa6139899064b386e0a07ad172f7b3cd9e",
+      "streams": {
+        "charging_current_results.jsonl": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1"
+      }
+    },
+    {
+      "adapter": "inverter",
+      "id": "inverter",
+      "receipt": {
+        "available": 192,
+        "both_tasks_source_session_atomic": true,
+        "device_id": "Device2",
+        "frozen_model_member_sha256_verified": "4d0e94cb44700de266ce55ae47c5f17ea37abbc4db8b294c1e49144fdce2a34f",
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "independent_EV_inverter_validated": false,
+        "input_csv_sha256_verified": "a34acc626fe59e10714463f1b282dc0120fd7349f17a8fa1842068deaaa4ff06",
+        "original_archive_sha256_verified": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+        "raw_waveform_features_recomputed": false,
+        "records": 98,
+        "research_notifications": 0,
+        "result_jsonl_sha256": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024",
+        "results": 196,
+        "schema_version": "healthcar.g5_inverter_new_input_result.v1",
+        "session_id": "Device2  1",
+        "source_cohort_sha256_verified": "29714916e1a61e63839ba940e7a1fa989197c65493cb992209ed209d2dfe7d34",
+        "status": "passed",
+        "unavailable": 4
+      },
+      "receipt_sha256": "56a64abf1ffebc3b00af12ca7823bd41ffa4d60f59329f3b7d6fff5fadeae936",
+      "streams": {
+        "inverter_new_input_results.jsonl": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024"
+      }
+    },
+    {
+      "adapter": "motor",
+      "id": "motor",
+      "receipt": {
+        "bearing_id": "K001",
+        "frozen_model_sha256_verified": "d4a517d5fff59df596572f831f4633afb3234c1cc2288181c31001867283abe0",
+        "full_g5_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "independent_physical_EV_bearings_validated": false,
+        "input_sha256_verified": "aa0f6a59ef4914926435cedafd7bd2c2bf73f8acca96501a3b7caee90efac92d",
+        "original_motor_package_sha256_verified": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+        "raw_waveform_provenance_recomputed": false,
+        "records": 20,
+        "research_notifications": 0,
+        "review_records": 1,
+        "runtime_jsonl_sha256": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448",
+        "schema_version": "healthcar.g5_motor_paderborn_new_input_result.v1",
+        "source_feature_rows_verified": 20,
+        "source_scope": "historical_Paderborn_laboratory_bearing_only",
+        "source_table_sha256_verified": "089456f7019a29791e508f2e6f2e4fea22f4879556e3c4f77c6c61e1a583410b",
+        "status": "passed",
+        "task": "bearing_condition_monitoring"
+      },
+      "receipt_sha256": "d391378a4c1800ac88ffdd595e6c59519033a565f0cbff5a6624c88c4410f1a4",
+      "streams": {
+        "motor_new_input_results.jsonl": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448"
+      }
+    },
+    {
+      "adapter": "thermal",
+      "id": "thermal",
+      "receipt": {
+        "asset_id": "CUP2",
+        "available": 1454,
+        "completed_snapshots": 406,
+        "frozen_horizon_model_sha256_verified": {
+          "10": "dd248e55eb8076cd176f76bb4bed79c606d9c8b94adf1168e7877aa681702073",
+          "120": "3e4cb86ad648e6a39143507177410449f60a5e49e791eebef9f1b26c322146f4",
+          "30": "881eef159d6fed492d977d06f780935aaa34933fa929a8ae9217b681c3a756fd",
+          "60": "171466ca9b8dfea32e04690fd5817ee4678ef2b35c93545c4ac55a618ac7d2bc"
+        },
+        "g5_full_acceptance": false,
+        "g6_independent_ev_acceptance": false,
+        "input_csv_sha256_verified": "647998c2b9ed3f41b9e04b2467a95aa6f1fcda09cb1e20631cb0a29e295a8e6d",
+        "input_quality_states": {
+          "insufficient_data": 10,
+          "ok": 366,
+          "warmup": 30
+        },
+        "normalized_results": 1624,
+        "original_package_sha256_verified": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+        "output_streamed_atomically_after_full_count_verified": true,
+        "physical_EV_cooling_faults_validated": false,
+        "raw_source_waveforms_or_original_parquet_rebuilt": false,
+        "research_notifications": 0,
+        "result_jsonl_bytes": 2272392,
+        "result_jsonl_sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+        "schema_version": "healthcar.g5_thermal_new_input_result.v1",
+        "session_id": "CUP2_00305",
+        "source_grid_sha256_verified": "a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe",
+        "status": "passed",
+        "unavailable": 170
+      },
+      "receipt_sha256": "f95213d984b1e307f5b411b3819954b4572a050dd83bfc29ab042bbe56471a5a",
+      "streams": {
+        "thermal_new_input_results.jsonl": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179"
+      }
+    }
+  ],
+  "status": "passed"
+}

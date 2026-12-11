@@ -1,0 +1,35 @@
+Source verified: TripA01 100
+Source verified: TripA03 67
+Source verified: TripA04 41
+Source verified: TripA13 71
+Source verified: TripA14 69
+Source verified: TripA17 66
+Source verified: TripA18 88
+Source verified: Bearing1_1 2801
+Source verified: TripA24 53
+Source verified: Bearing2_1 911
+Source verified: Bearing1_2 871
+Source verified: Bearing2_2 797
+Source verified: Bearing3_1 515
+Source verified: motor 20
+Source verified: Bearing3_2 1637
+Source verified: inverter 196
+Source verified: thermal 1624
+Source verified: charging 1030
+NASA verified
+charging_a verified
+charging_b verified
+{
+  "schema_version": "healthcar.final_research_run.v1",
+  "status": "passed",
+  "do_not_consume": false,
+  "workflow_sha256": "777164ae1df0f73de30994e7538ab94849999f8aadc9f4dd39a0c43e3c169eb5",
+  "bridge_sha256": "98b0e2b4f7ea965ec838040093cca2952ccadb96ea23bb656ffba7bbe4e4b07d",
+  "journal_sha256": "86ead4da5e086cf48a6a438b126d11741504ffa6bc5d67c52d2985aee5067a02",
+  "journal_receipt": "journals/summary.json",
+  "source_streams": 18,
+  "journals": 22,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}

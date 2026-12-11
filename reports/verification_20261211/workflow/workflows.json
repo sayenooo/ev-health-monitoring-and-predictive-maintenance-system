@@ -1,0 +1,230 @@
+{
+  "status": "passed",
+  "scope": "uninterrupted archive research replay: source adapters, NASA frozen forecast adaptation, pinned Charging A/B actual runtimes; not original focused Parquet verifier or field validation",
+  "archives": {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+  },
+  "source": {
+    "matched_streams": 18,
+    "totals": {
+      "records": 10957,
+      "available": 10729,
+      "unavailable": 228,
+      "reviews": 80,
+      "notifications": 4
+    },
+    "streams": {
+      "TripA01": {
+        "sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07",
+        "counts": {
+          "records": 100,
+          "available": 99,
+          "unavailable": 1,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "TripA03": {
+        "sha256": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f",
+        "counts": {
+          "records": 67,
+          "available": 66,
+          "unavailable": 1,
+          "reviews": 5,
+          "notifications": 1
+        }
+      },
+      "TripA04": {
+        "sha256": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37",
+        "counts": {
+          "records": 41,
+          "available": 40,
+          "unavailable": 1,
+          "reviews": 6,
+          "notifications": 1
+        }
+      },
+      "TripA13": {
+        "sha256": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a",
+        "counts": {
+          "records": 71,
+          "available": 70,
+          "unavailable": 1,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "TripA14": {
+        "sha256": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36",
+        "counts": {
+          "records": 69,
+          "available": 68,
+          "unavailable": 1,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "TripA17": {
+        "sha256": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02",
+        "counts": {
+          "records": 66,
+          "available": 65,
+          "unavailable": 1,
+          "reviews": 4,
+          "notifications": 1
+        }
+      },
+      "TripA18": {
+        "sha256": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a",
+        "counts": {
+          "records": 88,
+          "available": 87,
+          "unavailable": 1,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "TripA24": {
+        "sha256": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20",
+        "counts": {
+          "records": 53,
+          "available": 52,
+          "unavailable": 1,
+          "reviews": 5,
+          "notifications": 1
+        }
+      },
+      "Bearing1_1": {
+        "sha256": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e",
+        "counts": {
+          "records": 2801,
+          "available": 2791,
+          "unavailable": 10,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "Bearing1_2": {
+        "sha256": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2",
+        "counts": {
+          "records": 871,
+          "available": 866,
+          "unavailable": 5,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "Bearing2_1": {
+        "sha256": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45",
+        "counts": {
+          "records": 911,
+          "available": 906,
+          "unavailable": 5,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "Bearing2_2": {
+        "sha256": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe",
+        "counts": {
+          "records": 797,
+          "available": 792,
+          "unavailable": 5,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "Bearing3_1": {
+        "sha256": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966",
+        "counts": {
+          "records": 515,
+          "available": 510,
+          "unavailable": 5,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "Bearing3_2": {
+        "sha256": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f",
+        "counts": {
+          "records": 1637,
+          "available": 1632,
+          "unavailable": 5,
+          "reviews": 0,
+          "notifications": 0
+        }
+      },
+      "motor": {
+        "sha256": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448",
+        "counts": {
+          "records": 20,
+          "available": 20,
+          "unavailable": 0,
+          "reviews": 1,
+          "notifications": 0
+        }
+      },
+      "inverter": {
+        "sha256": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024",
+        "counts": {
+          "records": 196,
+          "available": 192,
+          "unavailable": 4,
+          "reviews": 7,
+          "notifications": 0
+        }
+      },
+      "thermal": {
+        "sha256": "1f23cf735faa1b54e3d2c0fddf992443ed38e2d49bcffc7af4ff5bb244485179",
+        "counts": {
+          "records": 1624,
+          "available": 1454,
+          "unavailable": 170,
+          "reviews": 44,
+          "notifications": 0
+        }
+      },
+      "charging": {
+        "sha256": "8cdd1d5828e4dd468507127a8e675e1b2cf10bdab9567869738dadb4c7ecfec1",
+        "counts": {
+          "records": 1030,
+          "available": 1019,
+          "unavailable": 11,
+          "reviews": 8,
+          "notifications": 0
+        }
+      }
+    }
+  },
+  "nasa": {
+    "input_git_blob": "f81e5cec140a292f8deb8a801433d2066d11f782",
+    "forecast_rows": 1784,
+    "policy_rows": 7136,
+    "hashes": {
+      "policy_summary.csv": "67fea4eb57eb4063fe51f01bdefac9c936f9584c46aedc4dc74def8a97d03770",
+      "prequential_predictions.csv": "9f6435ee7573ae192aa7392612c5fefca8020516030f972aec4dbf665609634b"
+    }
+  },
+  "charging": {
+    "current_records": 404488,
+    "session_records": 155841,
+    "total_records": 560329,
+    "combined_runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b",
+    "historical_digest_matches": true,
+    "notifications": 15020
+  },
+  "stage_seconds": {
+    "sources": 40.599998252000205,
+    "nasa": 0.46996556299995973,
+    "charging_a": 48.83185421100006,
+    "charging_b": 53.4058938390001
+  },
+  "total_seconds": 147.42650889800007,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}

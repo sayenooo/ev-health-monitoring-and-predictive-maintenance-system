@@ -1,11 +1,9 @@
 # HealthCar: EV Health Monitoring and Predictive Maintenance System
-**Big Data Analysis & Prediction Project — final academic report candidate, revised 10 December 2026**
+**Big Data Analysis & Prediction Project — final academic report candidate, revised 11 December 2026**
 
 ## Abstract
 
-Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. A subsequent uninterrupted archive replay reproduced all 18 source hashes, both NASA adaptation tables and 560,329 Charging runtime outputs in 96.83 seconds. On 10 December, all 18 source streams were regenerated in separate invocations, and a local harness using the committed journal modules verified 22 durable SQLite histories against the resulting 10,957 records. The work establishes a reproducible, bounded research prototype rather than independently validated physical EV fault diagnosis.
-
-**Release scope:** the subsequent F07 continuous runner and controlled restart evidence supersede the earlier separate-invocation checkpoint in the abstract. The external evaluation utilities were implemented and tested after these archive experiments; they have not produced new independent model scores.
+Electric vehicle (EV) monitoring involves heterogeneous measurements, different physical components, and prediction targets with different time scales. HealthCar investigates five domains — battery, motor, inverter, thermal management and charging — through ten research branches: component monitoring (A) and predictive maintenance (B). Source-specific models are compared with baselines, and available outputs are normalized into a common result contract without treating unrelated laboratory devices, vehicles and charging stations as one vehicle. Promising results include a 34.1% reduction in 120-second coolant-temperature forecast MAE and improved reference-capacity prediction on four INL vehicle identifiers. Several other learned approaches did not meet their improvement criteria. The engineering prototype supports offline source-separated replay, explicit missing-data states, traceable review decisions and a browser-based evidence dashboard. The declared December Linux prototype passed hosted research checks and headless Chromium acceptance on documented revisions. The 10 December continuous F07 archive run verified 18 source hashes, both NASA adaptation tables, 560,329 Charging results and 22 SQLite histories with rollback checks. Its computational workflow took 105.83 seconds, with approximately 109.93 seconds including the bridge and journal audit. An early-interruption and fresh-restart check also passed within the declared Linux scenario. The 11 December local reproduction is recorded at the end of this report. These timings describe batch archive processing. Full G5, full G6 and independent EV validation remain open. The external evaluation utilities await eligible independent data and scores.
 
 ## 1. Introduction and research objectives
 
@@ -55,16 +53,18 @@ Regression studies are assessed with task-appropriate error measures and simple 
 
 | Branch | Evaluation result | Interpretation |
 |---|---|---|
-| Battery A | BMW voltage MAE 1.420 V vs electrical Ridge 1.143 V; NC2023 v11 recall/FPR: 70.00/7.74%, 56.25/6.06%, 66.67/7.69% | BMW candidate loses to reference; only first v11 profile meets all primary gates |
-| Battery B | NASA one-recorded-cycle SOH MAE 0.4687 percentage points vs persistence 0.5660 (equal to drift); INL reference capacity MAE 2.304 Ah vs persistence 4.200 Ah | Capacity forecasting within specific domains, not live pack SOH or failure date |
-| Motor A | Held-out macro F1: vibration 0.748, current 0.631, runtime fusion 0.619 | Laboratory condition classification |
+| Battery A | BMW voltage MAE 1.420 V vs electrical Ridge 1.143 V; NC2023 v14 development recall: 63.33%, 62.50%, 66.67%; FPR: 7.74%, 6.06%, 8.79% | BMW candidate loses to Ridge. All three v14 profiles fall below the 70% recall gate |
+| Battery B | NASA one-recorded-cycle SOH MAE 0.4687 percentage points vs persistence 0.5660 (equal to drift); INL reference capacity MAE 2.304 Ah vs persistence 4.200 Ah | INL meets its scoped improvement criteria on four VINs; the eight-VIN target remains open. NASA ties drift at +1 cycle and has higher MAE at +5/+10 cycles. Battery B acceptance remains partial |
+| Motor A | Held-out macro F1: vibration 0.748, current 0.631, runtime fusion 0.619 | Laboratory classification. Matching mean-fold gains exceed the +0.05 absolute F1 criterion for vibration and fusion; current-only gain is negative. Pooled F1 uses a different aggregation |
 | Motor B | +300 s log1p RMS MAE 0.04732 vs reference 0.04069; nominal 90% interval coverage 81.8% | Negative candidate comparison; not RUL |
 | Inverter A | Vce MAE 0.1240 vs 0.1265 V; coverage 80.9% | Improvement below 5% criterion |
 | Inverter B | +60 s Vce MAE 0.1234 V, persistence selected in every fold | Laboratory forecast, not physical failure |
 | Thermal A | 10 s MAE 0.286 vs 0.292 degrees C | Improvement below 5% criterion |
-| Thermal B | MAE reductions 17.2%, 25.9%, 34.1% at +30/+60/+120 s | Useful temperature forecasting; cooling fault diagnosis not established |
+| Thermal B | MAE reductions 17.2%, 25.9%, 34.1% at +30/+60/+120 s | MAE criterion met at all three horizons. Coverage is 89.12%, 89.34%, 91.88%; only 56.20% of potential +120 s outcome pairs are evaluable. Cooling-fault validation remains open |
 | Charging A | Current MAE 0.1083 vs 0.1100 A | Improvement below 5% criterion |
-| Charging B | Brier 0.08010 vs 0.09096; precision 51.1%, recall 42.3% | Forecast of technical termination code; not physical failure |
+| Charging B | Brier 0.08010 vs 0.09096; precision 51.1%, recall 42.3% | Session-start technical termination risk meets the Brier criterion. Independent-network validation and within-session forecasting remain open |
+
+Acceptance is reported for each target, baseline and evaluation protocol. Battery B has a positive INL reference-capacity result on four VINs. On NASA, the selected procedure equals drift at +1 cycle and has higher error at +5 and +10 cycles. The laboratory SOH study therefore provides no improvement over drift. Motor A uses an absolute macro-F1 improvement criterion, with mean-fold and pooled metrics reported separately. [Protocol threshold evidence](../reports/g5_source_scenario_20261204/protocol_threshold_trace.md).
 
 The INL reference-capacity study spans tested horizons of 216–406 days. The Charging B Brier improvement is 11.94% as recorded in the component milestone report; all 92 test stations were seen in training. These outcomes cannot be combined into a vehicle-level accuracy because their targets, units and source domains differ.
 
@@ -77,7 +77,7 @@ The v11 profile-specific models were fitted and replayed on 347 known developmen
 | Brand 2 | 62.50% | 6.06% | 0.7595 | 0.6814 |
 | Brand 3 | 77.78% | 6.59% | 0.9505 | 0.5163 |
 
-The brand2 recall target of 70% remains unmet by the preregistered primary selection. Brand3 meets its numerical development gates. Brand1 was not evaluated in v13. A post-hoc standalone brand2 transient-logistic result is not promoted on the basis of outer evaluation outcomes. These experiments are documented in separate draft PRs #37–39; they are not a replacement model integrated into RC1.
+In this historical v13 experiment, the Brand2 recall target of 70% was unmet and Brand3 met its numerical development gates. Brand1 was not evaluated in v13. The later v14 results in Section 4.5 fail recall in all three profiles. A post-hoc standalone brand2 transient-logistic result is not promoted on the basis of outer evaluation outcomes. These experiments are documented in separate draft PRs #37–39; they are not a replacement model integrated into RC1.
 
 ### 4.2 Extended uncertainty and error analysis
 
@@ -237,7 +237,7 @@ Evidence: [role-aware replay](../reports/g5_role_aware_replay_20261208/README.md
 
 ### 6.7 Opt-in episode journal (10 December)
 
-A separate single-stream, gap-aware episode journal preserves original review and notification flags, rejects conflicting or out-of-order records and model-version changes, treats unavailable observations as unresolved, and supports deterministic reconstruction from retained canonical inputs. It does not replace the historical warning playback or dispatch notifications. New tests and existing research CI passed on the PR revision (Python 3.11 and 3.12; Battery checkpoint also passed). Subsequent merged PRs #85–#88 implement transactional SQLite storage and unified audit for 22 expected histories; #89 adds the local browser receipt viewer. The 10 December original-source local harness reverified all five original ZIP hashes and regenerated 18/18 pinned stream hashes over two invocations. It used the exact four committed journal modules to verify 22/22 histories and rollback checks, with no altered original flags. This is direct source-backed module evidence, not execution of the committed full unified CLI. Field-calibrated episode performance and end-to-end current-revision runner recovery remain open.
+A separate single-stream, gap-aware episode journal preserves original review and notification flags, rejects conflicting or out-of-order records and model-version changes, treats unavailable observations as unresolved, and supports deterministic reconstruction from retained canonical inputs. It does not replace the historical warning playback or dispatch notifications. New tests and existing research CI passed on the PR revision (Python 3.11 and 3.12; Battery checkpoint also passed). Subsequent merged PRs #85–#88 implement transactional SQLite storage and unified audit for 22 expected histories; #89 adds the local browser receipt viewer. The 10 December original-source local harness reverified all five original ZIP hashes and regenerated 18/18 pinned stream hashes over two invocations. It used the exact four committed journal modules to verify 22/22 histories and rollback checks, with no altered original flags. This is direct source-backed module evidence, not execution of the committed full unified CLI. The later continuous F07 execution and early-interruption clean restart are documented below. Field-calibrated episode performance remains open.
 
 | Component | Records | Unavailable | Review flags | Original notifications | SQLite histories |
 |---|---:|---:|---:|---:|---:|
@@ -287,7 +287,7 @@ Reproduce the table audit with `python scripts/audit_component_metric_tables.py`
 6. Li et al. (2026), controlled charging response, [OSF 94gkc](https://osf.io/94gkc/). Zhang et al. (2025), A high-resolution electric vehicle charging transaction dataset with multidimensional features in China. DOI [10.1038/s41597-025-04982-1](https://doi.org/10.1038/s41597-025-04982-1), data DOI [10.6084/m9.figshare.28182251.v3](https://doi.org/10.6084/m9.figshare.28182251.v3).
 7. BMW i3 source mirror and INL vehicle capacity reports: original retrieval provenance and exact report identities are retained in Battery source manifests and the INL evidence report. Do not invent bibliographic details where the project source does not supply them.
 
-**Submission note:** This is the English final academic report candidate, grounded in versioned project evidence, not an instructor-approved submission. Course rubric, authorship/title-page details and citation-style formatting remain to be confirmed. The cited source records do not establish new training or independent physical-EV acceptance.
+**Submission note:** This is the English final academic report candidate, grounded in versioned project evidence, not an instructor-approved submission. The student confirmed submission on 17 December 2026, a GitHub repository, a demonstration website, and an English ten-minute presentation linking to the website. AI assistance is permitted. Detailed grading weights, submission time, personal contribution and actual midterm feedback remain unconfirmed. The cited source records do not establish new training or independent physical-EV acceptance.
 
 
 ## 10 December — continuous F07 execution update
@@ -309,3 +309,9 @@ Battery A v14 development recall: 63.33/62.50/66.67%, below the 70% gate in all 
 F11–F15 merged: retained-tree verification (#102), external admission (#103), frozen-score evaluation (#105) and descriptive uncertainty (#106). F13 outreach requests sent for AITO and Caltrans; no eligible independent data or new scores established. The new utilities cannot prove source independence or scientific acceptance. Legacy _009 retained-tree reattestation remains unexecuted. No full G5/G6 or deployment acceptance is claimed.
 
 See the [F16 release matrix](BDAPP_F16_ACADEMIC_RELEASE_20261210.md) and [F15 review](BDAPP_F15_SCIENTIFIC_REVIEW_20261210.md). The existing PowerPoint binary and confirmed course-specific midterm feedback remain separate delivery work.
+
+## 11 December local reproduction
+
+A Linux checkout at `2517bbc` ran the final CLI on Python 3.12.16 and all five original SHA-256-pinned ZIPs. The final receipt reported `passed`. The computational workflow took 116.28 s and reproduced 18/18 source stream hashes, both NASA CSV hashes and 560,329 Charging results. The journal stage verified 22/22 SQLite histories and rollback checks. Final receipt SHA-256: `26fd3360e6d35db67b37d7cf0a7dca0e8f329a55dec54137d55f15231566f4c3`. Full G5, full G6 and independent EV validation flags remain false.
+
+Local checks on the same revision passed 1,132 pytest tests and 91 simulated-DOM checks. Chromium 143 passed all 12 browser acceptance groups for the offline dashboard and journal viewer using the Python-generated runtime inventory fixture. The three GitHub push workflows for research integrity, product checks and product browser acceptance also succeeded.

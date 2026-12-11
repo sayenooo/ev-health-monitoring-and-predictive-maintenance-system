@@ -1,0 +1,116 @@
+{
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "records": 7748,
+  "reference_sha256": "48c9326040277c72193d3c7f28df4fcb9f1fc10b65c029b4808df34f09e7cc61",
+  "scope": "pinned Motor and Inverter sparse observations only; no episodes inferred",
+  "source_receipt_sha256": "98b0e2b4f7ea965ec838040093cca2952ccadb96ea23bb656ffba7bbe4e4b07d",
+  "sources": [
+    {
+      "input_sha256": "dae0df27524662a6e46793c27b98e293256d2f959bd7822c528b9771692cb50e",
+      "journal_sha256": "91ffce5426beca36d088370151a469920ef94221b206914799b8e71220ba47c5",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 2801,
+      "rollback_exercised": true,
+      "source": "Bearing1_1",
+      "transitions": {
+        "no_review_observed": 2791,
+        "unavailable": 10
+      }
+    },
+    {
+      "input_sha256": "06ebcc63922d99cc92cf01c4019e748e28258ec4db7345ff786b0acd9b2172f2",
+      "journal_sha256": "ea6bf2fbb46a2c23ff2177dddcccff5790ba9fdbfa430afe56829d05703dd4ca",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 871,
+      "rollback_exercised": true,
+      "source": "Bearing1_2",
+      "transitions": {
+        "no_review_observed": 866,
+        "unavailable": 5
+      }
+    },
+    {
+      "input_sha256": "58688672daf034f902a729f0c30f5be322e9bf0e58f6252c97290237b0b6ce45",
+      "journal_sha256": "af15a41c2060fd9f9dd285de07fe13dbd4c39685ddcbc6092db5a25cc2b3f352",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 911,
+      "rollback_exercised": true,
+      "source": "Bearing2_1",
+      "transitions": {
+        "no_review_observed": 906,
+        "unavailable": 5
+      }
+    },
+    {
+      "input_sha256": "e9966a082d3d64e7274019c877eff9070d7ea17454b93097480967c92a2cecbe",
+      "journal_sha256": "d495dd0aec6fa6abc2597d733ce3d0abcb7fa00b7f4287b022a824685fd2fe9b",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 797,
+      "rollback_exercised": true,
+      "source": "Bearing2_2",
+      "transitions": {
+        "no_review_observed": 792,
+        "unavailable": 5
+      }
+    },
+    {
+      "input_sha256": "928caa03db1a27a6bb509dbf40b4108484a70cc293eb11b713306042fe77d966",
+      "journal_sha256": "3bc500e540eef266af157f1286418a10d661586407c98817fd6c6c8faa1471e7",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 515,
+      "rollback_exercised": true,
+      "source": "Bearing3_1",
+      "transitions": {
+        "no_review_observed": 510,
+        "unavailable": 5
+      }
+    },
+    {
+      "input_sha256": "ce4497c1de52aaed7dbb23120d2c2c436bb24d95987462240e5254b2a7b4704f",
+      "journal_sha256": "c42daa12fcd474265535614ff648111468bb8ae030de6843546a484d29bf51d6",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 1637,
+      "rollback_exercised": true,
+      "source": "Bearing3_2",
+      "transitions": {
+        "no_review_observed": 1632,
+        "unavailable": 5
+      }
+    },
+    {
+      "input_sha256": "aa51647b2f2d0d76193d03c7c1525e7808ae80926bdb409c41f1c9775c779448",
+      "journal_sha256": "7eca13fe41d5262ec7b3efbd9745796f64543f8568d493733829f37464c5149d",
+      "original_notifications": 0,
+      "original_reviews": 1,
+      "records": 20,
+      "rollback_exercised": true,
+      "source": "motor",
+      "transitions": {
+        "no_review_observed": 19,
+        "review_observed": 1
+      }
+    },
+    {
+      "input_sha256": "5d24c1a6e120deae41ee2cff76042f23ad9ececd328524666310861080f71024",
+      "journal_sha256": "a682fc28c79afe7230a8473f76117049b01196c5856ba688f69ee0be8c0a6723",
+      "original_notifications": 0,
+      "original_reviews": 7,
+      "records": 196,
+      "rollback_exercised": true,
+      "source": "inverter",
+      "transitions": {
+        "no_review_observed": 185,
+        "review_observed": 7,
+        "unavailable": 4
+      }
+    }
+  ],
+  "status": "passed"
+}

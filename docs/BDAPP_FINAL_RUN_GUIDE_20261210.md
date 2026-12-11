@@ -8,7 +8,7 @@ Use the five exact original ZIP filenames and SHA-256 values in [the package reg
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/run_healthcar_final.py --packages-dir /path/to/original-zips --output-dir /path/to/new-run --workers 4
+PYTHONPATH="$PWD/src" python scripts/run_healthcar_final.py --packages-dir /path/to/original-zips --output-dir /path/to/new-run --workers 4
 ```
 
 - `workflow/workflows.json`: pinned archive verification (18 streams, NASA, Charging A/B).

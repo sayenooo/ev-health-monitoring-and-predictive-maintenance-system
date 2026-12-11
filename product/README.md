@@ -1,4 +1,8 @@
-# HealthCar product workspace v0.1
+# HealthCar demo application
+
+For the academic submission, start with the [instructor review guide](../docs/BDAPP_SUBMISSION_GUIDE.md). The current code includes the v2.8 maintenance assistant and review history described below. Use the [demo walkthrough](DEFENSE_DEMO.md) to prepare the presentation.
+
+## Historical implementation v0.1
 
 Real HTTP service, CSV upload and server-side analysis. This is an operational research workspace, not trained-model inference or physical diagnosis. Five optional measurement channels: battery_v (V), motor_vibration_rms (m/s²), inverter_temp_c (°C), coolant_temp_c (°C), charging_kw (kW), and required t_s (elapsed seconds). Numeric envelopes are input sanity checks, not vehicle safety limits. All thresholds are user-configured. Empty measurements remain missing. A descriptive 120-second linear extrapolation uses recent regular measurements, with persistence displayed separately; it has no field-validated confidence interval. The sample is explicitly simulated.
 

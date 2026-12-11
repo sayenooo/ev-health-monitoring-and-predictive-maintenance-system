@@ -1,0 +1,135 @@
+{
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false,
+  "policy": {
+    "clear_after": 2,
+    "max_gap_seconds": 10
+  },
+  "records": 555,
+  "reference_sha256": "48c9326040277c72193d3c7f28df4fcb9f1fc10b65c029b4808df34f09e7cc61",
+  "scope": "BMW eight pinned trip streams only; research grouping",
+  "source_receipt_sha256": "98b0e2b4f7ea965ec838040093cca2952ccadb96ea23bb656ffba7bbe4e4b07d",
+  "status": "passed",
+  "trips": [
+    {
+      "input_sha256": "185c618c01c663634d5cb3e7704dea2c61d85ec96ad773252d35d8615e767b07",
+      "journal_sha256": "cf59b8dd778798109305156e5f0347e3a08f0f3a024c6057221fb95b892917e6",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 100,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 99,
+        "unavailable": 1
+      },
+      "trip": "TripA01"
+    },
+    {
+      "input_sha256": "c12eeeb5d1c26830283dc91d9718675d131371fced82cbbf140e5ab5474a375f",
+      "journal_sha256": "2aac45c05458c2f1f2f115b364506fae54c92e7458b58647fa4195f0ab16a3af",
+      "original_notifications": 1,
+      "original_reviews": 5,
+      "records": 67,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 55,
+        "reassessing": 3,
+        "review_closed": 3,
+        "review_continues": 2,
+        "review_opened": 3,
+        "unavailable": 1
+      },
+      "trip": "TripA03"
+    },
+    {
+      "input_sha256": "69704a7956048861374a20c46cd707afbfc5f71f19d6c0488f1ebdbe78a38d37",
+      "journal_sha256": "e68ace95c3ef6547650a71fa88053a585fab65f5297a0ace16492a210186e153",
+      "original_notifications": 1,
+      "original_reviews": 6,
+      "records": 41,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 29,
+        "reassessing": 3,
+        "review_closed": 2,
+        "review_continues": 3,
+        "review_opened": 3,
+        "unavailable": 1
+      },
+      "trip": "TripA04"
+    },
+    {
+      "input_sha256": "4214d4de757ed3ec22c5650c63010ff62401adc8c74657d013213c8282d34f9a",
+      "journal_sha256": "6d2d960d286fc41261c9b91f0e35750fdf2055f368fce0d61a739aa0d855e2fb",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 71,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 70,
+        "unavailable": 1
+      },
+      "trip": "TripA13"
+    },
+    {
+      "input_sha256": "49bb4d51ef31c199ae2f8365e0e9ac3c96c7ed36181a8d1a3124c887eb125a36",
+      "journal_sha256": "84dbd18542762c577f1d223c5bc41b1538181255d6e3dd4c32d6b8334879384b",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 69,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 68,
+        "unavailable": 1
+      },
+      "trip": "TripA14"
+    },
+    {
+      "input_sha256": "5073938512b719164b9563defcd57d34d862ecfe239527e09c17ef1239959c02",
+      "journal_sha256": "310509bcdbf04e582f79d82da4556a453bb73c60398eddc3347770ff1767055e",
+      "original_notifications": 1,
+      "original_reviews": 4,
+      "records": 66,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 56,
+        "reassessing": 3,
+        "review_closed": 2,
+        "review_continues": 2,
+        "review_opened": 2,
+        "unavailable": 1
+      },
+      "trip": "TripA17"
+    },
+    {
+      "input_sha256": "e5b795be807b38e8baec8c41329b752cb39369cc57628bd4b3d9e99c3bf7728a",
+      "journal_sha256": "f3b46d5dfe59a4000203c6e26d1bd2d232c5d0605946bf2f05aff481ea9fd766",
+      "original_notifications": 0,
+      "original_reviews": 0,
+      "records": 88,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 87,
+        "unavailable": 1
+      },
+      "trip": "TripA18"
+    },
+    {
+      "input_sha256": "8faa92e19d3e2d73bf7ccc1fb98520ddc1ec84c888217a981d7167f2e09beb20",
+      "journal_sha256": "3836520a1b3b7ffb7e6fa8ccc9dbad26c79c5896571fbbe43c44db6a5031ff7a",
+      "original_notifications": 1,
+      "original_reviews": 5,
+      "records": 53,
+      "rollback_exercised": true,
+      "transitions": {
+        "no_review_observed": 39,
+        "reassessing": 4,
+        "review_closed": 4,
+        "review_continues": 1,
+        "review_opened": 4,
+        "unavailable": 1
+      },
+      "trip": "TripA24"
+    }
+  ]
+}

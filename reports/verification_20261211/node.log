@@ -1,0 +1,92 @@
+PASS Exact ten A/B rows match closure ledger
+PASS Initial ten cards
+PASS Battery filter
+PASS Battery Monitoring
+PASS Battery Prediction
+PASS Motor filter
+PASS Motor Monitoring
+PASS Motor Prediction
+PASS Inverter filter
+PASS Inverter Monitoring
+PASS Inverter Prediction
+PASS Thermal filter
+PASS Thermal Monitoring
+PASS Thermal Prediction
+PASS Charging filter
+PASS Charging Monitoring
+PASS Charging Prediction
+PASS Reset filters
+PASS Valid structure
+PASS Reject failed status
+PASS Reject wrong schema
+PASS Reject wrong mode
+PASS Reject blocked
+PASS Reject malformed blocked flag
+PASS Reject unbound
+PASS Reject full integration inflation
+PASS Reject G5/G6 inflation
+PASS Reject external EV inflation
+PASS Reject physical failure inflation
+PASS Reject missing component
+PASS Reject duplicate component
+PASS Reject aggregate mismatch
+PASS Reject negative count
+PASS Reject fractional count
+PASS Reject missing count
+PASS Reject notifications on unavailable
+PASS Reject bad hash
+PASS Local file renders five rows
+PASS Invalid JSON clears stale data
+PASS Oversized file rejected before read
+PASS Read error remains unavailable
+PASS Clear selection
+PASS New selection wins over delayed valid file
+PASS New selection wins over delayed read failure
+PASS Ten published baseline pairs
+PASS All comparisons have valid positive same-unit operands
+PASS Original saved events match exactly
+PASS 15 original samples, 4 unavailable and 11 tasks
+PASS Original flags are not invented
+PASS Source sample starts on unavailable BMW warmup
+PASS Next sample uses actual BMW available record
+PASS Previous sample returns to warmup
+PASS Thermal prediction has three horizon comparisons
+PASS Motor monitoring correctly lacks baseline pair
+PASS Charging expectation belongs to Monitoring A
+PASS Battery prediction retains lab clock and origin observation
+PASS All filters restore comparisons and samples
+PASS Synthetic lifecycle matches eight declared transitions
+PASS Original notification flags and advice preserved
+PASS One episode across repeated reviews
+PASS Review reopens with a fresh episode number after closure
+PASS Missing input does not close an active episode
+PASS Missing input resets consecutive clear count
+PASS A recurring review cancels reassessment
+PASS Separate asset IDs have independent episodes
+PASS Separate source IDs and evidence domains are isolated
+PASS Separate tasks and horizons are isolated
+PASS Duplicate event fails without changing state
+PASS Out-of-order event fails without changing state
+PASS Unavailable alerts and notification without review rejected
+PASS Nonfinite and malformed estimates rejected
+PASS Unknown or invalid clocks rejected
+PASS Local clocks retain fractional precision and reject offset timestamps
+PASS Model version change fails closed, warmup may omit version
+PASS Invalid closure policy rejected
+PASS Real archived examples are not interpreted as a continuous episode
+PASS Step controls stop after eight and reset safely
+PASS Bundled Python report exactly matches exported JSON
+PASS Bundled report displays exact totals and ten streams
+PASS Replay rejects Failed status
+PASS Replay rejects Scientific acceptance inflation
+PASS Replay rejects Full G5 acceptance inflation
+PASS Replay rejects Inferred episode inflation
+PASS Replay rejects Aggregate mismatch
+PASS Replay rejects Duplicate stream
+PASS Replay rejects Wrong task domain
+PASS Replay rejects Incorrect warning hash
+PASS Replay rejects Unavailable record flagged
+PASS Local report explicitly structure-only
+PASS Invalid report clears old counts
+PASS Reset defeats stale asynchronous report import
+91 dashboard checks passed (simulated DOM, not a browser).
