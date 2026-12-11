@@ -28,6 +28,8 @@ The diagram summarizes the research workflow, not a live vehicle deployment. Sou
 
 ## Start here — defense submission
 
+[12 December research addendum and defense Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) summarizes later auxiliary evidence without changing the frozen presentation or original acceptance gates.
+
 [Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Historical research catalog](docs/BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
 
 Latest exact-checkout original-archive replay: **92.58 s end-to-end**, on commit `019371a`, exit 0; [retained evidence](reports/plan_audit_replay_20261211/README.md). A subsequent [CI source-kit replay](reports/defense_source_kit_replay_20261211/README.md) at kit head `b4d79ec` passed in **102.44 s computational workflow time** (wrapper time unmeasured), not a full Git checkout. The published slides retain the separate 164.24 s end-to-end run at `8fb6d4a`. Historical reports remain tied to their own revisions. No field scientific acceptance.
