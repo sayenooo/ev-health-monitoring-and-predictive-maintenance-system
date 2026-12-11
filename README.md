@@ -9,9 +9,11 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 **HealthCar v3.9.0 · [Public web application](https://healthcar-telemetry.onrender.com/) · [Release candidate and verification ledger](product/RELEASE_CANDIDATE_20261211.md)**
 
-The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE for the reviewed revision; public API response smoke and current browser E2E remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
+The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE for the reviewed revision; public smoke subsequently passed for v3.9 (13 routes); final defense rehearsal and deployment-specific browser coverage remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
 
-## Start here — research prototype · reviewed 10 December 2026
+## Start here — research prototype · reviewed 11 December 2026
+
+**Current work:** [P0–P3 decision ledger](docs/BDAPP_P0_P3_STATUS_20261211.md) · [Primary-source audit matrix](docs/BDAPP_PRIMARY_SOURCE_AUDIT_MATRIX_20261211.md). Historical checkpoints below retain their original scope.
 
 | Deliverable | Link |
 |---|---|
