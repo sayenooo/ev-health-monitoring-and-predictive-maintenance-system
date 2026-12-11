@@ -42,7 +42,7 @@ The targeted screen recovered all 49 curator reference pairs with >=1 matching r
 - Signal units and whether measured or derived; time mapping, anonymization, exclusions, data access restrictions, permitted evaluation arrangement.
 - Owner-signed or institutionally attributable attestation and manifest SHA-256; independent reviewer record.
 
-Status: **BLOCKED_EXTERNAL_EVIDENCE**. No admitted independent cohort as of this review. Three new access/clarification inquiries are prepared separately; no response or authorization inferred. Do not close issue #175 until evidence exists.
+Status: **BLOCKED_EXTERNAL_EVIDENCE**. No admitted independent cohort as of this review. Three new access/clarification inquiries were sent on 11 December with student authorization; no response or data access approval inferred. Do not close issue #175 until evidence exists.
 
 ## Follow-up source triage
 
@@ -50,7 +50,7 @@ The [Cao publisher release](https://zenodo.org/records/10656500) lists GIS and f
 
 Additional screened candidates: [Mendeley 10.17632/t42ynjk936.2](https://data.mendeley.com/datasets/t42ynjk936/2) explicitly simulated in MATLAB, not admitted. [Wang/Fan, Batteries 2026](https://doi.org/10.3390/batteries12110441) reports 88 distinct EV/pack records and disjoint study-specific train/test; underlying telemetry confidential, provider annotations not confirmed event onset, no proven cross-release independence. Not admitted. [Changan full dataset request](https://ivstskl.changan.com.cn/?p=3152) and [collection description](https://ivstskl.changan.com.cn/?p=2697) describe a 300-EV retired fleet. An actual form requests name, phone, email, institution, usage and agreement to terms; no submission or agreement made. Availability of dated physical-fault labels remains unverified. Existing prior single-EV sample exposure must be excluded if admitted later. Request owner confirmation rather than infer faults from retirement.
 
-No qualifying replies located in the targeted inbox search. Three prepared draft inquiries remain unsent; no permission or response inferred. P0.1 remains open.
+No qualifying replies located in the targeted inbox search. At this earlier observation three draft inquiries remained unsent; subsequently all three were sent with student authorization on 11 December. No data access permission or response inferred. P0.1 remains open.
 
 ### Executed publisher inventory
 
