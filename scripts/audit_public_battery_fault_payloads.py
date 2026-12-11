@@ -22,23 +22,24 @@ LI_SIZE=20779637
 LI_MD5="33d92788aa81eb78b5184a106140ad02"
 LI_URL="https://zenodo.org/records/23980122/files/Data%20%26%20Code.rar?download=1"
 
-def download(opener,url,path,size,expected,algorithm):
+def download(opener,url,path,size,expected,algorithm,*,dynamic_container=False):
     h=hashlib.new(algorithm);sha=hashlib.sha256();n=0
     with opener.open(urllib.request.Request(url,headers=UA),timeout=120) as src,path.open("xb") as out:
         while True:
             block=src.read(1024*1024)
             if not block:break
             n+=len(block)
-            if n>size:raise ValueError("publisher size exceeded")
+            if n>(400*1024*1024 if dynamic_container else size):raise ValueError("publisher size exceeded")
             h.update(block);sha.update(block);out.write(block)
-    if n!=size or h.hexdigest()!=expected:raise ValueError("frozen source identity mismatch")
-    return dict(bytes=n,sha256=sha.hexdigest(),verified_digest_algorithm=algorithm,verified_digest=expected)
+    match=n==size and h.hexdigest()==expected
+    if not match and not dynamic_container:raise ValueError("frozen source identity mismatch")
+    return dict(bytes=n,sha256=sha.hexdigest(),expected_digest_algorithm=algorithm,expected_digest=expected,container_matches_prior=match)
 
 def tum(path):
     opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     with opener.open(urllib.request.Request(SHARE,headers=UA),timeout=60) as src:
         if len(src.read(2*1024*1024+1))>2*1024*1024:raise ValueError("landing page budget")
-    pin=download(opener,SHARE+"/download",path,TUM_SIZE,TUM_SHA,"sha256")
+    pin=download(opener,SHARE+"/download",path,TUM_SIZE,TUM_SHA,"sha256",dynamic_container=True)
     with zipfile.ZipFile(path) as z:
         members=[m for m in z.infolist() if not m.is_dir()]
         if len(members)!=30 or sum(m.file_size for m in members)>4*1024**3:raise ValueError("archive inventory drift")
@@ -76,7 +77,7 @@ def tum(path):
                  pack_voltage_U="U" in columns,pack_current_I="I" in columns,soc="SOC" in columns,
                  cell_voltage_columns=cells,temperature_named_columns=temps,
                  elapsed_time_s="time_s" in columns,calendar_date="date" in columns))
-        return dict(status="MEMBER_CHECKSUM_AND_SCHEMA_VERIFIED",**pin,member_sha512_matches=len(expected),profiles=profiles,
+        return dict(status="MEMBER_CHECKSUM_AND_SCHEMA_VERIFIED",**pin,member_sha512_matches=len(expected),manifest_sha256=hashlib.sha256(z.read(manifest)).hexdigest(),member_digest_set_sha256=hashlib.sha256(json.dumps(expected,sort_keys=True).encode()).hexdigest(),profiles=profiles,prior_container_identity_verified=pin["container_matches_prior"],
                     physical_identity_verified=False,outcome_event_time_verified=False)
 def li(path):
     pin=download(urllib.request.build_opener(),LI_URL,path,LI_SIZE,LI_MD5,"md5")
