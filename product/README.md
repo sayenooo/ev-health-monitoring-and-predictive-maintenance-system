@@ -129,3 +129,7 @@ Refined navy/graphite design, original inline vector component icons, numerical 
 ## v3.2 candidate — cinematic transitions
 
 460 ms eased camera presets, shortest-arc yaw, animated body opacity, selected-system lift and isolated component framing. Manual controls interrupt motion. Motion toggle, OS reduced-motion preference, top view and SVG fallback use instant transitions. No external assets or new diagnostics. Geometry interpolation and browser interaction tests; actual frame rate and appearance on physical displays not measured. Await CI.
+
+## v3.3 candidate — component visual design
+
+Original conceptual battery tray/modules/rails, motor housing/ribs/shaft, inverter heat-sink/terminals, radiator fins/headers/ports and charging enclosure/connectors. Distinct selected material colors in WebGL and SVG, component-specific construction labels, bounded mesh tests and five browser screenshots. All geometry is illustrative, not an OEM part model or fault evidence. Depends on v3.2 acceptance; await CI.
