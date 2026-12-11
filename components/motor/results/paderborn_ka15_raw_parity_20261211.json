@@ -1,0 +1,123 @@
+{
+  "status": "PADERBORN_RAW_FEATURE_PARITY",
+  "bearing": "KA15",
+  "archive_sha256": "2914d003a7a7a23425a825f03f09b2dede8e0f53c266e0b3ad90aa6b98958b7b",
+  "archive_bytes": 164268273,
+  "archive_identity_matches": true,
+  "source_records": 80,
+  "retained_rows": 77,
+  "excluded": [
+    {
+      "source_member": "KA15/N15_M07_F10_KA15_16.mat",
+      "samples": {
+        "phase_current_1": 255996,
+        "phase_current_2": 255996,
+        "vibration_1": 255996
+      }
+    },
+    {
+      "source_member": "KA15/N09_M07_F10_KA15_8.mat",
+      "samples": {
+        "phase_current_1": 255999,
+        "phase_current_2": 255999,
+        "vibration_1": 255999
+      }
+    },
+    {
+      "source_member": "KA15/N15_M01_F10_KA15_13.mat",
+      "samples": {
+        "phase_current_1": 255997,
+        "phase_current_2": 255997,
+        "vibration_1": 255997
+      }
+    }
+  ],
+  "complete_historical_member_manifest": true,
+  "feature_tolerances": {
+    "atol": 1e-10,
+    "rtol": 1e-9
+  },
+  "features": {
+    "phase_current_1_centered_rms": {
+      "max_abs_error": 2.220446049250313e-16,
+      "matching_rows": 77
+    },
+    "phase_current_1_kurtosis": {
+      "max_abs_error": 2.220446049250313e-16,
+      "matching_rows": 77
+    },
+    "phase_current_1_crest_factor": {
+      "max_abs_error": 4.440892098500626e-16,
+      "matching_rows": 77
+    },
+    "phase_current_1_band_0_1000_fraction": {
+      "max_abs_error": 1.1102230246251565e-16,
+      "matching_rows": 77
+    },
+    "phase_current_1_band_1000_5000_fraction": {
+      "max_abs_error": 9.990923019453923e-17,
+      "matching_rows": 77
+    },
+    "phase_current_1_band_5000_20000_fraction": {
+      "max_abs_error": 9.812029660993815e-17,
+      "matching_rows": 77
+    },
+    "phase_current_2_centered_rms": {
+      "max_abs_error": 4.440892098500626e-16,
+      "matching_rows": 77
+    },
+    "phase_current_2_kurtosis": {
+      "max_abs_error": 2.220446049250313e-16,
+      "matching_rows": 77
+    },
+    "phase_current_2_crest_factor": {
+      "max_abs_error": 4.440892098500626e-16,
+      "matching_rows": 77
+    },
+    "phase_current_2_band_0_1000_fraction": {
+      "max_abs_error": 1.1102230246251565e-16,
+      "matching_rows": 77
+    },
+    "phase_current_2_band_1000_5000_fraction": {
+      "max_abs_error": 9.950265437985717e-17,
+      "matching_rows": 77
+    },
+    "phase_current_2_band_5000_20000_fraction": {
+      "max_abs_error": 9.82287168271867e-17,
+      "matching_rows": 77
+    },
+    "vibration_1_centered_rms": {
+      "max_abs_error": 9.71445146547012e-17,
+      "matching_rows": 77
+    },
+    "vibration_1_kurtosis": {
+      "max_abs_error": 3.552713678800501e-15,
+      "matching_rows": 77
+    },
+    "vibration_1_crest_factor": {
+      "max_abs_error": 1.7763568394002505e-15,
+      "matching_rows": 77
+    },
+    "vibration_1_band_0_1000_fraction": {
+      "max_abs_error": 9.8879238130678e-17,
+      "matching_rows": 77
+    },
+    "vibration_1_band_1000_5000_fraction": {
+      "max_abs_error": 8.326672684688674e-17,
+      "matching_rows": 77
+    },
+    "vibration_1_band_5000_20000_fraction": {
+      "max_abs_error": 5.551115123125783e-17,
+      "matching_rows": 77
+    }
+  },
+  "all_features_match": true,
+  "exact_retained_window_duplicate_groups": [],
+  "physical_ev_transfer_verified": false,
+  "model_retrained": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48714632121,
+  "job_id": 149746014103,
+  "executed_commit": "a826da682801a9b5de9e1e369477eefadd7aaa24",
+  "evidence_source": "actual hosted job stdout; full member inventory retained in workflow artifact"
+}
