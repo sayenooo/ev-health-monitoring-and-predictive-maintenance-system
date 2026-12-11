@@ -4,7 +4,7 @@ Outcome reports are deliberately separate from causal features. This module
 does not authenticate upstream clocks or completeness claims, train a model,
 or equate the reported technical termination code with physical failure.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 LANDMARKS = (5, 10, 15)
 FLAGS = ("is_full_charge", "is_user_stop", "is_nonsystem_fault",
@@ -14,7 +14,8 @@ TECHNICAL = frozenset(FLAGS[2:5])
 def clock(value):
     if not isinstance(value, datetime) or value.utcoffset() is None:
         raise ValueError("offset-aware timestamp required")
-    return value
+    # The frozen horizons are elapsed durations, including across DST changes.
+    return value.astimezone(timezone.utc)
 
 def target_at_landmark(session_id, start, issue, active_confirmed,
                        completion, complete_through, evaluation_cutoff):
