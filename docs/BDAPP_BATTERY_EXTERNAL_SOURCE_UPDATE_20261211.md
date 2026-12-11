@@ -22,3 +22,19 @@ Metadata-only review against Master Plan G2/G4/G6, Battery subplan and existing 
 5. Update scientific registry only with verified results; no private raw data or vehicle identifiers in GitHub.
 
 Status: OPEN_FIELD / METADATA_SCREEN_ONLY. No independent cohort admitted. The published metadata and curator audits are useful but not direct inspection of publisher files. No new request was sent.
+
+## EVBattery acquisition increment
+
+Primary paper v3: https://arxiv.org/abs/2201.12358. Publisher record v1: https://doi.org/10.6084/m9.figshare.23301881.v1. Third-party schema: https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/evbattery_SCHEMA.md (CC BY-NC-SA 4.0 listed by curator; verify publisher terms before use).
+
+The two candidate archives contain 217 and 198 labeled EVs respectively; published anomaly counts 31 and 1. Dataset3 is excluded (known overlap). Dataset2 alone has too few positive EVs for a convincing recall estimate. Labels reflect a reported fire or lithium-plating event up to collection, not a dated incident per snippet. The public timestamps are transformed within-snippet clocks; do not interpret as physical calendar time or demonstrate lead time. `volt` denotes average cell voltage, not measured pack voltage. Overlap across the remaining 415 EVs and all exposed NC2023 development EVs is not cleared.
+
+```powershell
+python scripts/acquire_evbattery.py --output-dir ../HealthCar-private/evbattery --metadata-only
+python scripts/acquire_evbattery.py --output-dir ../HealthCar-private/evbattery
+python -m pytest -q tests/test_acquire_evbattery.py
+```
+
+The new script queries the pinned publisher article version, selects only archives 1/2, requires publisher byte size and MD5, computes SHA-256, and leaves all data private. It neither extracts archives nor reads labels/pickles. The receipt attests downloaded archive integrity only. If the publisher metadata schema or filename differs, stop rather than silently substituting another release. Interrupted downloads retain .partial files; inspect/delete them before retry. Existing valid completed archives can be reused prior to receipt publication.
+
+Actual download attempt in the current execution container failed DNS resolution for api.figshare.com. The publisher web record was also inaccessible via the browsing tool. No archives were acquired and no live API validation was performed. Unit tests are synthetic and await hosted CI. No raw dataset committed. Source acquisition, overlap adjudication, compatible frozen model and independent scientific evaluation remain OPEN.
