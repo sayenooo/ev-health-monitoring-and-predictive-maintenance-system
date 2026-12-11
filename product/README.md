@@ -101,3 +101,7 @@ Original interpolated body and cabin sections, wheel-arch clearance, 32-segment 
 ## v2.5 candidate — component inspection
 
 Isolated, centered, automatically scaled conceptual component view (WebGL and SVG), with rotation, zoom and back-to-vehicle action. The selected component remains linked to saved measurement statistics and deterministic review guidance. Distinct research links explain target/source differences, no fusion of unrelated research outputs with vehicle measurements. No fault diagnosis, safety clearance, OEM internal design or service commands. Adds geometry and browser checks; depends on v2.4 acceptance.
+
+## v2.6 candidate — System Check
+
+Explicit on-demand deterministic review of the five component groups in the selected validated report or labeled synthetic preview. Four mutually exclusive states (recorded deviations, missing latest, no user limits, within limits); earlier deviations remain visible when latest data is missing. Show channel completeness, local trend, linked task status, and open isolated component inspection. Export read-only JSON; invalidate results on source/report change. No artificial scan timer, physical diagnosis, safety clearance, vehicle commands or new ML inference. Added unit/browser tests; await CI.
