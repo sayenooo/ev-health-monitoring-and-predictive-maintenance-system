@@ -15,7 +15,7 @@ EXPECTED = 7629
 TOL = 1e-9
 
 
-def verify(archive, model, recompute=False):
+def verify(archive, model, recompute=False, narrow=False):
     with archive.open('rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != ARCHIVE:
             raise ValueError('Archive identity mismatch')
@@ -64,24 +64,36 @@ def verify(archive, model, recompute=False):
                        cross_reference_max_abs_delta_c=delta, reference_consistency_pass=True,
                        model_recomputed_rows=0, heldout_parity_verified=False, field_validated=False)
         if recompute:
-            import pandas as pd
-            df = pd.read_parquet(io.BytesIO(z.read(ROOT+'results/replay_features.parquet')),
-                                 columns=['asset_id','session_id','time',*b['features']])
-            df = df[df.asset_id=='CUP2']
-            if df.duplicated(['session_id','time']).any(): raise ValueError('Duplicate features')
+            columns=['asset_id','session_id','time',*b['features']]
+            raw=z.read(ROOT+'results/replay_features.parquet')
+            if narrow:
+                from thermal_parquet_reader import read_columns
+                data=read_columns(raw,columns)
+                rows=(dict(zip(columns,values)) for values in zip(*(data[k] for k in columns)))
+                def convert(row):
+                    row['time']=datetime(1970,1,1)+timedelta(microseconds=row['time']//1000)
+                    return row
+                records=(convert(r) for r in rows if r['asset_id']=='CUP2')
+            else:
+                import pandas as pd
+                df=pd.read_parquet(io.BytesIO(raw),columns=columns)
+                records=df[df.asset_id=='CUP2'].to_dict('records')
+            keys=set()
             seen = set(); max_delta = 0.0
-            for row in df.to_dict('records'):
+            for row in records:
                 key = (row['session_id'],row['time'].isoformat())
+                if key in keys: raise ValueError('Duplicate features')
+                keys.add(key)
                 if key not in refs: continue
                 out = thermal(b,{k:float(row[k]) for k in b['features']})
                 values = (out['estimate_c'],out['lower_c'],out['upper_c'])
                 max_delta = max(max_delta,*(abs(a-c) for a,c in zip(values,refs[key])))
                 seen.add(key)
             if len(seen)!=EXPECTED or max_delta>TOL: raise ValueError('Model parity failed')
-            receipt.update(model_recomputed_rows=len(seen), model_max_abs_delta_c=max_delta, heldout_parity_verified=True)
+            receipt.update(model_recomputed_rows=len(seen), model_max_abs_delta_c=max_delta, heldout_parity_verified=True, parquet_reader='thrift_snappy_scoped' if narrow else 'pandas')
     return receipt
 
 
 if __name__ == '__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('model',type=Path);p.add_argument('--recompute',action='store_true');a=p.parse_args()
-    print(json.dumps(verify(a.archive,a.model,a.recompute),indent=2))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);p.add_argument('model',type=Path);p.add_argument('--recompute',action='store_true');p.add_argument('--narrow-reader',action='store_true');a=p.parse_args()
+    print(json.dumps(verify(a.archive,a.model,a.recompute,a.narrow_reader),indent=2))
