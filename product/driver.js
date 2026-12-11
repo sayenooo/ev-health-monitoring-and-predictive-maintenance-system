@@ -34,6 +34,7 @@ function render(){
   const icon=el("span",undefined,"sysicon");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",s.icon);svg.append(p);icon.append(svg);const st=el("span",labels[state(c)]||"Unavailable","state");st.dataset.state=state(c);b.append(icon,el("strong",s.name),el("span",value(c?.latest,s.unit),"reading"),st);return b
  }));
  renderDetail();
+ renderForecast();
  $("apply").disabled=!active||busy;
  $("analyze").disabled=busy||!$("csv").files.length;
  $("demo").disabled=busy;
@@ -49,8 +50,36 @@ function renderDetail(){
  root.append(metrics);
  if(c.latest===null)root.append(el("p","Latest value is missing. Earlier readings do not establish current state."));
  if(c.breach_count>0){root.append(el("p","Most recent recorded deviation: "+value(c.recent_breaches.at(-1)?.value,s.unit)+". This is a review flag, not a confirmed fault."))}
- if(c.trend&&Number.isFinite(c.trend.estimate))root.append(el("p","Illustrative 2-minute linear extrapolation: "+value(c.trend.estimate,s.unit)+". Unvalidated trend, not a trained ML prediction or safety estimate.","muted"));
+ if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();$("predictions").scrollIntoView({block:"start"});$("forecast-system").focus({preventScroll:true})});root.append(link)}
 }
+function renderForecast(){
+ const s=systems.find(x=>x.key===$("forecast-system").value);
+ const root=$("forecast-output");root.replaceChildren();
+ $("forecast-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No measurements loaded";
+ const c=active?.channels[s.key],t=c?.trend;
+ const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&t.persistence===c.latest;
+ if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));return}
+ const delta=t.estimate-c.latest;
+ const stats=el("div",undefined,"forecast-stats");
+ for(const [label,v] of [["Last recorded",value(c.latest,s.unit)],["Estimated +2 min",value(t.estimate,s.unit)],["Estimated change",(delta>0?"+":"")+value(delta,s.unit)]]){
+  const m=el("div",undefined,"metric");m.append(el("span",label),el("b",v));stats.append(m)
+ }
+ root.append(stats);
+ const ns="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 520 148");svg.setAttribute("role","img");svg.setAttribute("aria-label","Last recorded "+value(c.latest,s.unit)+"; estimated in two minutes "+value(t.estimate,s.unit)+"; dotted line is an extrapolation, not observations.");
+ svg.setAttribute("class","forecast-chart");
+ const tag=(name,attrs,txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;svg.append(e);return e};
+ const lo=Math.min(c.latest,t.estimate),hi=Math.max(c.latest,t.estimate);
+ const scale=Math.max(hi-lo,Math.abs(hi)*.05,1e-6);
+ const y=v=>108-68*(v-lo)/scale;
+ for(const yy of [30,68,108])tag("line",{x1:46,x2:474,y1:yy,y2:yy,stroke:"#e5e9e3"});
+ tag("line",{x1:60,x2:460,y1:y(c.latest),y2:y(c.latest),stroke:"#a3ada4","stroke-dasharray":"4 5"});
+ tag("line",{x1:60,x2:460,y1:y(c.latest),y2:y(t.estimate),stroke:"#386b48","stroke-width":2.8,"stroke-dasharray":"6 5"});
+ tag("circle",{cx:60,cy:y(c.latest),r:5,fill:"#24452e"});tag("circle",{cx:460,cy:y(t.estimate),r:5,fill:"#fff",stroke:"#386b48","stroke-width":2});
+ tag("text",{x:60,y:135,"text-anchor":"middle",fill:"#5c6660","font-size":12},"Last reading");tag("text",{x:460,y:135,"text-anchor":"middle",fill:"#5c6660","font-size":12},"+2 minutes");
+ root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Dotted green: extrapolation · gray: unchanged-reading baseline.","muted"));
+}
+$("forecast-system").addEventListener("change",renderForecast);
 function fields(){
  const root=$("limit-fields");root.replaceChildren();
  for(const s of systems){const c=active?.channels[s.key];if(!c)continue;const row=el("div",undefined,"limit-row");row.append(el("strong",s.name+" ("+s.unit+")"));
