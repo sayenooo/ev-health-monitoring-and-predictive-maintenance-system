@@ -1,0 +1,55 @@
+{
+  "status": "QAS_LABEL_COVERAGE_VERIFIED",
+  "archive_totals": [
+    {
+      "archive": "QAS_1.zip",
+      "release_groups": 81,
+      "range_bytes": 31081
+    },
+    {
+      "archive": "QAS_2.zip",
+      "release_groups": 80,
+      "range_bytes": 31202
+    },
+    {
+      "archive": "QAS_3.zip",
+      "release_groups": 80,
+      "range_bytes": 31314
+    },
+    {
+      "archive": "QAS_4.zip",
+      "release_groups": 70,
+      "range_bytes": 26932
+    },
+    {
+      "archive": "QAS_5.zip",
+      "release_groups": 82,
+      "range_bytes": 42083
+    }
+  ],
+  "workbook_sha256": "31c3692a1329e0e2770864657473e4ffc42dcd0e2b37b42924502b33d565c106",
+  "workbook_member_crc_verified": true,
+  "workbook_sheets": 3,
+  "populated_sheets": 1,
+  "workbook_rows": 394,
+  "recognized_header_rows": 1,
+  "workbook_columns": 2,
+  "unique_release_ids": 393,
+  "matched_release_ids": 393,
+  "unknown_or_unmatched": 0,
+  "aggregate_class_counts": {
+    "0": 335,
+    "1": 58
+  },
+  "individual_labels_disclosed": false,
+  "telemetry_read": false,
+  "full_archive_digest_verified": false,
+  "physical_identity_verified": false,
+  "fault_time_verified": false,
+  "model_scored": false,
+  "independent_cohort_admitted": false,
+  "workflow_run_id": 48724724627,
+  "job_id": 149779374557,
+  "executed_commit": "9a1ac40eb837afa177cda0a4f3aa1e9540ce1e52",
+  "evidence_source": "actual hosted job stdout"
+}

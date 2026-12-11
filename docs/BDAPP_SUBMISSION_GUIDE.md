@@ -1,0 +1,19 @@
+# HealthCar — submission and defense navigation
+
+**Research prototype · 17 December 2026 defense · 10-minute planned presentation.** 
+
+| Deliverable | Start here |
+|---|---|
+| Public demonstration | [HealthCar v3.9.0](https://healthcar-telemetry.onrender.com/) |
+| Final editable slides | [PowerPoint — 10 slides](HealthCar_BDAPP_Defense_Final_20261211.pptx), [publication receipt](../reports/defense_binary_publication_20261211.json) |
+| English research report | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Original plans | [Master and five component plans](../plans/README.md) |
+| Task traceability | [Six-plan audit](BDAPP_FULL_PLAN_AUDIT_20261211.md), [current decision ledger](BDAPP_P0_P3_STATUS_20261211.md) |
+| Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
+| Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md) |
+| Product acceptance | [Public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
+| Repository evidence | [PR inventory and dispositions](../reports/defense_repository_audit_20261211/README.md) |
+
+Ten research tasks were executed. Battery A remains below the recall gate, and measured-prefix Charging B and independent physical-EV validation remain open. Report negative baseline comparisons transparently. The published deck preserves the earlier verified 164.24-second run; 92.58 seconds is a separate later offline run, not a speed or live latency comparison. Public cloud accounts and private Thermal/Charging model hosting remain gated.
+
+Confirmed personal contribution: organizing project work. Confirm any additional activities with the student; do not invent midterm questions or instructor feedback. Rehearse the demo and confirm submission formatting, timing and instructor expectations. Scientific and production acceptance are not claimed.

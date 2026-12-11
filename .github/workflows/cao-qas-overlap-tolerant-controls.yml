@@ -1,0 +1,36 @@
+name: Cao QAS tolerant overlap reference controls
+on:
+  push:
+    branches: [research/cao-nc2023-comparability-20261211]
+    paths: ['scripts/probe_qas_overlap_tolerant_controls.py', '.github/workflows/cao-qas-overlap-tolerant-controls.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.16.3
+      - name: Obtain pinned public control archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/control"
+          cd "$RUNNER_TEMP/control"
+          curl --fail --location --silent --show-error --retry 2 --max-time 600 -o battery_dataset3.tar.gz https://ndownloader.figshare.com/files/41076458
+          curl --fail --location --silent --show-error --retry 2 --max-time 600 -o battery_brand2.tar.gz https://ndownloader.figshare.com/files/41519265
+      - run: python scripts/probe_qas_overlap_tolerant_controls.py --archives "$RUNNER_TEMP/control" --output "$RUNNER_TEMP/qas-tolerant-controls.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qas-tolerant-controls
+          path: ${{ runner.temp }}/qas-tolerant-controls.json
+          if-no-files-found: warn
+          retention-days: 7
