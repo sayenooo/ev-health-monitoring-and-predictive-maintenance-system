@@ -1,0 +1,27 @@
+name: External drive source acquisition screen
+on:
+  push:
+    branches: [research/external-drive-source-screen-20261211]
+    paths: ['scripts/audit_external_drive_candidates.py', '.github/workflows/external-drive-source-screen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_external_drive_candidates.py --output "$RUNNER_TEMP/external-drive-screen.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-drive-screen
+          path: ${{ runner.temp }}/external-drive-screen.json
+          if-no-files-found: warn
+          retention-days: 7
