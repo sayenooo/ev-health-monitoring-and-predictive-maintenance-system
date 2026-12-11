@@ -31,7 +31,7 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 
 | ID | Task | Status | Evidence / blocker |
 |---|---|---|---|
-| P2.1 | PRISMA eligibility | PARTIAL | [Rapid map](../reports/f08_prisma_literature_20261210/README.md) 40 captured/25 unique/17 retained; full-text eligibility and exhaustive review open. |
+| P2.1 | PRISMA eligibility | PARTIAL | [Consolidated rapid evidence map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md): initial 40/25/17 and capped Crossref 75/73/21, working 98-record register, 23 descriptive retentions, 15 accessible article texts examined in part, 14 unresolved supplementary decisions. No comprehensive full-text systematic review, independent second reviewer or validated risk-of-bias assessment. |
 | P2.2 | Actual midterm questions | OPEN | Student feedback needed; do not invent. |
 | P2.3 | Final academic report | PARTIAL | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) 11 Dec source and engineering evidence added in this increment; final review and submission formatting open. |
 | P2.4 | Replace historical PowerPoint | PARTIAL | [Updated editable 10-slide local PPTX](BDAPP_DEFENSE_CANDIDATE_20261211.md), render 10/10, overflow PASS, 600-second allocation, exact checksum and text/notes patch retained. Historical repository binary remains; publication and final approval open. |

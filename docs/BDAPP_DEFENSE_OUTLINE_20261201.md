@@ -7,7 +7,7 @@ Updated 11 December 2026. Based on the course requirements provided by the stude
 | 1. HealthCar | 25 | Title, presenter, five EV domains, bounded research prototype |
 | 2. Background and motivation | 45 | Heterogeneous sensors and targets; maintenance decisions require component-specific evidence |
 | 3. Objectives and individual contribution | 45 | Ten A/B studies, baseline comparisons, common contract, reproducible pipeline; identify only the student's confirmed individual work |
-| 4. Literature survey (PRISMA) | 45 | PRISMA-style rapid evidence map: 40 captured URLs → 25 unique records → 17 retained, 8 scope exclusions; five-domain evidence and bounded gap |
+| 4. Literature survey (PRISMA) | 45 | Two-pool rapid map: initial 40/25/17; Crossref 75/73/21, six scoped retentions, 14 unresolved. 23 descriptive records, 15 accessible article texts inspected in part. No exhaustive review or first-ever integrated monitoring claim. |
 | 5. Methodology and architecture | 75 | Source-specific splits, models and baselines, clock-aware adapter, isolated streams, NASA/Charging companions, verified evidence dashboard |
 | 6. Implementation and experimental setup | 60 | Five domains, multiple datasets; physical-group/time splits; tuning, calibration and test; 67/67 historical selection choices; exact source-preparation audit matrix |
 | 7. Monitoring results | 60 | BMW 1.420 vs 1.143 V; Paderborn vibration F1 0.748, regime holdout 0.647; Inverter/Thermal/Charging A below 5% |
@@ -69,3 +69,7 @@ If asked about external validation: "We checked 473 original Cao labels, one doc
 ## Latest verified local PowerPoint
 
 [Updated candidate record](BDAPP_DEFENSE_CANDIDATE_20261211.md): all ten slides rendered, overflow check passed, 600 seconds allocated. 11 December replay, v14 retrospective 347-score audit and INL four-forecast reconstruction aligned in the exported local PPTX. [Exact text and speaker notes patch](../reports/p15_defense_alignment_20261211.json). This supersedes the previous local presentation's historical replay timing. Repository binary publication, actual instructor questions and rehearsal remain open.
+
+## Current slide 4 speaker wording (45 seconds)
+
+See [consolidated review](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md#defense-wording-45-seconds). The initial 40/25/17 flow is historical and accurate for that pool; a separate Crossref supplement is now documented. Keep the 600-second allocation; local PPTX still requires synchronization with this increment.

@@ -47,3 +47,25 @@ The selected records illustrate heterogeneous data and outcome definitions: labo
 ## Suggested defense wording (45 seconds)
 
 "We conducted a targeted PRISMA-style rapid evidence review to contextualize the five component domains. Forty retrieved web records were reduced to twenty-five unique evidence records after grouping duplicate and linked sources. Eight were excluded by the defined scope; seventeen were retained for descriptive evidence mapping. The literature spans real EV battery and thermal telemetry, laboratory bearings and IGBTs, controlled charging measurements and transaction termination codes. These different outcomes cannot be combined into one validated failure probability. HealthCar therefore uses task-specific models, explicit uncertainty and unavailable states, and a common traceable result contract. This is a limited metadata and abstract-based review, not an exhaustive systematic review."
+
+## 11 December follow-up
+
+[Retrieval and extraction follow-up](FULL_TEXT_FOLLOWUP_20261211.md) and [17-record access ledger](full_text_followup_20261211.csv): 8 article texts accessible, selected sections inspected; 3 primary catalogues, 1 abstract-only, 5 full texts unretrieved. Original flow counts unchanged. No exhaustive systematic review claim.
+
+## Subsequent 11 December retrieval update
+
+[Recovery record](RECOVERY_20261211.md): 9 article texts accessed, 3 primary catalogues, 3 abstract-only, 2 indexed-description-only. Earlier access counts historical; original 40/25/17 flow unchanged. [Capped Crossref discovery run](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48760419233) launched separately; screening and integration not yet established.
+
+Crossref run 48760419233 SUCCESS: 75 captured metadata records, 73 unique DOIs, 2 duplicate occurrences within this new pool. [Actual run-log receipt](crossref_discovery_receipt_20261211.json). All eligibility decisions pending; not yet deduplicated against initial evidence map. Raw response artifact not independently verified. Do not combine the two flow denominators.
+
+## Supplementary title screening
+
+[Screening report](CROSSREF_SCREENING_20261211.md): 73/73 unique DOI titles/types screened, 52 excluded and 21 retained for abstract review. Six targeted follow-ups, 15 pending. Original response archive independently verified. No combined flow or new full-text inclusion count.
+
+## Latest supplementary access and appraisal
+
+All 21 Crossref candidates targeted: 7 accessible texts, 2 publisher abstracts, 7 secondary abstracts, 5 indexed-only. Six scoped descriptive retentions, one empirical-scope exclusion, fourteen unresolved final eligibility decisions. [Appraisal](crossref_methodological_appraisal_20261211.csv) and [extraction ledger](crossref_candidate_extraction_20261211.csv). Historical initial pool remains separate; no exhaustive review claim.
+
+## Consolidated review (current)
+
+[Two-pool flow and synthesis](CONSOLIDATED_REVIEW_20261211.md), [98-row register](combined_evidence_register_20261211.csv) and [bibliographic crosswalk](cross_pool_bibliographic_crosswalk_20261211.json). 23 descriptive retained records, including 15 accessed article texts examined in part; 14 supplementary final eligibility decisions unresolved. No full systematic review claim. Earlier flow/access counts are historical or pool-specific.

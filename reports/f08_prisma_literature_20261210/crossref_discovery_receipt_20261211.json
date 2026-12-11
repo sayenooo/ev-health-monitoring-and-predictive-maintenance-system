@@ -1,0 +1,1463 @@
+{
+  "status": "CAPPED_METADATA_ACQUISITION",
+  "batches": [
+    {
+      "domain": "battery",
+      "query": "electric vehicle battery fault diagnosis anomaly detection remaining useful life",
+      "url": "https://api.crossref.org/works?query.bibliographic=electric+vehicle+battery+fault+diagnosis+anomaly+detection+remaining+useful+life&filter=from-pub-date%3A2010-01-01%2Cuntil-pub-date%3A2026-12-11&rows=15&select=DOI%2Ctitle%2Ctype%2Cpublished%2Ccontainer-title&sort=score&order=desc",
+      "reported_total": 229709,
+      "captured": 15,
+      "response_sha256": "1027a2c00b4e3d257bc2ea3cd5fa35b78f7edc5d452cd6690baeb0c3d6747450"
+    },
+    {
+      "domain": "motor",
+      "query": "electric vehicle traction motor bearing condition monitoring fault diagnosis measured signals",
+      "url": "https://api.crossref.org/works?query.bibliographic=electric+vehicle+traction+motor+bearing+condition+monitoring+fault+diagnosis+measured+signals&filter=from-pub-date%3A2010-01-01%2Cuntil-pub-date%3A2026-12-11&rows=15&select=DOI%2Ctitle%2Ctype%2Cpublished%2Ccontainer-title&sort=score&order=desc",
+      "reported_total": 172728,
+      "captured": 15,
+      "response_sha256": "aaaba9cc7f80170f526c9a8a613bf89590a830ba778c306d2e48c339236d35e8"
+    },
+    {
+      "domain": "inverter",
+      "query": "electric vehicle traction inverter IGBT degradation prognostics condition monitoring",
+      "url": "https://api.crossref.org/works?query.bibliographic=electric+vehicle+traction+inverter+IGBT+degradation+prognostics+condition+monitoring&filter=from-pub-date%3A2010-01-01%2Cuntil-pub-date%3A2026-12-11&rows=15&select=DOI%2Ctitle%2Ctype%2Cpublished%2Ccontainer-title&sort=score&order=desc",
+      "reported_total": 1504374,
+      "captured": 15,
+      "response_sha256": "6d6eda78d5f8cefdcd667af7f77141b253b43113e209149f99aab9828d15966f"
+    },
+    {
+      "domain": "thermal",
+      "query": "electric vehicle battery coolant temperature prediction anomaly detection real driving",
+      "url": "https://api.crossref.org/works?query.bibliographic=electric+vehicle+battery+coolant+temperature+prediction+anomaly+detection+real+driving&filter=from-pub-date%3A2010-01-01%2Cuntil-pub-date%3A2026-12-11&rows=15&select=DOI%2Ctitle%2Ctype%2Cpublished%2Ccontainer-title&sort=score&order=desc",
+      "reported_total": 227919,
+      "captured": 15,
+      "response_sha256": "0f6f337509bf460be95181d48f5829b9aabb50495e7d4c3673bfa582b0d1314a"
+    },
+    {
+      "domain": "charging",
+      "query": "electric vehicle charging station session fault diagnosis termination monitoring",
+      "url": "https://api.crossref.org/works?query.bibliographic=electric+vehicle+charging+station+session+fault+diagnosis+termination+monitoring&filter=from-pub-date%3A2010-01-01%2Cuntil-pub-date%3A2026-12-11&rows=15&select=DOI%2Ctitle%2Ctype%2Cpublished%2Ccontainer-title&sort=score&order=desc",
+      "reported_total": 1890840,
+      "captured": 15,
+      "response_sha256": "42ea4432763a074e89e1d1ce5838a09f51c4f53c20dab9c2440484707aaf4b52"
+    }
+  ],
+  "captured": 75,
+  "unique_doi": 73,
+  "duplicate_occurrences": 2,
+  "unique_records": [
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00006-8",
+      "title": "Remaining useful life prediction",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/c2016-0-00367-4",
+      "title": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "type": "edited-book",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003330998-6",
+      "title": "Remaining Useful Life Prediction of Industrial Components with Filter-Based Methods",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            5
+          ]
+        ]
+      },
+      "journal": "Filter-Based Fault Diagnosis and Remaining Useful Life Prediction",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003330998-7",
+      "title": "Remaining Useful Life Prediction of Industrial Components with Machine Learning Methods",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            5
+          ]
+        ]
+      },
+      "journal": "Filter-Based Fault Diagnosis and Remaining Useful Life Prediction",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00005-6",
+      "title": "Hybrid intelligent fault diagnosis methods",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00004-4",
+      "title": "Clustering algorithm–based fault diagnosis",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00009-3",
+      "title": "Copyright",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003330998-3",
+      "title": "Fault Detection of Networked Multi-rate Systems with Filter-Based Methods",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            5
+          ]
+        ]
+      },
+      "journal": "Filter-Based Fault Diagnosis and Remaining Useful Life Prediction",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00003-2",
+      "title": "Individual intelligent method-based fault diagnosis",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00008-1",
+      "title": "Front matter",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00013-5",
+      "title": "Index",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003330998",
+      "title": "Filter-Based Fault Diagnosis and Remaining Useful Life Prediction",
+      "type": "monograph",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            5
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1016/b978-0-12-811534-3.00007-x",
+      "title": "Glossary",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "journal": "Intelligent Fault Diagnosis and Remaining Useful Life Prediction of Rotating Machinery",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/peed69047.2026.00021",
+      "title": "Physics-Aware Dual-Stream Transformer for Fault Diagnosis and Remaining Useful Life Prediction in Electric Power Drives",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            3,
+            13
+          ]
+        ]
+      },
+      "journal": "2026 2nd International Conference on Power Electronics and Electric Drives (PEED)",
+      "query_domains": [
+        "battery"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/ic2sda68097.2025.11331372",
+      "title": "Fault Detection in Electric Vehicle Battery/Subsystem Using an Autoencoder for Anomaly Detection",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            3
+          ]
+        ]
+      },
+      "journal": "2025 International Conference on Intelligent Computer Systems, Data Science and Applications (IC2SDA)",
+      "query_domains": [
+        "battery",
+        "thermal"
+      ],
+      "occurrences": 2,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/sefet65155.2025.11255337",
+      "title": "Fault Diagnosis and Condition Monitoring of Brushless DC Motor Drive for Electric Vehicle Applications",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            9
+          ]
+        ]
+      },
+      "journal": "2025 IEEE 5th International Conference on Sustainable Energy and Future Electric Transportation (SEFET)",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-9",
+      "title": "Implementation of Motor Current Signature Analysis Fault Diagnosis Based on Digital Signal Processors",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1177/14759217221104217",
+      "title": "Comparative study of stator current-based and vibration-based methods for railway traction motor bearing cage fault diagnosis at high-speed condition",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            5,
+            25
+          ]
+        ]
+      },
+      "journal": "Structural Health Monitoring",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj13110208",
+      "title": "Intelligent Motor Bearing Fault Diagnosis Using Channel Attention-Based CNN",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            11,
+            3
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.62919/ddsj1281",
+      "title": "Real -time insights: IOT-enabled traction motor drive condition monitoring for electric vehicles",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            5,
+            26
+          ]
+        ]
+      },
+      "journal": "CONFERENCE PROCEEDING",
+      "query_domains": [
+        "inverter",
+        "motor"
+      ],
+      "occurrences": 2,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-7",
+      "title": "Fault Diagnosis of Electric Machines Using Model-Based Techniques",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/idap.2019.8875901",
+      "title": "Bearing Fault Diagnosis in Traction Motor Using the Features Extracted from Filtered Signals",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            9
+          ]
+        ]
+      },
+      "journal": "2019 International Artificial Intelligence and Data Processing Symposium (IDAP)",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-6",
+      "title": "Fault Diagnosis of Electric Machines Using Techniques Based on Frequency Domain",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-8",
+      "title": "Application of Pattern Recognition to Fault Diagnosis",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1007/978-981-16-0550-5_53",
+      "title": "Condition Monitoring and Fault Diagnosis of Induction Motor in Electric Vehicle",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            22
+          ]
+        ]
+      },
+      "journal": "Lecture Notes in Mechanical Engineering Machines, Mechanism and Robotics",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/ecce.2017.8096654",
+      "title": "Wind turbine bearing fault diagnosis based on sparse representation of condition monitoring signals",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            10
+          ]
+        ]
+      },
+      "journal": "2017 IEEE Energy Conversion Congress and Exposition (ECCE)",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-10",
+      "title": "Electric Implementation of Fault Diagnosis in Hybrid Vehicles Based on Reference Frame Theory",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.5772/67143",
+      "title": "Condition Monitoring and Fault Diagnosis of Roller Element Bearing",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            5,
+            31
+          ]
+        ]
+      },
+      "journal": "Bearing Technology",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-11",
+      "title": "Robust Signal Processing Techniques for the Implementation of Motor Current Signature Analysis Diagnosis Based on Digital Signal Processors",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/b13008-1",
+      "title": "Introduction",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12,
+            19
+          ]
+        ]
+      },
+      "journal": "Electric Machines",
+      "query_domains": [
+        "motor"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.12968/s1467-5560(22)60370-1",
+      "title": "Hybrid Vehicle Traction Inverter",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            7
+          ]
+        ]
+      },
+      "journal": "Electric and Hybrid Vehicle Technology International",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/epe.2016.7695580",
+      "title": "Influence of parasitic capacitances of IGBT inverter on insulation condition monitoring of traction machines based on current signal transients analysis",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2016,
+            9
+          ]
+        ]
+      },
+      "journal": "2016 18th European Conference on Power Electronics and Applications (EPE'16 ECCE Europe)",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.51202/9783690301206-100",
+      "title": "5 Inverter Verification",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2025
+          ]
+        ]
+      },
+      "journal": "On the Application of Active Gate Drivers in Electric Vehicle Traction Inverters",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/isiea61920.2024.10607184",
+      "title": "Comparison of Power Loss in SiC-MOSFET and Si-IGBT Traction Inverter with Variable Switching Frequency for Electric Vehicle Application",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            6
+          ]
+        ]
+      },
+      "journal": "2024 IEEE Symposium on Industrial Electronics &amp;amp; Applications (ISIEA)",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003585534-4",
+      "title": "Low Switch Count Multilevel Inverter Topologies for Electric Vehicle Traction Inverters",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            16
+          ]
+        ]
+      },
+      "journal": "Next-Generation Power Systems",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.7539818",
+      "title": "Algorithms For Integrated Vehicle Health Management (IVHM) A Literature Review and Proposed AI-Enabled Framework for Vehicle Condition Monitoring, Fault Diagnosis and Prognostics",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/iceei.2015.7387215",
+      "title": "Comparison of silicon carbide MOSFET and IGBT based electric vehicle traction inverters",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2015,
+            8
+          ]
+        ]
+      },
+      "journal": "2015 International Conference on Electrical Engineering and Informatics (ICEEI)",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.4018/978-1-5225-6989-3.ch012",
+      "title": "Identifying Parameters for Nonlinear Degradation-Based Prognostics",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2019
+          ]
+        ]
+      },
+      "journal": "Advances in Computer and Electrical Engineering Advanced Condition Monitoring and Fault Diagnosis of Electric Machines",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/vppc46532.2019.8952334",
+      "title": "Lifetime Prediction of IGBT Modules Based on Mission Profiles in Traction Inverter Application",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            10
+          ]
+        ]
+      },
+      "journal": "2019 IEEE Vehicle Power and Propulsion Conference (VPPC)",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj5020541",
+      "title": "Condition Monitoring Sensor for Electric Vehicle Motor and Generator Insulation Systems",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2012,
+            6,
+            29
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.21275/sr22428132846",
+      "title": "Advanced Monitoring System for Electric Vehicle Real-Time Condition Monitoring",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            5,
+            5
+          ]
+        ]
+      },
+      "journal": "International Journal of Science and Research (IJSR)",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj15100444",
+      "title": "Degradation Mechanism and Online Electrical Monitoring Techniques of Stator Winding Insulation in Inverter-Fed Machines: A Review",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            9,
+            29
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj11010027",
+      "title": "Discontinuous Space Vector PWM Strategy for Three-Phase Three-Level Electric Vehicle Traction Inverter Fed Two-Phase Load",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            3,
+            14
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/vppc.2010.5729054",
+      "title": "Thermal stress analysis for IGBT inverter systems",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2010,
+            9
+          ]
+        ]
+      },
+      "journal": "2010 IEEE Vehicle Power and Propulsion Conference",
+      "query_domains": [
+        "inverter"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.6213810",
+      "title": "Real-Time Thermal Anomaly Detection for Electric Vehicle Battery Safety",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.5220/0006696103490356",
+      "title": "Improving Range Prediction of Battery Electric Vehicles by Periodical Calculation of Driver Parameters based on Real Driving Data",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2018
+          ]
+        ]
+      },
+      "journal": "Proceedings of the 4th International Conference on Vehicle Technology and Intelligent Transport Systems",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.22201/icat.24486736e.2024.22.3.2453",
+      "title": "Real driving cycle based SoC and battery temperature prediction for electric vehicle using AI models",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            6,
+            28
+          ]
+        ]
+      },
+      "journal": "Journal of Applied Research and Technology",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj8010014",
+      "title": "Development of real-world Driving Cycles for Battery Electric Vehicles",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2016,
+            3,
+            25
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj15030103",
+      "title": "Predicting the Torque Demand of a Battery Electric Vehicle for Real-World Driving Maneuvers Using the NARX Technique",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            3,
+            8
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj15090408",
+      "title": "A Novel Battery Temperature-Locking Method Based on Self-Heating Implemented with an Original Driving Circuit While Electric Vehicle Driving: A Numerical Investigation",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            9,
+            6
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/batteries5020042",
+      "title": "Synthetic vs. Real Driving Cycles: A Comparison of Electric Vehicle Battery Degradation",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            5,
+            1
+          ]
+        ]
+      },
+      "journal": "Batteries",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/s24175628",
+      "title": "Energy-Efficient Anomaly Detection and Chaoticity in Electric Vehicle Driving Behavior",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            8,
+            30
+          ]
+        ]
+      },
+      "journal": "Sensors",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1063/5.0004453",
+      "title": "Thermal management of electric vehicle battery cells with homogeneous coolant and temperature distribution",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            6,
+            16
+          ]
+        ]
+      },
+      "journal": "Journal of Applied Physics",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/itec-india.2017.8333882",
+      "title": "Electric vehicle battery current prediction based on driving parameters",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            12
+          ]
+        ]
+      },
+      "journal": "2017 IEEE Transportation Electrification Conference (ITEC-India)",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.6418110",
+      "title": "Analysis of battery degradation characteristics according to charge/discharge rates based on real-world driving data of battery electric vehicle",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.6051463",
+      "title": "Analysis of battery degradation characteristics according to charge/discharge rates based on real-world driving data of battery electric vehicle",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.4776954",
+      "title": "Fault Diagnosis for Electric Vehicle Battery Pack Interconnection System Using Real-World Driving Data",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2024
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/wevj10020043",
+      "title": "Battery Sizing for Electric Vehicles Based on Real Driving Patterns in Thailand",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            6,
+            15
+          ]
+        ]
+      },
+      "journal": "World Electric Vehicle Journal",
+      "query_domains": [
+        "thermal"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.51473/rcmos.v1i1.2023.1689",
+      "title": "Interoperabilidade da recarga em veículos elétricos: diagnóstico de falhas e conformidade Interoperability of electric vehicle charging: fault diagnosis and compliance",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            12,
+            7
+          ]
+        ]
+      },
+      "journal": "RCMOS - Revista Científica Multidisciplinar O Saber",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.23919/ccc52363.2021.9549401",
+      "title": "Fault Diagnosis of Electric Vehicle Charging Station Based on Empirical Wavelet Transform and Entropy",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            26
+          ]
+        ]
+      },
+      "journal": "2021 40th Chinese Control Conference (CCC)",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.53106/199115992024063503015",
+      "title": "A Fault Diagnosis Method for Electric Vehicle Charging Circuit Based on Artificial Intelligence Recognition",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            6
+          ]
+        ]
+      },
+      "journal": "電腦學刊",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/ievc.2012.6183232",
+      "title": "Modeling of an electric vehicle charging station for fast DC charging",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2012,
+            3
+          ]
+        ]
+      },
+      "journal": "2012 IEEE International Electric Vehicle Conference",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.33140/eoa.02.03.08",
+      "title": "Design of a Modular Multipoint Electric Vehicle Charging Station Powered by Wind Energy",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            11
+          ]
+        ]
+      },
+      "journal": "Engineering: Open Access",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.3390/en14133828",
+      "title": "Fault Ride Through in Grid Integrated Hybrid System Using FACTS Device and Electric Vehicle Charging Station",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            6,
+            25
+          ]
+        ]
+      },
+      "journal": "Energies",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.4296810",
+      "title": "Modeling for Electric Vehicle Dc Fast Charging Station",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.7349029",
+      "title": "A Noise-Robust Machine Learning Framework for Open-Switch Fault Diagnosis in Electric Vehicle Charging Stations",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.7513494",
+      "title": "Charging Station Reviews and Electric Vehicle Adoption Across U.S. States",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.56726/irjmets43045",
+      "title": "Design of electric vehicle charging station monitoring and Control by using solar",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            7,
+            14
+          ]
+        ]
+      },
+      "journal": "International Research Journal of Modernization in Engineering Technology and Science",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.2139/ssrn.7666103",
+      "title": "Charging Station Reviews and Electric Vehicle Adoption Across U.S. States",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.55248/gengpi.5.0424.1061",
+      "title": "Wireless Electric Vehicle Power Charging Station",
+      "type": "journal-article",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            4,
+            11
+          ]
+        ]
+      },
+      "journal": "International Journal of Research Publication and Reviews",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1201/9781003481065-10",
+      "title": "Power quality issues in EV charging station",
+      "type": "book-chapter",
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            5,
+            2
+          ]
+        ]
+      },
+      "journal": "Electric Vehicle Propulsion Drives and Charging Systems",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.1109/ptc.2019.8810596",
+      "title": "Detection and Monitoring of Supraharmonic Anomalies of an Electric Vehicle Charging Station",
+      "type": "proceedings-article",
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            6
+          ]
+        ]
+      },
+      "journal": "2019 IEEE Milan PowerTech",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    },
+    {
+      "doi": "10.20944/preprints202508.0411.v1",
+      "title": "Power Quality Analysis of an Electric Vehicle Charging Station",
+      "type": "posted-content",
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            8,
+            7
+          ]
+        ]
+      },
+      "journal": "",
+      "query_domains": [
+        "charging"
+      ],
+      "occurrences": 1,
+      "screening": "PENDING"
+    }
+  ],
+  "screening_complete": false,
+  "full_text_assessed": 0,
+  "original_map_combined": false,
+  "systematic_review_complete": false
+}
