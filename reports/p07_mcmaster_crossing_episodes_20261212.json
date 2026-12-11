@@ -1,0 +1,802 @@
+{
+  "aggregate": {
+    "linear_trend": {
+      "alert_episodes": 12,
+      "at_risk_decisions": 3405,
+      "detected_upcrossings": 3,
+      "eligible_decision_exposure_hours": 9.458333333333334,
+      "episode_recall": 1,
+      "evaluable_upcrossings": 3,
+      "lead_seconds_summary": {
+        "max": 119,
+        "median": 112,
+        "min": 95,
+        "n": 3
+      },
+      "matched_alert_episodes": 4,
+      "observed_upcrossings": 3,
+      "unknown_or_no_opportunity_upcrossings": 0,
+      "unmatched_alert_episodes": 8,
+      "unmatched_alert_episodes_per_exposure_hour": 0.8458149779735682
+    },
+    "persistence": {
+      "alert_episodes": 0,
+      "at_risk_decisions": 3405,
+      "detected_upcrossings": 0,
+      "eligible_decision_exposure_hours": 9.458333333333334,
+      "episode_recall": 0,
+      "evaluable_upcrossings": 3,
+      "lead_seconds_summary": {
+        "n": 0
+      },
+      "matched_alert_episodes": 0,
+      "observed_upcrossings": 3,
+      "unknown_or_no_opportunity_upcrossings": 0,
+      "unmatched_alert_episodes": 0,
+      "unmatched_alert_episodes_per_exposure_hour": 0
+    },
+    "ridge_delta": {
+      "alert_episodes": 4,
+      "at_risk_decisions": 3405,
+      "detected_upcrossings": 3,
+      "eligible_decision_exposure_hours": 9.458333333333334,
+      "episode_recall": 1,
+      "evaluable_upcrossings": 3,
+      "lead_seconds_summary": {
+        "max": 89,
+        "median": 45,
+        "min": 42,
+        "n": 3
+      },
+      "matched_alert_episodes": 3,
+      "observed_upcrossings": 3,
+      "unknown_or_no_opportunity_upcrossings": 0,
+      "unmatched_alert_episodes": 1,
+      "unmatched_alert_episodes_per_exposure_hour": 0.10572687224669602
+    }
+  },
+  "folds": [
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 1,
+              "at_risk_decisions": 927,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 2.575,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                95
+              ],
+              "matched_alert_episodes": 1,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 927,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 2.575,
+              "episode_recall": 0,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 1,
+              "at_risk_decisions": 927,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 2.575,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                45
+              ],
+              "matched_alert_episodes": 1,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 1101,
+          "reference_c": 36,
+          "run": "Drive Cycle Data/Fanoffon_15C_Long_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "Fanoffon"
+    },
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 58,
+          "reference_c": 37,
+          "run": "Drive Cycle Data/HWCUST_15C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 3,
+              "at_risk_decisions": 64,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 0.17777777777777778,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                112
+              ],
+              "matched_alert_episodes": 2,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 1,
+              "unmatched_alert_episodes_per_exposure_hour": 5.625
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 64,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.17777777777777778,
+              "episode_recall": 0,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 1,
+              "at_risk_decisions": 64,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 0.17777777777777778,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                42
+              ],
+              "matched_alert_episodes": 1,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 66,
+          "reference_c": 37,
+          "run": "Drive Cycle Data/HWCUST_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "HWCUST"
+    },
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 3,
+              "at_risk_decisions": 406,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.1277777777777778,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 3,
+              "unmatched_alert_episodes_per_exposure_hour": 2.6600985221674875
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 406,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.1277777777777778,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 406,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.1277777777777778,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 406,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/HWFET_15C_ModuleBlocked_Long_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 110,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.3055555555555556,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 110,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.3055555555555556,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 110,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.3055555555555556,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 110,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/HWFET_15C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 3,
+              "at_risk_decisions": 132,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.36666666666666664,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 3,
+              "unmatched_alert_episodes_per_exposure_hour": 8.181818181818182
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 132,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.36666666666666664,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 1,
+              "at_risk_decisions": 132,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.36666666666666664,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 1,
+              "unmatched_alert_episodes_per_exposure_hour": 2.7272727272727275
+            }
+          },
+          "origins": 132,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/HWFET_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "HWFET"
+    },
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 208,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5777777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 208,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5777777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 208,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5777777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 208,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/LA92_15C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 214,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5944444444444444,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 214,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5944444444444444,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 214,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5944444444444444,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 214,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/LA92_25C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 184,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5111111111111111,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 184,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5111111111111111,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 184,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.5111111111111111,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 184,
+          "reference_c": 38,
+          "run": "Drive Cycle Data/LA92_HighFan_15C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "LA92"
+    },
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 298,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.8277777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 298,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.8277777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 298,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.8277777777777777,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 298,
+          "reference_c": 39,
+          "run": "Drive Cycle Data/UDDS_15C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 371,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.0305555555555554,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 371,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.0305555555555554,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 371,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 1.0305555555555554,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 371,
+          "reference_c": 39,
+          "run": "Drive Cycle Data/UDDS_25C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 285,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.7916666666666666,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 285,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.7916666666666666,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 285,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.7916666666666666,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 285,
+          "reference_c": 39,
+          "run": "Drive Cycle Data/UDDS_Blocked_25C_with_TEM.mat"
+        }
+      ],
+      "test_family": "UDDS"
+    },
+    {
+      "runs": [
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 90,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.25,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 90,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.25,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 90,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.25,
+              "episode_recall": null,
+              "evaluable_upcrossings": 0,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 0,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 90,
+          "reference_c": 37,
+          "run": "Drive Cycle Data/US06_15C_with_TEM_data.mat"
+        },
+        {
+          "models": {
+            "linear_trend": {
+              "alert_episodes": 2,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                119
+              ],
+              "matched_alert_episodes": 1,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 1,
+              "unmatched_alert_episodes_per_exposure_hour": 6.206896551724138
+            },
+            "persistence": {
+              "alert_episodes": 0,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 0,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": 0,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [],
+              "matched_alert_episodes": 0,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            },
+            "ridge_delta": {
+              "alert_episodes": 1,
+              "at_risk_decisions": 58,
+              "detected_upcrossings": 1,
+              "eligible_decision_exposure_hours": 0.16111111111111112,
+              "episode_recall": 1,
+              "evaluable_upcrossings": 1,
+              "lead_seconds": [
+                89
+              ],
+              "matched_alert_episodes": 1,
+              "observed_upcrossings": 1,
+              "unknown_or_no_opportunity_upcrossings": 0,
+              "unmatched_alert_episodes": 0,
+              "unmatched_alert_episodes_per_exposure_hour": 0
+            }
+          },
+          "origins": 109,
+          "reference_c": 37,
+          "run": "Drive Cycle Data/US06_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "US06"
+    }
+  ],
+  "independent_ev_validation": false,
+  "model_promoted": false,
+  "oem_threshold_verified": false,
+  "physical_fault_onset_verified": false,
+  "previous_window_confusion_parity": true,
+  "raw_records_published": false,
+  "scope": "secondary same-pack observed reference upcrossing episode audit",
+  "source_sha256": "74885cc1c90f0f8e49b15ad317b59037826418c5f32defaa8bb3527e44cb67e1",
+  "synthetic_guards_passed": true,
+  "workflow": {
+    "run_id": 48815088429,
+    "job_id": 150088519104,
+    "source_revision": "2d33b33795db359ce5ef53972760e01f4c20bf48"
+  }
+}
