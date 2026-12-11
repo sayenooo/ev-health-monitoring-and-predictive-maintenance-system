@@ -1,0 +1,26 @@
+{
+  "run_id": 48722508805,
+  "artifact_id": 16490848216,
+  "revision": "2d4aef6b3f5b59712c1ca2570ea57633423c107d",
+  "downloaded_bytes": 50254,
+  "expected_sha256": "e7c8a73f7f699868c3b7ba9b1d6e37f36f58c478887527f54b13ac1b445ab236",
+  "observed_sha256": "e7c8a73f7f699868c3b7ba9b1d6e37f36f58c478887527f54b13ac1b445ab236",
+  "zip_crc_pass": true,
+  "member": "nasa-current-integration.json",
+  "member_sha256": "f0429303ff69a71127815d66e42c72ce7f99bea36bde10687b6511c6a30b31da",
+  "row_count": 636,
+  "unique_cell_discharge_keys": 636,
+  "valid_count": 636,
+  "counts": {
+    "B0005": 168,
+    "B0006": 168,
+    "B0007": 168,
+    "B0018": 132
+  },
+  "recomputed_mae_ah": 0.0000011138270115698138,
+  "recomputed_max_abs_ah": 0.00001550824364349168,
+  "recomputed_max_relative": 0.000011430738092824263,
+  "recomputed_within_20ppm": 636,
+  "source_publisher_zip_verified": false,
+  "official_algorithm_attested": false
+}
