@@ -1,0 +1,27 @@
+name: Defense replay continuity
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'src/**'
+      - 'components/**'
+      - 'tests/**'
+      - 'requirements-integration.txt'
+      - 'pyproject.toml'
+      - '.github/workflows/defense-replay-continuity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_defense_replay_continuity.py --base 019371a20334cf7002538e512636087ae7b00da8
