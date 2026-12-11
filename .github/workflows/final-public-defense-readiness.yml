@@ -1,0 +1,54 @@
+name: Final public defense readiness
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/final-public-defense-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stateless public HTTP and model contract
+        run: |
+          set -euo pipefail
+          printf 'Test checkout: %s\n' "$GITHUB_SHA" | tee public-http.txt
+          python product/defense_public_smoke.py 2>&1 | tee -a public-http.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-public-http
+          path: public-http.txt
+          if-no-files-found: error
+  public-browser:
+    needs: public-http
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Public six-step synthetic tour on desktop and mobile
+        run: |
+          set -euo pipefail
+          printf 'Test checkout: %s\n' "$GITHUB_SHA" | tee public-browser.txt
+          python product/defense_public_browser.py 2>&1 | tee -a public-browser.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-public-browser
+          path: public-browser.txt
+          if-no-files-found: error
