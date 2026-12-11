@@ -1,0 +1,43 @@
+{
+  "status": "PUBLIC_BATTERY_SOURCE_PROBE",
+  "sources": {
+    "li2026_evfault": {
+      "status": "METADATA_VERIFIED",
+      "doi": "10.5281/zenodo.23980122",
+      "access": "open",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "files": [
+        {
+          "name": "Data & Code.rar",
+          "bytes": 20779637,
+          "checksum": "md5:33d92788aa81eb78b5184a106140ad02"
+        }
+      ],
+      "payload_read": false
+    },
+    "bilfinger2025": {
+      "status": "ZIP_INVENTORY_VERIFIED",
+      "bytes": 305568300,
+      "sha256": "e9feeaa31e73d85aa7a9f4bda204f7739f6ff08f033c212c7d0b5632dde9dbdc",
+      "file_count": 30,
+      "extensions": {
+        ".sha512": 1,
+        ".feather": 21,
+        ".ttf": 7,
+        ".otf": 1
+      },
+      "defect_named_members": 1,
+      "source_checksum_match": null,
+      "member_contents_read": false
+    }
+  },
+  "labels_opened": false,
+  "model_scored": false,
+  "independent_cohort_admitted": false,
+  "workflow_run_id": 48722330695,
+  "job_id": 149771520652,
+  "executed_commit": "16d74539bedefc4a5254b6f343511e1e5c114726",
+  "evidence_source": "actual hosted job stdout"
+}

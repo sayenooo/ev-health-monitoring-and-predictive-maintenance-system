@@ -1,0 +1,134 @@
+{
+  "status": "TUM_DEFECT_RECORDING_QC",
+  "source": {
+    "bytes": 305568300,
+    "sha256": "2b99eee16294a04356cd0493bdfbeb3a709d72c33e5dcdd7e961a2b44c797658",
+    "expected_digest_algorithm": "sha256",
+    "expected_digest": "e9feeaa31e73d85aa7a9f4bda204f7739f6ff08f033c212c7d0b5632dde9dbdc",
+    "container_matches_prior": false
+  },
+  "manifest_sha256": "caabe43d8fac6b9933a865c2bdf9b10a51af324be63fca06c379874a56fc7c22",
+  "defect_member_sha512": "1c67e6fa8c1ca285ba0d827f40006f1619ceae490e86a194a26474a2200af2da4e392e7b69ff5cb3993f0cc2a9114c6f20861dd017dab2f2a6363c6e6e7bb60f",
+  "qc": {
+    "rows": 69408,
+    "cell_channels": 108,
+    "temperature_named_columns": [
+      "ambient_air_temp",
+      "pack_temp_0",
+      "pack_temp_1",
+      "pack_temp_10",
+      "pack_temp_11",
+      "pack_temp_12",
+      "pack_temp_13",
+      "pack_temp_14",
+      "pack_temp_15",
+      "pack_temp_16",
+      "pack_temp_17",
+      "pack_temp_18",
+      "pack_temp_2",
+      "pack_temp_3",
+      "pack_temp_4",
+      "pack_temp_5",
+      "pack_temp_6",
+      "pack_temp_7",
+      "pack_temp_8",
+      "pack_temp_9"
+    ],
+    "signals": {
+      "U_pack": {
+        "total": 69408,
+        "finite": 69408,
+        "missing_or_nonfinite": 0,
+        "minimum": 370.25,
+        "median": 401.5,
+        "maximum": 448.75
+      },
+      "I": {
+        "total": 69408,
+        "finite": 69408,
+        "missing_or_nonfinite": 0,
+        "minimum": 2.6099999999999,
+        "median": 3.369999999999891,
+        "maximum": 4.099999999999909
+      },
+      "SOC": {
+        "total": 69408,
+        "finite": 69408,
+        "missing_or_nonfinite": 0,
+        "minimum": 2.4,
+        "median": 52,
+        "maximum": 96
+      },
+      "time_s": {
+        "total": 69408,
+        "finite": 69408,
+        "missing_or_nonfinite": 0,
+        "minimum": 0,
+        "median": 70337.12348771079,
+        "maximum": 140681.71493387097
+      },
+      "cell_voltage": {
+        "total": 7496064,
+        "finite": 7496064,
+        "missing_or_nonfinite": 0,
+        "minimum": 3.363,
+        "median": 3.723,
+        "maximum": 4.167
+      },
+      "temperature_named_values": {
+        "total": 1388160,
+        "finite": 1388160,
+        "missing_or_nonfinite": 0,
+        "minimum": 18.5,
+        "median": 22.6,
+        "maximum": 24.9
+      }
+    },
+    "clock": {
+      "duration_s": 140681.71493387097,
+      "reversed_steps": 0,
+      "duplicate_steps": 0,
+      "positive_step_median_s": 2.020827055006521,
+      "max_step_s": 2.9703862669994123
+    },
+    "complete_cell_rows": 69408,
+    "complete_temperature_named_rows": 69408,
+    "descriptive_plausible_cell_rows": 69408,
+    "complete_numeric_candidate_rows": 69408,
+    "mean_cell_voltage": {
+      "total": 69408,
+      "finite": 69408,
+      "missing_or_nonfinite": 0,
+      "minimum": 3.431379629629629,
+      "median": 3.72300462962963,
+      "maximum": 4.160592592592592
+    },
+    "cell_spread_voltage": {
+      "total": 69408,
+      "finite": 69408,
+      "missing_or_nonfinite": 0,
+      "minimum": 0.006999999999999673,
+      "median": 0.0129999999999999,
+      "maximum": 0.07400000000000029
+    },
+    "pack_minus_cell_sum_voltage": {
+      "total": 69408,
+      "finite": 69408,
+      "missing_or_nonfinite": 0,
+      "minimum": -0.8670000000000186,
+      "median": -0.5939999999999941,
+      "maximum": -0.3079999999999927
+    },
+    "thermal_named_semantics_verified": false,
+    "external_model_input_contract_verified": false
+  },
+  "known_positive_case": true,
+  "model_scored": false,
+  "physical_identity_verified": false,
+  "fault_onset_verified": false,
+  "independent_cohort_admitted": false,
+  "workflow_run_id": 48723726591,
+  "job_id": 149776083998,
+  "executed_commit": "3831545597df474058b9462c4e9c3c3589038669",
+  "evidence_source": "actual hosted job stdout"
+}

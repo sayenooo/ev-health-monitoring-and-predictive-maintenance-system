@@ -1,0 +1,27 @@
+name: Public Battery source probe
+on:
+  push:
+    branches: [research/public-battery-field-screen-20261211]
+    paths: ['scripts/probe_public_battery_fault_sources.py', '.github/workflows/public-battery-source-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_public_battery_fault_sources.py --output "$RUNNER_TEMP/public-battery-probe.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-battery-probe
+          path: ${{ runner.temp }}/public-battery-probe.json
+          if-no-files-found: warn
+          retention-days: 7
