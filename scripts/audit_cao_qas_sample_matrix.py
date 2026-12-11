@@ -1,5 +1,5 @@
 """Label-blind smallest-member sample, one per QAS archive.
-Never unpickle. Parse only a known contiguous CPU double tensor layout.
+Never unpickle. Parse only a known contiguous double tensor storage layout.
 No identity proof, no representative fleet sample, no model evaluation.
 """
 import argparse
@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path,PurePosixPath
 import pickletools
+import re
 import struct
 import time
 import urllib.error
@@ -83,12 +84,13 @@ def extract(raw):
     if normalized(h[3])!="PROTO MARK BINUNICODE GLOBAL BINUNICODE BINUNICODE INT NONE TUPLE BINPERSID STOP".split():raise ValueError("storage descriptor layout")
     if [a for op,a in h[3] if op=="GLOBAL"]!=["torch DoubleStorage"]:raise ValueError("storage dtype")
     st=[a for op,a in h[3] if op=="BINUNICODE"]
-    if len(st)!=3 or st[0]!="storage" or not st[2].startswith("cpu"):raise ValueError("storage metadata")
+    if len(st)!=3 or st[0]!="storage" or not re.fullmatch(r"cpu|cuda:[0-9]{1,3}",st[2]):raise ValueError("storage metadata")
+    # Device tag is metadata only. Raw storage is decoded on CPU, no device allocation.
     if [a for op,a in h[3] if op in ("BININT","BININT1","BININT2","LONG1","LONG4")]!=[rows*cols]:raise ValueError("storage descriptor count")
     if normalized(h[4])!="PROTO EMPTY_LIST BINUNICODE APPEND STOP".split() or [a for op,a in h[4] if op=="BINUNICODE"]!=[st[1]]:raise ValueError("storage key")
     count=struct.unpack("<q",s.read(8))[0];payload=s.read()
     if count!=rows*cols or len(payload)!=count*8:raise ValueError("storage byte length")
-    return np.frombuffer(payload,dtype="<f8").reshape(rows,cols)
+    return np.frombuffer(payload,dtype="<f8").reshape(rows,cols), st[2]
 
 def stats(x):
     v=x[np.isfinite(x)]
@@ -129,9 +131,9 @@ def run(name,output):
         data=z.read(m)
     sha=hashlib.sha256(data).hexdigest()
     if name=="QAS_5.zip" and sha!="0393e2f3aab9302de638d560ecf399e562f46716e4e773b8faa2cf79d14e270c":raise ValueError("reference sample mismatch")
-    a=extract(data)
+    a,device_tag=extract(data)
     receipt=dict(status="QAS_SAMPLE_NUMERIC_QC",archive=name,release_groups=count,member_sha256=sha,member_bytes=len(data),
-                 member_crc_verified=True,range_bytes=r.downloaded,qc=qc(a),sampling="smallest tensor per archive",
+                 member_crc_verified=True,range_bytes=r.downloaded,serialized_device_tag=device_tag,qc=qc(a),sampling="smallest tensor per archive",
                  full_archive_hash_verified=False,pickle_executed=False,labels_opened=False,
                  physical_independence_verified=False,model_scored=False,nc2023_overlap_tested=False)
     with output.open("x") as out:json.dump(receipt,out,indent=2,allow_nan=False)
