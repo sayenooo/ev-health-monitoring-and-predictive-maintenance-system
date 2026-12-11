@@ -1,0 +1,22 @@
+{
+  "status": "SYNTHETIC_END_TO_END_PASS",
+  "cases": {
+    "brand1": "SYNTHETIC_INTERFACE_OK",
+    "brand2": "SYNTHETIC_INTERFACE_OK",
+    "brand3": "SYNTHETIC_INTERFACE_OK",
+    "unknown_profile": "ABSTAIN_UNKNOWN_PROFILE",
+    "invalid_input": "ABSTAIN_INVALID_OR_EMPTY",
+    "external_scoring": "BLOCKED"
+  },
+  "features": 324,
+  "synthetic_snippets": 2,
+  "external_source_accessed": false,
+  "external_model_evaluated": false,
+  "raw_external_semantics_verified": false,
+  "independent_final_test": false,
+  "promotion_allowed": false,
+  "workflow_run_id": 48732636479,
+  "job_id": 149805417278,
+  "executed_commit": "fb4c7f5ac5fff2112ccd308f8976833206f9e59f",
+  "evidence_source": "actual hosted job stdout"
+}
