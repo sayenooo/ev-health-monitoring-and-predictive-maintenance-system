@@ -24,8 +24,8 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 | P1.1 | Legacy _009 retained run reattestation | BLOCKED | [F11](BDAPP_F11_REMAINING_GATES_20261210.md) verifier exists, original saved trees not available. |
 | P1.2 | Full archive replay at final revision | PARTIAL | [10 Dec F07](../reports/f07_continuous_final_run_20261210/README.md) actual five-ZIP pass; revision-bound wrapper PR #171 merged after all three CI jobs passed; no new run on final revision. |
 | P1.3 | Failures across pipeline stages | PASS_SCOPED | [11 controlled final-runner tests](BDAPP_FINAL_STAGE_FAILURE_MATRIX_20261211.md) merged; early actual-source SIGKILL previously tested; exhaustive original-source/power-loss scenarios open. |
-| P1.4 | Warning lifecycle completeness | PASS_SCOPED | 22/22 source-backed histories and rollback on 10 Dec; new SQLite process-interruption tests proposed here; no calibrated episode fault detection or delivery. |
-| P1.5 | Documentation consistency | PARTIAL | This ledger and root README current status links; historical checkpoints retained; final report and deck alignment open. |
+| P1.4 | Warning lifecycle completeness | PASS_SCOPED | 22/22 source-backed histories and rollback on 10 Dec; two actual SQLite process-interruption tests passed CI 48719899776 and PR #172 merged; no calibrated episode fault detection or delivery. |
+| P1.5 | Documentation consistency | PARTIAL | Ledger and README merged; academic report and defense outline updated in this increment; final PPTX alignment open. |
 
 ## P2 — defense
 
@@ -33,7 +33,7 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 |---|---|---|---|
 | P2.1 | PRISMA eligibility | PARTIAL | [Rapid map](../reports/f08_prisma_literature_20261210/README.md) 40 captured/25 unique/17 retained; full-text eligibility and exhaustive review open. |
 | P2.2 | Actual midterm questions | OPEN | Student feedback needed; do not invent. |
-| P2.3 | Final academic report | PARTIAL | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) updated 10 Dec; 11 Dec evidence not all incorporated. |
+| P2.3 | Final academic report | PARTIAL | [Report candidate](BDAPP_FINAL_RESEARCH_REPORT_20261201.md) 11 Dec source and engineering evidence added in this increment; final review and submission formatting open. |
 | P2.4 | Replace historical PowerPoint | OPEN | [Historical binary](HealthCar_BDAPP_RC1_Defense.pptx) remains; separate draft decks not attested as final. |
 | P2.5 | README, metrics, report, slides consistency | PARTIAL | Current ledger; final artifact sync open. |
 | P2.6 | Individual contribution | PARTIAL | Organization of work confirmed by student; detailed contribution verification open. |
@@ -51,6 +51,6 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 
 ## Warning lifecycle engineering extension
 
-Two controlled child-process tests use synthetic canonical records and the actual transactional SQLite implementation. One child terminates via os._exit after inserting an uncommitted event; another terminates after commit. Check integrity, preserved prefix, deterministic recovery, gap/unavailable semantics, closure/reopening, original notification counts, and idempotent latest retry. Execution pending CI. Not a source-backed crash test, power-loss test, or external notification-delivery test.
+Two controlled child-process tests use synthetic canonical records and the actual transactional SQLite implementation. One child terminates via os._exit after inserting an uncommitted event; another terminates after commit. Check integrity, preserved prefix, deterministic recovery, gap/unavailable semantics, closure/reopening, original notification counts, and idempotent latest retry. CI 48719899776 passed on Python 3.11/3.12 and Battery checkpoint; PR #172 merged. Not a source-backed crash test, power-loss test, or external notification-delivery test.
 
 Do not upload private archives or correspondence. Full G5/G6, independent field acceptance and model hosting permission flags remain unchanged.
