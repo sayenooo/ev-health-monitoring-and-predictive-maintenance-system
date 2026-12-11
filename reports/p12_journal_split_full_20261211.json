@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SCOPED",
+  "revision": "d7b62c8f0b242d6188702d83113424fb96a512fb",
+  "scope": "Actual unified SQLite audit using byte-preserving copies of 18 separately verified source streams; not a continuous final replay",
+  "source_split_receipt_sha256": "950ab0613f53aa2c032907f85dd1d6a17fff20f14ead1487afd52645caaf955f",
+  "derived_input_receipt_sha256": "d2f0c56fea808526d49b7991732c8afebd17304af6f40d36207b0722e16448b9",
+  "journal_receipt_sha256": "100bec0d52f458ef221271127b5af5da50077feb570880bc4d74bfea6122e795",
+  "elapsed_seconds": 5.7034146369999235,
+  "journals": 22,
+  "rollback_checks": 22,
+  "totals": {
+    "records": 10957,
+    "unavailable": 228,
+    "original_reviews": 80,
+    "original_notifications": 4
+  },
+  "components": {
+    "battery": {
+      "records": 555,
+      "unavailable": 8,
+      "original_reviews": 20,
+      "original_notifications": 4
+    },
+    "motor": {
+      "records": 7552,
+      "unavailable": 35,
+      "original_reviews": 1,
+      "original_notifications": 0
+    },
+    "inverter": {
+      "records": 196,
+      "unavailable": 4,
+      "original_reviews": 7,
+      "original_notifications": 0
+    },
+    "thermal": {
+      "records": 1624,
+      "unavailable": 170,
+      "original_reviews": 44,
+      "original_notifications": 0
+    },
+    "charging": {
+      "records": 1030,
+      "unavailable": 11,
+      "original_reviews": 8,
+      "original_notifications": 0
+    }
+  },
+  "stages": {
+    "battery": {
+      "journals": 8,
+      "records": 555,
+      "receipt_sha256": "84d45a6228773e602100603fd53d2c7ffdb9ba84b7e6d355ec7b14089d65b4b7"
+    },
+    "regular_grid": {
+      "journals": 6,
+      "records": 2654,
+      "receipt_sha256": "e3ed7970a87d551d38024d4aa3df3624001f4d6cc2fabff5b513944765115ca7"
+    },
+    "sparse": {
+      "journals": 8,
+      "records": 7748,
+      "receipt_sha256": "84f73fe06d96b076389b8bc25e6cf24e16333f424e0d684677467b84cb933f0b"
+    }
+  },
+  "local_detailed_receipt_sha256": "e521ef58c115ea7fc8f12d8f2da9292c6fb06643fe44ac0bf03bd598f523b015",
+  "continuous_replay": false,
+  "scientific_acceptance": false,
+  "full_g5_acceptance": false,
+  "full_g6_acceptance": false,
+  "independent_ev_validation": false
+}
