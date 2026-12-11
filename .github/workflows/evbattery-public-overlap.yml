@@ -44,6 +44,7 @@ jobs:
           get 41520222 "$base/nc2023/battery_brand1.tar.gz" eed43833f20dc81f943512a639c2a1896f4000f1280972270807ec3b19adb0f6
           get 41519265 "$base/nc2023/battery_brand2.tar.gz" 9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47
           get 41519169 "$base/nc2023/battery_brand3.tar.gz" afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0
+      # Retry after the first run failed the historical NC2023 inventory guard.
       - name: Exact signal reuse screen (dataset1)
         run: python scripts/screen_evbattery_nc2023_overlap.py --candidates-dir "$RUNNER_TEMP/healthcar-public/evbattery" --nc2023-dir "$RUNNER_TEMP/healthcar-public/nc2023" --candidate battery_dataset1.tar.gz --output "$RUNNER_TEMP/healthcar-public/receipts/dataset1_overlap.json"
       - name: Exact signal reuse screen (dataset2)
