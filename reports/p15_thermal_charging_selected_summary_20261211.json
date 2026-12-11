@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SCOPED",
+  "source_revision": "cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7",
+  "scope": "selected model and persistence metric recomputation; Thermal archived event forecasts plus SHA-pinned source grid, Charging A revision-attested replay monitoring rows plus SHA-pinned source grid; no full prediction Parquet read, no retraining",
+  "local_detailed_receipt_sha256": "59aae28d271265bc674200868cb7898f353a506781c39556fd0f64570122db2d",
+  "local_executed_script_sha256": "b902d674f54bedbd59b1e3e5dd319951e5d72967a36ba9b63519271315b4a968",
+  "archives_verified": 5,
+  "thermal": {
+    "rows": 169208,
+    "asset_horizon_groups": 16,
+    "grid_rows": 90579,
+    "horizons": [
+      {
+        "horizon_s": 10,
+        "n": 51709,
+        "macro_mae": 0.28632023305030674,
+        "baseline_macro_mae": 0.29240909641716095,
+        "relative_gain": 0.020823098328540457,
+        "coverage": 0.8929006555918699,
+        "width": 1.2776422734830761
+      },
+      {
+        "horizon_s": 30,
+        "n": 46704,
+        "macro_mae": 0.3661143692706388,
+        "baseline_macro_mae": 0.44211977603346275,
+        "relative_gain": 0.17191134819780451,
+        "coverage": 0.8911656389174375,
+        "width": 1.5294934908000422
+      },
+      {
+        "horizon_s": 60,
+        "n": 40227,
+        "macro_mae": 0.45448636202357473,
+        "baseline_macro_mae": 0.6136667659902098,
+        "relative_gain": 0.2593922512811693,
+        "coverage": 0.8933800681134562,
+        "width": 1.914923465985845
+      },
+      {
+        "horizon_s": 120,
+        "n": 30568,
+        "macro_mae": 0.6023387008969389,
+        "baseline_macro_mae": 0.9144895222225328,
+        "relative_gain": 0.341338871293962,
+        "coverage": 0.9187712640669982,
+        "width": 2.810392377814809
+      }
+    ]
+  },
+  "charging_a": {
+    "rows": 200727,
+    "trials": 238,
+    "folds": 4,
+    "runtime_records": 404488,
+    "runtime_sha256": "b38f523ab159f081fc266fbc54ab83b62c72acfbc431a2d358aad3fbe03d08ba",
+    "macro_mae": 0.10832630635714177,
+    "baseline_macro_mae": 0.11001625487848489,
+    "pooled_mae": 0.09538727734907983,
+    "baseline_pooled_mae": 0.09682653554330009,
+    "coverage": 0.9530855340836061,
+    "width": 0.37924744797564036,
+    "relative_gain": 0.015360898470955009
+  },
+  "new_selected_prediction_rows": 369935,
+  "prior_prediction_rows": 236691,
+  "combined_evaluated_rows": 606626,
+  "counts_not_independent_assets": true,
+  "scientific_acceptance": false,
+  "models_retrained": false,
+  "full_prediction_parquet_audited": false
+}
