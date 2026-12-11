@@ -37,3 +37,8 @@ Current conversation attachments only include inverter and older GitHub artifact
 ## Outreach status update — 11 December 2026
 
 Both TUM and Li research inquiries are now confirmed SENT in Gmail. The TUM inquiry was already sent; no duplicate was transmitted. The Li inquiry was sent after explicit user authorization. Requests cover original pre-diagnosis BMS measurements, independent physical asset linkage and dated adjudicated outcomes, and lawful research access. Sending requests does not establish permission, data acquisition, or cohort admission. P0.1 remains PARTIAL.
+
+
+## Additional on-request case cohort — Scientific Reports 2024
+
+Kaleem et al., DOI 10.1038/s41598-024-82960-0 (30 Dec 2024), describes two real EVs (one normal, one fault case) observed between 31 July 2021 and 23 January 2023, with 96 cell voltage and 24 temperature sensors per pack, pack current/voltage and SOC. The paper explicitly makes data available from the corresponding author upon reasonable request. A draft inquiry to Heng Li (public academic address verified via PubMed PMID 39738324) requests lawful access, diagnostic evidence and dates, pre-diagnosis telemetry, and additional distinct fault/control vehicles. Draft only; no access or source identity confirmed. Two study EVs alone cannot support robust fleet-level acceptance. Mailbox inspection returned AVILOO acknowledgement only. P0.1 PARTIAL; no repeated acquisition or model scoring initiated.
