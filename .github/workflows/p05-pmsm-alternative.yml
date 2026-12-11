@@ -1,0 +1,28 @@
+name: P0.5 PMSM alternative acquisition
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_p05_pmsm_alternative.py'
+      - '.github/workflows/p05-pmsm-alternative.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_p05_pmsm_alternative.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-pmsm-alternative-aggregate
+          path: p05_pmsm_alternative_receipt.json
+          if-no-files-found: error
+          retention-days: 7
