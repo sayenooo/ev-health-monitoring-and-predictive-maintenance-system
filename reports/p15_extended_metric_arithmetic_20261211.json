@@ -1,0 +1,151 @@
+{
+  "scope": "recomputed from retained group metric tables and documented confusion counts, not new raw prediction evaluation",
+  "bmw": {
+    "n": 547,
+    "mae": 1.4195573638895616,
+    "rmse": 1.8721695261571714,
+    "coverage": 0.9341864716636198,
+    "width": 5.792430248440902,
+    "notifications": 6,
+    "hours": 1.5194444444444444,
+    "notices_per_hour": 3.9488117001828154
+  },
+  "motor": [
+    {
+      "branch": "vibration",
+      "macro_f1": 0.7478788592506619,
+      "recall": 0.7937500000000007,
+      "precision": 0.727740229209522,
+      "fpr": 0.2969551282051264,
+      "mass": 12.000000000000032
+    },
+    {
+      "branch": "currents",
+      "macro_f1": 0.6309721692982341,
+      "recall": 0.7785601265822792,
+      "precision": 0.6079444833408838,
+      "fpr": 0.5020833333333333,
+      "mass": 12.000000000000028
+    },
+    {
+      "branch": "fusion",
+      "macro_f1": 0.619038378816493,
+      "recall": 0.5165854978354969,
+      "precision": 0.6568959220292994,
+      "fpr": 0.26981837606837433,
+      "mass": 12.00000000000003
+    }
+  ],
+  "inverter": [
+    {
+      "task": "A",
+      "n": 622,
+      "mean_mae": 0.12401626768535526,
+      "mean_rmse": 0.17351777701673066,
+      "pooled_rmse": 0.16562271312745042,
+      "mean_coverage": 0.8089903602844928,
+      "pooled_coverage": 0.8456591639871383,
+      "mean_width": 0.4678140199102909
+    },
+    {
+      "task": "B",
+      "n": 526,
+      "mean_mae": 0.1233799661707676,
+      "mean_rmse": 0.22841670326215313,
+      "pooled_rmse": 0.22417019218968204,
+      "mean_coverage": 0.8969274663671898,
+      "pooled_coverage": 0.903041825095057,
+      "mean_width": 0.8749999104000001
+    }
+  ],
+  "motor_persistence": {
+    "mean_mae": 0.04068954686242723,
+    "mean_rmse": 0.08345732164079288,
+    "mean_coverage": 0.8409958105220188
+  },
+  "thermal": [
+    {
+      "horizon": 10,
+      "n": 51709,
+      "coverage": 0.8929006555918699,
+      "covered_rounded": 46171,
+      "count_rounding_delta": 0,
+      "width": 1.2776422734830761
+    },
+    {
+      "horizon": 30,
+      "n": 46704,
+      "coverage": 0.8911656389174375,
+      "covered_rounded": 41621,
+      "count_rounding_delta": 0,
+      "width": 1.5294934908000422
+    },
+    {
+      "horizon": 60,
+      "n": 40227,
+      "coverage": 0.8933800681134562,
+      "covered_rounded": 35938,
+      "count_rounding_delta": 0,
+      "width": 1.914923465985845
+    },
+    {
+      "horizon": 120,
+      "n": 30568,
+      "coverage": 0.9187712640669982,
+      "covered_rounded": 28085,
+      "count_rounding_delta": 0,
+      "width": 2.810392377814809
+    }
+  ],
+  "thermal_calibration_max": 1.423299947285187,
+  "chargingA": {
+    "relative_improvement": 0.015360898470955009,
+    "coverage": 0.9530855340836061,
+    "width": 0.3792474479756405,
+    "calibration_max": 0.811328550501446
+  },
+  "chargingB": {
+    "calibration_fraction": 0.08799860954201791,
+    "test_fraction": 0.09487233783150775,
+    "precision": 0.5105174163003043,
+    "recall": 0.4227624061834883,
+    "fpr": 0.05244696964206773,
+    "tn": 130750
+  },
+  "inl_improvement": 0.4514935332858351,
+  "calce": [
+    {
+      "horizon": 1,
+      "source_coverage": 0.910771418414504,
+      "online_coverage": 0.931389975115535,
+      "width_ratio": 3.2438292117287704
+    },
+    {
+      "horizon": 5,
+      "source_coverage": 0.9189575151731525,
+      "online_coverage": 0.9334166369153873,
+      "width_ratio": 1.8386986377248238
+    },
+    {
+      "horizon": 10,
+      "source_coverage": 0.9179827709978464,
+      "online_coverage": 0.9325197415649676,
+      "width_ratio": 1.5427494447737236
+    }
+  ],
+  "source_git_blobs": {
+    "components/battery/results/monitoring_by_trip.csv": "7cdb4d6f227e8a09df585a8834d2f57a9c3058e9",
+    "components/motor/results/models/A_vibration_bearing_balanced_confusion.csv": "00b26811568eb60f9ea142e2ebbee59c49c94248",
+    "components/motor/results/models/A_currents_bearing_balanced_confusion.csv": "06d7b9a7e757e3314c9e0394b5d2148d6e6a83a5",
+    "components/motor/results/models/A_fusion_bearing_balanced_confusion.csv": "32a43714b47e3a148d770d37123c65201ba75545",
+    "reports/g5_source_scenario_20261204/inverter_heldout_metrics.json": "f33525d24d6c0dda611252bc8be8503e154d98a3",
+    "reports/g5_source_scenario_20261204/motor_persistence_calibration.json": "27c7e5fdbed5a4c6d1f8cd4b66a30fe54a154ce2",
+    "reports/g5_source_scenario_20261204/thermal_calibration_intervals.json": "45031f15ee6ea6b57545d4b1a018fcd187ce80bd",
+    "reports/g5_source_scenario_20261204/charging_current_heldout_metrics.json": "eb7319c883340db67084a3ea94bf02ca4a8ce437",
+    "reports/g5_source_scenario_20261204/charging_calibration_budget.json": "57f234eaea72baa29e4e76a34e31f355b8cf53e3",
+    "reports/g5_source_scenario_20261204/battery_inl_capacity_metrics.json": "cd5c34f5ae8e914f54210e174670e304084a7859",
+    "reports/g5_source_scenario_20261204/calce_external_interval_metrics.json": "6343abf90c058635ac0b47628aa8adfd822d92d9"
+  },
+  "scientific_acceptance": false,
+  "model_training": false
+}
