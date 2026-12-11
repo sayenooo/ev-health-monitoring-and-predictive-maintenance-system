@@ -1,0 +1,27 @@
+# P0.1 — Cao QAS vs NC2023 provenance and comparability
+
+11 December 2026. No independent cohort admitted. Prior [QAS aggregate label audit](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/178) found 393/393 release-local IDs and binary 335/58 counts. This follow-up does not use individual labels.
+
+| Evidence | Cao QAS | NC2023 |
+|---|---|---|
+| Primary paper | [Cao et al. 2025](https://doi.org/10.1038/s41467-025-56832-8) | [Zhang et al. 2023](https://doi.org/10.1038/s41467-023-41226-5) |
+| Collection platform | Beihang BMS data center/cloud (paper reports 515 vehicles across three source groups) | Tsinghua EV data platform (347 released EVs, all exposed in HealthCar) |
+| Manufacturer disclosure | DTI, QAS, GIS confidentiality aliases | Dahu, Socea, Naobop random manufacturer aliases |
+| Released format | Vehicle-level vin_1/2/3 model-ready tensors; QAS vin_2 measured and model-derived blocks mixed | 128x8 charging snippets with per-source local IDs |
+| Clock | Paper 30-s frame interval; release lacks original timestamps per [curator](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/cao_SCHEMA.md) | Transformed snippet-local timing; physical chronology cannot be matched reliably |
+| Outcome | Binary group label; author-described engineering confirmation, no released fault onset | Driver reports confirmed by engineers; source removes at/near-fault observations; all vehicles exposed in development |
+| Independent identity linkage | No crosswalk or trustworthy non-overlap attestation | All 347 in exposure registry |
+
+Distinct collection institutions are positive provenance evidence, not physical-fleet disjointness. Same manufacturers or vehicles may supply more than one data platform; aliases cannot be matched or assumed different. The public papers do not establish disjoint capture dates, vehicle/pack linkage, or a common untransformed clock. No direct equality of released identifiers is meaningful.
+
+The prior EVBattery overlap audit is not directly portable: QAS has mixed model outputs, one temperature scalar rather than both extrema, 110 per-series-position voltage channels per curator, current sign and SOC conventions different from NC2023. Exact 128x8 hashes would produce misleading negative evidence. Do not fabricate missing extrema, convert unverified model outputs to sensors, or interpolate missing timestamps.
+
+## Bounded next acquisition
+
+Static serialization inspection of one smallest bounded vin_2 member from each QAS archive, using publisher range access, ZIP CRC and own member SHA-256; no pickle execution, no labels, no actual numerical matching or physical inference. Purpose is selecting a safe tensor reader (no unrestricted pickle or external code execution). Sample is size-biased and does not cover the fleet. Full-archive digests remain unverified.
+
+## Prespecified next comparison boundary
+
+After a safe numeric reader is validated, isolate measured voltage positions, current and SOC only. Validate units/sign, sentinel exclusion, timing assumptions, aggregation semantics, and a common comparable temporal representation. Compare label-blind signal reuse only, with known positive resampled NC2023 controls and negative controls, using fixed tolerances before reading candidate results; report skipped records and false-match risk. Even zero signal matches cannot establish physical non-overlap under anonymization, different acquisition periods and transformations. The actual source-owner attestation, dated adjudication and input contract remain separate admission requirements. No model retuning on public candidate outcomes.
+
+P0.1 remains BLOCKED_EXTERNAL_EVIDENCE. Follow issue #175; not a claim of newly executed numerical overlap tests.
