@@ -18,7 +18,7 @@ The product branch exposes a real HTTP research workspace with five-component mo
 | Deliverable | Link |
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
-| Academic research report | [Final academic report candidate (English · 10 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
+| Academic research report | [Final academic report candidate (English · 11 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
 | Final defense presentation | [Historical PowerPoint (10 slides; update pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |
@@ -38,6 +38,8 @@ The product branch exposes a real HTTP research workspace with five-component mo
 **10 December follow-up:** F04 robustness, F05 lifecycle, F06 acceptance reconciliation and durable SQLite storage are merged. The unified journal orchestrator covers 18 expected streams and 22 histories (14 regular-grid, 8 sparse); integration tests passed on synthetic inputs. The local journal viewer passed browser CI on PR #89. A subsequent local harness verified all five original ZIP hashes, 18/18 regenerated streams and 22/22 SQLite histories with rollback on the actual 10,957 records. [Original-source and Battery v14 evidence](reports/f07_local_original_source_evidence_20261210/README.md). All v14 profiles fail the 70% recall gate. The [final runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) subsequently completed on the five originals, including the unified journal audit.
 
 **Delivery status:** Academic report and ten-minute defense outline updated. Historical PPTX must be replaced, a [PRISMA-style rapid evidence map](reports/f08_prisma_literature_20261210/README.md) now documents 40 captured web records and 17 retained evidence records; fuller systematic review and actual midterm feedback remain open. No instructor or global scientific acceptance is claimed.
+
+**11 December — external Battery evidence:** [P0.1 source decisions and admission blockers](docs/P01_EXTERNAL_COHORT_DECISION_20261211.md). Cao: 473 matched vehicle-folder labels (61 fault-coded); TUM: one documented defective VW ID.3, 69,408 rows; Li v3: 3,407 voltage snapshots, not 3,407 vehicles. These source audits do not establish physical independence or dated pre-failure outcomes, and no independent cohort is admitted. [Owner evidence requirements](docs/P01_DATA_OWNER_ATTESTATION_TEMPLATE.md). Battery A v14 remains below recall target on all three exposed development profiles.
 
 ## F16 — academic release reconciliation (10 December 2026)
 
