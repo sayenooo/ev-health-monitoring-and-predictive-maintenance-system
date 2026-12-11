@@ -1,0 +1,15 @@
+# Crossref supplementary title screening — 11 December 2026
+
+This supplementary search is separate from the 10 December rapid map. Five queries, top 15 records each; 75 occurrences, 73 unique DOI records, 2 duplicate occurrences. Original response archive downloaded (artifact 16510166540), ZIP SHA-256 independently recomputed as 809acfc0f9a1c99e0a0fdd487c1be331b7be8b0a0256165ead4dae537f4e9d5b; CRC PASS. All five raw response JSON hashes matched the original receipt, each contained 15 items. This verifies retained bytes, not exhaustive search coverage.
+
+## Title screening
+
+[73-row decision ledger](crossref_title_screening_20261211.csv). Single AI-assisted title/type screening based on original criteria: primary journal/conference reports with measured component condition, monitoring or prognostic relevance (analogous engineering domains allowed with explicit transfer boundary); exclude books/chapters, posted content/preprints, reviews and clearly different targets. Ambiguous titles retained for abstract screening, not presumed eligible. 36 excluded by publication type, 16 by title scope, 21 retained for abstract review (Battery 3, Motor 9, Inverter 3, Thermal 1, Charging 4, cross-component 1). Queries are not domain assignments. Exact normalized-title and DOI substring comparison with all 40 captured original URLs found no exact hits; many old records lack explicit DOI strings, so cross-pool identity reconciliation is not complete. Do not combine denominators or assume independent datasets.
+
+## Targeted follow-up
+
+[21-row candidate extraction ledger](crossref_candidate_extraction_20261211.csv): six candidates targeted in this increment (two accessible full texts with selected sections inspected, one publisher abstract, two secondary abstracts, one indexed-only; 15 not attempted). No final full-text eligibility decisions. Exact searches: DOI plus railway traction bearing cage fault diagnosis; IGBT lifetime mission profiles; temperature prediction; intelligent motor bearing; charging station fault diagnosis wavelet; supraharmonic anomalies charging. Nainika PDF first page visually verified; sections 2, 3, 5 inspected. Yin/Cen HTML sections 2–3 inspected. Railway abstract restricted; IGBT and supraharmonic secondary abstracts only; wavelet paper open failed. See URLs and extraction boundaries in ledger.
+
+The additional studies help explain why current vs vibration effectiveness depends on the mechanical system, why mission-profile lifetime estimates are not measured field failures, and why source overlap must be checked before claiming independent BMW results. The CWRU CA-CNN study is based on machined laboratory faults and sample cross-validation; no comparable independent traction-motor evidence admitted. No compatible commercial charging outcome cohort admitted.
+
+Original 17-record map remains 9 accessed article texts, 3 primary catalogue records, 3 abstracts and 2 indexed descriptions. The supplementary search is capped, single-reviewer, metadata-heavy; no formal risk-of-bias assessment, full-text inclusion count, exhaustive systematic review or meta-analysis. P2.1 remains PARTIAL.
