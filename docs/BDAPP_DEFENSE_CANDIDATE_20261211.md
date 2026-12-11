@@ -1,5 +1,15 @@
 # HealthCar BDAPP — PowerPoint candidate, 11 December 2026
 
+## Published final PowerPoint
+
+[Download the verified 10-slide PowerPoint](HealthCar_BDAPP_Defense_Final_20261211.pptx). The exact final export is now included in the repository: 68,278 bytes, SHA-256 `eae4325801d816f2c88a0d1f9ff6ea5b717de4539f59738f68da3b715029feb8`. Byte equality with the prior alignment receipt, ZIP CRC, all ten slides and notes, 600-second planned allocation and scientific caveats were rechecked. No content or design was changed; visual QC is the prior exact-byte check, not a new render. [Publication receipt](../reports/defense_binary_publication_20261211.json).
+
+The slides deliberately retain their verified `8fb6d4a` / 164.24-second snapshot. The later [019371a replay](../reports/plan_audit_replay_20261211/README.md) is separate, not a controlled speed comparison. The historical RC1 file remains for provenance; the primary README link points to the final export. Binary publication is complete, while actual rehearsal, instructor approval and full scientific acceptance remain open.
+
+## Historical export records
+
+Earlier statements below that publication is pending describe their original checkpoints and are superseded by the publication above.
+
 A new editable 16:9 PPTX was built and rendered locally with python-pptx. It uses a consistent navy/light palette and a single font family. All ten slides rendered successfully and the slide overflow test passed. The exact locally exported binary SHA-256 is `7f624459c69f3a735f042da613e396f23ac38be3c84325f736415724b6ca159e` (approximately 66 KiB). The binary was delivered separately in the conversation, not committed to GitHub; the connected GitHub text-file interface does not directly upload the local PPTX. Historical `HealthCar_BDAPP_RC1_Defense.pptx` is unchanged. This record is not a substitute for the actual binary.
 
 | Slide | Seconds | Evidence anchor |

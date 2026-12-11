@@ -11,6 +11,10 @@ HealthCar studies five component domains through **A — Health Monitoring** and
 
 The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE for the reviewed revision; public smoke subsequently passed for v3.9 (13 routes); final defense rehearsal and deployment-specific browser coverage remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
 
+## Verified final PowerPoint published — 11 December 2026
+
+[Download the final editable deck](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx). Exact previously reviewed export, 10 slides and 600 seconds planned; [byte and content verification](reports/defense_binary_publication_20261211.json). The deck retains the historical `8fb6d4a` replay snapshot; the newer current-main replay is documented separately. Binary publication is complete; rehearsal and instructor approval remain open. Later historical sections retain their original publication status.
+
 ## Direct six-plan audit follow-up — 11 December 2026
 
 [Detailed audit in Russian](docs/BDAPP_DIRECT_PLAN_AUDIT_20261211_RU.md) covers G1–G6, all ten A/B tasks and each component’s C1–C6 packages. [Recovered and current-revision execution evidence](reports/plan_audit_replay_20261211/README.md) preserves exact receipts, scope and remaining gates. The UTC fix is already merged through PR #192; no new model promotion or scientific acceptance.
@@ -25,7 +29,7 @@ The product branch exposes a real HTTP research workspace with five-component mo
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
 | Academic research report | [Final academic report candidate (English · 11 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
-| Final defense presentation | [Updated evidence-aligned defense — local PPTX checksum and patch](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) · [Historical PowerPoint (binary replacement pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Final defense presentation | [Verified final PowerPoint — 10 slides](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Publication and snapshot details](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |
 | Academic release status | [F16 delivery and acceptance matrix](docs/BDAPP_F16_ACADEMIC_RELEASE_20261210.md) |
