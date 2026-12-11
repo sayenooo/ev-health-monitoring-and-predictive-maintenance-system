@@ -57,12 +57,27 @@ def route(env,channels,path,now):
             sid=secrets.token_hex(16);reader=secrets.token_urlsafe(32);writer=secrets.token_urlsafe(32)
             c.execute("INSERT INTO sessions(id,reader,writer,kind,expires) VALUES(?,?,?,?,?)",(sid,digest(reader),digest(writer),p["kind"],now+TTL))
             return "201 Created",{"session_id":sid,"read_key":reader,"write_key":writer,"expires_at":now+TTL,"kind":p["kind"],"max_samples":MAX_ROWS}
-        m=re.fullmatch(r"/api/live/sessions/([a-f0-9]{32})(/samples)?",url)
+        m=re.fullmatch(r"/api/live/sessions/([a-f0-9]{32})(/samples|/credentials)?",url)
         require(m is not None,"Not found","404 Not Found")
         sid,suffix=m.groups()
         s=c.execute("SELECT reader,writer,kind,expires,last_t,last_wall,total FROM sessions WHERE id=?",(sid,)).fetchone()
         require(s is not None,"Session unavailable","404 Not Found")
         reader,writer,kind,expires,last_t,last_wall,total=s
+        if method=="POST" and suffix=="/credentials":
+            # A session writer is the capability owner; readers cannot rotate.
+            # The transaction serializes concurrent writes and key rotation.
+            auth(env,writer);p=body(env)
+            require(set(p)=={"rotate"} and type(p["rotate"]) is str and p["rotate"] in ("reader","writer","both"),"Invalid credential rotation")
+            result={"expires_at":expires,"kind":kind,"rotated":p["rotate"]}
+            if p["rotate"] in ("reader","both"):
+                key=secrets.token_urlsafe(32)
+                c.execute("UPDATE sessions SET reader=? WHERE id=?",(digest(key),sid))
+                result["read_key"]=key
+            if p["rotate"] in ("writer","both"):
+                key=secrets.token_urlsafe(32)
+                c.execute("UPDATE sessions SET writer=? WHERE id=?",(digest(key),sid))
+                result["write_key"]=key
+            return "200 OK",result
         if method=="POST" and suffix=="/samples":
             auth(env,writer);p=body(env)
             require(set(p)=={"t_s","values"} and isinstance(p["values"],dict),"Invalid sample")
