@@ -1,0 +1,26 @@
+name: P0.8 Jiaxing retrospective landmark feasibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p08-jiaxing-landmark-feasibility.yml'
+      - 'components/charging/scripts/audit_prefix_landmark_population.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3
+      - run: curl --fail --location --retry 2 --max-time 120 https://ndownloader.figshare.com/files/52886138 -o "$RUNNER_TEMP/Dataset.zip"
+      - run: python components/charging/scripts/audit_prefix_landmark_population.py "$RUNNER_TEMP/Dataset.zip" --output "$RUNNER_TEMP/landmark.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jiaxing-landmark-feasibility
+          path: ${{ runner.temp }}/landmark.json
