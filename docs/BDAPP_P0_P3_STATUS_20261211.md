@@ -11,7 +11,7 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 | P0.3 | Primary NASA/CALCE extraction | PARTIAL | 636 NASA mirror discharge records, 5662 CALCE numeric keys; original NASA publisher ZIP and CALCE chronology ties open. |
 | P0.4 | Physical object independence and feature provenance | PARTIAL | [Primary-source matrix](BDAPP_PRIMARY_SOURCE_AUDIT_MATRIX_20261211.md); Motor duplicate checks merged, Charging B exact recheck passed, initial mismatch cause unknown; external identity/outcome gaps remain. |
 | P0.5 | Independent traction motor data | WAITING_ACCESS | [External source screen](BDAPP_MOTOR_INVERTER_EXTERNAL_SOURCE_SCREEN_20261211.md); three academic requests sent for Motor/AI-Hub/Inverter, no access approval established. |
-| P0.6 | Longitudinal whole EV inverter data | WAITING_ACCESS | Official NASA module archive verified; new CORA v1.1 module metadata verified; raw inventory PR #170 in progress at observation. Neither is a whole field EV inverter. |
+| P0.6 | Longitudinal whole EV inverter data | WAITING_ACCESS | Official NASA module archive verified; CORA v1.1 all four downloaded payload checks passed in run 48719127804; raw inventory PR #170 final CI pending. Neither is a whole field EV inverter. |
 | P0.7 | Temperature thresholds and crossing | PARTIAL | [Thermal experiment](BDAPP_THERMAL_THRESHOLD_CROSSING_20261211.md), 30568 complete future spans, zero positive test origins. OEM threshold and scientific acceptance open. |
 | P0.8 | Charging B prefix prediction | PARTIAL | [Causal prefix features](BDAPP_CHARGING_PREFIX_PROTOCOL_20261211.md) merged; no trained model or compatible labeled series. |
 | P0.9 | Independent charging network | PARTIAL | Retrospective 19-post holdout, 7.22% Brier skill, same release; independent network not admitted. |
@@ -22,7 +22,7 @@ Current decision ledger, supplementing the [Master Plan crosswalk](BDAPP_MASTER_
 | ID | Task | Status | Evidence / blocker |
 |---|---|---|---|
 | P1.1 | Legacy _009 retained run reattestation | BLOCKED | [F11](BDAPP_F11_REMAINING_GATES_20261210.md) verifier exists, original saved trees not available. |
-| P1.2 | Full archive replay at final revision | PARTIAL | [10 Dec F07](../reports/f07_continuous_final_run_20261210/README.md) actual five-ZIP pass; revision-bound wrapper PR #171 pending at observation; no new run on final revision. |
+| P1.2 | Full archive replay at final revision | PARTIAL | [10 Dec F07](../reports/f07_continuous_final_run_20261210/README.md) actual five-ZIP pass; revision-bound wrapper PR #171 merged after all three CI jobs passed; no new run on final revision. |
 | P1.3 | Failures across pipeline stages | PASS_SCOPED | [11 controlled final-runner tests](BDAPP_FINAL_STAGE_FAILURE_MATRIX_20261211.md) merged; early actual-source SIGKILL previously tested; exhaustive original-source/power-loss scenarios open. |
 | P1.4 | Warning lifecycle completeness | PASS_SCOPED | 22/22 source-backed histories and rollback on 10 Dec; new SQLite process-interruption tests proposed here; no calibrated episode fault detection or delivery. |
 | P1.5 | Documentation consistency | PARTIAL | This ledger and root README current status links; historical checkpoints retained; final report and deck alignment open. |
