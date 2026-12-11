@@ -1,0 +1,106 @@
+{
+  "run": 48725226047,
+  "revision": "165fffee59184b9cd87b1771a40a9519f027a854",
+  "source": "decoded completed workflow job logs",
+  "results": [
+    {
+      "job": 149780991874,
+      "name": "osf",
+      "result": {
+        "source": "OSF 26bhx Experimental_fault_data.zip",
+        "bytes": 295179020,
+        "sha256": "5c8790d1d1dd53da161b7453e76f018c7bef64880c1996791a872f35aab92bb5",
+        "publisher_sha256_verified": true,
+        "crc_pass": true,
+        "entries": 159,
+        "extensions": {
+          ".xlsx": 2,
+          ".jpeg": 4,
+          ".csv": 76,
+          ".mat": 76,
+          ".txt": 1
+        },
+        "top_level": {
+          "Experimental_fault_data": 159
+        },
+        "individual_outcomes_adjudicated": false,
+        "passenger_ev_eligible": false
+      }
+    },
+    {
+      "job": 149780992212,
+      "name": "calce",
+      "result": {
+        "results": [
+          {
+            "dataset": 1,
+            "sha256": "e5762b93485ab764cb6433806e7eb6ffd4cb6432369ebac5b5e980208e3a1ff3",
+            "crc_pass": true,
+            "members": [
+              {
+                "name": "Dataset1/Qualified lots.xlsx",
+                "bytes": 49064,
+                "sha256": "f80f408963470416800d02d743c6a5a380fee514948503d01764abf8dd00c650",
+                "sheets": [
+                  {
+                    "name": "Sheet1",
+                    "rows": 496,
+                    "columns": 6
+                  }
+                ]
+              },
+              {
+                "name": "Dataset1/Subsequent lots for ongoing reliability testing.xlsx",
+                "bytes": 50934,
+                "sha256": "9ac8af5d30ba073efbb5e0f91d312c6bc1985e7fae2b9459775949de8937f70b",
+                "sheets": [
+                  {
+                    "name": "Sheet1",
+                    "rows": 500,
+                    "columns": 6
+                  },
+                  {
+                    "name": "Sheet2",
+                    "rows": 5,
+                    "columns": 6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": 2,
+            "sha256": "c2225d46e959603e14d3c033806a16a5fc2a8458854aabf97f9e3a64de681af0",
+            "crc_pass": true,
+            "members": [
+              {
+                "name": "Dataset2.mat",
+                "bytes": 29754,
+                "sha256": "45e40750ff634eecd941b2b1cb966821e0daae05ab187c26647910fba9f2ac7f",
+                "variables": [
+                  {
+                    "name": "Lot1",
+                    "shape": [
+                      23,
+                      1
+                    ],
+                    "dtype": "cell"
+                  }
+                ]
+              },
+              {
+                "name": "Notes.txt",
+                "bytes": 130,
+                "sha256": "5de01ff357331c46778707e26a3dec232a83e16ba6cd6d87abac9ba48232080b",
+                "documentation": "The first 14 samples are from the qualified lot (cell 1-14).\r\nThe last 9 samples are from different subsequent lots (cell 15-23). "
+              }
+            ]
+          }
+        ],
+        "individual_outcomes_not_adjudicated": true,
+        "passenger_ev_eligible": false
+      }
+    }
+  ],
+  "independent_passenger_ev_cohort_admitted": false
+}
