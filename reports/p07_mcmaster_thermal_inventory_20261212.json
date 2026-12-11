@@ -1,0 +1,86 @@
+{
+  "declared_bytes": 97076310,
+  "doi": "10.5683/SP3/THZTJC",
+  "extensions": {
+    ".m": 1,
+    ".txt": 1,
+    ".zip": 2
+  },
+  "file_count": 4,
+  "files": [
+    {
+      "bytes": 96371852,
+      "checksum": {
+        "type": "MD5",
+        "value": "0702c6bd6d53d69202d9a579b1b155a7"
+      },
+      "content_type": "application/zip",
+      "directory": "Final_Faults_V2",
+      "id": 885719,
+      "name": "Drive Cycle Data.zip",
+      "original_filename": null,
+      "restricted": false
+    },
+    {
+      "bytes": 6983,
+      "checksum": {
+        "type": "MD5",
+        "value": "e110d176d0c00cb14720a9accde94cf0"
+      },
+      "content_type": "text/x-matlab",
+      "directory": "Final_Faults_V2",
+      "id": 885722,
+      "name": "Model_Benchmark_Fault_Generation.m",
+      "original_filename": null,
+      "restricted": false
+    },
+    {
+      "bytes": 690228,
+      "checksum": {
+        "type": "MD5",
+        "value": "f9017f1deab8bb697a8740af876ef1da"
+      },
+      "content_type": "application/zip",
+      "directory": "Final_Faults_V2",
+      "id": 885720,
+      "name": "Models.zip",
+      "original_filename": null,
+      "restricted": false
+    },
+    {
+      "bytes": 7247,
+      "checksum": {
+        "type": "MD5",
+        "value": "8560ed7afa1077a2d66a16fb1f5771bb"
+      },
+      "content_type": "text/plain",
+      "directory": "Final_Faults_V2",
+      "id": 885828,
+      "name": "README.txt",
+      "original_filename": null,
+      "restricted": false
+    }
+  ],
+  "independent_field_validation": false,
+  "license": {
+    "iconUri": "https://licensebuttons.net/l/by/4.0/88x31.png",
+    "name": "CC-BY 4.0",
+    "uri": "http://creativecommons.org/licenses/by/4.0"
+  },
+  "metadata_sha256": "b819a7a8a9c65a0aea14d9f509aaccc5da8e25b0a75582b669a561c771e04eb1",
+  "model_trained": false,
+  "original_payload_acquired": false,
+  "restricted_count": 0,
+  "threshold_verified": false,
+  "version": [
+    1,
+    0
+  ],
+  "whole_ev_inverter_inlet_compatible": false,
+  "workflow": {
+    "run_id": 48812116252,
+    "job_id": 150077968294,
+    "source_revision": "57c91f81c669bab49cd9c809397f0ca92f9c58f3",
+    "observed_at_utc": "2026-12-11T15:19:08.7919596Z"
+  }
+}
