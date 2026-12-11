@@ -1,0 +1,108 @@
+{
+  "status": "AUTOSUN_PUBLIC_API_VARIANTS",
+  "results": [
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/files?version=3",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "json_type": "dict",
+      "response_bytes": 13,
+      "top_keys": [
+        "error"
+      ],
+      "arrays": {},
+      "status": "JSON_RECEIVED"
+    },
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/files?folder_id=root&version=3",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "json_type": "list",
+      "response_bytes": 2252,
+      "arrays": {
+        "root": {
+          "count": 3,
+          "entries": [
+            {
+              "name": "processed_data_longer_than_30.xlsx",
+              "id": "0bd6856e-41e5-45a4-ab75-e9f1273dff85",
+              "keys": [
+                "filename",
+                "id",
+                "content_details",
+                "size",
+                "last_modified_date",
+                "status"
+              ],
+              "size": 103137520,
+              "sha256": "8d7c676bbf2042a4cc8124d12aa5652b6a335bc43e3d4d984e819a0078e08c70",
+              "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "type": null
+            },
+            {
+              "name": "processed_data.xlsx",
+              "id": "662879c2-cd93-4fad-81c3-c2c1e5412c9e",
+              "keys": [
+                "filename",
+                "id",
+                "content_details",
+                "size",
+                "last_modified_date",
+                "status"
+              ],
+              "size": 116643732,
+              "sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+              "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "type": null
+            },
+            {
+              "name": "Readme.txt",
+              "id": "77179ce8-2b20-465e-888b-901e8acbfc55",
+              "keys": [
+                "filename",
+                "id",
+                "content_details",
+                "size",
+                "last_modified_date",
+                "status"
+              ],
+              "size": 2250,
+              "sha256": "0a535074de55e4d10592266fbbce588132d37f60ba5192b6b6812e0b128115b2",
+              "content_type": "text/plain",
+              "type": null
+            }
+          ]
+        }
+      },
+      "status": "JSON_RECEIVED"
+    },
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/folders?version=3",
+      "status": "BLOCKED",
+      "error_type": "HTTPError",
+      "http_code": 404,
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/versions/3",
+      "status": "BLOCKED",
+      "error_type": "HTTPError",
+      "http_code": 404,
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/3",
+      "status": "BLOCKED",
+      "error_type": "HTTPError",
+      "http_code": 404,
+      "reason": "HTTP Error 404: Not Found"
+    }
+  ],
+  "payload_downloaded": false,
+  "termination_target_verified": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48741277108,
+  "job_id": 149833862753,
+  "executed_commit": "c80f592669c40f9ceb304663c5acb3f384dfd9c3",
+  "evidence_source": "actual hosted job stdout"
+}
