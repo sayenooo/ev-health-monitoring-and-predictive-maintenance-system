@@ -23,8 +23,11 @@ def canonical_id(value):
 def label_coverage(data,groups):
     book=xlrd.open_workbook(file_contents=data,on_demand=True)
     try:
-        if book.nsheets!=1:raise ValueError("unexpected sheet count")
-        sh=book.sheet_by_index(0)
+        if not 1<=book.nsheets<=20:raise ValueError("unexpected sheet count")
+        sheets=[book.sheet_by_index(i) for i in range(book.nsheets)]
+        nonempty=[sh for sh in sheets if any(sh.cell_type(i,j) not in (xlrd.XL_CELL_EMPTY,xlrd.XL_CELL_BLANK) for i in range(sh.nrows) for j in range(sh.ncols))]
+        if len(nonempty)!=1:raise ValueError("ambiguous populated worksheets")
+        sh=nonempty[0]
         if sh.nrows>10000 or sh.ncols!=2:raise ValueError("unexpected workbook dimensions")
         labels={}
         for i in range(sh.nrows):
@@ -34,7 +37,7 @@ def label_coverage(data,groups):
             labels[key]=int(value)
         known=set(groups)
         if set(labels)!=known:raise ValueError("workbook and folder ID sets differ")
-        return dict(workbook_rows=sh.nrows,workbook_columns=sh.ncols,unique_release_ids=len(known),
+        return dict(workbook_sheets=book.nsheets,populated_sheets=len(nonempty),workbook_rows=sh.nrows,workbook_columns=sh.ncols,unique_release_ids=len(known),
                     matched_release_ids=len(labels),unknown_or_unmatched=0,
                     aggregate_class_counts=dict(Counter(str(x) for x in labels.values())))
     finally:
