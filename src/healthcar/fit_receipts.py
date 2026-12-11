@@ -35,10 +35,12 @@ def manifest(frame,key_columns,features,target,group_column):
             "feature_columns":list(features),"target_column":target,"key_columns":list(key_columns),
             "numeric_encoding":"little-endian float64, contiguous row-major"},x,y
 
-def fit_with_receipt(estimator,train,calibration,test,*,features,target,key_columns,group_column,artifact_path,source_path,run_id):
+def fit_with_receipt(estimator,train,calibration,test,*,features,target,key_columns,group_column,artifact_path,source_path,run_id,tuning=None):
     """Pass exactly the hashed numeric arrays to fit. Refuse any declared group overlap."""
     parts={};arrays={}
-    for name,frame in (("fit",train),("calibration",calibration),("test",test)):
+    frames=[("fit",train),("calibration",calibration),("test",test)]
+    if tuning is not None:frames.append(("tuning",tuning))
+    for name,frame in frames:
         parts[name],x,y=manifest(frame,key_columns,features,target,group_column)
         arrays[name]=(x,y)
     groups=[set(p["groups"]) for p in parts.values()]
