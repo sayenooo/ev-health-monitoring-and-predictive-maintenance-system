@@ -5,6 +5,27 @@
 HealthCar studies five component domains through **A — Health Monitoring** and **B — Predictive Maintenance**. It is a reproducible, source-separated research prototype, not a deployment-ready physical vehicle diagnostic system.
 
 
+## Engineering overview
+
+**Applied ML · Time series · Predictive maintenance · Reproducible research · Web application**
+
+[Live research workspace](https://healthcar-telemetry.onrender.com/) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [Reproduction guide](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) · [Verification ledger](product/RELEASE_CANDIDATE_20261211.md)
+
+| Research coverage | Retained replay | Public application |
+| --- | --- | --- |
+| 5 component domains; 10 A/B research studies | 92.58 s original-archive replay at `019371a` | v3.9.0 candidate; 13/13 public route checks at deployed revision |
+
+```mermaid
+flowchart LR
+  A[Historical data archives] --> B[Source-specific preparation]
+  B --> C[Health monitoring and prediction]
+  C --> D[Held-out evaluation and baselines]
+  D --> E[Result contracts and evidence]
+  E --> F[Journal and research workspace]
+```
+
+The diagram summarizes the research workflow, not a live vehicle deployment. Source-specific model comparisons include negative results; engineering replay success does not establish clinical or physical fault-detection validity. Independent EV validation and full G5/G6 scientific acceptance remain open.
+
 ## Start here — defense submission
 
 [Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Historical research catalog](docs/BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
