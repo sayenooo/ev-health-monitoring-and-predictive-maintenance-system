@@ -1,0 +1,55 @@
+{
+  "run": 48747973141,
+  "job": 149856299361,
+  "revision": "a2f532beecbbdb8681e78449d41cb259c9cd462b",
+  "result": {
+    "source": "Autosun v3 duplicate-clock sensitivity",
+    "source_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+    "rows": 1556000,
+    "transactions": 31449,
+    "row_counts": {
+      "repeated_clock_row_instances": 267281,
+      "same_payload_as_first_instances": 267281
+    },
+    "transaction_counts": {
+      "transactions": 31449,
+      "duplicate_clock_transactions": 6534,
+      "identical_payload_duplicate_only_transactions": 6534,
+      "sensitivity_clean_transactions": 31448,
+      "strict_clean_transactions": 24914
+    },
+    "prefixes": {
+      "5": {
+        "strict_usable": 20455,
+        "strict_label_one": 1164,
+        "sensitivity_usable": 25498,
+        "sensitivity_label_one": 1726,
+        "additional_prefixes": 5043,
+        "additional_label_one": 562
+      },
+      "10": {
+        "strict_usable": 19470,
+        "strict_label_one": 859,
+        "sensitivity_usable": 24208,
+        "sensitivity_label_one": 1258,
+        "additional_prefixes": 4738,
+        "additional_label_one": 399
+      },
+      "15": {
+        "strict_usable": 18481,
+        "strict_label_one": 699,
+        "sensitivity_usable": 22935,
+        "sensitivity_label_one": 997,
+        "additional_prefixes": 4454,
+        "additional_label_one": 298
+      }
+    },
+    "sensitivity_rule": "collapse only same-clock records with identical all non-ID payload values, single begin clock; exclude whole transaction on conflicting values",
+    "original_cohort_changed": false,
+    "physical_identity_verified": false,
+    "technical_termination_available": false,
+    "actual_receipt_clock_available": false,
+    "model_fitted": false,
+    "scientific_acceptance": false
+  }
+}
