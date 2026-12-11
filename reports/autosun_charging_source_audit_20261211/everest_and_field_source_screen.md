@@ -22,3 +22,7 @@ No source admission, no real model evaluation, no P0.8/P0.9 closure. Prior Hivem
 ### Outreach status correction
 
 Gmail search confirms the initial Caltrans academic inquiry was already sent on 10 December 2026. A new draft was created in this turn but NOT sent; do not send as a duplicate initial request. No Caltrans response was established. The initial sent request supersedes the earlier implication that Caltrans outreach had not happened.
+
+### Outreach and stop-code clarification
+
+Korean study corresponding contact Jinho Kim, jeikim@gist.ac.kr, confirmed from [PubMed PMID 38429291](https://pubmed.ncbi.nlm.nih.gov/38429291/). Existing Korean, Jiaxing, Autosun and Hivemind drafts located; no new messages sent. Caltrans initial inquiry already sent on 10 December; duplicate draft must not be sent. No data access confirmed. ChargeX [MREC](https://inl.gov/chargex/mrec/) describes CX008 as user-initiated emergency stop; that taxonomy does not directly establish OCPP StopTransaction semantics. Accordingly EmergencyStop now maps conservatively to ambiguous, not technical candidate, pending provider-specific evidence. Lifecycle patch c34b1e5476a4a9753429e43ee7ff79eaac084059; integration guard count updated in 21d3c8a730c0c67d5f6870b496c9be1c53285510. Regression run results pending at registration. No target labels admitted or scientific gates closed.
