@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED",
+  "run_id": 48763418356,
+  "job_id": 149908903484,
+  "source_commit": "9edd07b5dd76b119958e55b837391d98ee1acbc5",
+  "public_base": "https://healthcar-telemetry.onrender.com",
+  "public_smoke": {
+    "version": "3.9.0",
+    "routes": 13,
+    "analysis": "PASS",
+    "model": "PASS",
+    "replay": "PASS",
+    "cloud_disabled": true,
+    "live": "NOT_RUN"
+  },
+  "model_center_checks": {
+    "checks": [
+      {
+        "check": "Health / version",
+        "status": "PASS"
+      },
+      {
+        "check": "Model Center HTML",
+        "status": "PASS"
+      },
+      {
+        "check": "Five-component catalog and scoped parity",
+        "status": "PASS"
+      },
+      {
+        "check": "GET /api/ml/original",
+        "status": "PASS"
+      },
+      {
+        "check": "GET /api/ml/motor",
+        "status": "PASS"
+      },
+      {
+        "check": "GET /api/ml/inverter",
+        "status": "PASS"
+      },
+      {
+        "check": "GET /api/ml/thermal",
+        "status": "PASS"
+      },
+      {
+        "check": "GET /api/ml/charging",
+        "status": "PASS"
+      },
+      {
+        "check": "POST blocked /api/ml/thermal",
+        "status": "PASS"
+      },
+      {
+        "check": "POST blocked /api/ml/charging",
+        "status": "PASS"
+      }
+    ],
+    "passed": 10,
+    "total": 10
+  },
+  "deployed_commit_independently_confirmed": false,
+  "scientific_acceptance": false
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED",
+  "run_id": 48763418356,
+  "source_commit": "9edd07b5dd76b119958e55b837391d98ee1acbc5",
+  "public": {
+    "job_id": 149908903484,
+    "conclusion": "success",
+    "routes": 13,
+    "additional_api_checks": 10,
+    "live": "NOT_RUN"
+  },
+  "browser": {
+    "job_id": 149908903868,
+    "conclusion": "success",
+    "scope": "isolated local WSGI server, synthetic fixtures and browser-local storage",
+    "routes": 13,
+    "widths": 3,
+    "log_markers": [
+      "V3.9 BROWSER WORKFLOW PASS: model readiness, exact report links, comparison export, task filters and persisted status history",
+      "PRODUCT BROWSER ACCEPTANCE PASS: thirteen routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled"
+    ]
+  },
+  "deployed_commit_independently_confirmed": false,
+  "scientific_acceptance": false,
+  "production_acceptance": false
+}
