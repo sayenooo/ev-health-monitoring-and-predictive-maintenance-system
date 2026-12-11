@@ -105,3 +105,7 @@ Isolated, centered, automatically scaled conceptual component view (WebGL and SV
 ## v2.6 candidate — System Check
 
 Explicit on-demand deterministic review of the five component groups in the selected validated report or labeled synthetic preview. Four mutually exclusive states (recorded deviations, missing latest, no user limits, within limits); earlier deviations remain visible when latest data is missing. Show channel completeness, local trend, linked task status, and open isolated component inspection. Export read-only JSON; invalidate results on source/report change. No artificial scan timer, physical diagnosis, safety clearance, vehicle commands or new ML inference. Added unit/browser tests; await CI.
+
+## v2.7 candidate — Predictive Intelligence
+
+Cockpit disclosure panel with selected report local trend and persistence, no invented interval; source-separated model registry metrics; explicit historical origin selection and actual parity-verified Battery/Motor API recomputation with empirical intervals, no EV pack or traction motor transfer. Inverter/Thermal/Charging remain archive-only on current deployment. Invalidates historical results when component, origin or report changes. No physical failure prediction or service commands. Unit/browser checks; await CI.
