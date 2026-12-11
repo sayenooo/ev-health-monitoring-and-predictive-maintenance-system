@@ -1,0 +1,756 @@
+{
+  "article": {
+    "bytes": 223538,
+    "sha256": "a5b0e2f8e3038bdd066dedef8b073c3e53f7628d090c7d0dd627332f61e0363d",
+    "supplement_urls": [
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-026-83391-9/MediaObjects/41598_2026_83391_MOESM1_ESM.docx"
+    ]
+  },
+  "doi": "10.1038/s41598-026-83391-9",
+  "independent_cohort_admitted": false,
+  "metadata": {
+    "crossref": {
+      "dataset_reference_candidates": [],
+      "links": [
+        {
+          "URL": "https://www.nature.com/articles/s41598-026-83391-9",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            10
+          ]
+        ]
+      },
+      "relations": {},
+      "sha256": "465de236239a6842af286caea90e3f31e8e153efd2bfafdb2bd6aae3c202e68a",
+      "title": [
+        "Cross-manufacturer battery fault diagnosis in electric vehicle fleets evaluated on unseen vehicle data"
+      ]
+    },
+    "europe_pmc": {
+      "hit_count": 0,
+      "records": [],
+      "sha256": "a705cb51e4892a021936efc6a18b29e30991a663c1c86112c4c620eeda65859c"
+    }
+  },
+  "raw_telemetry_acquired": false,
+  "scientific_acceptance": false,
+  "supplements": [
+    {
+      "bytes": 689687,
+      "candidate_paragraphs": [
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 5
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "corpus",
+            "dataset",
+            "figshare",
+            "vehicle"
+          ],
+          "paragraph_index": 10
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "corpus",
+            "dataset",
+            "vehicle"
+          ],
+          "paragraph_index": 11
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "corpus"
+          ],
+          "paragraph_index": 12
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 14
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 19
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 75
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 77
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset",
+            "vehicle"
+          ],
+          "paragraph_index": 81
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 82
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 83
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 84
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 93
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 95
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 96
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 98
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 102
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 104
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 105
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 109
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 112
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 114
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 119
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 120
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 292
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 295
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 296
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 297
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 398
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 399
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 400
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 401
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 516
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 519
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 520
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 521
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 522
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 608
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 611
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 613
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 658
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 659
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 660
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 746
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 752
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 753
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 754
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 870
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 945
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 946
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1019
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1025
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "corpus",
+            "dataset",
+            "vehicle"
+          ],
+          "paragraph_index": 1206
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 1207
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1210
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1215
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset",
+            "vehicle"
+          ],
+          "paragraph_index": 1270
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 1271
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1327
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset"
+          ],
+          "paragraph_index": 1431
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1477
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1482
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1483
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1484
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1521
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1522
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1523
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1524
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1554
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1559
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1560
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset",
+            "vehicle"
+          ],
+          "paragraph_index": 1708
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1712
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1726
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1746
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1752
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1754
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1756
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1810
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1815
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1816
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1893
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1894
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 1895
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2037
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2042
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2043
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2121
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2122
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2123
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "vehicle"
+          ],
+          "paragraph_index": 2337
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "dataset",
+            "evbattery",
+            "vehicle"
+          ],
+          "paragraph_index": 2339
+        },
+        {
+          "doi_candidates": [
+            "10.6084/m9.figshare.23301881"
+          ],
+          "matched_terms": [
+            "10.6084/",
+            "dataset",
+            "evbattery",
+            "figshare",
+            "vehicle"
+          ],
+          "paragraph_index": 2340
+        },
+        {
+          "doi_candidates": [],
+          "matched_terms": [
+            "zhang"
+          ],
+          "paragraph_index": 2341
+        },
+        {
+          "doi_candidates": [
+            "10.6084/m9.figshare.23659323"
+          ],
+          "matched_terms": [
+            "10.6084/",
+            "figshare",
+            "zhang"
+          ],
+          "paragraph_index": 2342
+        }
+      ],
+      "paragraph_count": 2352,
+      "sha256": "f3699c2a98f02e9273cc01837e7c565721b095feda97586bde0b1a9ed45b1756",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-026-83391-9/MediaObjects/41598_2026_83391_MOESM1_ESM.docx"
+    }
+  ],
+  "workflow": {
+    "run_id": 48817377156,
+    "job_id": 150096621784,
+    "source_revision": "8b0c1cbf1047029c0bc93611b6fcd3b2bfa003f8",
+    "observed_at_utc": "2026-12-11T15:46:59.3964009Z"
+  },
+  "disposition": "KNOWN_SOURCE_REFERENCES_COHORT_MAPPING_UNVERIFIED"
+}
