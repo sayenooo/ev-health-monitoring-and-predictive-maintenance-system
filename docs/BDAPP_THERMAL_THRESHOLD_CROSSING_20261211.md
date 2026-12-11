@@ -29,3 +29,13 @@ Run: `python -m pytest -q tests/test_thermal_crossing_experiment.py`; `python sc
 | CUP5 | 30.52 | 15,416 | 8,927 | 6,489 | 0 |
 
 Total: 54,391 at-risk origins, 30,568 evaluable, 23,823 unknown future (43.8%), zero evaluable positives. Origins are correlated, not independent events. Three folds lack both fit classes and are not fitted. The remaining CUP3 fold has only two positive fit origins, no calibration positives and no test positives. Recall, AP and ROC-AUC are undefined; its very small Brier scores are not evidence of predictive usefulness. Fit prevalence beats both logistic candidates on this all-negative test subset. No model is promoted. No retrospective threshold tuning to manufacture positive events. Need compatible fully observed threshold-crossing outcomes and actual manufacturer guidance; unknown future remains unknown. Status: experiment executed, physical threshold and scientific gate OPEN.
+
+
+## OEM document applicability review (11 December 2026)
+
+- TUM source documentation explicitly identifies `COOLANT_TEMP_INVERTER_INLET`: https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/preprocessing/01_histogram_creation/README.md. No OEM diagnostic trigger value supplied.
+- HELLA technical overview https://www.hella.com/techworld/en/technical/car-air-conditioning/thermal-management-in-electric-and-hybrid-vehicles/ describes generic low-temperature circuit operation below 60 C, not a CUPRA Born inlet fault limit.
+- Patent DE102020128728A1 https://patents.google.com/patent/DE102020128728A1/en gives an illustrative 65 C coolant supply temperature/current-duration operating point. Not a confirmed production calibration or validated DTC trigger.
+- Volkswagen TSB 2072064/3, dated 26 March 2025, publicly accessible via NHTSA https://static.nhtsa.gov/odi/tsbs/2025/MC-11016581-0001.pdf. Text describes field coolant flow restrictions and JX1 inverter overheating diagnostic code P0A3C00 (symptoms 41544/41734) for ID.4 MY2023–2025 and ID.Buzz MY2025. No numerical threshold, no CUPRA Born applicability and no linked event-level telemetry. PDF text reviewed; screenshot retrieval failed. No bulletin copy redistributed.
+
+No reviewed source establishes the exact CUPRA Born inlet-channel OEM trigger, operating mode, persistence/hysteresis or software applicability. No threshold chosen post hoc. A manufacturer query should request these details and independent dated crossing/repair records with anonymized matched telemetry. TUM source custodian query should request physical vehicle/channel mapping, firmware, outcome evidence and data rights. No new threshold model or score. P0.7 remains PARTIAL.
