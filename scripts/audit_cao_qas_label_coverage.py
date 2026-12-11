@@ -30,8 +30,12 @@ def label_coverage(data,groups):
         sh=nonempty[0]
         if sh.nrows>10000 or sh.ncols!=2:raise ValueError("unexpected workbook dimensions")
         labels={}
+        header_rows=0
         for i in range(sh.nrows):
             key=canonical_id(sh.cell_value(i,0)); value=sh.cell_value(i,1)
+            if i==0 and key not in groups and isinstance(value,str) and value.strip().lower() in ("label","labels","fault","fault label","fault_label","class","status","health","health status","health_status","target","fault status","fault_status"):
+                header_rows=1
+                continue
             if isinstance(value,str) and value.strip() in ("0","1"):value=int(value.strip())
             if type(value) not in (int,float) or value not in (0,1):
                 # Do not print private IDs or arbitrary workbook cell text.
@@ -40,7 +44,7 @@ def label_coverage(data,groups):
             labels[key]=int(value)
         known=set(groups)
         if set(labels)!=known:raise ValueError("workbook and folder ID sets differ")
-        return dict(workbook_sheets=book.nsheets,populated_sheets=len(nonempty),workbook_rows=sh.nrows,workbook_columns=sh.ncols,unique_release_ids=len(known),
+        return dict(workbook_sheets=book.nsheets,populated_sheets=len(nonempty),workbook_rows=sh.nrows,recognized_header_rows=header_rows,workbook_columns=sh.ncols,unique_release_ids=len(known),
                     matched_release_ids=len(labels),unknown_or_unmatched=0,
                     aggregate_class_counts=dict(Counter(str(x) for x in labels.values())))
     finally:
