@@ -1,0 +1,25 @@
+name: P0.6 CORA IGBT causal indicator
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_cora_igbt_causal_indicator.py'
+      - '.github/workflows/p06-cora-igbt-causal-indicator.yml'
+permissions:
+  contents: read
+jobs:
+  indicator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [DUT1, DUT2, DUT3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 h5py
+      - run: python scripts/audit_cora_igbt_causal_indicator.py --device ${{ matrix.device }}
