@@ -2,10 +2,11 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.HealthCarCockpitGPU=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
 const W=800,H=450;
 function color(hex,shade){return [1,3,5].map(i=>Math.min(1,parseInt(hex.slice(i,i+2),16)/255*shade))}
+function faceColor(f,selected){if(!f.key||f.part&&f.key===selected)return f.color;if(f.key!==selected)return "#577f9c";return "#72d2ff"}
 function buffers(faces,selected){
  const solid=[],alpha=[];
  for(const f of faces){
-  const hex=f.key?(f.key===selected?"#72d2ff":"#577f9c"):f.color;
+  const hex=faceColor(f,selected);
   const dst=f.opacity>=1?solid:alpha;
   for(let i=1;i+1<f.points.length;i++)for(const k of [0,i,i+1]){
    const [x,y]=f.points[k],z=f.depths[k];
@@ -44,5 +45,5 @@ function create(canvas,onLost){
  }
  return {render}
 }
-return {buffers,pick,create};
+return {buffers,pick,create,faceColor};
 });
