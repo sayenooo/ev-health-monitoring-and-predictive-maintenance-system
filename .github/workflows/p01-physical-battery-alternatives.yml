@@ -1,0 +1,65 @@
+name: P0.1 alternative physical battery datasets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p01-physical-battery-alternatives.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [1, 2]
+    steps:
+      - name: Acquire official anomaly qualification archive
+        run: |
+          set -euo pipefail
+          url="https://web.calce.umd.edu/batteries/data/anomaly/Dataset${{ matrix.dataset }}.zip"
+          curl -fL --retry 2 --connect-timeout 30 --max-time 300 --max-filesize 500000000 "$url" -o "$RUNNER_TEMP/source.zip"
+          python - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'source.zip'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              entries=[x for x in z.infolist() if not x.is_dir()]
+              from collections import Counter
+              d=dict(source='CALCE qualification anomaly data',dataset=int('${{ matrix.dataset }}'),bytes=p.stat().st_size,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),crc_pass=True,entries=len(entries),extensions=dict(Counter(Path(x.filename).suffix.lower() for x in entries)),publisher_checksum_available=False,labels_adjudicated=False,ev_field_eligible=False)
+          print(json.dumps(d,indent=2))
+          (p.parent/'receipt.json').write_text(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calce-anomaly-inventory-${{ matrix.dataset }}
+          path: ${{ runner.temp }}/receipt.json
+  osf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect original OSF project and file inventory
+        run: |
+          python - <<'PY'
+          import json,urllib.request,os
+          from pathlib import Path
+          def get(url):
+              with urllib.request.urlopen(url,timeout=30) as f:return json.load(f)
+          project=get('https://api.osf.io/v2/nodes/26bhx/')['data']
+          files=get('https://api.osf.io/v2/nodes/26bhx/files/osfstorage/')
+          rows=[]
+          while True:
+              for f in files['data']:
+                  a=f['attributes']
+                  rows.append(dict(name=a.get('name'),kind=a.get('kind'),size=a.get('size'),hashes=a.get('extra',{}).get('hashes')))
+              if not files['links'].get('next'):break
+              files=get(files['links']['next'])
+          d=dict(project='26bhx',title=project['attributes']['title'],root_entries=rows,raw_downloaded=False,ev_field_eligible=False)
+          print(json.dumps(d,indent=2));(Path(os.environ['RUNNER_TEMP'])/'osf.json').write_text(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: osf-fault-metadata
+          path: ${{ runner.temp }}/osf.json
