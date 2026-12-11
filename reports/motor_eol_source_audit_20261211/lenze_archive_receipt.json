@@ -1,0 +1,41 @@
+{
+  "status": "LENZE_ARCHIVE_FORMAT_AUDIT",
+  "archive_bytes": 3220660245,
+  "archive_md5": "e9e37447032c2d433bba54ada35ac7ce",
+  "archive_sha256": "221832c1cbef15947499d10f86c42730e68b7dafd1143ad64102c1a1cdaaaa5f",
+  "publisher_md5_verified": true,
+  "member_count": 112,
+  "member_extensions": {
+    ".mat": 112
+  },
+  "total_uncompressed_bytes": 3330640534,
+  "samples": [
+    {
+      "extension": ".mat",
+      "bytes": 27926499,
+      "sha256": "6e59d04e41d951680680b43acfbf72dab9c588d0552d88ee4903e92dc876ba5a",
+      "crc_verified": true,
+      "mat_variables": [
+        {
+          "name": "StromBox_Werte",
+          "shape": [
+            16,
+            524288
+          ],
+          "dtype": "double"
+        }
+      ]
+    }
+  ],
+  "all_members_crc_verified": false,
+  "full_numeric_census": false,
+  "physical_motor_identity_verified": false,
+  "source_mapping_verified": false,
+  "traction_ev_field_source": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48737382870,
+  "job_id": 149821022145,
+  "executed_commit": "ff28000d88daa2e75491dc54b1d71f011cb71894",
+  "evidence_source": "actual hosted job stdout"
+}
