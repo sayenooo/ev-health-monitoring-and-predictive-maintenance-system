@@ -164,3 +164,7 @@ Compact vehicle overview with available channel count, selected report deviation
 ## Cockpit alert review ordering candidate
 
 Three view-only orderings: review workflow (task status, then recorded measurement state), newest saved report, and selected report first. Existing filters and full queue export are preserved. Sorting is not fault severity or urgency. Preview and temporary live streams remain excluded. Ported narrowly from #160 onto current main; no model or source changes. Unit and browser regression required before release.
+
+## Guided cockpit demo candidate (defense consolidation)
+
+Explicit opt-in six-step guided walkthrough of the existing synthetic analysis API, component inspection, measurement review, retained timeline, research predictions and maintenance guidance. No automatic research inference, physical diagnosis, live connection or persisted preview records. Exit and source reset; disabled during live mode. Ported narrowly from #155; current version and newer product features remain intact. Require new product/browser CI. Public smoke remains version-scoped to the previously deployed product until a new deployment is verified.
