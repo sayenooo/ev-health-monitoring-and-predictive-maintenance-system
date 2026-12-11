@@ -3,6 +3,7 @@ import argparse
 import hmac
 import json
 import os
+from pathlib import Path
 from wsgiref.simple_server import make_server
 from numeric_runtime import load, charging
 from charging_history import predict_history
@@ -17,6 +18,7 @@ def create_app(model_path, token):
     if not isinstance(token, str) or len(token) < 32 or not token.isascii():
         raise ValueError('A private ASCII token of at least 32 characters is required')
     bundle = load('charging', model_path)
+    page = Path(__file__).with_name('private_charging.html').read_bytes()
 
     def application(env, start):
         def reply(status, data):
@@ -27,6 +29,12 @@ def create_app(model_path, token):
             return [body]
 
         path = env.get('PATH_INFO')
+        if path == '/' and env.get('REQUEST_METHOD') == 'GET':
+            start('200 OK', [('Content-Type', 'text/html; charset=utf-8'),
+                             ('Content-Length', str(len(page))), ('Cache-Control', 'no-store'),
+                             ('X-Content-Type-Options', 'nosniff'), ('Referrer-Policy', 'no-referrer'),
+                             ('Content-Security-Policy', "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'")])
+            return [page]
         if path not in (FEATURE_PATH, HISTORY_PATH):
             return reply('404 Not Found', {'error': 'Not found'})
         auth = env.get('HTTP_AUTHORIZATION', '')
