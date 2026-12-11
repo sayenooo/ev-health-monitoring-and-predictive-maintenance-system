@@ -1,0 +1,28 @@
+name: P0.5 KAIST bounded ZIP inventory
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_p05_kaist_zip_inventory.py'
+      - '.github/workflows/p05-kaist-zip-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_p05_kaist_zip_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-kaist-zip-inventory
+          path: p05_kaist_zip_inventory.json
+          if-no-files-found: error
+          retention-days: 7
