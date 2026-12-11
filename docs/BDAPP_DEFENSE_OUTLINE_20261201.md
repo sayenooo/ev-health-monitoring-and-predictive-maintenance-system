@@ -1,6 +1,6 @@
 # HealthCar BDAPP — 10-minute defense outline (English)
 
-Updated 10 December 2026. Based on the course requirements provided by the student. Timing is a proposed allocation; confirm whether Q&A is inside the ten minutes. Existing PPTX has not been exported or updated by this outline.
+Updated 11 December 2026. Based on the course requirements provided by the student. Timing is a proposed allocation; confirm whether Q&A is inside the ten minutes. Existing PPTX has not been exported or updated by this outline.
 
 | Slide | Time (s) | Core message and evidence |
 |---|---:|---|
@@ -9,11 +9,11 @@ Updated 10 December 2026. Based on the course requirements provided by the stude
 | 3. Objectives and individual contribution | 45 | Ten A/B studies, baseline comparisons, common contract, reproducible pipeline; identify only the student's confirmed individual work |
 | 4. Literature survey (PRISMA) | 45 | PRISMA-style rapid evidence map: 40 captured URLs → 25 unique records → 17 retained, 8 scope exclusions; five-domain evidence and bounded gap |
 | 5. Methodology and architecture | 75 | Source-specific splits, models and baselines, clock-aware adapter, isolated streams, NASA/Charging companions, verified evidence dashboard |
-| 6. Implementation and experimental setup | 60 | Five datasets/domains; physical-group or time splits; tuning, calibration and test; 67/67 historical selection choices |
+| 6. Implementation and experimental setup | 60 | Five domains, multiple datasets; physical-group/time splits; tuning, calibration and test; 67/67 historical selection choices; exact source-preparation audit matrix |
 | 7. Monitoring results | 60 | BMW 1.420 vs 1.143 V; Paderborn vibration F1 0.748, regime holdout 0.647; Inverter/Thermal/Charging A below 5% |
 | 8. Predictive results and discussion | 75 | Thermal 17.2/25.9/34.1% MAE gains; INL 2.304 vs 4.200 Ah on four VINs; Charging Brier 0.08010 vs 0.09096; retrospective 19-post holdout 7.22% Brier skill; Motor negative; distinguish NASA drift |
 | 9. Demonstration and system verification | 100 | Show 18 isolated streams, unavailable results and original notifications; 105.83 s F07 computation (109.93 s including bridge/journal audit); 18/18 source hashes; 22/22 journal and rollback checks; separate NASA/Charging companions; scoped restart |
-| 10. Conclusion and future work | 70 | Five domains, 10 executed studies, scoped Linux acceptance; independent physical EV validation, missing outcome coverage and warning calibration; address actual mid-term feedback when available |
+| 10. Conclusion and future work | 70 | Five domains, 10 executed studies, scoped Linux acceptance; independent physical EV validation, missing outcomes and warning calibration; CORA lab candidate, prefix prototype and zero-positive Thermal crossing; address actual mid-term feedback when available |
 | Total | 600 | 10 minutes |
 
 ## Demonstration (within slide 9, 100 s)
@@ -44,3 +44,8 @@ The committed final runner completed in one uninterrupted invocation on all five
 ## 10 December — controlled interruption and recovery
 
 The actual F07 process group was interrupted with SIGKILL during source replay after the first verified stream (exit -9). No final or workflow receipt was published, no non-zombie process in the group remained, and reusing the incomplete directory was rejected (exit 1). A fresh invocation of the unchanged CLI on the original five ZIPs completed in 105.18 seconds (exit 0), with identical source/companion evidence and 22/22 matching per-journal digests. [Recovery evidence](../reports/f07_interruption_recovery_20261210/README.md). PASS_SCOPED for this early-interruption and fresh-restart scenario; not an in-place resume, exhaustive stage-failure test, or power-loss test. Full scientific G5/G6 and independent field EV validation remain false.
+
+
+## 11 December — speaker evidence update
+
+Use the [current 27-task ledger](BDAPP_P0_P3_STATUS_20261211.md) and [report Section 11](BDAPP_FINAL_RESEARCH_REPORT_20261201.md#11-subsequent-source-audits-and-engineering-evidence--11-december-2026). Raw source provenance and exact prepared-feature rechecks are not independent model performance. Paderborn duplicate sensitivity: vibration F1 0.747879 to 0.766187 on matched records, no promotion. Thermal crossing: 30,568 evaluable origins, no positive test events, not validated overheating prediction. Charging B exact feature recheck passed; prefix feature extraction is not a trained prefix model. CORA three lab device files verified; not whole EV inverter field acceptance. F07 historical full execution and current controlled CI are separate; 1,211 tests in each Python version at #169, not 2,422 unique tests. Seven failure scenarios plus four configuration checks and two additional process-crash tests; final-revision full archive replay pending. Keep original frozen result tables unchanged. No new presentation binary exported by this edit.
