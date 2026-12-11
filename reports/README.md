@@ -1,0 +1,11 @@
+# HealthCar verification evidence
+
+| Evidence | Receipt |
+| --- | --- |
+| Five-archive Linux replay | [Exact-checkout run with 18 streams and 22 journals](plan_audit_replay_20261211/README.md) |
+| Academic replay kit | [Candidate source-kit run](defense_candidate_source_kit_replay_20261212.md) · [RC4 offline kit](defense_offline_kit_receipt_20261212.md) |
+| Public application | [Deployment verification](defense_public_deployment_20261211.md) · [HTTP and browser recheck](defense_public_recheck_20261212.md) |
+| Research consistency | [Retained evidence snapshot](current_evidence_snapshot_20261211.json) · [Component-level interpretation](../docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) |
+| PMSM bench follow-up | [Runtime instructions and limits](../docs/BDAPP_MOTOR_SOURCE_FOLLOWUP.md) · [Retained feature aggregate](p05_pmsm_speed_stratified_20261212.json) |
+
+Each receipt identifies the tested revision or input and the verification scope. [Historical reports and source branches](../docs/archive/README.md)
