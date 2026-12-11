@@ -1,0 +1,443 @@
+{
+  "doi": "10.34810/data2500",
+  "files_verified": 20,
+  "finite_values": 2100000,
+  "independent_ev_validation": false,
+  "independent_physical_units_verified": false,
+  "model_scored": false,
+  "model_trained": false,
+  "raw_payload_retained": false,
+  "scope": "one bench, F50 transient, repeat-level descriptive feasibility",
+  "signals": [
+    {
+      "bytes": 1853669,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4107843173093306,
+        "crest_factor": 1.84948359841288,
+        "pearson_kurtosis": 1.5113950737775848
+      },
+      "file_id": 534350,
+      "n": 120000,
+      "publisher_md5": "db31d12f1ee9bc9084c92ced231aaef4",
+      "repeat": 1,
+      "sha256": "57e3c2880dcfb702b54a347bc56929fe96ad1cad8b5bb10d2df93511eb01ed65",
+      "state": "BD"
+    },
+    {
+      "bytes": 1853751,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4055163801172168,
+        "crest_factor": 2.219342289317548,
+        "pearson_kurtosis": 1.5117353763815626
+      },
+      "file_id": 534351,
+      "n": 120000,
+      "publisher_md5": "1bde26c2123b30e5957483c59610cf98",
+      "repeat": 2,
+      "sha256": "2382ec83a2158442578f07b9e52a45742c5b7ed12f0782cbed2169adf92e50d6",
+      "state": "BD"
+    },
+    {
+      "bytes": 1853982,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4015461930843127,
+        "crest_factor": 1.9717581957383814,
+        "pearson_kurtosis": 1.5186579293814217
+      },
+      "file_id": 534352,
+      "n": 120000,
+      "publisher_md5": "d40ab2b6f762bfe810db38fd64ad5b59",
+      "repeat": 3,
+      "sha256": "08098f1418eece9050b8952e885664c2c7274ab3b5dd7b38b51549b2e2f014fa",
+      "state": "BD"
+    },
+    {
+      "bytes": 1853624,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.3986771720846467,
+        "crest_factor": 1.899087871159648,
+        "pearson_kurtosis": 1.5260598055732177
+      },
+      "file_id": 534353,
+      "n": 120000,
+      "publisher_md5": "82a3fe244c5f4b012cdd494c406f347a",
+      "repeat": 4,
+      "sha256": "1ba84674077f1a10bed9bbd6c11fa73e56006d8a1d1e6ce2bd9c59aeae331e72",
+      "state": "BD"
+    },
+    {
+      "bytes": 1853284,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4041194010622409,
+        "crest_factor": 1.905550662645071,
+        "pearson_kurtosis": 1.516064626351091
+      },
+      "file_id": 534354,
+      "n": 120000,
+      "publisher_md5": "e881153c6db1e1eac4b9b75187f49936",
+      "repeat": 5,
+      "sha256": "d4060b39d7af085224dd84b3d3c07b0b58ec3fa80195e4fb00703139ed75b17b",
+      "state": "BD"
+    },
+    {
+      "bytes": 1106280,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.32210037881330256,
+        "crest_factor": 5.628671432180127,
+        "pearson_kurtosis": 3.9202437029161885
+      },
+      "file_id": 534373,
+      "n": 90000,
+      "publisher_md5": "799123bf72343f539b1e742e78f88e85",
+      "repeat": 1,
+      "sha256": "3ea55cf3fb6c4983f90c4efb8eb65067dddbfb8870cbc2446e8c789ceb1851bd",
+      "state": "BD"
+    },
+    {
+      "bytes": 1103870,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.32876962602908444,
+        "crest_factor": 5.909000653010365,
+        "pearson_kurtosis": 3.8660648771402917
+      },
+      "file_id": 534374,
+      "n": 90000,
+      "publisher_md5": "d0beba0e177f3de257912a96ddd453e8",
+      "repeat": 2,
+      "sha256": "5c24b0cd4b8ba2e4b0a42167f1f433c427fd446475741e9f159d49d8806b0b78",
+      "state": "BD"
+    },
+    {
+      "bytes": 1103800,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.33481597802724017,
+        "crest_factor": 5.658729173773746,
+        "pearson_kurtosis": 3.887968533407411
+      },
+      "file_id": 534375,
+      "n": 90000,
+      "publisher_md5": "4be229a8a43e5c1d078112f67eb6ae82",
+      "repeat": 3,
+      "sha256": "f10a14c13ce441ebbeecb0250b381f274b7230b8060707947f7fc99142dae0d3",
+      "state": "BD"
+    },
+    {
+      "bytes": 1102955,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.33864969771768755,
+        "crest_factor": 5.454109651015191,
+        "pearson_kurtosis": 3.8924519778048743
+      },
+      "file_id": 534376,
+      "n": 90000,
+      "publisher_md5": "45335dbc1bdee5a40fd7d0bdc43e3efa",
+      "repeat": 4,
+      "sha256": "dd242f6e80cc9b7b5aa344ac586991e5e8ceaf46e79b2beabc4317870c719891",
+      "state": "BD"
+    },
+    {
+      "bytes": 1104561,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.33907788431583746,
+        "crest_factor": 5.449526451623187,
+        "pearson_kurtosis": 3.834517938969075
+      },
+      "file_id": 534377,
+      "n": 90000,
+      "publisher_md5": "36a1a25b87a6fa3d996b65e382fd99c3",
+      "repeat": 5,
+      "sha256": "58b3381d0763a543b9b72dccb28a3cf0effbebc125956186dff53c950d1caaf7",
+      "state": "BD"
+    },
+    {
+      "bytes": 1850073,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4345443636029207,
+        "crest_factor": 1.8232446373423716,
+        "pearson_kurtosis": 1.5076187569771626
+      },
+      "file_id": 534792,
+      "n": 120000,
+      "publisher_md5": "024ff24fff184e63d8cfa8fd3dc30bfb",
+      "repeat": 1,
+      "sha256": "bb1bf27fd98b9d1964e3fc9295e80717f246156145573e664e62885701519ac6",
+      "state": "H"
+    },
+    {
+      "bytes": 1852266,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4317281407844136,
+        "crest_factor": 1.9500410130329144,
+        "pearson_kurtosis": 1.5089546872666926
+      },
+      "file_id": 534793,
+      "n": 120000,
+      "publisher_md5": "c3cb247a66ccf8469849e3059776d4cf",
+      "repeat": 2,
+      "sha256": "bfc9381600d75c044f5a13463e67fb21297deb28db2a84adabdd21623d9a1867",
+      "state": "H"
+    },
+    {
+      "bytes": 1852852,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4275033100958436,
+        "crest_factor": 1.9679858270078352,
+        "pearson_kurtosis": 1.5133201848770987
+      },
+      "file_id": 534794,
+      "n": 120000,
+      "publisher_md5": "de512bb6df8c01b0857b239097be161c",
+      "repeat": 3,
+      "sha256": "a21d7b4c428ef320c09a23b11fd4889b5a121592bd61bb51e27dd960e4e91535",
+      "state": "H"
+    },
+    {
+      "bytes": 1850861,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4251429449037294,
+        "crest_factor": 1.895584931231882,
+        "pearson_kurtosis": 1.5195115801977614
+      },
+      "file_id": 534795,
+      "n": 120000,
+      "publisher_md5": "6a98237036dec83bba9947f55462d1b7",
+      "repeat": 4,
+      "sha256": "8f858375c332bdcac222c1546040ec419b7951f497639454653e328aad808939",
+      "state": "H"
+    },
+    {
+      "bytes": 1853442,
+      "channel": "C1",
+      "features": {
+        "centered_rms": 1.4246498133720473,
+        "crest_factor": 1.8747058895012747,
+        "pearson_kurtosis": 1.519957578106676
+      },
+      "file_id": 534796,
+      "n": 120000,
+      "publisher_md5": "252b175d57d9c44104133763b89f2794",
+      "repeat": 5,
+      "sha256": "718fed620fc0239d42ed8bf008a2b732d46bfdc1041855c039a6f72c94e3ae4b",
+      "state": "H"
+    },
+    {
+      "bytes": 1100846,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3552337438773267,
+        "crest_factor": 4.676078335552811,
+        "pearson_kurtosis": 3.5262326994746496
+      },
+      "file_id": 534815,
+      "n": 90000,
+      "publisher_md5": "632fc9526843af5fd2dc9001d1e60e36",
+      "repeat": 1,
+      "sha256": "4e873a346650ede949c519bfe30df398cf94d0aa1f996b8d1aac5b12b345cf65",
+      "state": "H"
+    },
+    {
+      "bytes": 1099297,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3606494907698163,
+        "crest_factor": 3.826934104333445,
+        "pearson_kurtosis": 3.542528202370865
+      },
+      "file_id": 534816,
+      "n": 90000,
+      "publisher_md5": "1119b9519cfebf1b6709c17d21ed3923",
+      "repeat": 2,
+      "sha256": "7339886db78ebcebf786d14084bc8b3d86601f65b8a24571ed153819f5a3e976",
+      "state": "H"
+    },
+    {
+      "bytes": 1100948,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.36508195977883795,
+        "crest_factor": 4.2939287891673805,
+        "pearson_kurtosis": 3.531528479825472
+      },
+      "file_id": 534817,
+      "n": 90000,
+      "publisher_md5": "699f75471cde408e139ad7e5616bdb26",
+      "repeat": 3,
+      "sha256": "a76b8c74b543fe1a4b4752b51991a8180f6a5a9203484c4bffe8e52c7e36a3e8",
+      "state": "H"
+    },
+    {
+      "bytes": 1099984,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.3740429263386878,
+        "crest_factor": 4.4416633410730855,
+        "pearson_kurtosis": 3.560571921606382
+      },
+      "file_id": 534818,
+      "n": 90000,
+      "publisher_md5": "7452187b1222d677c1f66dd0e3a7b52f",
+      "repeat": 4,
+      "sha256": "5405086cfefb61c7b81f62e57e62eef103a37fa179752bb486ab5da94b066132",
+      "state": "H"
+    },
+    {
+      "bytes": 1102193,
+      "channel": "Vx",
+      "features": {
+        "centered_rms": 0.38135753614806933,
+        "crest_factor": 4.57160669820814,
+        "pearson_kurtosis": 3.5612355379740803
+      },
+      "file_id": 534819,
+      "n": 90000,
+      "publisher_md5": "502f40c2f76cd436c51dc9679ba73fe0",
+      "repeat": 5,
+      "sha256": "2bec42f64eeedac138c17a0ee4867901b97833bead480d1fb585b23383e5bf36",
+      "state": "H"
+    }
+  ],
+  "summary": {
+    "C1": {
+      "centered_rms": {
+        "all_25_pair_direction_fraction": 0,
+        "bearing_defect": {
+          "cv": 0.003236557293749101,
+          "max": 1.4107843173093306,
+          "mean": 1.4041286927315495,
+          "min": 1.3986771720846467,
+          "sample_sd": 0.004544542961822687
+        },
+        "damaged_to_healthy_mean_ratio": 0.9827921986260528,
+        "healthy": {
+          "cv": 0.003006728161892797,
+          "max": 1.4345443636029207,
+          "mean": 1.428713714551791,
+          "min": 1.4246498133720473,
+          "sample_sd": 0.004295753760825337
+        },
+        "ranges_disjoint": true
+      },
+      "crest_factor": {
+        "all_25_pair_direction_fraction": 0.68,
+        "bearing_defect": {
+          "cv": 0.07441350694846115,
+          "max": 2.219342289317548,
+          "mean": 1.9690445234547056,
+          "min": 1.84948359841288,
+          "sample_sd": 0.1465235083279261
+        },
+        "damaged_to_healthy_mean_ratio": 1.0350794442279299,
+        "healthy": {
+          "cv": 0.030708330739671094,
+          "max": 1.9679858270078352,
+          "mean": 1.9023124596232557,
+          "min": 1.8232446373423716,
+          "sample_sd": 0.05841684018030815
+        },
+        "ranges_disjoint": false
+      },
+      "pearson_kurtosis": {
+        "all_25_pair_direction_fraction": 0.6,
+        "bearing_defect": {
+          "cv": 0.003963957720928965,
+          "max": 1.5260598055732177,
+          "mean": 1.5167825622929756,
+          "min": 1.5113950737775848,
+          "sample_sd": 0.0060124619487716595
+        },
+        "damaged_to_healthy_mean_ratio": 1.0019222257471472,
+        "healthy": {
+          "cv": 0.0038007417617350004,
+          "max": 1.519957578106676,
+          "mean": 1.5138725574850782,
+          "min": 1.5076187569771626,
+          "sample_sd": 0.005753838651178107
+        },
+        "ranges_disjoint": false
+      }
+    },
+    "Vx": {
+      "centered_rms": {
+        "all_25_pair_direction_fraction": 0,
+        "bearing_defect": {
+          "cv": 0.021693948018866496,
+          "max": 0.33907788431583746,
+          "mean": 0.3326827129806304,
+          "min": 0.32210037881330256,
+          "sample_sd": 0.007217201482177278
+        },
+        "damaged_to_healthy_mean_ratio": 0.9058182713456155,
+        "healthy": {
+          "cv": 0.028485856364551497,
+          "max": 0.38135753614806933,
+          "mean": 0.3672731313825476,
+          "min": 0.3552337438773267,
+          "sample_sd": 0.010462089667122301
+        },
+        "ranges_disjoint": true
+      },
+      "crest_factor": {
+        "all_25_pair_direction_fraction": 1,
+        "bearing_defect": {
+          "cv": 0.03348754704085533,
+          "max": 5.909000653010365,
+          "mean": 5.620007472320523,
+          "min": 5.449526451623187,
+          "sample_sd": 0.188200264599292
+        },
+        "damaged_to_healthy_mean_ratio": 1.2883890493256998,
+        "healthy": {
+          "cv": 0.07602128460580947,
+          "max": 4.676078335552811,
+          "mean": 4.3620422536669725,
+          "min": 3.826934104333445,
+          "sample_sd": 0.3316080556285835
+        },
+        "ranges_disjoint": true
+      },
+      "pearson_kurtosis": {
+        "all_25_pair_direction_fraction": 1,
+        "bearing_defect": {
+          "cv": 0.008251521499489994,
+          "max": 3.9202437029161885,
+          "mean": 3.880249406047568,
+          "min": 3.834517938969075,
+          "sample_sd": 0.03201796139738479
+        },
+        "damaged_to_healthy_mean_ratio": 1.094748956854691,
+        "healthy": {
+          "cv": 0.0045584343377254345,
+          "max": 3.5612355379740803,
+          "mean": 3.54441936825029,
+          "min": 3.5262326994746496,
+          "sample_sd": 0.016157002955531213
+        },
+        "ranges_disjoint": true
+      }
+    }
+  },
+  "time_vectors_verified": false,
+  "units_cross_source_verified": false,
+  "version": "3.0",
+  "workflow": {
+    "run_id": 48803689630,
+    "job_id": 150048169781,
+    "source_revision": "337e1b8b9408a073560c7d13f301fc0a1d88c86a",
+    "observed_at_utc": "2026-12-11T14:34:45.2265056Z"
+  },
+  "decision": "LAB_REPEAT_FEASIBILITY_ONLY"
+}
