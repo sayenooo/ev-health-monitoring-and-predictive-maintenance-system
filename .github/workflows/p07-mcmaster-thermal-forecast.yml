@@ -1,0 +1,19 @@
+name: P0.7 McMaster auxiliary drive-family forecast
+on:
+  pull_request:
+    paths:
+      - 'scripts/experiment_mcmaster_thermal_forecast.py'
+      - '.github/workflows/p07-mcmaster-thermal-forecast.yml'
+permissions:
+  contents: read
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
+      - run: python scripts/experiment_mcmaster_thermal_forecast.py
