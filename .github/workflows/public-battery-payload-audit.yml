@@ -1,4 +1,5 @@
 name: Public Battery payload audit
+# Explicit recheck: retain dynamic ZIP identity and verify publisher member manifest.
 on:
   push:
     branches: [research/public-battery-field-screen-20261211]
