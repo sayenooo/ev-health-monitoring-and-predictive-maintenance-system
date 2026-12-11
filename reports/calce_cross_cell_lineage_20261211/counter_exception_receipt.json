@@ -1,0 +1,123 @@
+{
+  "workflow_run_id": 48734880896,
+  "executed_commit": "ec68286d23fde3fd6a9b6fa3facb725c5ce91910",
+  "evidence_source": "actual hosted job stdout",
+  "cells": [
+    {
+      "status": "CALCE_COUNTER_EXCEPTION_LOCALIZATION",
+      "cell": 35,
+      "archive_sha256": "84d88cb98a43c02049f16c78806a78ec19084776ea5df8a4b7c2f8f7ba4589e5",
+      "compared_cycles": 932,
+      "counter_exceptions": [
+        {
+          "workbook": "CS2_35/CS2_35_11_01_10.xlsx",
+          "local_cycle": 10,
+          "samples": 101,
+          "duration_s": 3001.800018802649,
+          "integrated_ah": 0.9169464556782515,
+          "counter_delta_ah": 0.9133041645069131,
+          "residual_ah": 0.0036422911713383365,
+          "median_dt_s": 30.015193597893813,
+          "max_dt_s": 30.296209135078243,
+          "max_interval_index": 99,
+          "max_interval_residual_ah": 0.0036455465856715732,
+          "remaining_residual_ah": -0.000003255414333236742,
+          "interval_dt_s": 30.296209135078243,
+          "interval_current_a": [
+            -1.099568486213684,
+            -1.099568486213684
+          ],
+          "interval_voltage_v": [
+            3.411593437194824,
+            3.3973474502563477
+          ],
+          "interval_counter_change_ah": 0.005607996974514862,
+          "interval_integral_ah": 0.009253543560186435,
+          "interval_fraction_abs_residual": 1.000893782012502,
+          "diagnostic_rectangular_left_ah": 0.009253543560186435,
+          "diagnostic_rectangular_right_ah": 0.009253543560186435
+        }
+      ],
+      "negative_current_outside_step7": [],
+      "root_cause_confirmed": false,
+      "alternative_extraction_selected": false,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149812760236
+    },
+    {
+      "status": "CALCE_COUNTER_EXCEPTION_LOCALIZATION",
+      "cell": 36,
+      "archive_sha256": "2e674f58bb6dc005c73bef10e87edbbd97afd041dde77a1d461a3c4ecac1b027",
+      "compared_cycles": 973,
+      "counter_exceptions": [],
+      "negative_current_outside_step7": [
+        {
+          "workbook": "CS2_36/CS2_36_2_3_11.xlsx",
+          "local_cycle": 1,
+          "row_position": 44,
+          "step": 4,
+          "current_a": -0.6620013117790222,
+          "same_step_negative_rows": 1,
+          "context_columns": [
+            "Cycle_Index",
+            "Step_Index",
+            "Test_Time(s)",
+            "Current(A)",
+            "Voltage(V)",
+            "Discharge_Capacity(Ah)"
+          ],
+          "context_values": [
+            [
+              1,
+              4,
+              1083.1706768560111,
+              0.4522784650325775,
+              4.19939661026001,
+              0
+            ],
+            [
+              1,
+              4,
+              1191.903369412074,
+              0.4022495746612549,
+              4.199234962463379,
+              0
+            ],
+            [
+              1,
+              4,
+              1220.2621248513997,
+              -0.6620013117790222,
+              4.193889617919922,
+              5.09539279e-7
+            ],
+            [
+              1,
+              5,
+              1250.2776718287407,
+              0,
+              4.110635757446289,
+              5.09539279e-7
+            ],
+            [
+              1,
+              5,
+              1280.2771571918768,
+              0,
+              4.099459648132324,
+              5.09539279e-7
+            ]
+          ]
+        }
+      ],
+      "root_cause_confirmed": false,
+      "alternative_extraction_selected": false,
+      "historical_data_modified": false,
+      "model_scored": false,
+      "scientific_acceptance": false,
+      "job_id": 149812760583
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "status": "CALCE_EXACT_TRACE_REUSE_SCREEN",
+  "cell_counts": {
+    "33": {
+      "workbooks": 23,
+      "rows": 324534,
+      "local_cycles": 868,
+      "supported_curves": 866,
+      "eligible_blocks": 8784,
+      "unsupported_curves": 2
+    },
+    "34": {
+      "workbooks": 23,
+      "rows": 312131,
+      "local_cycles": 781,
+      "supported_curves": 775,
+      "eligible_blocks": 8933,
+      "unsupported_curves": 6
+    },
+    "35": {
+      "workbooks": 25,
+      "rows": 266914,
+      "local_cycles": 936,
+      "supported_curves": 932,
+      "eligible_blocks": 4120,
+      "unsupported_curves": 4
+    },
+    "36": {
+      "workbooks": 26,
+      "rows": 269656,
+      "local_cycles": 976,
+      "supported_curves": 973,
+      "eligible_blocks": 4139,
+      "unsupported_curves": 3
+    },
+    "37": {
+      "workbooks": 27,
+      "rows": 290998,
+      "local_cycles": 1043,
+      "supported_curves": 1038,
+      "eligible_blocks": 4442,
+      "unsupported_curves": 5
+    },
+    "38": {
+      "workbooks": 28,
+      "rows": 303295,
+      "local_cycles": 1082,
+      "supported_curves": 1078,
+      "eligible_blocks": 4640,
+      "unsupported_curves": 4
+    }
+  },
+  "totals": {
+    "workbooks": 152,
+    "rows": 1767528,
+    "local_cycles": 5686,
+    "supported_curves": 5662,
+    "eligible_blocks": 35058,
+    "unsupported_curves": 24
+  },
+  "whole_parsed_table": {
+    "repeated_digest_groups": 2,
+    "cross_cell_digest_groups": 0,
+    "within_cell_digest_groups": 2,
+    "cross_cell_distinct_records": 0
+  },
+  "full_discharge_trace": {
+    "repeated_digest_groups": 100,
+    "cross_cell_digest_groups": 0,
+    "within_cell_digest_groups": 100,
+    "cross_cell_distinct_records": 0
+  },
+  "partial_32_sample_blocks": {
+    "repeated_digest_groups": 103,
+    "cross_cell_digest_groups": 0,
+    "within_cell_digest_groups": 103,
+    "cross_cell_distinct_records": 0
+  },
+  "partial_block_stride": 16,
+  "hash_match_only": true,
+  "nonzero_voltage_span_floor_v": 0.001,
+  "all_offset_partial_search": false,
+  "physical_identity_adjudicated": false,
+  "historical_data_modified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48733321543,
+  "job_id": 149807621038,
+  "executed_commit": "ea7c2084944ef065e2531e527d4c51f2ef1fa7b8",
+  "evidence_source": "actual hosted job stdout"
+}
