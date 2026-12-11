@@ -39,7 +39,18 @@
     "soh_denominator": "first observed capacity per cell",
     "primary_mat_reextraction": false,
     "sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
-    "fault_labels": false
+    "fault_labels": false,
+    "mirror_mat_capacity_field_parity": {
+      "status": "PASS_SCOPED",
+      "cells": 4,
+      "matched_discharge_rows": 636,
+      "precision_decimal_places": 6,
+      "max_abs_difference_ah": 4.998422700186467e-7,
+      "publisher_archive_identity_verified": false,
+      "independent_current_integration_verified": false,
+      "run_id": 48711237727,
+      "report": "reports/battery_primary_capacity_audit_20261211/nasa_mirror_workflow_log_result.json"
+    }
   },
   {
     "id": "CALCE_SECONDARY",
