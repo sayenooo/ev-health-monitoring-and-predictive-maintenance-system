@@ -7,12 +7,12 @@ A new editable 16:9 PPTX was built and rendered locally with python-pptx. It use
 | 1 | 25 | HealthCar, five domains, ten research tasks |
 | 2 | 45 | Fragmented sources and outcome semantics |
 | 3 | 45 | A/B tasks, confirmed individual contribution: project organization/coordination |
-| 4 | 45 | PRISMA-style rapid map: 40 captured, 25 screened, 17 retained, not exhaustive |
+| 4 | 45 | Two-pool PRISMA-style rapid map: 115 captured occurrences, 98 working records, 23 descriptive retentions; not exhaustive |
 | 5 | 75 | Five originals → adapters/QC → task models and baselines → result contract → isolated journals/UI |
 | 6 | 60 | BMW, NASA/CALCE, INL, NC2023, Paderborn, PRONOSTIA, IGBT, TUM, charging data |
 | 7 | 60 | BMW MAE 1.420 vs 1.143 V, Motor F1 .748 / .647, inverter/thermal/charging A below 5% |
 | 8 | 75 | Thermal MAE reductions 17.2/25.9/34.1%; INL 2.304 vs 4.200 Ah; Charging Brier .08010 vs .09096, same-source 19-post 7.22% skill |
-| 9 | 100 | 11 December P1.2: 18/18 streams, 22/22 histories, separate 22/22 rollback audit, 138.59 s computational workflow only; public research demo |
+| 9 | 100 | 11 December P1.2: 18/18 streams, 22/22 histories, separate 22/22 rollback audit, 164.24 s end-to-end, exit 0 at 8fb6d4a; public research demo |
 | 10 | 70 | Established scoped evidence vs open physical-EV scientific gates |
 | Total | 600 | 10 min |
 
@@ -30,3 +30,8 @@ The exact original candidate above was recovered from the student's file library
 The new slides state 10/10 headline task metrics cross-checked, 347 retrospective v14 scores rechecked with all 15 historical choices matching, and all four retained INL forecasts reconstructed. Latest 11 December replay timing 138.59 s is computational workflow only; total wall-clock uninstrumented. 22 rollback checks come from the separate journal audit. Previous 10 December time approximately 109.93 s remains historical. No new field validation, model promotion, or scientific acceptance. Actual student presentation, instructor feedback and Q&A timing remain open.
 
 The updated binary was delivered in the conversation; it is NOT committed to GitHub. The historical repository binary is unchanged. The text evidence and checksum do not substitute for binary publication.
+
+
+## Final aligned local export — later 11 December
+
+Source: the PRISMA-synchronized PPTX, SHA-256 `439f8602b7a61de235f639ada2d151fbe36d4123fe61c5fd31b34fdfe54532e3`. Final file `HealthCar_BDAPP_Defense_Final_20261211.pptx`, 68,278 bytes, SHA-256 `eae4325801d816f2c88a0d1f9ff6ea5b717de4539f59738f68da3b715029feb8`. Three text shapes and notes on slides 5, 6, 9 changed; original design preserved. CRC, reopening, 10/10 render, overflow and visual montage checks passed. [Latest post-UTC-fix revision-attested replay](../reports/p12_8fb6d4a_attested_full_20261211.md): exact clean revision `8fb6d4a`, exit 0, 164.24 s end-to-end (156.75 s computational workflow), five original archive hashes unchanged, 18/18 source streams, 10,957 source records, NASA 7,136 policy rows and 2/2 output hashes, 560,329 Charging A+B records, 22/22 journals with independent SQLite integrity and canonical event hash checks. Subsequent fcb12cc Research CI and P1.5 evidence consistency passed, but are not a new full archive replay. Earlier timings remain historical and not controlled speed comparisons. Full G5/G6 and independent field validation remain false. [Latest local PowerPoint alignment](../reports/p15_final_defense_alignment_20261211.json): 10 slides, 600-second allocation, render and overflow PASS; expanded rapid evidence map (115 captured occurrences, 98 working records, 23 descriptive retentions, 15 article texts inspected in part, 14 unresolved); updated binary not published in repository, actual rehearsal and final instructor approval open.
