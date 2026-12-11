@@ -36,9 +36,11 @@ For predictive maintenance, thermal forecasting showed mean absolute error reduc
 
 ## Slide 9 — System verification and demonstration (07:10–08:50)
 
-The verified run on this slide used the exact revision shown, with five original archives, eighteen source streams and twenty-two journals. It completed in 164.24 seconds end to end with exit code zero. Separate later replays are documented in GitHub; their timing scopes differ, so I do not claim a speedup. The original replay contains 10,957 source results, 228 unavailable results, eighty review flags and four notifications.
+The slide records five original archives, eighteen verified streams and twenty-two journals. The revision-attested run finished in 164.24 seconds with exit code zero. Later runs have different timing scopes. Now I will demonstrate the public research interface using synthetic measurements.
 
 **Demo cues — within these 100 seconds, not extra time:**
+
+Estimated opening: 40 words in 25 seconds (approximately 96 words/minute). Allow transitions and pauses for numeric results. The written script is not a measured rehearsal; use a stopwatch and keep 5–10 seconds of contingency by shortening optional explanations if needed.
 
 - 07:35–07:55: open [public cockpit](https://healthcar-telemetry.onrender.com/cockpit) in a fresh browser context; click Guided demo. Explain synthetic measurements, not a physical EV.
 - 07:55–08:15: advance through thermal inspection, five-system check and retained simulated deviation. Point to the configured limit and source label.
