@@ -1,0 +1,26 @@
+name: OCPP synthetic end-to-end
+on:
+  push:
+    branches: [research/charging-autosun-source-audit-20261211]
+    paths: ['scripts/audit_ocpp_synthetic_e2e.py', '.github/workflows/ocpp-synthetic-e2e.yml', 'scripts/audit_ocpp_synthetic_lifecycle.py', 'scripts/audit_ocpp_synthetic_admission.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_ocpp_synthetic_e2e.py --output "$RUNNER_TEMP/ocpp-e2e.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocpp-synthetic-e2e
+          path: ${{ runner.temp }}/ocpp-e2e.json
+          if-no-files-found: error
+          retention-days: 30

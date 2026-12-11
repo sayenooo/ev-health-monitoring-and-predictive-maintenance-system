@@ -1,0 +1,172 @@
+{
+  "status": "JIAXING_RECORDED_OUTCOME_LANDMARK_CENSUS",
+  "source_sha256": "a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181",
+  "qc": {
+    "rows": 441077,
+    "valid_clock": 441077,
+    "zero_duration": 5
+  },
+  "recorded_causes": {
+    "User stops charging": 155942,
+    "Charging ends normally": 203201,
+    "Vehicle communications failure": 13936,
+    "Faulty charging connection": 8539,
+    "BMS failure": 8170,
+    "Other faults of the charging pile": 20114,
+    "Vehicle charging faults": 6429,
+    "DC switching device failure": 1058,
+    "Failure of non-system control loop components and assemblies": 6941,
+    "DC Output Fault": 14813,
+    "Vehicle Stake Interaction Failure": 15,
+    "System communications failure": 162,
+    "AC Input Failure": 99,
+    "Power conversion unit failure": 1653,
+    "AC switching device failure": 5
+  },
+  "publisher_flag_families": {
+    "is_user_stop": 155942,
+    "is_full_charge": 203201,
+    "is_nonsystem_fault": 41278,
+    "is_EV_fault": 20365,
+    "is_other_fault": 20114,
+    "is_system_issue": 177
+  },
+  "cause_family_crosswalk": {
+    "User stops charging": {
+      "is_user_stop": 155942
+    },
+    "Charging ends normally": {
+      "is_full_charge": 203201
+    },
+    "Vehicle communications failure": {
+      "is_EV_fault": 13936
+    },
+    "Faulty charging connection": {
+      "is_nonsystem_fault": 8539
+    },
+    "BMS failure": {
+      "is_nonsystem_fault": 8170
+    },
+    "Other faults of the charging pile": {
+      "is_other_fault": 20114
+    },
+    "Vehicle charging faults": {
+      "is_EV_fault": 6429
+    },
+    "DC switching device failure": {
+      "is_nonsystem_fault": 1058
+    },
+    "Failure of non-system control loop components and assemblies": {
+      "is_nonsystem_fault": 6941
+    },
+    "DC Output Fault": {
+      "is_nonsystem_fault": 14813
+    },
+    "Vehicle Stake Interaction Failure": {
+      "is_system_issue": 15
+    },
+    "System communications failure": {
+      "is_system_issue": 162
+    },
+    "AC Input Failure": {
+      "is_nonsystem_fault": 99
+    },
+    "Power conversion unit failure": {
+      "is_nonsystem_fault": 1653
+    },
+    "AC switching device failure": {
+      "is_nonsystem_fault": 5
+    }
+  },
+  "landmarks": {
+    "5": {
+      "end_after_landmark_by_30": {
+        "is_user_stop": 57470,
+        "is_full_charge": 58679,
+        "is_nonsystem_fault": 10771,
+        "is_EV_fault": 1682,
+        "is_other_fault": 1882,
+        "is_system_issue": 35
+      },
+      "ended_at_or_before_landmark": {
+        "is_user_stop": 18516,
+        "is_full_charge": 3282,
+        "is_nonsystem_fault": 18686,
+        "is_EV_fault": 17961,
+        "is_other_fault": 15287,
+        "is_system_issue": 97
+      },
+      "observed_end_after_30": {
+        "is_user_stop": 79956,
+        "is_full_charge": 141240,
+        "is_nonsystem_fault": 11821,
+        "is_EV_fault": 722,
+        "is_other_fault": 2945,
+        "is_system_issue": 45
+      }
+    },
+    "10": {
+      "end_after_landmark_by_30": {
+        "is_user_stop": 48508,
+        "is_full_charge": 51890,
+        "is_nonsystem_fault": 7896,
+        "is_EV_fault": 897,
+        "is_other_fault": 1208,
+        "is_system_issue": 34
+      },
+      "ended_at_or_before_landmark": {
+        "is_user_stop": 27478,
+        "is_full_charge": 10071,
+        "is_nonsystem_fault": 21561,
+        "is_EV_fault": 18746,
+        "is_other_fault": 15961,
+        "is_system_issue": 98
+      },
+      "observed_end_after_30": {
+        "is_user_stop": 79956,
+        "is_full_charge": 141240,
+        "is_nonsystem_fault": 11821,
+        "is_EV_fault": 722,
+        "is_other_fault": 2945,
+        "is_system_issue": 45
+      }
+    },
+    "15": {
+      "end_after_landmark_by_30": {
+        "is_user_stop": 38190,
+        "is_full_charge": 40109,
+        "is_nonsystem_fault": 5757,
+        "is_EV_fault": 511,
+        "is_other_fault": 811,
+        "is_system_issue": 2
+      },
+      "ended_at_or_before_landmark": {
+        "is_user_stop": 37796,
+        "is_full_charge": 21852,
+        "is_nonsystem_fault": 23700,
+        "is_EV_fault": 19132,
+        "is_other_fault": 16358,
+        "is_system_issue": 130
+      },
+      "observed_end_after_30": {
+        "is_user_stop": 79956,
+        "is_full_charge": 141240,
+        "is_nonsystem_fault": 11821,
+        "is_EV_fault": 722,
+        "is_other_fault": 2945,
+        "is_system_issue": 45
+      }
+    }
+  },
+  "endpoint": "recorded session End Time, not verified physical fault onset",
+  "landmark_rule": "strictly after landmark and at or before minute 30",
+  "other_fault_policy": "kept separate; may include user operation and manufacturer-defined faults",
+  "retrospective_completed_session_selection": true,
+  "healthcar_target_mapping_verified": false,
+  "activity_at_landmark_verified": false,
+  "receipt_clock_verified": false,
+  "prospective_prefix_telemetry_verified": false,
+  "independent_network_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false
+}

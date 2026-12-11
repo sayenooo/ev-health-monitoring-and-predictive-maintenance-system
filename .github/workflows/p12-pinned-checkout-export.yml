@@ -1,0 +1,31 @@
+name: P1.2 pinned source checkout export
+on:
+  push:
+    branches: [research/p12-pinned-main-replay-20261211]
+    paths: ['.github/workflows/p12-pinned-checkout-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7'
+          persist-credentials: false
+      - name: Verify and export tracked checkout only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7'
+          git archive --format=tar.gz --prefix=healthcar/ HEAD > "$RUNNER_TEMP/healthcar-pinned.tar.gz"
+          sha256sum "$RUNNER_TEMP/healthcar-pinned.tar.gz"
+          git rev-parse HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p12-pinned-main-checkout
+          path: ${{ runner.temp }}/healthcar-pinned.tar.gz
+          if-no-files-found: error
+          retention-days: 1

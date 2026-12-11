@@ -1,0 +1,16 @@
+{
+  "status": "AUTOSUN_V3_METADATA_BLOCKED",
+  "error_type": "ValueError",
+  "http_code": null,
+  "source_url": "https://data.mendeley.com/public-api/datasets/c7gg94tmvz/files?version=3",
+  "payload_downloaded": false,
+  "termination_target_verified": false,
+  "report_clocks_verified": false,
+  "physical_network_independence_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48740900880,
+  "job_id": 149832655070,
+  "executed_commit": "ca0b7a43b678d443d2ec5ea324e1676acb028b0b",
+  "evidence_source": "actual hosted job stdout"
+}

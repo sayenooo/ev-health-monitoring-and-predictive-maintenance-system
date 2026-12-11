@@ -1,0 +1,26 @@
+name: Jiaxing recorded outcome landmark census
+on:
+  push:
+    branches: [research/charging-autosun-source-audit-20261211]
+    paths: ['scripts/audit_jiaxing_outcome_landmarks.py', '.github/workflows/jiaxing-outcome-landmarks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_jiaxing_outcome_landmarks.py --output "$RUNNER_TEMP/jiaxing-outcomes.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jiaxing-outcome-landmarks
+          path: ${{ runner.temp }}/jiaxing-outcomes.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,70 @@
+{
+  "status": "PASS_SCOPED",
+  "numeric_checks": 58,
+  "measurements": 12,
+  "forecasts": 4,
+  "metrics": {
+    "mae_ah": 2.3037271601994913,
+    "persistence_mae_ah": 4.1999999999999975,
+    "macro_mae_pp": 2.73957255513934,
+    "persistence_macro_mae_pp": 5.715136476426795,
+    "coverage": 1,
+    "mean_full_width_pp": 13.357348513310553,
+    "max_full_width_pp": 15.263978978780418,
+    "per_vehicle_improved": 3,
+    "improvement_fraction": 0.4514935332858351,
+    "macro_improvement_fraction": 0.5206461706663968
+  },
+  "per_model": [
+    {
+      "model": "Ford Focus Electric",
+      "horizon_days": 304,
+      "mae_ah": 0.8815126050420332,
+      "persistence_mae_ah": 4.099999999999994,
+      "mae_pp": 1.1753501400560444,
+      "persistence_mae_pp": 5.46666666666666,
+      "width_pp": 13.208136067047827,
+      "covered": true
+    },
+    {
+      "model": "Chevrolet Spark",
+      "horizon_days": 406,
+      "mae_ah": 0.04578313253012567,
+      "persistence_mae_ah": 2.3999999999999986,
+      "mae_pp": 0.08804448563485706,
+      "persistence_mae_pp": 4.615384615384613,
+      "width_pp": 15.263978978780418,
+      "covered": true
+    },
+    {
+      "model": "Kia Soul EV",
+      "horizon_days": 216,
+      "mae_ah": 3.0360000000000014,
+      "persistence_mae_ah": 6.599999999999994,
+      "mae_pp": 4.048000000000002,
+      "persistence_mae_pp": 8.799999999999992,
+      "width_pp": 11.13349755405369,
+      "covered": true
+    },
+    {
+      "model": "Mercedes B-Class",
+      "horizon_days": 333,
+      "mae_ah": 5.251612903225805,
+      "persistence_mae_ah": 3.700000000000003,
+      "mae_pp": 5.646895594866457,
+      "persistence_mae_pp": 3.978494623655917,
+      "width_pp": 13.823781453360276,
+      "covered": true
+    }
+  ],
+  "source_blobs": {
+    "historical_forecasts.csv": "b19cfd2b15be2e75729a010e834a0841e119bd35",
+    "final_capacity_measurements.csv": "83e230f240bb97ec82d3558fba48ae195c475273",
+    "historical_summary.json": "c70da8f6860ebcf6fb2b163c71a4fe4d365c6203",
+    "frozen_model.json": "0e49a5eda904223e1a216c79da6adeb4b10642a5",
+    "historical_protocol.json": "7e63478697bf8adaf2e96c02f6b167ccfe71e8d9"
+  },
+  "original_pdfs_reverified": false,
+  "model_refit": false,
+  "scientific_acceptance": false
+}

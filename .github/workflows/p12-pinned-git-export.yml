@@ -1,0 +1,39 @@
+name: P1.2 pinned clean Git checkout export
+on:
+  push:
+    branches: [research/p12-pinned-main-replay-20261211]
+    paths: ['.github/workflows/p12-pinned-git-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7'
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Export clean shallow Git object database
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'cb3429bdaa266bbd72d1aca92c86e6bf5dcf71f7'
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git rev-parse HEAD^{tree}
+          git fsck --connectivity-only
+          # Export only objects and shallow boundary, not configuration, hooks, remotes or credentials.
+          test -f .git/shallow
+          mkdir -p "$RUNNER_TEMP/git-export"
+          cp -a .git/objects "$RUNNER_TEMP/git-export/"
+          cp .git/shallow "$RUNNER_TEMP/git-export/"
+          tar -czf "$RUNNER_TEMP/p12-git-objects.tar.gz" -C "$RUNNER_TEMP/git-export" objects shallow
+          sha256sum "$RUNNER_TEMP/p12-git-objects.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p12-pinned-git-objects
+          path: ${{ runner.temp }}/p12-git-objects.tar.gz
+          if-no-files-found: error
+          retention-days: 1

@@ -1,0 +1,117 @@
+{
+  "status": "JIAXING_V3_SOURCE_INVENTORY",
+  "doi": "10.6084/m9.figshare.28182251.v3",
+  "license": {
+    "value": null,
+    "name": null,
+    "url": null
+  },
+  "files": [
+    {
+      "name": "Dataset.zip",
+      "id": 52886138,
+      "size": 14901412,
+      "publisher_md5": "d2f43f19a3cfd5d364f97225e5f5d3ab",
+      "status": "verified",
+      "sha256": "a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181",
+      "csv_members": [
+        {
+          "name": "Dataset/Charging_Data.csv",
+          "columns": [
+            "UserID",
+            "Charging Post ID",
+            "Location Information",
+            "District Name",
+            "Order creation time",
+            "Transaction power/kwh",
+            "Electricity cost/Yuan",
+            "Service charge/Yuan",
+            "Transaction Amount/Yuan",
+            "Actual Payment/Yuan",
+            "Start Time",
+            "End Time",
+            "Payment time",
+            "Temperature(℃)",
+            "Relative Humidity(%)",
+            "Precipitation(mm)",
+            "end_cause",
+            "is_full_charge",
+            "is_user_stop",
+            "is_nonsystem_fault",
+            "is_system_issue",
+            "is_EV_fault",
+            "is_other_fault",
+            "is_abnormal"
+          ],
+          "rows": 441077,
+          "width_mismatches": 0,
+          "encoding": "gb18030"
+        },
+        {
+          "name": "Dataset/Time-of-use_Price.csv",
+          "columns": [
+            "Time Period",
+            "Electricity Price(Yuan/kWh)"
+          ],
+          "rows": 7,
+          "width_mismatches": 0,
+          "encoding": "utf-8-sig"
+        },
+        {
+          "name": "Dataset/Weather_Data.csv",
+          "columns": [
+            "District Name",
+            "Date",
+            "Relative Humidity(%)",
+            "Precipitation(mm)",
+            "Temperature(℃)"
+          ],
+          "rows": 2232,
+          "width_mismatches": 0,
+          "encoding": "gb18030"
+        }
+      ],
+      "crc_pass": true,
+      "member_names": [
+        "Dataset/",
+        "Dataset/Charging_Data.csv",
+        "Dataset/Time-of-use_Price.csv",
+        "Dataset/Weather_Data.csv"
+      ]
+    },
+    {
+      "name": "Code.zip",
+      "id": 52886141,
+      "size": 11557,
+      "publisher_md5": "b95c6a24a1c5e91a51efea1043c6ebce",
+      "status": "verified",
+      "sha256": "0985a858de0a91e26f940a4d5d0bb377fe682e32567127a54fe5b90eca798e93",
+      "csv_members": [],
+      "crc_pass": true,
+      "member_names": [
+        "Code/",
+        "Code/charging_frequency.py",
+        "Code/comparison_arrival_time.py",
+        "Code/comparison_dataset_in_location.py",
+        "Code/comparison_power.py",
+        "Code/difference_analysis_covid19.py",
+        "Code/failure_analysis.py",
+        "Code/kmeans.py",
+        "Code/location_covid19.py",
+        "Code/power_at_13_sites.py",
+        "Code/TOU_analysis.py",
+        "Code/Validation_of_Derived_Variables.py"
+      ]
+    }
+  ],
+  "raw_rows_published": false,
+  "model_scored": false,
+  "termination_mapping_verified": false,
+  "prospective_prefix_telemetry_verified": false,
+  "scientific_acceptance": false,
+  "receipt_kind": "aggregate_transcription_of_verified_artifact",
+  "run_id": 48748473959,
+  "artifact_id": 16501717153,
+  "artifact_zip_sha256": "3bd558b6d30ddb1858555f77de06aa4a8a20f4e15e783a9bd2d2b01176bbb85d",
+  "artifact_crc_pass": true
+}

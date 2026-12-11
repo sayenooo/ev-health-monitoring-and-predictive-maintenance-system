@@ -1,0 +1,89 @@
+{
+  "status": "BOLITE_SAMPLE_CLOCK_SOURCE_AUDIT",
+  "source_revision": "94dd7beed3c1228001be913db9767c1a969a4b20",
+  "run_id": 48747770754,
+  "artifact_id": 16502476782,
+  "artifact_zip_sha256": "df62f83b0b4b43512ff5272abe6f07c064b61360d2e8fe23478499202bec5491",
+  "artifact_crc_pass": true,
+  "verified_files": 39,
+  "verified_bytes": 5482296,
+  "qc": {
+    "sessions": 720,
+    "parsed": 720,
+    "aligned": 720,
+    "samples": 132546,
+    "finite": 720,
+    "strict_increasing_sessions": 569,
+    "duplicate_sessions": 151,
+    "reversal_sessions": 0,
+    "conflicting_duplicate_sessions": 146,
+    "extra_same_clock_samples": 1548,
+    "conflicting_repeat_samples": 1444,
+    "adjacent_reversals": 0
+  },
+  "schemas": {
+    "a,b,c,c1,c2,d,e,e1,e2,f,f1,g,h,h1,i,j,k,l,m,m1,n,o,p,q,q1,r,r1,s,t,time,u,u1,w,x": 720
+  },
+  "landmarks": {
+    "5": {
+      "strict": {
+        "sample_clock_candidate": 684,
+        "duplicate_clock": 36
+      },
+      "collapse": {
+        "sample_clock_candidate": 685,
+        "conflicting_clock": 35
+      },
+      "transition": {
+        "sample_clock_candidate -> sample_clock_candidate": 684,
+        "duplicate_clock -> conflicting_clock": 35,
+        "duplicate_clock -> sample_clock_candidate": 1
+      },
+      "observed_span_ge_landmark": 720
+    },
+    "10": {
+      "strict": {
+        "sample_clock_candidate": 668,
+        "duplicate_clock": 52
+      },
+      "collapse": {
+        "sample_clock_candidate": 669,
+        "conflicting_clock": 51
+      },
+      "transition": {
+        "sample_clock_candidate -> sample_clock_candidate": 668,
+        "duplicate_clock -> conflicting_clock": 51,
+        "duplicate_clock -> sample_clock_candidate": 1
+      },
+      "observed_span_ge_landmark": 720
+    },
+    "15": {
+      "strict": {
+        "sample_clock_candidate": 651,
+        "duplicate_clock": 68,
+        "gap_or_stale": 1
+      },
+      "collapse": {
+        "sample_clock_candidate": 652,
+        "conflicting_clock": 67,
+        "gap_or_stale": 1
+      },
+      "transition": {
+        "sample_clock_candidate -> sample_clock_candidate": 651,
+        "duplicate_clock -> conflicting_clock": 67,
+        "duplicate_clock -> sample_clock_candidate": 1,
+        "gap_or_stale -> gap_or_stale": 1
+      },
+      "observed_span_ge_landmark": 720
+    }
+  },
+  "anchor": "first BMS timestamp, not verified session start",
+  "source_modified": false,
+  "raw_telemetry_published": false,
+  "receipt_clock_verified": false,
+  "activity_confirmed": false,
+  "compatible_termination_target_verified": false,
+  "physical_network_independence_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false
+}
