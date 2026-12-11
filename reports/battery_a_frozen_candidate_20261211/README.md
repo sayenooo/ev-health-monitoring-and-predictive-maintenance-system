@@ -11,3 +11,7 @@ Artifact [16495145073](https://github.com/sayenooo/ev-health-monitoring-and-pred
 ## Executed raw feature parity
 
 [Run 48732327654](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48732327654) SUCCESS; [receipt](raw_feature_parity_receipt.json). All 29,598 original Brand3 snippets, 100 previously exposed groups, 324 features per group. Zero group/sample-count mismatches, zero abstentions, max absolute difference 1.4210854715202004e-14 (rtol 1e-9, atol 1e-10). All ten synthetic validation cases passed. This proves historical feature parity only, not a compatible mapping of a novel external source or an independent test.
+
+## Executed synthetic end-to-end integration
+
+[Run 48732636479](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48732636479) SUCCESS; [receipt](synthetic_e2e_receipt.json). All three frozen profiles exercised using two synthetic snippets; unknown profile and malformed telemetry abstain; external scoring blocked. Six cases passed. No external model evaluation or physical acceptance. Brand2 remains internally infeasible.
