@@ -113,3 +113,35 @@ body.hc-operations-module{color-scheme:light;--hc-bg:#f4f6f9;--hc-panel:#fff;--h
 @media(max-width:1100px){.hc-operations-module .hc-shell{grid-template-columns:184px minmax(0,1fr)}}
 @media(max-width:760px){.hc-operations-module .hc-shell{grid-template-columns:1fr}.hc-operations-module main .stats{gap:8px}.hc-operations-module main .stat{padding:12px}.hc-operations-module main .stat strong{font-size:24px}.hc-operations-module main .toolbar{gap:8px}}
 }
+
+/* Model registry and telemetry: light operations workspace. */
+@media screen{
+.hc-operations-module .model-hero,.hc-operations-module .model-card,.hc-operations-module .kpi{background:#fff;border:1px solid #dce2ea;border-radius:7px;box-shadow:none}
+.hc-operations-module .model-hero{padding:20px;background-image:none}
+.hc-operations-module .eyebrow{color:#56667b;font-size:10px}
+.hc-operations-module .kpis{gap:12px;margin:14px 0}
+.hc-operations-module .kpi strong{font-size:29px;font-weight:650;font-variant-numeric:tabular-nums}
+.hc-operations-module .registry{grid-template-columns:1fr;gap:12px}
+.hc-operations-module .model-card{padding:18px 20px;gap:10px}
+.hc-operations-module .model-card .card-top{border-bottom:1px solid #e3e8ee;padding-bottom:10px}
+.hc-operations-module .model-card .card-top h2{font-size:19px;margin:4px 0}
+.hc-operations-module .model-card .state{background:#f7f9fc;color:#56667b;border-color:#cbd5e1;border-radius:4px}
+.hc-operations-module .model-card .state[data-state=historical_inference]{background:#edf7f1;color:#25654d;border-color:#b6d8c5}
+.hc-operations-module .model-card .state[data-state=archive_only]{background:#fcf7ee;color:#795516;border-color:#e4d5b8}
+.hc-operations-module .model-card .state[data-state=unavailable]{background:#f8eeee;color:#8e4247;border-color:#e4c4c7}
+.hc-operations-module .model-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.hc-operations-module .model-metrics .metric-row{display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#f7f9fc;border:1px solid #e3e8ee;border-radius:5px}
+.hc-operations-module .model-metrics .metric-row span:first-child{font-size:12px;color:#56667b}
+.hc-operations-module .model-metrics .metric-row span:last-child{text-align:left;font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.hc-operations-module .local-proof{background:#f5f8fc;border-color:#dce2ea;border-radius:5px}
+.hc-operations-module .local-proof strong{color:#25476e;font-variant-numeric:tabular-nums}
+.hc-operations-module .details summary{color:#225a96}
+.hc-operations-module .keys{background:#f1f5f9;color:#17263b;border:1px solid #dce2ea;border-radius:5px}
+.hc-operations-module .telemetry-page-heading,.hc-operations-module .telemetry-monitor-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.hc-operations-module .telemetry-monitor-head h2,.hc-operations-module .telemetry-monitor-head p{margin:4px 0}
+.hc-operations-module .telemetry-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hc-operations-module .telemetry-cards .card{padding:17px;min-width:0}
+.hc-operations-module .telemetry-cards .metric{font-size:26px;margin:5px 0}
+.hc-operations-module .telemetry-cards svg{display:block;width:100%;height:auto;margin:9px 0}
+@media(max-width:760px){.hc-operations-module .telemetry-cards{grid-template-columns:1fr}.hc-operations-module .model-card{padding:14px}.hc-operations-module .kpi strong{font-size:24px}}
+}
