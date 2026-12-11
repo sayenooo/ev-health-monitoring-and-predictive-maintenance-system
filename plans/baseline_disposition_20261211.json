@@ -1,0 +1,51 @@
+{
+  "decision_date": "2026-12-11",
+  "evidence_base_commit": "02c83a68e9e9105882667248b08ebec01717248a",
+  "minimum_relative_gain": 0.05,
+  "post_test_retuning_allowed": false,
+  "historical_outputs_rewritten": false,
+  "runtime_switch_authorized": false,
+  "scientific_acceptance": false,
+  "decisions": [
+    {
+      "task": "motor_b",
+      "reference": "persistence_log1p_rms_300s",
+      "decision": "RETAIN_BASELINE",
+      "complex_model_promotion": false
+    },
+    {
+      "task": "inverter_a",
+      "reference": "conditional_vce_ridge",
+      "decision": "RETAIN_BASELINE",
+      "complex_model_promotion": false
+    },
+    {
+      "task": "inverter_b",
+      "reference": "persistence_vce_60s",
+      "decision": "RETAIN_BASELINE",
+      "complex_model_promotion": false
+    },
+    {
+      "task": "thermal_a",
+      "reference": "persistence_coolant_temperature_10s",
+      "decision": "RETAIN_BASELINE",
+      "complex_model_promotion": false
+    },
+    {
+      "task": "charging_a",
+      "reference": "persistence_current_0.1s",
+      "decision": "RETAIN_BASELINE",
+      "complex_model_promotion": false
+    }
+  ],
+  "frozen_evidence_sha256": {
+    "reports/f03_selection_calibration_20261210/README.md": "c856feac87d696780d70a68b5a0ff69541eb953793eb619e3fd3ee7248074e1e",
+    "components/motor/scripts/motor_runtime.py": "38ac09fa9f444176b75fd5062982d76983a71686b132937be6eda5493e20a873",
+    "components/inverter/scripts/inverter_runtime.py": "6527fc8797bc3b1cd420e8c207d7758b7d1eab4c19d43499fde7bdc91cc2b658",
+    "components/thermal/scripts/thermal_runtime.py": "abed914cdc401f87f21d6e76b3abd1ec368e3d3d329b222475ecaad00c5a582f",
+    "components/charging/scripts/charging_runtime.py": "36aa8f14778ef25bfbf128847f9ce2b15b3783e234be0bdd4731f3efaf7ba7ff",
+    "components/thermal/protocol.json": "d9b333af88eb0be7e929584fbde0073e27f2a425691fe59bc148100f47f3e108",
+    "components/charging/monitoring_protocol.json": "031c0157b28e47bb7b2f7288096572f0c3878248db72b668aad74031827abd41",
+    "components/motor/results/models/execution_protocol.json": "629475b496df6dccb856b5f42c3cb66b34d51949f9e85bb8b7a75eae57aff0b6"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "valid_source_rows": 441072,
+  "parameters": {
+    "0": {
+      "n": 185848,
+      "positives": 20683,
+      "probability": 0.11128987129266928
+    },
+    "5": {
+      "n": 154913,
+      "positives": 5679,
+      "probability": 0.036659286179984894
+    },
+    "10": {
+      "n": 146484,
+      "positives": 3948,
+      "probability": 0.02695174899647743
+    },
+    "15": {
+      "n": 135608,
+      "positives": 2679,
+      "probability": 0.01975547165358976
+    }
+  },
+  "test": [
+    {
+      "landmark_min": 5,
+      "test_n": 128698,
+      "test_positives": 4350,
+      "excluded_ended_sessions": 27143,
+      "probability": 0.036659286179984894,
+      "session_start_probability": 0.11128987129266928,
+      "brier": 0.032665790240755825,
+      "session_start_brier_same_population": 0.03866228606193483,
+      "relative_brier_gain": 0.15509935991816293,
+      "roc_auc": 0.5,
+      "average_precision": 0.033800059052976734
+    },
+    {
+      "landmark_min": 10,
+      "test_n": 121231,
+      "test_positives": 3163,
+      "excluded_ended_sessions": 34610,
+      "probability": 0.02695174899647743,
+      "session_start_probability": 0.11128987129266928,
+      "brier": 0.025410703888884313,
+      "session_start_brier_same_population": 0.03266886357058072,
+      "relative_brier_gain": 0.22217362002860108,
+      "roc_auc": 0.5,
+      "average_precision": 0.026090686375597
+    },
+    {
+      "landmark_min": 15,
+      "test_n": 112705,
+      "test_positives": 2348,
+      "excluded_ended_sessions": 43136,
+      "probability": 0.01975547165358976,
+      "session_start_probability": 0.11128987129266928,
+      "brier": 0.020400289796538497,
+      "session_start_brier_same_population": 0.02858154711029218,
+      "relative_brier_gain": 0.28624263347898415,
+      "roc_auc": 0.5,
+      "average_precision": 0.02083314848498292
+    }
+  ],
+  "scope": "retrospective completed-session conditional prevalence; previously exposed release",
+  "actual_prefix_coverage_verified": false,
+  "report_clocks_verified": false,
+  "independent_network": false,
+  "scientific_acceptance": false,
+  "model_promoted": false,
+  "deployment_authorized": false,
+  "source_sha256": "a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181",
+  "protocol_sha256": "d258f25af2aa733b2fe8dcd9766628d2587fcf220010beee09da53375e3ca4b9",
+  "script_sha256": "c71e32dfe589916726b411c6281cefa07fd25a20c1757937aa40c9e1412e6e55"
+}
