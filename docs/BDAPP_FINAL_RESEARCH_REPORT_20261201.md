@@ -53,9 +53,11 @@ Regression studies are assessed with task-appropriate error measures and simple 
 
 ## 4. Component results
 
+[11 December primary metric crosscheck](../reports/p15_primary_metric_crosscheck_20261211.md): all ten headline task comparisons reconciled with retained component reports, with selected NASA, Motor B and v14 arithmetic independently recalculated. This is not a new prediction-level evaluation.
+
 | Branch | Evaluation result | Interpretation |
 |---|---|---|
-| Battery A | BMW voltage MAE 1.420 V vs electrical Ridge 1.143 V; NC2023 v11 recall/FPR: 70.00/7.74%, 56.25/6.06%, 66.67/7.69% | BMW candidate loses to reference; only first v11 profile meets all primary gates |
+| Battery A | BMW voltage MAE 1.420 V vs electrical Ridge 1.143 V; historical NC2023 v11 recall 70.00/56.25/66.67%; latest v14 development recall 63.33/62.50/66.67% | BMW candidate loses to reference; all v14 profiles fail the 70% recall gate; no independent EV cohort or model promotion |
 | Battery B | NASA one-recorded-cycle SOH MAE 0.4687 percentage points vs persistence 0.5660 (equal to drift); INL reference capacity MAE 2.304 Ah vs persistence 4.200 Ah | Capacity forecasting within specific domains, not live pack SOH or failure date |
 | Motor A | Held-out macro F1: vibration 0.748, current 0.631, runtime fusion 0.619 | Laboratory condition classification |
 | Motor B | +300 s log1p RMS MAE 0.04732 vs reference 0.04069; nominal 90% interval coverage 81.8% | Negative candidate comparison; not RUL |
