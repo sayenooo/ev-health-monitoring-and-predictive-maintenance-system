@@ -1,0 +1,19 @@
+name: HealthCar defense public verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/healthcar-defense-public.yml'
+      - 'product/defense_public_smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python product/defense_public_smoke.py
