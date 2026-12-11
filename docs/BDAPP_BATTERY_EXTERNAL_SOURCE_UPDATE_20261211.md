@@ -76,3 +76,8 @@ Existing academic requests to Cao, EVBattery, AITO and internal-short-circuit st
 - Do not silently replace the original 128x8 field task with a reduced-channel lab study. Keep P0.1 PARTIAL until original criteria are met.
 
 New hosted workflow [48724839284](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48724839284) queued at inspection: attempts both CALCE archive downloads and OSF metadata inventory. No download success claimed yet. Earlier Xie acquisition still executing at inspection.
+
+
+## Executed acquisition receipts
+
+[Job-log receipts](../reports/p01_alternative_source_acquisition_20261211.json): Xie RAR 155,930,964 bytes, publisher MD5 verified, 271 raw device CSVs; CALCE datasets 1 and 2 downloaded, CRC passed, observed SHA-256 pinned for follow-up. OSF API lists a separate 295,179,020-byte Experimental_fault_data.zip with publisher SHA-256; actual OSF bytes not yet verified. The hosted runners retained receipts, not raw archives. Reacquisition/inspection workflow committed. Industry route: official contacts identified for Battermachine (https://www.battermachine.ai/en) and AVILOO (https://aviloo.com/en/contact); academic data access inquiries prepared, not sent at inspection. These sources do not establish that adjudicated repair outcomes are available or that cohorts are independent. P0.1 remains PARTIAL.
