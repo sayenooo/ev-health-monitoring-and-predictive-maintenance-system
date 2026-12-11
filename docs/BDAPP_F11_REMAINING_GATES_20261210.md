@@ -13,6 +13,8 @@ Reviewed main 1900f0c46fec158cbfd00a4b99f39f90773c9625 on 10 December 2026. This
 
 ## Reattest retained canonical trees
 
+For a Windows _009 directory containing the original two-run receipt, use the [receipt-aware procedure](BDAPP_WINDOWS_REPLAY_REATTESTATION.md).
+
 Run locally on the machine containing the two original retained runs (each containing summary.json, component_run and runtime_report):
 
 ```bash
