@@ -29,3 +29,15 @@ The [associated Nature Communications paper](https://doi.org/10.1038/s41467-025-
 ## Exact same-clock collapse sensitivity — registered 11 December 2026
 
 Protocol frozen in 0e1e5c9b76e730d1a8697066b8d34af673812ca1; workflow added in cab169eedd392ecb8e6269a7a32384fb0d322a01. Same SHA-pinned full workbook, no original record writes. Compare original strict prefix eligibility against collapsing only matching columns 4–14 at the same elapsed sample clock within a transaction. Row ID and label excluded. Any conflicting signature within the candidate prefix is rejected; require at least three distinct samples, finite original guard channels, <=120-second gap/staleness. Require strict parity at all three landmarks, same denominator and no loss of strict candidates. Future sample collisions cannot change prefix eligibility; the original retrospective start consistency guard is retained. Synthetic guard checks precede source census. No physical receipt clock, live activity or outcome assertion. Results pending; no scientific acceptance.
+
+## Executed exact same-clock collapse sensitivity
+
+[Run 48747052824](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48747052824) SUCCESS at cab169eedd392ecb8e6269a7a32384fb0d322a01. Eight synthetic guard scenarios passed; downloaded artifact 16500853967 ZIP CRC passed and SHA-256 matched Actions metadata `8ca28f87df71491aa9d0824bc25acc95a75ec6442c9ccf5198b7c12b23122232`. [Aggregate receipt](exact_clock_collapse_receipt.json) transcribed from artifact; no raw telemetry published. Strict parity achieved across 31,448 transaction groups. All 248,778 colliding groups match columns 4–14; 267,281 extra records, zero conflicting context or signal groups.
+
+| Landmark | Strict | Exact collapse | Additional |
+|---|---:|---:|---:|
+| 5 min | 21,255 | 26,496 | 5,241 |
+| 10 min | 20,055 | 24,927 | 4,872 |
+| 15 min | 19,109 | 23,712 | 4,603 |
+
+No strict candidates lost. Recovered prefix counts are not verified at-risk populations; no cause-of-duplication confirmation, receipt timing, activity evidence, compatible outcome or network independence. Coverage gains are not predictive accuracy. No source writes, model fitting or scores. P0.8/P0.9 OPEN. See [alternative source screen](alternative_charging_sources.md) including a 15-record Bolite payload probe; no alternative admitted.
