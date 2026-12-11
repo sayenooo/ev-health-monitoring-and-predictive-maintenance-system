@@ -1,0 +1,69 @@
+name: P0.1 TUM documented EV battery defect acquisition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/p01-tum-field-defect.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1
+      - name: Retrieve official public data share
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/tum-p01"
+          mkdir -p "$base"
+          share='https://dataserv.ub.tum.de/index.php/s/m1765567'
+          curl -fsSL --connect-timeout 25 --max-time 60 -c "$base/cookies" -b "$base/cookies" "$share" -o "$base/share.html"
+          curl -fSL --connect-timeout 25 --max-time 300 --max-filesize 400000000 -c "$base/cookies" -b "$base/cookies" "$share/download" -o "$base/data.zip"
+          python - "$base" <<'PY'
+          import hashlib,io,json,sys,zipfile
+          from pathlib import Path,PurePosixPath
+          import pyarrow.feather as feather
+          base=Path(sys.argv[1]); p=base/'data.zip'
+          if not zipfile.is_zipfile(p):raise ValueError('server response is not a ZIP')
+          with zipfile.ZipFile(p) as z:
+              infos=[x for x in z.infolist() if not x.is_dir()]
+              assert sum(x.file_size for x in infos)<3*1024**3
+              assert len({x.filename for x in infos})==len(infos)
+              assert all(not PurePosixPath(x.filename).is_absolute() and '..' not in PurePosixPath(x.filename).parts for x in infos)
+              assert z.testzip() is None
+              manifest=[x for x in infos if x.filename.endswith('/checksums.sha512') or x.filename=='checksums.sha512']
+              assert len(manifest)==1
+              verified=set()
+              for line in z.read(manifest[0]).decode('utf-8').splitlines():
+                  if not line.strip():continue
+                  digest,name=line.split(maxsplit=1);name=name.lstrip('*').removeprefix('./')
+                  name=str(PurePosixPath(manifest[0].filename).parent/name)
+                  if name not in z.namelist():raise ValueError('manifest path not found')
+                  with z.open(name) as f:actual=hashlib.file_digest(f,'sha512').hexdigest()
+                  if actual!=digest.lower():raise ValueError('SHA512 mismatch '+name)
+                  verified.add(name)
+              assert verified=={x.filename for x in infos if x!=manifest[0]}
+              defect=[x for x in infos if 'VW_ID3_JB_8A_CEE7_GB_2024_cell_defect' in x.filename and x.filename.endswith('.feather')]
+              assert len(defect)==1
+              table=feather.read_table(io.BytesIO(z.read(defect[0])))
+              cols=table.column_names
+              d=dict(source_doi='10.14459/2024mp1765567',paper_doi='10.1038/s44406-025-00010-8',
+                  bytes=p.stat().st_size,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),crc_pass=True,
+                  manifest_members_verified=len(verified),feather_members=sum(x.filename.endswith('.feather') for x in infos),
+                  documented_defect_recordings=len(defect),documented_defect_vehicle_count=1,defect_rows=table.num_rows,
+                  columns=cols,cell_voltage_channels=sum(c.startswith('cell_voltage_') for c in cols),
+                  required_pack_columns_present={c:c in cols for c in ['U','I','SOC','date','time_s']},
+                  outcome_source='authors report defective cell limiting pack performance; no dated independent repair confirmation',
+                  cohort_nonoverlap_verified=False,normal_controls_adjudicated=False,passenger_ev_field_cohort_admitted=False,model_scored=False)
+              (base/'receipt.json').write_text(json.dumps(d,indent=2));print(json.dumps(d,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tum-field-defect-receipt
+          path: ${{ runner.temp }}/tum-p01/receipt.json
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/tum-p01"
