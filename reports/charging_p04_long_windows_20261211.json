@@ -1,0 +1,373 @@
+{
+  "run": 48739040598,
+  "job": 149826435891,
+  "revision": "6f5122bd71c4c650ab4aa3a4f113ced5a3af7df4",
+  "result": {
+    "source_grid_sha256": "e5598a49be5c4584e7c1329a38712ffbb53dc8a7a88cf127e50d1174bf198cd3",
+    "retained_trials": 238,
+    "windows": [
+      {
+        "snapshots": 6,
+        "span_s": 0.5,
+        "complete_windows": 200966,
+        "constant_windows_excluded": 3513,
+        "distinct_dynamic_patterns": 168300,
+        "cross_fold_exact_dynamic_patterns": 5292,
+        "affected_trials": 232,
+        "cross_fold_trial_pairs": 1086,
+        "fold_pair_pattern_counts": {
+          "2-3": 816,
+          "1-2": 1346,
+          "0-2": 1341,
+          "0-3": 1137,
+          "0-1": 1177,
+          "1-3": 988
+        },
+        "top_trial_pairs": [
+          {
+            "trial_a": "77c7f80edfea52f5",
+            "trial_b": "9ca59e0ed0bb9386",
+            "fold_a": 1,
+            "fold_b": 2,
+            "matched_patterns": 157
+          },
+          {
+            "trial_a": "3b87c8d1cb150c70",
+            "trial_b": "414b1db2d6b44c5e",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 123
+          },
+          {
+            "trial_a": "326b689a6030caa3",
+            "trial_b": "414b1db2d6b44c5e",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 108
+          },
+          {
+            "trial_a": "77c7f80edfea52f5",
+            "trial_b": "91fcd4de8f61b85c",
+            "fold_a": 1,
+            "fold_b": 0,
+            "matched_patterns": 104
+          },
+          {
+            "trial_a": "6f6963a4f211c96e",
+            "trial_b": "edd3b9dcb3f2ef71",
+            "fold_a": 2,
+            "fold_b": 3,
+            "matched_patterns": 100
+          },
+          {
+            "trial_a": "858b74f8ce3ce329",
+            "trial_b": "a10b53e79d50eccb",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 92
+          },
+          {
+            "trial_a": "5f1132a73a3bc672",
+            "trial_b": "d65c28af0b7aa669",
+            "fold_a": 2,
+            "fold_b": 1,
+            "matched_patterns": 90
+          },
+          {
+            "trial_a": "89a1c0908055b334",
+            "trial_b": "a10b53e79d50eccb",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 77
+          },
+          {
+            "trial_a": "3811460175652424",
+            "trial_b": "d65c28af0b7aa669",
+            "fold_a": 2,
+            "fold_b": 1,
+            "matched_patterns": 75
+          },
+          {
+            "trial_a": "28189e1401c284bd",
+            "trial_b": "326b689a6030caa3",
+            "fold_a": 2,
+            "fold_b": 0,
+            "matched_patterns": 70
+          },
+          {
+            "trial_a": "2e8d3a24184977ef",
+            "trial_b": "41baa18f14d87124",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 69
+          },
+          {
+            "trial_a": "c54a2afe8657fa89",
+            "trial_b": "f12de2890804921f",
+            "fold_a": 3,
+            "fold_b": 1,
+            "matched_patterns": 68
+          },
+          {
+            "trial_a": "b2dca68ed6a2f074",
+            "trial_b": "edd3b9dcb3f2ef71",
+            "fold_a": 0,
+            "fold_b": 3,
+            "matched_patterns": 66
+          },
+          {
+            "trial_a": "2e9c328afa5d6f52",
+            "trial_b": "f956fa3152252382",
+            "fold_a": 0,
+            "fold_b": 1,
+            "matched_patterns": 64
+          },
+          {
+            "trial_a": "bec3a48cbeb59a7c",
+            "trial_b": "ceacdbde01164f61",
+            "fold_a": 0,
+            "fold_b": 3,
+            "matched_patterns": 64
+          },
+          {
+            "trial_a": "2416faf02cc07082",
+            "trial_b": "5fef0caae60a7678",
+            "fold_a": 3,
+            "fold_b": 0,
+            "matched_patterns": 63
+          },
+          {
+            "trial_a": "9c4391d3e7a12111",
+            "trial_b": "b2dca68ed6a2f074",
+            "fold_a": 1,
+            "fold_b": 0,
+            "matched_patterns": 63
+          },
+          {
+            "trial_a": "28189e1401c284bd",
+            "trial_b": "3b87c8d1cb150c70",
+            "fold_a": 2,
+            "fold_b": 0,
+            "matched_patterns": 61
+          },
+          {
+            "trial_a": "05514c83faa05598",
+            "trial_b": "91fcd4de8f61b85c",
+            "fold_a": 1,
+            "fold_b": 0,
+            "matched_patterns": 57
+          },
+          {
+            "trial_a": "2a833f5fac89ac73",
+            "trial_b": "5011505f7083f3d9",
+            "fold_a": 2,
+            "fold_b": 0,
+            "matched_patterns": 57
+          }
+        ]
+      },
+      {
+        "snapshots": 12,
+        "span_s": 1.1,
+        "complete_windows": 199532,
+        "constant_windows_excluded": 92,
+        "distinct_dynamic_patterns": 199104,
+        "cross_fold_exact_dynamic_patterns": 107,
+        "affected_trials": 51,
+        "cross_fold_trial_pairs": 39,
+        "fold_pair_pattern_counts": {
+          "0-1": 9,
+          "1-3": 7,
+          "1-2": 25,
+          "2-3": 13,
+          "0-2": 44,
+          "0-3": 9
+        },
+        "top_trial_pairs": [
+          {
+            "trial_a": "3b87c8d1cb150c70",
+            "trial_b": "414b1db2d6b44c5e",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 18
+          },
+          {
+            "trial_a": "326b689a6030caa3",
+            "trial_b": "414b1db2d6b44c5e",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 12
+          },
+          {
+            "trial_a": "c457b96e3d4aa372",
+            "trial_b": "c7adf3f056b74a5c",
+            "fold_a": 1,
+            "fold_b": 3,
+            "matched_patterns": 6
+          },
+          {
+            "trial_a": "35dcbd733177f5c0",
+            "trial_b": "a10b53e79d50eccb",
+            "fold_a": 1,
+            "fold_b": 2,
+            "matched_patterns": 5
+          },
+          {
+            "trial_a": "77c7f80edfea52f5",
+            "trial_b": "9ca59e0ed0bb9386",
+            "fold_a": 1,
+            "fold_b": 2,
+            "matched_patterns": 5
+          },
+          {
+            "trial_a": "79e8bca2139de3c6",
+            "trial_b": "a08f01d5efedf8e8",
+            "fold_a": 3,
+            "fold_b": 0,
+            "matched_patterns": 5
+          },
+          {
+            "trial_a": "858b74f8ce3ce329",
+            "trial_b": "a10b53e79d50eccb",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 5
+          },
+          {
+            "trial_a": "73a9767a417ddddd",
+            "trial_b": "d65c28af0b7aa669",
+            "fold_a": 2,
+            "fold_b": 1,
+            "matched_patterns": 4
+          },
+          {
+            "trial_a": "28189e1401c284bd",
+            "trial_b": "88e5cade6d79220f",
+            "fold_a": 2,
+            "fold_b": 3,
+            "matched_patterns": 3
+          },
+          {
+            "trial_a": "28b3286037f7ec5d",
+            "trial_b": "73a9767a417ddddd",
+            "fold_a": 3,
+            "fold_b": 2,
+            "matched_patterns": 3
+          },
+          {
+            "trial_a": "9ca59e0ed0bb9386",
+            "trial_b": "c7adf3f056b74a5c",
+            "fold_a": 2,
+            "fold_b": 3,
+            "matched_patterns": 3
+          },
+          {
+            "trial_a": "0dc9ebdd42eb59aa",
+            "trial_b": "858b74f8ce3ce329",
+            "fold_a": 1,
+            "fold_b": 0,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "0edf8f4f2690a36c",
+            "trial_b": "3811460175652424",
+            "fold_a": 1,
+            "fold_b": 2,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "21e9a3a0ad62cb14",
+            "trial_b": "d65c28af0b7aa669",
+            "fold_a": 2,
+            "fold_b": 1,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "28189e1401c284bd",
+            "trial_b": "3b87c8d1cb150c70",
+            "fold_a": 2,
+            "fold_b": 0,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "28b3286037f7ec5d",
+            "trial_b": "3811460175652424",
+            "fold_a": 3,
+            "fold_b": 2,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "2e8d3a24184977ef",
+            "trial_b": "41baa18f14d87124",
+            "fold_a": 0,
+            "fold_b": 2,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "361ae4fcb6fa27ac",
+            "trial_b": "931aba8a53c3fe4f",
+            "fold_a": 0,
+            "fold_b": 1,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "43a96888b2c42d1e",
+            "trial_b": "502040d7beb60421",
+            "fold_a": 2,
+            "fold_b": 0,
+            "matched_patterns": 2
+          },
+          {
+            "trial_a": "5f1132a73a3bc672",
+            "trial_b": "d65c28af0b7aa669",
+            "fold_a": 2,
+            "fold_b": 1,
+            "matched_patterns": 2
+          }
+        ]
+      },
+      {
+        "snapshots": 30,
+        "span_s": 2.9,
+        "complete_windows": 195230,
+        "constant_windows_excluded": 0,
+        "distinct_dynamic_patterns": 195230,
+        "cross_fold_exact_dynamic_patterns": 0,
+        "affected_trials": 0,
+        "cross_fold_trial_pairs": 0,
+        "fold_pair_pattern_counts": {},
+        "top_trial_pairs": []
+      },
+      {
+        "snapshots": 60,
+        "span_s": 5.9,
+        "complete_windows": 188080,
+        "constant_windows_excluded": 0,
+        "distinct_dynamic_patterns": 188080,
+        "cross_fold_exact_dynamic_patterns": 0,
+        "affected_trials": 0,
+        "cross_fold_trial_pairs": 0,
+        "fold_pair_pattern_counts": {},
+        "top_trial_pairs": []
+      },
+      {
+        "snapshots": 120,
+        "span_s": 11.9,
+        "complete_windows": 173800,
+        "constant_windows_excluded": 0,
+        "distinct_dynamic_patterns": 173800,
+        "cross_fold_exact_dynamic_patterns": 0,
+        "affected_trials": 0,
+        "cross_fold_trial_pairs": 0,
+        "fold_pair_pattern_counts": {},
+        "top_trial_pairs": []
+      }
+    ],
+    "scope": "exact complete nonconstant current/voltage windows, recorded 100ms grid; overlapping windows are not independent events",
+    "physical_identity_verified": false,
+    "upstream_interpolation_resolved": false,
+    "original_metrics_changed": false,
+    "models_retrained": false,
+    "scientific_acceptance": false
+  }
+}
