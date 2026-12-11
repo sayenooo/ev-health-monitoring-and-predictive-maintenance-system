@@ -52,14 +52,21 @@ def run(output):
             candidates=[m for m in archive.infolist() if PurePosixPath(m.filename).name=="vin_2.pkl"]
             # Deliberately size-biased format probe; no inference about fleet distribution.
             eligible=[m for m in candidates if m.compress_size<=4*1024*1024 and m.file_size<=16*1024*1024]
-            if not eligible:raise ValueError("no bounded sample")
-            m=min(eligible,key=lambda m:(m.file_size,hashlib.sha256(m.filename.encode()).digest()))
-            data=archive.read(m)
+            if not candidates:raise ValueError("missing vin_2 members")
+            m=min(eligible or candidates,key=lambda m:(m.file_size,hashlib.sha256(m.filename.encode()).digest()))
+            complete=bool(eligible)
+            if complete:
+                data=archive.read(m)
+                detail=inspect(data)
+            else:
+                with archive.open(m) as src:data=src.read(65536)
+                detail=(dict(format="ZIP_PREFIX_ONLY",static_parser_stopped="requires full inner archive")
+                        if data.startswith(b"PK\\x03\\x04") else dict(format="PICKLE_PREFIX_ONLY",**static_ops(data)))
             results.append(dict(archive=name,eligible_members=len(eligible),all_vin2_members=len(candidates),
-                sample_bytes=len(data),sample_sha256=hashlib.sha256(data).hexdigest(),
-                member_crc_verified=True,range_bytes=r.downloaded,**inspect(data)))
+                sample_bytes=len(data),member_uncompressed_bytes=m.file_size,sample_sha256=hashlib.sha256(data).hexdigest(),
+                complete_member_read=complete,member_crc_verified=complete,range_bytes=r.downloaded,**detail))
     result=dict(status="QAS_STATIC_SERIALIZATION_PROBE",samples=results,
-                sampling="smallest eligible vin_2 member per archive, no representative sampling claim",
+                sampling="smallest bounded vin_2 member or 64 KiB prefix of smallest member; no representative sampling claim",
                 labels_opened=False,pickle_executed=False,numeric_values_compared=False,
                 nc2023_physical_overlap_verified=False,independent_cohort_admitted=False)
     with output.open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
