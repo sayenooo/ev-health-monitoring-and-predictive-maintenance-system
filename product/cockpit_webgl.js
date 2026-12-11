@@ -2,7 +2,7 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.HealthCarCockpitGPU=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
 const W=800,H=450;
 function color(hex,shade){return [1,3,5].map(i=>Math.min(1,parseInt(hex.slice(i,i+2),16)/255*shade))}
-function faceColor(f,selected){if(!f.key||f.part&&f.key===selected)return f.color;if(f.key!==selected)return "#577f9c";return "#72d2ff"}
+function faceColor(f,selected){if(!f.key)return f.color;if(f.key!==selected)return "#697582";if(f.part)return f.color;return "#8eb7e8"}
 function buffers(faces,selected){
  const solid=[],alpha=[];
  for(const f of faces){
