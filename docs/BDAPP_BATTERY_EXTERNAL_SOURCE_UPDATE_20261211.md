@@ -96,3 +96,8 @@ First TUM run 48725670193 (job 149782453589) completed download (~291.4 MiB) and
 
 
 Industry outreach update, 11 December 2026: academic requests to Battermachine and AVILOO sent successfully. Requested deidentified physical EV/pack IDs, chronological pre-diagnosis BMS channels, dated independently confirmed diagnostic/repair outcomes and normal controls; alternative data-owner-side frozen evaluation offered. No reply, data permission, cohort admission or model score established. No private correspondence published.
+
+
+## TUM acquisition — final successful verification
+
+Run 48726022204, job 149783603850, revision 0d7d8f0701defeafa60d6cfe7e64ac1f37865334: SUCCESS. [Executed receipt](../reports/p01_tum_field_defect_acquisition_20261211.json). Downloaded 305,568,300 bytes; all 29 publisher SHA-512 member checks and ZIP CRC passed after explicitly normalizing Windows path separators. The one author-documented defective VW ID.3 recording contains 69,408 rows, 108 cell-voltage and 18 pack-temperature channels, U, I, SOC, date, time_s. This is verified file acquisition and schema presence, not measurement-unit or causal compatibility validation. One documented positive is insufficient for robust recall estimation; normal controls and cross-study physical identity not adjudicated, no independently dated repair evidence. Raw archive removed by temporary runner; no model score or cohort admission. Industry requests sent, daily response check configured, no access confirmed. P0.1 remains PARTIAL.
