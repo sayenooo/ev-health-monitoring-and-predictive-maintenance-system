@@ -40,7 +40,10 @@ def integrate(t,i,v):
             f=float((v[k-1]-2.7)/(v[k-1]-v[k]))
             ic=i[k-1]+f*(i[k]-i[k-1])
             cutoff=float(areas[:k-1].sum()-(i[k-1]+ic)*dt[k-1]*f/7200)
-    return dict(samples=len(t),first_time_s=float(t[0]),duration_s=float(t[-1]-t[0]),
+    # External CellTwin hypothesis: include the first loaded observed sample below 2.7 V.
+    loaded=np.flatnonzero((v<2.7)&(i<0))
+    discrete=float(areas[:int(loaded[0])].sum()) if len(loaded) else None
+    return dict(first_loaded_below_2p7v_net_ah=discrete,samples=len(t),first_time_s=float(t[0]),duration_s=float(t[-1]-t[0]),
         duplicate_time_steps=int((dt==0).sum()),max_gap_s=float(dt.max()),
         positive_current_samples=int((i>0).sum()),negative_current_samples=int((i<0).sum()),
         full_net_ah=full,first_2p7v_net_ah=cutoff,voltage_final_v=float(v[-1]))
@@ -48,7 +51,9 @@ def integrate(t,i,v):
 def stats(rows,key):
     a=np.asarray([r[key]-r["published_ah"] for r in rows if r.get(key) is not None])
     if not len(a): return dict(n=0)
-    return dict(n=len(a),bias_ah=float(a.mean()),mae_ah=float(np.abs(a).mean()),
+    published=np.asarray([r["published_ah"] for r in rows if r.get(key) is not None])
+    relative=np.abs(a)/published
+    return dict(n=len(a),median_abs_relative=float(np.median(relative)),max_abs_relative=float(relative.max()),within_20ppm=int((relative<=2e-5).sum()),bias_ah=float(a.mean()),mae_ah=float(np.abs(a).mean()),
         rmse_ah=float(np.sqrt(np.mean(a*a))),max_abs_ah=float(np.abs(a).max()),
         within_1mAh=int((np.abs(a)<=.001).sum()),within_10mAh=int((np.abs(a)<=.01).sum()))
 
@@ -75,6 +80,7 @@ def audit(path):
         valid=[r for r in rows if r["valid"]]
         summaries.append(dict(cell=cell,expected=idx,valid=len(valid),invalid=idx-len(valid),
             full=stats(valid,"full_net_ah"),cutoff_2p7v=stats(valid,"first_2p7v_net_ah"),
+            discrete_loaded_2p7v=stats(valid,"first_loaded_below_2p7v_net_ah"),
             duplicate_time_steps=sum(r["duplicate_time_steps"] for r in valid),
             positive_current_samples=sum(r["positive_current_samples"] for r in valid)))
         allrows.extend(rows)
@@ -82,9 +88,11 @@ def audit(path):
     return dict(source="revision-pinned mirror MAT; third-party manifest corroborated",
         method="negative signed trapezoidal measured current, no sorting, clipping or extrapolation",
         cutoff_method="secondary diagnostic: first measured crossing of 2.7 V, linear interpolation",
-        thresholds="1 and 10 mAh descriptive only, not instrument-accuracy or acceptance thresholds",
+        discrete_method="first sample with voltage strictly below 2.7 V and measured current negative; include the entire interval, no interpolation; hypothesis from https://pypi.org/project/celltwin/",
+        thresholds="1 and 10 mAh and 20 ppm descriptive only; not instrument accuracy or acceptance criteria",
         expected=sum(CELLS.values()),valid=len(valid),invalid=len(allrows)-len(valid),
         full=stats(valid,"full_net_ah"),cutoff_2p7v=stats(valid,"first_2p7v_net_ah"),
+            discrete_loaded_2p7v=stats(valid,"first_loaded_below_2p7v_net_ah"),
         cells=summaries,rows=allrows,publisher_zip_verified=False,
         historical_csv_modified=False,model_retrained=False,scientific_acceptance=False)
 
