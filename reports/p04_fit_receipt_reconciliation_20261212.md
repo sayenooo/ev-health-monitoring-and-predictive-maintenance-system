@@ -8,3 +8,5 @@ New verifier checks pinned receipt bytes, count inventory, digest format, role c
 python scripts/reconcile_p04_fit_receipts.py
 python -m pytest -q tests/test_reconcile_p04_fit_receipts.py
 ```
+
+CI follow-up: the first verifier incorrectly required the early and later calibration subsets to exhaust the full calibration role. The original pilot explicitly purges early rows whose label is not available before the midpoint. The stored counts reconcile as 28,751 + 28,768 + 16 = 57,535. The final accepted calibrator is fitted on all 57,535 calibration rows. Corrected the count check to preserve the exact 16-row exclusion; no data or original receipt changed. New CI required.

@@ -8,6 +8,7 @@ def test_actual_retained_receipts():
     r=run()
     assert r["total_fit_calls"]==50 and r["estimator_fit_calls"]==48
     assert r["explicit_declared_group_checks"]==27
+    assert r["charging_b_calibration_boundary_excluded"]==16
     assert not r["scientific_acceptance"] and not r["physical_identity_verified"]
 
 @pytest.mark.parametrize("case",["overlap","scope","count","clock","calibration","digest"])

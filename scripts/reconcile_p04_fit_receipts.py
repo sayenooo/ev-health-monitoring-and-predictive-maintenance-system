@@ -68,10 +68,13 @@ def reconcile(j):
     require(all(x["label_available_max"]<y["start_min"] for x,y in zip(ordered,ordered[1:])),"charging boundary")
     require(b["source_posts_seen_in_train"]==ordered[-1]["rows"]==155841,"charging post scope")
     require(b["actual_model_fits"]==1 and b["actual_calibrator_fits"]==2,"charging B fit count")
-    require(b["early_calibration"]["rows"]+b["later_calibration_rows"]==b["final_calibration"]["rows"]==ordered[2]["rows"],"calibration counts")
+    require(b["final_calibration"]["rows"]==ordered[2]["rows"]==57535,"final calibration counts")
+    # The pilot explicitly purges labels crossing its calibration midpoint.
+    excluded=ordered[2]["rows"]-b["early_calibration"]["rows"]-b["later_calibration_rows"]
+    require(b["early_calibration"]["rows"]==28751 and b["later_calibration_rows"]==28768 and excluded==16,"calibration counts with boundary purge")
     counts=dict(battery=len(n["receipts"]),motor=2*len(m["receipts"]),inverter=len(iv),thermal=len(t["folds"]),charging_a=len(af),charging_b=b["actual_model_fits"]+b["actual_calibrator_fits"])
     require(list(counts.values())==[4,22,8,12,1,3],"component count")
-    return dict(status="PASS_SCOPED_RECEIPT_RECONCILIATION",fit_calls=counts,total_fit_calls=sum(counts.values()),estimator_fit_calls=sum(counts.values())-2,platt_fit_calls=2,explicit_declared_group_checks=len(full),aggregate_only_inverter_fits=len(iv),thermal_group_counts_only=len(t["folds"]),charging_b_temporal_roles=True,charging_b_test_rows_on_known_posts=155841,historical_fit_attested=False,physical_identity_verified=False,raw_replayed=False,scientific_acceptance=False)
+    return dict(status="PASS_SCOPED_RECEIPT_RECONCILIATION",fit_calls=counts,total_fit_calls=sum(counts.values()),estimator_fit_calls=sum(counts.values())-2,platt_fit_calls=2,explicit_declared_group_checks=len(full),aggregate_only_inverter_fits=len(iv),thermal_group_counts_only=len(t["folds"]),charging_b_temporal_roles=True,charging_b_calibration_boundary_excluded=excluded,charging_b_test_rows_on_known_posts=155841,historical_fit_attested=False,physical_identity_verified=False,raw_replayed=False,scientific_acceptance=False)
 
 def run(root=ROOT):return reconcile({k:read(root,k) for k in PINS})
 
