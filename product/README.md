@@ -133,3 +133,7 @@ Refined navy/graphite design, original inline vector component icons, numerical 
 ## v3.3 candidate — component visual design
 
 Original conceptual battery tray/modules/rails, motor housing/ribs/shaft, inverter heat-sink/terminals, radiator fins/headers/ports and charging enclosure/connectors. Distinct selected material colors in WebGL and SVG, component-specific construction labels, bounded mesh tests and five browser screenshots. All geometry is illustrative, not an OEM part model or fault evidence. Depends on v3.2 acceptance; await CI.
+
+## v3.4 candidate — technical visualization
+
+Switch between the existing 3D scene and static conceptual electrical/thermal relationship diagrams. Five interactive keyboard-accessible component nodes select the existing measurement detail panel; source-labeled latest readings are independent channel values. Links contain no measured magnitude, flow or direction, and are not OEM topology. Tests cover source separation, diagram navigation and screenshots. Await CI.
