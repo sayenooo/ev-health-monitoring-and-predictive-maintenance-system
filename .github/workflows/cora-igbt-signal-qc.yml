@@ -1,0 +1,32 @@
+name: CORA IGBT nested signal QC
+on:
+  push:
+    branches: [research/cora-igbt-raw-audit-20261211]
+    paths: ['scripts/audit_cora_igbt_signals.py', '.github/workflows/cora-igbt-signal-qc.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signal-qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [DUT1, DUT2, DUT3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 h5py
+      - run: python scripts/audit_cora_igbt_signals.py --device ${{ matrix.device }} --output "$RUNNER_TEMP/cora-signal-qc.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cora-signal-qc-${{ matrix.device }}
+          path: ${{ runner.temp }}/cora-signal-qc.json
+          if-no-files-found: warn
+          retention-days: 7
