@@ -1,0 +1,31 @@
+{
+  "run": 48730196915,
+  "job": 149797371440,
+  "revision": "22632ee25b2c18b9e86238d4ab28f81f26514223",
+  "source": "decoded completed workflow job log",
+  "result": {
+    "record": 23980122,
+    "bytes": 20779637,
+    "publisher_md5_verified": true,
+    "sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+    "entries": 6849,
+    "extensions": {
+      ".py": 1,
+      ".csv": 6837,
+      ".txt": 1,
+      ".png": 3,
+      ".3": 1,
+      ".4": 1,
+      ".5": 1,
+      "": 4
+    },
+    "data_csv_members": 3407,
+    "label_csv_members": 3407,
+    "matching_snapshot_names": 3407,
+    "raw_outcome_values_opened": false,
+    "archive_member_crc_verified": false,
+    "physical_vehicle_identity_verified": false,
+    "full_bms_contract_verified": false,
+    "field_cohort_admitted": false
+  }
+}
