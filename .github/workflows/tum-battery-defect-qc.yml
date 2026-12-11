@@ -1,0 +1,28 @@
+name: TUM Battery defect recording QC
+on:
+  push:
+    branches: [research/public-battery-field-screen-20261211]
+    paths: ['scripts/audit_tum_battery_defect_recording.py', '.github/workflows/tum-battery-defect-qc.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pyarrow==22.0.0 rarfile==4.2
+      - run: python scripts/audit_tum_battery_defect_recording.py --output "$RUNNER_TEMP/tum-defect-qc.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tum-defect-qc
+          path: ${{ runner.temp }}/tum-defect-qc.json
+          if-no-files-found: warn
+          retention-days: 7
