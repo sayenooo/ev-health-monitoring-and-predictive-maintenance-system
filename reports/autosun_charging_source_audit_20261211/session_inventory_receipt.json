@@ -1,0 +1,97 @@
+{
+  "status": "AUTOSUN_SESSION_INVENTORY",
+  "files": {
+    "processed_data.xlsx": {
+      "rows": 1556000,
+      "sheet_rows": {
+        "Sheet1": 195071,
+        "Sheet2": 140018,
+        "Sheet3": 259425,
+        "Sheet4": 262996,
+        "Sheet5": 222436,
+        "Sheet6": 96156,
+        "Sheet7": 204013,
+        "Sheet8": 175885
+      },
+      "transactions": 31449,
+      "qc": {
+        "unparsed_begin": 0,
+        "unparsed_end": 0,
+        "missing_id": 0,
+        "invalid_soc": 0,
+        "invalid_meter": 0,
+        "invalid_voltage": 0,
+        "invalid_current": 0,
+        "invalid_power": 0,
+        "invalid_gun_temp1": 0,
+        "invalid_gun_temp2": 0
+      },
+      "transaction_multiple_sheets": 5264,
+      "transactions_begin_varies": 0,
+      "transactions_end_varies": 28246,
+      "transactions_duration_varies": 28057,
+      "transactions_label_varies": 0,
+      "first_label_counts": {
+        "0": 25769,
+        "1": 5680
+      },
+      "record_count_min": 1,
+      "record_count_max": 664
+    },
+    "processed_data_longer_than_30.xlsx": {
+      "rows": 1382319,
+      "sheet_rows": {
+        "Sheet1": 171496,
+        "Sheet2": 125268,
+        "Sheet3": 226774,
+        "Sheet4": 236500,
+        "Sheet5": 201635,
+        "Sheet6": 86610,
+        "Sheet7": 178148,
+        "Sheet8": 155888
+      },
+      "transactions": 18531,
+      "qc": {
+        "unparsed_begin": 0,
+        "unparsed_end": 0,
+        "missing_id": 0,
+        "invalid_soc": 0,
+        "invalid_meter": 0,
+        "invalid_voltage": 0,
+        "invalid_current": 0,
+        "invalid_power": 0,
+        "invalid_gun_temp1": 0,
+        "invalid_gun_temp2": 0
+      },
+      "transaction_multiple_sheets": 2731,
+      "transactions_begin_varies": 0,
+      "transactions_end_varies": 18531,
+      "transactions_duration_varies": 18531,
+      "transactions_label_varies": 0,
+      "first_label_counts": {
+        "0": 17784,
+        "1": 747
+      },
+      "record_count_min": 31,
+      "record_count_max": 664
+    }
+  },
+  "subset_comparison": {
+    "common_transactions": 18531,
+    "only_full": 12918,
+    "only_long": 0,
+    "common_exact_ordered_row_digest_matches": 18519,
+    "common_equal_record_counts": 18519
+  },
+  "timestamps_semantically_verified": false,
+  "actual_sample_clock_verified": false,
+  "receipt_clock_verified": false,
+  "compatible_termination_target_verified": false,
+  "independent_network_verified": false,
+  "model_scored": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48741972428,
+  "job_id": 149836147643,
+  "executed_commit": "0dba3fcb34734ddfe53282c0b296ce88d1a39453",
+  "evidence_source": "actual hosted job stdout"
+}
