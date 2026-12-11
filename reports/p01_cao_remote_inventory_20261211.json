@@ -1,0 +1,121 @@
+{
+  "run": 48726666985,
+  "job": 149785716619,
+  "revision": "8246a432282f40dc838a9fdb9fc6f611ffa44a39",
+  "conclusion": "success",
+  "source": "decoded completed workflow job log",
+  "result": {
+    "record": 10656500,
+    "archives": [
+      {
+        "name": "DTI.zip",
+        "publisher_size": 2645761724,
+        "publisher_checksum": "md5:400135e26d8bac65cc171e63f71fd5dd",
+        "bytes_retrieved": 30824,
+        "member_count": 241,
+        "vehicle_folder_count": 80,
+        "complete_triplets": 80,
+        "incomplete_triplets": 0,
+        "label_file_count": 1,
+        "extensions": {
+          ".pkl": 240,
+          ".xls": 1
+        }
+      },
+      {
+        "name": "GIS.zip",
+        "publisher_size": 389438075,
+        "publisher_checksum": "md5:2b4d5f9d0d045bbe5bb0318ea84f7e7e",
+        "bytes_retrieved": 15791,
+        "member_count": 123,
+        "vehicle_folder_count": 41,
+        "complete_triplets": 41,
+        "incomplete_triplets": 0,
+        "label_file_count": 0,
+        "extensions": {
+          ".pkl": 123
+        }
+      },
+      {
+        "name": "QAS_1.zip",
+        "publisher_size": 6822055228,
+        "publisher_checksum": "md5:a3d3a182c7c82df26073a53f698148c8",
+        "bytes_retrieved": 31081,
+        "member_count": 243,
+        "vehicle_folder_count": 81,
+        "complete_triplets": 81,
+        "incomplete_triplets": 0,
+        "label_file_count": 0,
+        "extensions": {
+          ".pkl": 243
+        }
+      },
+      {
+        "name": "QAS_2.zip",
+        "publisher_size": 6927601162,
+        "publisher_checksum": "md5:9183ff01f6cf3e187716ca3a2d7f6b53",
+        "bytes_retrieved": 31202,
+        "member_count": 240,
+        "vehicle_folder_count": 80,
+        "complete_triplets": 80,
+        "incomplete_triplets": 0,
+        "label_file_count": 0,
+        "extensions": {
+          ".pkl": 240
+        }
+      },
+      {
+        "name": "QAS_3.zip",
+        "publisher_size": 6990430806,
+        "publisher_checksum": "md5:7cb6410cac2c44890eaccd9d594887bf",
+        "bytes_retrieved": 31314,
+        "member_count": 240,
+        "vehicle_folder_count": 80,
+        "complete_triplets": 80,
+        "incomplete_triplets": 0,
+        "label_file_count": 0,
+        "extensions": {
+          ".pkl": 240
+        }
+      },
+      {
+        "name": "QAS_4.zip",
+        "publisher_size": 5949401675,
+        "publisher_checksum": "md5:d138ef98e2fb77c12afc88a6043e3be8",
+        "bytes_retrieved": 26932,
+        "member_count": 210,
+        "vehicle_folder_count": 70,
+        "complete_triplets": 70,
+        "incomplete_triplets": 0,
+        "label_file_count": 0,
+        "extensions": {
+          ".pkl": 210
+        }
+      },
+      {
+        "name": "QAS_5.zip",
+        "publisher_size": 8338767634,
+        "publisher_checksum": "md5:f420b38bab7aca514ab834cbfa0010b8",
+        "bytes_retrieved": 32556,
+        "member_count": 247,
+        "vehicle_folder_count": 82,
+        "complete_triplets": 82,
+        "incomplete_triplets": 0,
+        "label_file_count": 1,
+        "extensions": {
+          ".pkl": 246,
+          ".xls": 1
+        }
+      }
+    ],
+    "errors": [],
+    "qas_archives_inspected": 5,
+    "qas_vehicle_folders": 393,
+    "qas_distinct_folder_ids": 393,
+    "full_archive_hash_verified": false,
+    "telemetry_downloaded": false,
+    "individual_labels_opened": false,
+    "physical_identity_adjudicated": false,
+    "field_cohort_admitted": false
+  }
+}
