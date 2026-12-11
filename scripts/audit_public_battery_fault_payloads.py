@@ -52,7 +52,9 @@ def tum(path):
             if not line.strip():continue
             m=re.fullmatch(r"([0-9a-fA-F]{128})\s+\*?(.+)",line.strip())
             if not m:raise ValueError("checksum manifest format")
-            raw=m.group(2).removeprefix("./")
+            raw=m.group(2).replace("\\", "/").removeprefix("./")
+            q=PurePosixPath(raw)
+            if q.is_absolute() or ".." in q.parts or re.match(r"^[A-Za-z]:",raw):raise ValueError("unsafe manifest member")
             p=raw if raw in names else "m1765567/"+raw
             if p not in names or p in expected:raise ValueError("manifest member mismatch")
             expected[p]=m.group(1).lower()
