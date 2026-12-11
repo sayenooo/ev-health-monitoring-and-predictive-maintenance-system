@@ -1,0 +1,19 @@
+name: P0.1 battery owner feasibility synthetic guards
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_battery_owner_feasibility.py'
+      - '.github/workflows/p01-battery-owner-feasibility.yml'
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_battery_owner_feasibility.py --self-test --output /tmp/battery-synthetic.json
+      - run: cat /tmp/battery-synthetic.json
