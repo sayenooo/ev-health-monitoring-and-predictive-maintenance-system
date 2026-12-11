@@ -1,0 +1,708 @@
+{
+  "candidate_inventory": [
+    {
+      "bytes": 129855363,
+      "directory": "ready_to_upload/BD_F50_S",
+      "id": 534333,
+      "name": "BD_F50_S_C1.tab",
+      "original_name": "BD_F50_S_C1.csv"
+    },
+    {
+      "bytes": 101971994,
+      "directory": "ready_to_upload/BD_F50_S",
+      "id": 534347,
+      "name": "BD_F50_S_Vx.tab",
+      "original_name": "BD_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1733654,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534350,
+      "name": "BD_F50_T_C1_1.tab",
+      "original_name": "BD_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1733735,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534351,
+      "name": "BD_F50_T_C1_2.tab",
+      "original_name": "BD_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1733966,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534352,
+      "name": "BD_F50_T_C1_3.tab",
+      "original_name": "BD_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1733609,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534353,
+      "name": "BD_F50_T_C1_4.tab",
+      "original_name": "BD_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1733269,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534354,
+      "name": "BD_F50_T_C1_5.tab",
+      "original_name": "BD_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1016274,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534373,
+      "name": "BD_F50_T_Vx_1.tab",
+      "original_name": "BD_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1013861,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534374,
+      "name": "BD_F50_T_Vx_2.tab",
+      "original_name": "BD_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1013787,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534375,
+      "name": "BD_F50_T_Vx_3.tab",
+      "original_name": "BD_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1012942,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534376,
+      "name": "BD_F50_T_Vx_4.tab",
+      "original_name": "BD_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1014548,
+      "directory": "ready_to_upload/BD_F50_T",
+      "id": 534377,
+      "name": "BD_F50_T_Vx_5.tab",
+      "original_name": "BD_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129714190,
+      "directory": "ready_to_upload/HB_F50_S",
+      "id": 534556,
+      "name": "HB_F50_S_C1.tab",
+      "original_name": "HB_F50_S_C1.csv"
+    },
+    {
+      "bytes": 101932115,
+      "directory": "ready_to_upload/HB_F50_S",
+      "id": 534570,
+      "name": "HB_F50_S_Vx.tab",
+      "original_name": "HB_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1728263,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534573,
+      "name": "HB_F50_T_C1_1.tab",
+      "original_name": "HB_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1729663,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534574,
+      "name": "HB_F50_T_C1_2.tab",
+      "original_name": "HB_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1731239,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534575,
+      "name": "HB_F50_T_C1_3.tab",
+      "original_name": "HB_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1730241,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534576,
+      "name": "HB_F50_T_C1_4.tab",
+      "original_name": "HB_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1729263,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534577,
+      "name": "HB_F50_T_C1_5.tab",
+      "original_name": "HB_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1018697,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534596,
+      "name": "HB_F50_T_Vx_1.tab",
+      "original_name": "HB_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1018795,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534597,
+      "name": "HB_F50_T_Vx_2.tab",
+      "original_name": "HB_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1015671,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534598,
+      "name": "HB_F50_T_Vx_3.tab",
+      "original_name": "HB_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1015493,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534599,
+      "name": "HB_F50_T_Vx_4.tab",
+      "original_name": "HB_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1014610,
+      "directory": "ready_to_upload/HB_F50_T",
+      "id": 534600,
+      "name": "HB_F50_T_Vx_5.tab",
+      "original_name": "HB_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129914042,
+      "directory": "ready_to_upload/H_F50_S",
+      "id": 534775,
+      "name": "H_F50_S_C1.tab",
+      "original_name": "H_F50_S_C1.csv"
+    },
+    {
+      "bytes": 101648027,
+      "directory": "ready_to_upload/H_F50_S",
+      "id": 534789,
+      "name": "H_F50_S_Vx.tab",
+      "original_name": "H_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1730058,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534792,
+      "name": "H_F50_T_C1_1.tab",
+      "original_name": "H_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1732250,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534793,
+      "name": "H_F50_T_C1_2.tab",
+      "original_name": "H_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1732837,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534794,
+      "name": "H_F50_T_C1_3.tab",
+      "original_name": "H_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1730845,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534795,
+      "name": "H_F50_T_C1_4.tab",
+      "original_name": "H_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1733427,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534796,
+      "name": "H_F50_T_C1_5.tab",
+      "original_name": "H_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1010833,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534815,
+      "name": "H_F50_T_Vx_1.tab",
+      "original_name": "H_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1009288,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534816,
+      "name": "H_F50_T_Vx_2.tab",
+      "original_name": "H_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1010935,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534817,
+      "name": "H_F50_T_Vx_3.tab",
+      "original_name": "H_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1009972,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534818,
+      "name": "H_F50_T_Vx_4.tab",
+      "original_name": "H_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1012180,
+      "directory": "ready_to_upload/H_F50_T",
+      "id": 534819,
+      "name": "H_F50_T_Vx_5.tab",
+      "original_name": "H_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129729453,
+      "directory": "ready_to_upload/M_F50_S",
+      "id": 534994,
+      "name": "M_F50_S_C1.tab",
+      "original_name": "M_F50_S_C1.csv"
+    },
+    {
+      "bytes": 102444403,
+      "directory": "ready_to_upload/M_F50_S",
+      "id": 535008,
+      "name": "M_F50_S_Vx.tab",
+      "original_name": "M_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1727988,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535011,
+      "name": "M_F50_T_C1_1.tab",
+      "original_name": "M_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1726379,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535012,
+      "name": "M_F50_T_C1_2.tab",
+      "original_name": "M_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1729235,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535013,
+      "name": "M_F50_T_C1_3.tab",
+      "original_name": "M_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1731803,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535014,
+      "name": "M_F50_T_C1_4.tab",
+      "original_name": "M_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1731591,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535015,
+      "name": "M_F50_T_C1_5.tab",
+      "original_name": "M_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1014566,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535034,
+      "name": "M_F50_T_Vx_1.tab",
+      "original_name": "M_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1015560,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535035,
+      "name": "M_F50_T_Vx_2.tab",
+      "original_name": "M_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1017364,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535036,
+      "name": "M_F50_T_Vx_3.tab",
+      "original_name": "M_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1019793,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535037,
+      "name": "M_F50_T_Vx_4.tab",
+      "original_name": "M_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1019096,
+      "directory": "ready_to_upload/M_F50_T",
+      "id": 535038,
+      "name": "M_F50_T_Vx_5.tab",
+      "original_name": "M_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129872572,
+      "directory": "ready_to_upload/OB_F50_S",
+      "id": 535213,
+      "name": "OB_F50_S_C1.tab",
+      "original_name": "OB_F50_S_C1.csv"
+    },
+    {
+      "bytes": 101974436,
+      "directory": "ready_to_upload/OB_F50_S",
+      "id": 535226,
+      "name": "OB_F50_S_Vx.tab",
+      "original_name": "OB_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1730989,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535229,
+      "name": "OB_F50_T_C1_1.tab",
+      "original_name": "OB_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1730650,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535230,
+      "name": "OB_F50_T_C1_2.tab",
+      "original_name": "OB_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1731376,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535231,
+      "name": "OB_F50_T_C1_3.tab",
+      "original_name": "OB_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1731238,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535232,
+      "name": "OB_F50_T_C1_4.tab",
+      "original_name": "OB_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1735208,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535233,
+      "name": "OB_F50_T_C1_5.tab",
+      "original_name": "OB_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1013088,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535252,
+      "name": "OB_F50_T_Vx_1.tab",
+      "original_name": "OB_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1013993,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535253,
+      "name": "OB_F50_T_Vx_2.tab",
+      "original_name": "OB_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1011579,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535254,
+      "name": "OB_F50_T_Vx_3.tab",
+      "original_name": "OB_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1012486,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535255,
+      "name": "OB_F50_T_Vx_4.tab",
+      "original_name": "OB_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1013030,
+      "directory": "ready_to_upload/OB_F50_T",
+      "id": 535256,
+      "name": "OB_F50_T_Vx_5.tab",
+      "original_name": "OB_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129746227,
+      "directory": "ready_to_upload/U_F50_S",
+      "id": 535432,
+      "name": "U_F50_S_C1.tab",
+      "original_name": "U_F50_S_C1.csv"
+    },
+    {
+      "bytes": 102114269,
+      "directory": "ready_to_upload/U_F50_S",
+      "id": 535446,
+      "name": "U_F50_S_Vx.tab",
+      "original_name": "U_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1729848,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535449,
+      "name": "U_F50_T_C1_1.tab",
+      "original_name": "U_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1727811,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535450,
+      "name": "U_F50_T_C1_2.tab",
+      "original_name": "U_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1731315,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535451,
+      "name": "U_F50_T_C1_3.tab",
+      "original_name": "U_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1729871,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535452,
+      "name": "U_F50_T_C1_4.tab",
+      "original_name": "U_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1730185,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535453,
+      "name": "U_F50_T_C1_5.tab",
+      "original_name": "U_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1017494,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535472,
+      "name": "U_F50_T_Vx_1.tab",
+      "original_name": "U_F50_T_Vx_1.csv"
+    },
+    {
+      "bytes": 1016689,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535473,
+      "name": "U_F50_T_Vx_2.tab",
+      "original_name": "U_F50_T_Vx_2.csv"
+    },
+    {
+      "bytes": 1019551,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535474,
+      "name": "U_F50_T_Vx_3.tab",
+      "original_name": "U_F50_T_Vx_3.csv"
+    },
+    {
+      "bytes": 1018877,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535475,
+      "name": "U_F50_T_Vx_4.tab",
+      "original_name": "U_F50_T_Vx_4.csv"
+    },
+    {
+      "bytes": 1019978,
+      "directory": "ready_to_upload/U_F50_T",
+      "id": 535476,
+      "name": "U_F50_T_Vx_5.tab",
+      "original_name": "U_F50_T_Vx_5.csv"
+    },
+    {
+      "bytes": 129722864,
+      "directory": "ready_to_upload/W25_F50_S",
+      "id": 535650,
+      "name": "W25_F50_S_C1.tab",
+      "original_name": "W25_F50_S_C1.csv"
+    },
+    {
+      "bytes": 101528268,
+      "directory": "ready_to_upload/W25_F50_S",
+      "id": 535663,
+      "name": "W25_F50_S_Vx.tab",
+      "original_name": "W25_F50_S_Vx.csv"
+    },
+    {
+      "bytes": 1729607,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535666,
+      "name": "W25_F50_T_C1_1.tab",
+      "original_name": "W25_F50_T_C1_1.csv"
+    },
+    {
+      "bytes": 1730277,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535667,
+      "name": "W25_F50_T_C1_2.tab",
+      "original_name": "W25_F50_T_C1_2.csv"
+    },
+    {
+      "bytes": 1729673,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535668,
+      "name": "W25_F50_T_C1_3.tab",
+      "original_name": "W25_F50_T_C1_3.csv"
+    },
+    {
+      "bytes": 1728708,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535669,
+      "name": "W25_F50_T_C1_4.tab",
+      "original_name": "W25_F50_T_C1_4.csv"
+    },
+    {
+      "bytes": 1732476,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535670,
+      "name": "W25_F50_T_C1_5.tab",
+      "original_name": "W25_F50_T_C1_5.csv"
+    },
+    {
+      "bytes": 1005372,
+      "directory": "ready_to_upload/W25_F50_T",
+      "id": 535689,
+      "name": "W25_F50_T_Vx_1.tab",
+      "original_name": "W25_F50_T_Vx_1.csv"
+    }
+  ],
+  "doi": "10.34810/data2500",
+  "file_count": 2109,
+  "file_types": {
+    "csv": 31,
+    "jpg": 72,
+    "mat": 36,
+    "tab": 1966,
+    "txt": 4
+  },
+  "independent_ev_validation": false,
+  "license": {
+    "iconUri": "https://licensebuttons.net/l/by/4.0/88x31.png",
+    "name": "CC BY 4.0",
+    "uri": "http://creativecommons.org/licenses/by/4.0"
+  },
+  "model_scored": false,
+  "physical_ev_identity_verified": false,
+  "raw_payload_retained": false,
+  "restricted_count": 0,
+  "samples": {
+    "BD_F50_T_C1_1": {
+      "attempts": [
+        {
+          "bytes": 1853669,
+          "checksum_matches": true,
+          "representation": "original",
+          "size_matches": false
+        }
+      ],
+      "bytes": 1853669,
+      "file_id": 534350,
+      "numeric_inventory": {
+        "cells": 120000,
+        "finite_numeric_cells": 120000,
+        "non_numeric_cells": 0,
+        "nonfinite_numeric_cells": 0,
+        "rows": 120000
+      },
+      "publisher_checksum": {
+        "type": "MD5",
+        "value": "db31d12f1ee9bc9084c92ced231aaef4"
+      },
+      "publisher_declared_bytes": 1733654,
+      "publisher_filename": "BD_F50_T_C1_1.tab",
+      "representation": "original",
+      "sha256": "57e3c2880dcfb702b54a347bc56929fe96ad1cad8b5bb10d2df93511eb01ed65",
+      "status": "VERIFIED"
+    },
+    "BD_F50_T_VX_1": {
+      "attempts": [
+        {
+          "bytes": 1106280,
+          "checksum_matches": true,
+          "representation": "original",
+          "size_matches": false
+        }
+      ],
+      "bytes": 1106280,
+      "file_id": 534373,
+      "numeric_inventory": {
+        "cells": 90000,
+        "finite_numeric_cells": 90000,
+        "non_numeric_cells": 0,
+        "nonfinite_numeric_cells": 0,
+        "rows": 90000
+      },
+      "publisher_checksum": {
+        "type": "MD5",
+        "value": "799123bf72343f539b1e742e78f88e85"
+      },
+      "publisher_declared_bytes": 1016274,
+      "publisher_filename": "BD_F50_T_Vx_1.tab",
+      "representation": "original",
+      "sha256": "3ea55cf3fb6c4983f90c4efb8eb65067dddbfb8870cbc2446e8c789ceb1851bd",
+      "status": "VERIFIED"
+    },
+    "H_F50_T_C1_1": {
+      "attempts": [
+        {
+          "bytes": 1850073,
+          "checksum_matches": true,
+          "representation": "original",
+          "size_matches": false
+        }
+      ],
+      "bytes": 1850073,
+      "file_id": 534792,
+      "numeric_inventory": {
+        "cells": 120000,
+        "finite_numeric_cells": 120000,
+        "non_numeric_cells": 0,
+        "nonfinite_numeric_cells": 0,
+        "rows": 120000
+      },
+      "publisher_checksum": {
+        "type": "MD5",
+        "value": "024ff24fff184e63d8cfa8fd3dc30bfb"
+      },
+      "publisher_declared_bytes": 1730058,
+      "publisher_filename": "H_F50_T_C1_1.tab",
+      "representation": "original",
+      "sha256": "bb1bf27fd98b9d1964e3fc9295e80717f246156145573e664e62885701519ac6",
+      "status": "VERIFIED"
+    },
+    "H_F50_T_VX_1": {
+      "attempts": [
+        {
+          "bytes": 1100846,
+          "checksum_matches": true,
+          "representation": "original",
+          "size_matches": false
+        }
+      ],
+      "bytes": 1100846,
+      "file_id": 534815,
+      "numeric_inventory": {
+        "cells": 90000,
+        "finite_numeric_cells": 90000,
+        "non_numeric_cells": 0,
+        "nonfinite_numeric_cells": 0,
+        "rows": 90000
+      },
+      "publisher_checksum": {
+        "type": "MD5",
+        "value": "632fc9526843af5fd2dc9001d1e60e36"
+      },
+      "publisher_declared_bytes": 1010833,
+      "publisher_filename": "H_F50_T_Vx_1.tab",
+      "representation": "original",
+      "sha256": "4e873a346650ede949c519bfe30df398cf94d0aa1f996b8d1aac5b12b345cf65",
+      "status": "VERIFIED"
+    }
+  },
+  "source_domain": "laboratory induced faults",
+  "total_declared_bytes": 48632069777,
+  "verified_sample_count": 4,
+  "version": "3.0",
+  "workflow": {
+    "run_id": 48801309063,
+    "job_id": 150039749972,
+    "source_revision": "57715d53e50aea0cf453bd40aa26980dbead9787"
+  },
+  "finite_values_total": 420000,
+  "decision": "LAB_BRIDGE_ONLY"
+}
