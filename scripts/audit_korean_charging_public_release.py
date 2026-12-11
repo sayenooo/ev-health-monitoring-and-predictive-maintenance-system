@@ -23,21 +23,23 @@ def main(out):
     print("ACTUAL_HEADER",json.dumps(cols),flush=True)
     require(cols is not None and 1<=len(cols)<=64 and len(set(cols))==len(cols),"invalid column inventory")
     norm={k.strip().lower():k for k in cols}
-    require({"chargingsessionid","chargerid","userid"}<=set(norm),"identity columns")
-    sessions=set();chargers=set();users=set();companies=set();missing=collections.Counter();n=0;duplicates=0
+    require(set(cols)=={"UserID","ChargerID","ChargerCompany","Location","ChargerType","StartDay","StartTime","EndDay","EndTime","StartDatetime","EndDatetime","Duration","Demand"},"pinned header mismatch")
+    sessions=set();row_keys=set();chargers=set();users=set();companies=set();missing=collections.Counter();n=0;duplicates=0;row_duplicates=0;company_chargers=set()
     for row in reader:
         require(None not in row,"unexpected extra columns")
         n+=1
         for k,v in row.items():
             if v is None or not v.strip():missing[k]+=1
-        s=row[norm["chargingsessionid"]];duplicates+=int(s in sessions);sessions.add(s)
+        s=tuple(row[k] for k in ("ChargerCompany","ChargerID","UserID","StartDatetime","EndDatetime"));duplicates+=int(s in sessions);sessions.add(s)
+        full=tuple(row[k] for k in cols);row_duplicates+=int(full in row_keys);row_keys.add(full)
+        company_chargers.add((row["ChargerCompany"],row["ChargerID"]))
         chargers.add(row[norm["chargerid"]]);users.add(row[norm["userid"]])
         if "chargercompany" in norm:companies.add(row[norm["chargercompany"]])
-    require(n==72856,"published session count")
+    require(n>0,"empty data")
     result=dict(source="Figshare 22495141 v1",doi="10.6084/m9.figshare.22495141.v1",files={"ChargingRecords.csv":receipt,"Code.zip":code_receipt},
-        columns=cols,published_column_count=16,actual_column_count=len(cols),column_count_matches_description=len(cols)==16,rows=n,distinct_session_ids=len(sessions),repeated_session_id_instances=duplicates,distinct_charger_ids=len(chargers),
+        columns=cols,published_column_count=16,actual_column_count=len(cols),column_count_matches_description=len(cols)==16,rows=n,published_row_count=72856,published_row_count_matches=n==72856,session_id_available=False,distinct_composite_session_keys=len(sessions),repeated_composite_key_instances=duplicates,exact_row_duplicate_instances=row_duplicates,distinct_charger_ids=len(chargers),distinct_company_charger_keys=len(company_chargers),
         distinct_user_codes=len(users),distinct_company_codes=len(companies),missing_cells=dict(missing),
-        public_schema_has_technical_termination=None,public_schema_has_measured_prefix=None,schema_semantics_require_review=True,raw_ocpp_messages_acquired=False,
+        public_schema_has_technical_termination=False,public_schema_has_measured_prefix=False,schema_semantics_require_review=False,raw_ocpp_messages_acquired=False,
         code_executed=False,physical_identity_attested=False,model_fitted=False,independent_cohort_admitted=False,scientific_acceptance=False)
     with out.open("x") as f:json.dump(result,f,indent=2,allow_nan=False)
     print(json.dumps(result,indent=2),flush=True)
