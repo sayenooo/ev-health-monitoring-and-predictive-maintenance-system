@@ -18,7 +18,7 @@ jobs:
       - name: Acquire and inspect author figure source archive
         run: |
           python - <<'PY'
-          import hashlib,urllib.request,zipfile,json,os,io
+          import hashlib,urllib.request,zipfile,json,os,io,re,datetime,shutil
           from pathlib import Path,PurePosixPath
           from openpyxl import load_workbook
           root=Path(os.environ['RUNNER_TEMP']); p=root/'source.zip'; errors=[]
@@ -45,6 +45,22 @@ jobs:
                       h=hashlib.sha256()
                       while chunk:=src.read(4*1024*1024):h.update(chunk);out.write(chunk)
                   p=target;size=p.stat().st_size
+          assert size==349937270 and h.hexdigest()=='215c2863983ac80ceb5a87219a2512892297a6acdb9da6813b208c7ae102cfd9', 'source ZIP changed since verified acquisition'
+          patterns={
+              'vehicle_identity':r'\b(vin|vehicle\s*(id|number|no)|pack\s*(id|number|no)|car\s*(id|number|no))\b',
+              'calendar_time':r'\b(date|datetime|timestamp|calendar)\b',
+              'relative_time':r'\b(time|frame|sample\s*(index|number))\b',
+              'repair_confirmation':r'\b(repair|service|teardown|disassembly|diagnos(?:is|tic)|replacement|inspection)\b',
+              'fault_event':r'\b(fault|failure|onset|event|abnormal|normal|label|ground\s*truth)\b',
+              'model_output':r'\b(prediction|probability|residual|threshold|alarm|model|t.sne)\b',
+              'voltage':r'\b(voltage|volt)\b',
+              'temperature':r'\b(temperature|temp)\b',
+              'current':r'\b(current|ampere)\b',
+              'soc':r'\b(soc|state\s*of\s*charge)\b'
+          }
+          def tags(text):
+              text=text.replace('_',' ')
+              return [k for k,v in patterns.items() if re.search(v,text,re.I)]
           with zipfile.ZipFile(p) as z:
               files=[x for x in z.infolist() if not x.is_dir()]
               assert len({x.filename for x in files})==len(files)
@@ -54,12 +70,33 @@ jobs:
               entries=[]
               for x in files:
                   item=dict(name=x.filename,bytes=x.file_size)
-                  if x.filename.lower().endswith('.xlsx') and x.file_size<=20*1024**2:
-                      wb=load_workbook(io.BytesIO(z.read(x)),read_only=True,data_only=True)
-                      item['sheet_shapes']=[dict(name=s.title,rows=s.max_row,columns=s.max_column) for s in wb]
-                      wb.close()
+                  if x.filename.lower().endswith('.xlsx'):
+                      assert x.file_size<=128*1024**2
+                      work=root/'current-workbook.xlsx'
+                      with z.open(x) as src,work.open('wb') as dst:shutil.copyfileobj(src,dst,1024*1024)
+                      with zipfile.ZipFile(work) as inner:
+                          assert sum(i.file_size for i in inner.infolist())<4*1024**3
+                      wb=load_workbook(work,read_only=True,data_only=True,keep_links=False)
+                      sheets=[]
+                      try:
+                          for s in wb:
+                              found=set(tags(s.title));date_cells=0;sample_nonempty=0;header_text_count=0
+                              for row in s.iter_rows(min_row=1,max_row=min(s.max_row or 20,20),max_col=min(s.max_column or 256,256),values_only=True):
+                                  for v in row:
+                                      if v is None:continue
+                                      sample_nonempty+=1
+                                      if isinstance(v,(datetime.datetime,datetime.date)):date_cells+=1
+                                      elif isinstance(v,str):
+                                          found.update(tags(v[:500]));header_text_count+=1
+                                          if re.match(r'^20\d\d[-/]\d{1,2}[-/]\d{1,2}(?:[ T]|$)',v.strip()):date_cells+=1
+                              sheets.append(dict(sheet_index=len(sheets),rows=s.max_row,columns=s.max_column,
+                                  semantic_hints=sorted(found),sample_nonempty_cells=sample_nonempty,sample_text_cells=header_text_count,
+                                  sample_calendar_like_cells=date_cells))
+                          item['sheet_scan']=sheets
+                      finally:
+                          wb.close();work.unlink()
                   entries.append(item)
-          result=dict(source_url=url,transport_sha256=transport_sha,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
+          result=dict(source_url=url,transport_sha256=transport_sha,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',scan_scope='first 20 rows and up to 256 columns per sheet; semantic hints only; not proof of absence or identity',raw_values_published=False,vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
           (root/'receipt.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
           PY
       - uses: actions/upload-artifact@v4
