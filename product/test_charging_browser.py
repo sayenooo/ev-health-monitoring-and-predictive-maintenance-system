@@ -3,12 +3,12 @@ import json
 import os
 import threading
 from wsgiref.simple_server import make_server
-from playwright.sync_api import sync_playwright, expect
 from private_charging_api import create_app
 from numeric_runtime import load
 from charging_history import predict_history
 
 def main():
+    from playwright.sync_api import sync_playwright, expect
     model = os.environ['HEALTHCAR_CHARGING_TEST_MODEL']
     bundle = load('charging', model)
     token = 'browser-test-only-' + 'x' * 32
