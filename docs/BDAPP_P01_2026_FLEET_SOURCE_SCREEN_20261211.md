@@ -19,3 +19,16 @@ Potential next step: obtain authorized raw package and manifest, inspect actual 
 ## Admission rules unchanged
 
 Require authorized raw inputs, physical independence, pre-outcome feature timing, confirmed dated fault and control outcomes, frozen compatible feature mapping, and independent scoring without threshold retuning. The existing v14 recall 63.33/62.50/66.67% remains below 70%. No aggregate counts pooled across candidate cohorts, no model promotion, no new G5/G6 acceptance.
+
+## Follow-up: published subset versus article fleet
+
+The [independent field-data catalog](https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/#zhou2026) documents a manual OneDrive download of approximately 2.2 GB and reports three released vehicle identifiers, not the full 133-vehicle article cohort. At pinned catalog revision `0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a`, inspected [schema ](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a/fielddata/loaders/zhou2026_SCHEMA.md), [partition index](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a/fielddata/loaders/zhou2026_partitions.csv), [facts](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a/reports/facts/zhou2026.json) and [raw-audit aggregate output](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/0c17dfc1526c1cc8832127b17b0a60ac4cc41f2a/scripts/checks/source_audit/li2026_xie_schaeffer_zhou2026/out/zhou2026_audit_checks.txt). Recomputed counts from the 60 index records (60 unique paths):
+
+| Released alias | Parts | Indexed rows | Calendar extent (timezone unverified) |
+|---|---:|---:|---|
+| vehicle45 | 20 | 6,103,094 | 2019-05-09 to 2022-04-04 |
+| vehicle69 | 20 | 5,015,309 | 2019-05-09 to 2022-04-04 |
+| LFP01 | 20 | 5,118,176 | 2019-05-05 to 2023-12-12 |
+| Total | 60 | 16,236,579 | Not independent observations |
+
+The catalog attributes the first two aliases to NMC passenger cars, the third to an LFP bus. It reports no explicit fault onset field, undocumented sentinel semantics (including bus temperature 255), and cell replacements in service. Partitions overlap in calendar extent, so partition number is not a chronological holdout. These are third-party audit findings and a recomputation of its metadata, not a HealthCar raw-data replay. The raw OneDrive link is still inaccessible from the research browser; no data-specific license is established, and no raw samples or derived values were copied into HealthCar. The catalog identifies manual browser download as its supported acquisition method. Do not count the 133 article vehicles as released, infer faults from temperature sentinels, or treat cell positions as permanent identities. Battery A remains NO_ADMISSION; even if all 60 parts are acquired, dated outcomes, independent identity and permission remain separate requirements. Battery B proxy-only exploratory feasibility remains conditional.
