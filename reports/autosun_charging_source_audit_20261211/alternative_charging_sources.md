@@ -14,3 +14,7 @@ Actual first-file probe at pinned revision: data/0000.json blob b208e717dc8779d8
 - [Caltrans reliability study](https://doi.org/10.1177/03611981241244798): researchers received session records including end type and OCPP session IDs; publicly available linked within-session measurements not established.
 
 No dataset admission, model score, source modification, cross-network validation or P0.8/P0.9 closure. Existing Autosun sensitivity run 48747052824 remains independent of this screen.
+
+## Bolite full census protocol — registered
+
+Pinned revision inventory: 39 JSON files, 5,482,296 bytes. Full audit script frozen at d3a9ae55a613dc3ab4de6ee8761d5b9bf6aa1445 and workflow d896c5b5861d66c4e5246d10d86edac7c3f569b8. Recompute Git blob hashes and SHA-256 for each download, verify 720 records and field schemas, parse and align four arrays, measure duplicate/reversed sample clocks and conflicting same-clock values. Compare strict and exact-match collapsed prefix coverage at 5/10/15 min using first BMS timestamp as an unverified anchor, at least three distinct samples and <=120 s gap/staleness. Full-session finite guard is retrospective; results are descriptive feasibility, not causal deployment evidence. No raw data redistribution, labels, source modifications, or model fitting. Results pending.
