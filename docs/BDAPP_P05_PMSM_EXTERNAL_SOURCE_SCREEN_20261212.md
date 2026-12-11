@@ -14,3 +14,7 @@ Next: publisher metadata-only probe, no payload transfer. Verify license, exact 
 ## Executed publisher metadata probe
 
 [Run 48833700142](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833700142), job 150154631805: HTTP 200 on both publishers. KAIST three ZIP sizes 1770529702 / 2542593919 / 2660440511 bytes (6973564132 bytes total), SHA-256 pins available in log. ESTOGU API returned CC BY 4.0 but empty file list; no payload access established. Artifact 16548316850. No archive bytes checked in that run. Follow-up central-directory probe caps HTTP range bytes at 4 MiB per archive; rejects full-body responses, checks publisher metadata pins and does not extract waveforms. Full SHA-256 verification remains open.
+
+## First bounded archive inventory attempt
+
+[Run 48834075078](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48834075078), job 150155974175, failed: all three archives returned BadZipFile; zero central directories inspected. This does not prove publisher archives are corrupt: zipfile may mask transport errors. Retain failure evidence (artifact 16549972037), add explicit bounded header/tail HTTP diagnostics, reject full-body responses without reading their payloads. No raw measurements, physical identity or new evaluation verified.
