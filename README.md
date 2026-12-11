@@ -36,7 +36,7 @@ The [full replay guide](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) covers the five 
 
 | Find | Open |
 | --- | --- |
-| Academic defense | [Submission and rehearsal guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Pinned RC4](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Guided demo](product/DEFENSE_DEMO.md) · [Technical viva practice](docs/BDAPP_DEFENSE_TECHNICAL_VIVA_20261212.md) · [Verified offline kit](reports/defense_extracted_kit_acceptance_20261212.md) |
+| Academic defense | [Submission and rehearsal guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Pinned RC4](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Guided demo](product/DEFENSE_DEMO.md) · [Frozen research Q&A](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) · [Technical viva practice](docs/BDAPP_DEFENSE_TECHNICAL_VIVA_20261212.md) · [Verified offline kit](reports/defense_extracted_kit_acceptance_20261212.md) |
 | Research design and implementation | [Documentation index](docs/README.md) · [Master Plan](plans/00_master_plan.pdf) · [Task registry](plans/capability_registry.csv) · [Data and sources](data/README.md) · [Result contract](docs/COMPONENT_RESULT_API.md) · [Component runner](docs/COMPONENT_RUNNER.md) |
 | Web application | [Run locally](product/README.md) · [Public demo](https://healthcar-telemetry.onrender.com/) · [Latest public verification](reports/defense_final_public_readiness_20261212.md) |
 | Project history | [Archive index, branch inventory and artifacts](docs/archive/README.md) |
