@@ -18,6 +18,7 @@ def create_app(model_path, token, manifest_path=MANIFEST):
     if not isinstance(token, str) or len(token) < 32 or not token.isascii():
         raise ValueError('Private ASCII token of at least 32 characters required')
     bundle = load('thermal', model_path)
+    page = Path(__file__).with_name('private_thermal.html').read_bytes()
     manifest = json.loads(Path(manifest_path).read_text())
     if manifest['package_sha256'] != PACKAGE or manifest['session_fields'] != ['source_start', 'first_snapshot', 'last_snapshot']:
         raise ValueError('Unexpected research manifest')
@@ -31,6 +32,12 @@ def create_app(model_path, token, manifest_path=MANIFEST):
             start(status, [('Content-Type','application/json'),('Content-Length',str(len(body))),
                            ('Cache-Control','no-store'),('X-Content-Type-Options','nosniff')])
             return [body]
+        if env.get('PATH_INFO') == '/' and env.get('REQUEST_METHOD') == 'GET':
+            start('200 OK', [('Content-Type','text/html; charset=utf-8'),
+                             ('Content-Length',str(len(page))),('Cache-Control','no-store'),
+                             ('X-Content-Type-Options','nosniff'),('Referrer-Policy','no-referrer'),
+                             ('Content-Security-Policy', "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'")])
+            return [page]
         if env.get('PATH_INFO') != PATH:
             return reply('404 Not Found', {'error':'Not found'})
         auth = env.get('HTTP_AUTHORIZATION', '')
