@@ -1,0 +1,66 @@
+{
+  "execution": "local original archive, 2026-12-11",
+  "script_blob": "25a2a0859b2ce63e5b947741b031a82002dc38b4",
+  "local_script_blob": "25a2a0859b2ce63e5b947741b031a82002dc38b4",
+  "script_matches_local": true,
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "initial_attempt": {
+    "status": "FAILED",
+    "reason": "setting_epoch absolute tolerance 1e-9 s smaller than floating-point resolution at source epoch",
+    "nonzero_rows": 5,
+    "max_difference_s": 4.76837158203125e-7,
+    "ulp_s": 4.76837158203125e-7,
+    "final_epoch_tolerance_s": 0.000001,
+    "feature_tolerance": 1e-9
+  },
+  "result": {
+    "status": "PASS_SCOPED",
+    "package_sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "zip_crc_pass": true,
+    "devices": 4,
+    "sessions": 7,
+    "folds": 4,
+    "declared_role_overlap": 0,
+    "cohort_rows": 622,
+    "raw_rows": 694,
+    "A_predictions": 622,
+    "B_predictions": 526,
+    "B_causal_rows": 574,
+    "B_feature_count": 12,
+    "B_feature_values_checked": 6888,
+    "controller_values_checked": 3110,
+    "controller_age_min_s": 0.009658336639404297,
+    "controller_age_max_s": 59.85065793991089,
+    "target_pairs": 526,
+    "horizon_min_s": 48,
+    "horizon_max_s": 72,
+    "feature_max_errors": {
+      "setting_supplyVoltage": 0,
+      "setting_gateVoltage": 0,
+      "setting_switchingFrequency": 0,
+      "setting_dutyCycle": 0,
+      "setting_highTemp": 0,
+      "gate_q05": 0,
+      "gate_q95": 0,
+      "on_fraction": 0,
+      "vce_now": 0,
+      "vce_lag1": 0,
+      "vce_lag2": 0,
+      "slope_per_s": 9.84455572616838e-17,
+      "lag1_epoch": 0,
+      "lag2_epoch": 0
+    },
+    "target_max_errors": {
+      "target_epoch": 0,
+      "actual_horizon_s": 0,
+      "target_vce_on": 0
+    },
+    "serialized_model_fit_membership_attested": false,
+    "whole_ev_inverter_validation": false,
+    "model_retrained": false
+  }
+}
