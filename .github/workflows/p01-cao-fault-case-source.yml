@@ -18,7 +18,7 @@ jobs:
       - name: Acquire and inspect author figure source archive
         run: |
           python - <<'PY'
-          import hashlib,urllib.request,zipfile,json,os,io,re,datetime,shutil
+          import hashlib,urllib.request,zipfile,json,os,io,re,datetime,shutil,collections
           from pathlib import Path,PurePosixPath
           from openpyxl import load_workbook
           root=Path(os.environ['RUNNER_TEMP']); p=root/'source.zip'; errors=[]
@@ -70,7 +70,7 @@ jobs:
               entries=[]
               for x in files:
                   item=dict(name=x.filename,bytes=x.file_size)
-                  if x.filename.lower().endswith('.xlsx'):
+                  if x.filename=='Source_Data_Partial.xlsx':
                       assert x.file_size<=128*1024**2
                       work=root/'current-workbook.xlsx'
                       with z.open(x) as src,work.open('wb') as dst:shutil.copyfileobj(src,dst,1024*1024)
@@ -80,6 +80,8 @@ jobs:
                       sheets=[]
                       try:
                           for s in wb:
+                              if not (s.max_row and s.max_row<=1000 and s.max_column and s.max_column<=128):
+                                  continue
                               found=set(tags(s.title));date_cells=0;sample_nonempty=0;header_text_count=0
                               for row in s.iter_rows(min_row=1,max_row=min(s.max_row or 20,20),max_col=min(s.max_column or 256,256),values_only=True):
                                   for v in row:
@@ -89,17 +91,41 @@ jobs:
                                       elif isinstance(v,str):
                                           found.update(tags(v[:500]));header_text_count+=1
                                           if re.match(r'^20\d\d[-/]\d{1,2}[-/]\d{1,2}(?:[ T]|$)',v.strip()):date_cells+=1
-                              sheets.append(dict(sheet_index=len(sheets),rows=s.max_row,columns=s.max_column,
+                              # Sheet names and header cells are classified, not published verbatim.
+                              # Whole small table scan: only aggregate data types and semantic cues.
+                              cols=[collections.Counter() for _ in range(s.max_column)]
+                              distinct=[set() for _ in range(s.max_column)]
+                              all_hints=set();all_date_cells=0
+                              for row in s.iter_rows(values_only=True):
+                                  for j,v in enumerate(row):
+                                      if v is None:cols[j]['blank']+=1;continue
+                                      if isinstance(v,(datetime.datetime,datetime.date)):
+                                          cols[j]['calendar_typed']+=1;all_date_cells+=1
+                                      elif isinstance(v,bool):cols[j]['boolean']+=1
+                                      elif isinstance(v,(int,float)):
+                                          cols[j]['numeric']+=1
+                                          if v in (0,1):cols[j]['binary_numeric']+=1
+                                          if float(v).is_integer():cols[j]['integer_numeric']+=1
+                                          distinct[j].add(v)
+                                      elif isinstance(v,str):
+                                          cols[j]['text']+=1;all_hints.update(tags(v[:500]))
+                                          if re.match(r'^20\d\d[-/]\d{1,2}[-/]\d{1,2}(?:[ T]|$)',v.strip()):all_date_cells+=1
+                                          distinct[j].add(v)
+                                      else:cols[j]['other']+=1
+                              fig=re.search(r'fig(?:ure)?[.\s]*s?\d+[a-z]?',s.title,re.I)
+                              sheets.append(dict(sheet_index=wb.sheetnames.index(s.title),figure_reference=fig.group(0) if fig else None,rows=s.max_row,columns=s.max_column,
+                                  full_small_table_hints=sorted(all_hints),full_small_table_calendar_like_cells=all_date_cells,
+                                  column_summary=[dict(index=j,types=dict(col),distinct_numeric_or_text_count=len(distinct[j])) for j,col in enumerate(cols)],
                                   semantic_hints=sorted(found),sample_nonempty_cells=sample_nonempty,sample_text_cells=header_text_count,
                                   sample_calendar_like_cells=date_cells))
                           item['sheet_scan']=sheets
                       finally:
                           wb.close();work.unlink()
                   entries.append(item)
-          result=dict(source_url=url,transport_sha256=transport_sha,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',scan_scope='first 20 rows and up to 256 columns per sheet; semantic hints only; not proof of absence or identity',raw_values_published=False,vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
+          result=dict(source_url=url,transport_sha256=transport_sha,download_failures=errors,bytes=size,sha256=h.hexdigest(),crc_pass=True,entries=entries,source_scope='author figure source data; not raw cohort or independent repair records',scan_scope='full small tables (<=1000 rows and <=128 columns) in Source_Data_Partial.xlsx; aggregate type and semantic clues only; no raw cells or individual outcomes published',raw_values_published=False,vehicle_linkage_verified=False,field_cohort_admitted=False,model_scored=False)
           (root/'receipt.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: cao-fault-case-source-inventory
+          name: cao-fault-case-small-table-audit
           path: ${{ runner.temp }}/receipt.json
