@@ -1,0 +1,66 @@
+{
+  "status": "QAS_FULL_ARCHIVE_NUMERIC_CENSUS",
+  "archive": "QAS_4.zip",
+  "archive_identity": {
+    "bytes": 5949401675,
+    "md5": "d138ef98e2fb77c12afc88a6043e3be8",
+    "sha256": "d87bd0c87d1a75d0a9b50b3bc5c7bfd8f6222f7a146e284a306f564bf4391ef1",
+    "publisher_md5_verified": true
+  },
+  "expected_groups": 70,
+  "decoded_groups": 70,
+  "member_crc_verified_count": 70,
+  "blocked_groups": 0,
+  "blocked_reasons": {},
+  "aggregate_qc": {
+    "rows": 2446911,
+    "finite_cell_rows": 2446911,
+    "voltage_screen_rows": 2446911,
+    "below_2V_rows": 0,
+    "current_screen_rows": 2079711,
+    "soc_screen_rows": 2446911,
+    "temp_screen_rows": 2446911,
+    "joint_descriptive_rows": 2079711
+  },
+  "signals": {
+    "voltage": {
+      "values": 269160210,
+      "finite": 269160210,
+      "minimum": 2.706,
+      "maximum": 3.649
+    },
+    "temperature_scalar": {
+      "values": 2446911,
+      "finite": 2446911,
+      "minimum": -1,
+      "maximum": 45
+    },
+    "soc_fraction": {
+      "values": 2446911,
+      "finite": 2446911,
+      "minimum": 0.01,
+      "maximum": 1
+    },
+    "current_native": {
+      "values": 2446911,
+      "finite": 2446911,
+      "minimum": -1007.3,
+      "maximum": 300
+    }
+  },
+  "serialized_device_counts": {
+    "cuda:0": 70
+  },
+  "ordered_member_digest_set_sha256": "a9599d481d4540a8ba3e606e6505e26aa04efe57d3df5950e8049801ed030ba5",
+  "labels_opened": false,
+  "pickle_executed": false,
+  "model_scored": false,
+  "physical_independence_verified": false,
+  "original_clock_available": false,
+  "temperature_extrema_available": false,
+  "channel_mapping_verified": false,
+  "workflow_run_id": 48728041973,
+  "job_id": 149790304371,
+  "executed_commit": "becb322d695bf12d3967c12c38cfd1b8a31ac9fe",
+  "evidence_source": "actual hosted job stdout"
+}
