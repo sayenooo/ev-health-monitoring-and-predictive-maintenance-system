@@ -1,0 +1,20 @@
+name: P0.7 McMaster thermal payload inventory
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_mcmaster_thermal_payload.py'
+      - '.github/workflows/p07-mcmaster-thermal-payload.yml'
+permissions:
+  contents: read
+jobs:
+  payload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_mcmaster_thermal_payload.py
