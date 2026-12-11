@@ -1,0 +1,3105 @@
+{
+  "run": 48741749237,
+  "job": 149835416077,
+  "revision": "da1c9802ad4e768fc59a3855c42a9bb49af4dd33",
+  "result": {
+    "scope": "prospective isolated fit, refit and prediction receipts only; historical model choices fixed, no actual calibration threshold selection or test scoring",
+    "task_cards_sha256": "865c66b13b2d28fc0adf97e26d766a504bbc00b3ccc459124debe206456e79b0",
+    "historical_selection_sha256": {
+      "A": "c9d9e0386e88df93d1fa08b45f77d87435d56abb9ea47706948dec2f5f664fc9",
+      "B": "dbc5d20c7c89e942a36be90bde1f847e821b9b0b20e7596d8758a5f8ec7d10c8"
+    },
+    "receipts": [
+      {
+        "run_id": "Motor-A-1-currents",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-currents-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 318,
+              "groups": [
+                "K005",
+                "K006",
+                "KA16",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "cc888f8c825710a54b2e47839250d8f307b8c3c02c32babe9c11e8aee3219aa1",
+              "features_sha256": "2f90e05c388a07763ebc6c3f86482f6ae88ef7a310752045c2b28b5f7ae9fa56",
+              "target_sha256": "57f81405faab746c206d9d2115ae94084120a322413ecd8e829c5db921d8d128",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "6c667cc36960ce440148b5ff1578afe70657f5b5f95d5d7f0eace59dfdc2c931",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "afae3a0c73c6486802daaff659f69bd8495b4c325856fc2f6c449a01e6032a27",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 160,
+              "groups": [
+                "K003",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "d552ed416cba097ef71f09b4a69e5079733f1fab9cd2244edc8a541cda37ae84",
+              "features_sha256": "e5e0df60b7629ff9400669f9c5fc6867a262561f7aaa7b53a842676568be064f",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "6c52b42758b85dc55d110679e5c8239db6dd09e0d1acf87afd07b8d3e62bb5d7",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "0e5df80aaae065828d560db66646c5cb58cc5fc41c459780d0534459595e92ae",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-currents-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K003",
+                "K005",
+                "K006",
+                "KA16",
+                "KI04",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "d0c95ed7081b9eabcde719b24ed65b5a962cd8b907c5bc127eba73c2e09ec60a",
+              "features_sha256": "522a4d65c13ba25c567fba180da7f26b6bf26334aca6524b1aba9f401a087580",
+              "target_sha256": "7cfaad56eacf3967277d2d75ce0c9c9eb14d40b5423edcdacb47214f5acfd484",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "6c667cc36960ce440148b5ff1578afe70657f5b5f95d5d7f0eace59dfdc2c931",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "afae3a0c73c6486802daaff659f69bd8495b4c325856fc2f6c449a01e6032a27",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "9911a26b22aaabdf8ca4686fac8f34e34c94bb42d14bd6a45f7f838cad49ead3",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "36c1b2be1ae784d7e2a4f6bf36b6e2067e4f4f0f8c05ad7142f57825e4d5f46d",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-1-vibration",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-vibration-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 318,
+              "groups": [
+                "K005",
+                "K006",
+                "KA16",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "cc888f8c825710a54b2e47839250d8f307b8c3c02c32babe9c11e8aee3219aa1",
+              "features_sha256": "d732b11d71a8f4266d0f9f0df135ca9e16df6a934035e2c5ef55c64471881292",
+              "target_sha256": "57f81405faab746c206d9d2115ae94084120a322413ecd8e829c5db921d8d128",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "7b3d19083b7aea683963678bc23b8dde7c5833c345ce9d0d40f2e6aaeb23271f",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "ab3ca0c1999114198a2d9ed4478b097a710beedce4697c6506d978cc2d743fed",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 160,
+              "groups": [
+                "K003",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "d552ed416cba097ef71f09b4a69e5079733f1fab9cd2244edc8a541cda37ae84",
+              "features_sha256": "71e64f703786a8e2f51bfd7992325d85cdcdc4a1cba23ea5feae1570f54473e6",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "6269c2915a0f6a232633a8bd80b79ccb6c1432016c83b8133ef0b235123755bb",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "26c6101be1208bc8d36aaf3b092f5d304c7755c59b06079f10e52a3138617e2f",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-vibration-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K003",
+                "K005",
+                "K006",
+                "KA16",
+                "KI04",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "d0c95ed7081b9eabcde719b24ed65b5a962cd8b907c5bc127eba73c2e09ec60a",
+              "features_sha256": "6d9dfb51985be67065f222b8376a4a35b16ae88ab9f155d91b7f92b0ccf562cb",
+              "target_sha256": "7cfaad56eacf3967277d2d75ce0c9c9eb14d40b5423edcdacb47214f5acfd484",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "7b3d19083b7aea683963678bc23b8dde7c5833c345ce9d0d40f2e6aaeb23271f",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "ab3ca0c1999114198a2d9ed4478b097a710beedce4697c6506d978cc2d743fed",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "4faefcf1b26df61cfd852972f7793100983dfdb27047fb99b373fc31541928f1",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "30622d78450a4cd30fcc1c940b02ff5fad348b532c4637e8b358aca12d298ac8",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-1-fusion",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-fusion-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 318,
+              "groups": [
+                "K005",
+                "K006",
+                "KA16",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "cc888f8c825710a54b2e47839250d8f307b8c3c02c32babe9c11e8aee3219aa1",
+              "features_sha256": "7eb536dc76099b5be26bd65f1633d3aae0c7c78631a9e780be4d87d0ed937972",
+              "target_sha256": "57f81405faab746c206d9d2115ae94084120a322413ecd8e829c5db921d8d128",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "e56dc24142fc9166c3b939e43bb4cf3d725322139928bd41e41964bdbc08f214",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "7e5076d95ec9940220d0af9b0a543e4ca5964cd30533d0ce88b0ed2be58b91fa",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 160,
+              "groups": [
+                "K003",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "d552ed416cba097ef71f09b4a69e5079733f1fab9cd2244edc8a541cda37ae84",
+              "features_sha256": "8a09a18796c79265aa8b1d19ad7e64fb8750d4283c3e4e4a3f819e0e2794ad94",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "ca364e829aa89726a242c22b6c7b55ec32d63b3882528651ae12dd5a6b084e95",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "9ba76857cfbd1fd56453cc557fdc5563e9546b7a4ec018154f4ffa9a45060682",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-1-fusion-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K003",
+                "K005",
+                "K006",
+                "KA16",
+                "KI04",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "d0c95ed7081b9eabcde719b24ed65b5a962cd8b907c5bc127eba73c2e09ec60a",
+              "features_sha256": "04342f70f7115fd9fec403e8cd2cad3eabf7cf58e313a04600fb3d1987559c97",
+              "target_sha256": "7cfaad56eacf3967277d2d75ce0c9c9eb14d40b5423edcdacb47214f5acfd484",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 160,
+              "groups": [
+                "K004",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "81082a77e2b80949af25e67cc7079373000ddbb4627c6aec2939b015958d34da",
+              "features_sha256": "e56dc24142fc9166c3b939e43bb4cf3d725322139928bd41e41964bdbc08f214",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "7e5076d95ec9940220d0af9b0a543e4ca5964cd30533d0ce88b0ed2be58b91fa",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "40e09d0d9f330870fe21232095c33f7d42ea67a5741bd80863b934b710bbfe28",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "f1d0c1b27dd80ea186d4f26ee39a8b0e1bf79f6f81eb1c145e0dc01889211558",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-2-currents",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-2-currents-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "afae3a0c73c6486802daaff659f69bd8495b4c325856fc2f6c449a01e6032a27",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 159,
+              "groups": [
+                "K006",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "145153a1b280ad2f5f247e622d0e6a9be4fed9dac1099008457b9e185a0ffdb1",
+              "features_sha256": "d9d64ca463436aaf5e5dc61d78a6b37c1f791af65d565a09b5ab66d83b8c1532",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "e369305e5e02befa3b6010e12da3c6de40922d78ed59d0cd3406aa8ea99aec09",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 160,
+              "groups": [
+                "K005",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "f661adbda065503e8ace84190975f63c34858d971c14e37139f3cb4de57255cb",
+              "features_sha256": "885f78f73b9b716ef37d564642171e18512a86ef921aeca0d53affa5bb12a7d6",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "b873b032502fa5b115fb7041ac8c89e0e35ab72b9a8af544f8c4b3207f25099d",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "d8aa5209284fc8865643d2971c5274246b82f259ad46dfb18d6dd1b81d8eaafa",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-2-currents-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 474,
+              "groups": [
+                "K001",
+                "K002",
+                "K005",
+                "KA04",
+                "KA15",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "4cff80e2c7351e84f0054f975d70aeaab0791fb00609bb5e395d3f963fd4e24f",
+              "features_sha256": "1fe30fcc79031e2d78edc4e422c82e975275fb3359a3a5d3e800dd393c6ff3b3",
+              "target_sha256": "8f04cdad29396547bdb529fb954bdf7fef8764c16a106f0435e80a851a665e2a",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 159,
+              "groups": [
+                "K006",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "145153a1b280ad2f5f247e622d0e6a9be4fed9dac1099008457b9e185a0ffdb1",
+              "features_sha256": "d9d64ca463436aaf5e5dc61d78a6b37c1f791af65d565a09b5ab66d83b8c1532",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "e369305e5e02befa3b6010e12da3c6de40922d78ed59d0cd3406aa8ea99aec09",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "f632925b1d757987b974811c40619dcf0b9799cc585cbd616e740f5704623f2a",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "a572ee865f0bab2b15a3d17b4eafe190b1e07844cea04c6faf0fc7901ea757f0",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-2-vibration",
+        "historical_selected_model": "random_forest",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-2-vibration-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestClassifier",
+          "roles": {
+            "fit": {
+              "rows": 314,
+              "groups": [
+                "K001",
+                "K002",
+                "KA04",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "f91fc884dfd29305993bc52d84a127a4e3cdd0b29bfc5b9c25753fad82ee4430",
+              "features_sha256": "ab3ca0c1999114198a2d9ed4478b097a710beedce4697c6506d978cc2d743fed",
+              "target_sha256": "a2714446f1a40a0d5ba1371863849212c90b2f7fecb0bfe34a268f51c1771cbc",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 159,
+              "groups": [
+                "K006",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "145153a1b280ad2f5f247e622d0e6a9be4fed9dac1099008457b9e185a0ffdb1",
+              "features_sha256": "dfd68028e2733a2efae8ffd02260296f19c25b2cd1cd4fc423766600758243f2",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "a2d23f68316ed4c2667e9747f5fee7728cb009a1f275bdc7a1384a50a8bce585",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 160,
+              "groups": [
+                "K005",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "f661adbda065503e8ace84190975f63c34858d971c14e37139f3cb4de57255cb",
+              "features_sha256": "5cae35e9a43b9d82da2c5a7ecdc88ea35f4e2c3bab5512116dc9d2239f15aee6",
+              "target_sha256": "a4502a129a5bc18e9566bc1bce6982d6092e6c10d2ddded137efc1635f6af7e1",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "5976a8904d89fddae6eb6b9969edf7bb4fedf459510acd4d665c94194a82b1ca",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "39f4988ddf4d743370d4b06b7d97f7d56fb1ceeb2ba7555a970c8a4b8a4531de",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-2-vibration-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestClassifier",
+          "roles": {
+            "fit": {
+              "rows": 474,
+              "groups": [
+                "K001",
+                "K002",
+                "K005",
+                "KA04",
+                "KA15",
+                "KI14"
+              ],
+              "ordered_keys_sha256": "4cff80e2c7351e84f0054f975d70aeaab0791fb00609bb5e395d3f963fd4e24f",
+              "features_sha256": "a1f6b4d925c78d338ab1fe6b2e5b0b7d5d93339fc8788daece2cd69d6b5aa74d",
+              "target_sha256": "8f04cdad29396547bdb529fb954bdf7fef8764c16a106f0435e80a851a665e2a",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 159,
+              "groups": [
+                "K006",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "145153a1b280ad2f5f247e622d0e6a9be4fed9dac1099008457b9e185a0ffdb1",
+              "features_sha256": "dfd68028e2733a2efae8ffd02260296f19c25b2cd1cd4fc423766600758243f2",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "a2d23f68316ed4c2667e9747f5fee7728cb009a1f275bdc7a1384a50a8bce585",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "388c66ca5aa4449d1d18e7c9c1352fe8a25f999b01827e4a3ef1875585296cea",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "2a4329b934a68b6a3c7fd288301b9a8a9465effc08dcc24b5d43cf3ada91bc31",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-3-currents",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-currents-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "e369305e5e02befa3b6010e12da3c6de40922d78ed59d0cd3406aa8ea99aec09",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "fb7d90923da9e6f3db389e71fe5dc00ca84c4072ac2d0e1ffd5af25dd71eb3e9",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "89d9e4ea94ce882fdaaaa1f8cdf3cd44a31249f9b0fd1f40ee7bba3eeddb207e",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 159,
+              "groups": [
+                "K001",
+                "KA04"
+              ],
+              "ordered_keys_sha256": "814b4a8fc12bdd217a36e31bce500cba88c4626e9b8c1a4a3475ef36570ac1fd",
+              "features_sha256": "aff3e460219acc63983931b1e6e832c47d0ce1bdeb73c4d37df3063a51227ad9",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "037505c0be46d4e25f94d57aec890222d1943e5662c6d996607ea955f4e666e0",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "4f0b8c1e61430dd7626df1489e26be46814ad6d5a3b5e7ed4f1556054967835d",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-currents-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K001",
+                "K003",
+                "K004",
+                "KA04",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "186e7159a90e22ee7961b5181873e6b04db716ff556df86c24124924ef3c346e",
+              "features_sha256": "01fc2af2e7fb4b2c572727a81a9b153fbcd4a4ef32d90df886d41e28ef0d1025",
+              "target_sha256": "7799d4ca5234337435558802a0296b614bba778f11cac178b7561c34c0be0881",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "fb7d90923da9e6f3db389e71fe5dc00ca84c4072ac2d0e1ffd5af25dd71eb3e9",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "89d9e4ea94ce882fdaaaa1f8cdf3cd44a31249f9b0fd1f40ee7bba3eeddb207e",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "e1aea85448be65603bb2f0eb3d5e5f901ded76680f8ff90ca78244f97646c704",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "2a86f5b4a0dc983f6a55cf5b7c1427054091f7e329c4b09a61af64a1ec0c5933",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-3-vibration",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-vibration-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "a2d23f68316ed4c2667e9747f5fee7728cb009a1f275bdc7a1384a50a8bce585",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "c8c6b7ccdd6c101d9a6e6146beb379e60f3db0af13d2bde167c551df4e935341",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "46e2bb92d80079668082e6da4d19f66d71453e00af4154a7ce77202799bba010",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 159,
+              "groups": [
+                "K001",
+                "KA04"
+              ],
+              "ordered_keys_sha256": "814b4a8fc12bdd217a36e31bce500cba88c4626e9b8c1a4a3475ef36570ac1fd",
+              "features_sha256": "0f70e53ca332b100d42a66fefa49ebe91f70b8f3e1964e29647af78b8c014944",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "9ae6084111b956d4c1ba255ede65c23233f2b6164dd45ea1a7c24c06fe03da8c",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "9be9208dd4a9908baa3087f533068ca9d0add9b6a5fc0b42ad91b3ad64540742",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-vibration-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K001",
+                "K003",
+                "K004",
+                "KA04",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "186e7159a90e22ee7961b5181873e6b04db716ff556df86c24124924ef3c346e",
+              "features_sha256": "c399c47e503d7a06fc1c7e717c5044e3a465e5a561b53779cc320a57298633a0",
+              "target_sha256": "7799d4ca5234337435558802a0296b614bba778f11cac178b7561c34c0be0881",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "c8c6b7ccdd6c101d9a6e6146beb379e60f3db0af13d2bde167c551df4e935341",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "46e2bb92d80079668082e6da4d19f66d71453e00af4154a7ce77202799bba010",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "bad4dc355304bdcd1e9a895c90a7b11250a005b3eedf26003b5635c626044870",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "7f47fa8d26e56d3dd78231a76d76edd71173f2aca11de3f9876fcbf6fe8efba7",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-A-3-fusion",
+        "historical_selected_model": "logistic",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-fusion-initial",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 319,
+              "groups": [
+                "K003",
+                "K004",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "43ad42c5590dd0f334414554cc94c414b89c7ae99ba37f02f4ed3a85c9c44a6e",
+              "features_sha256": "e27a925b6852a60169b966cd46423e10332c7d061fc6078d19b352a3dd6f074a",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "ead6ea8f4ca9aa56b0908f1c1be4bfe53cba85c6a22ab24c37d2d4bf1d0bf92c",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "698bd7141a786cff0636be63a527d78544ef85c6d3a09d88356c0d6b668f995c",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 159,
+              "groups": [
+                "K001",
+                "KA04"
+              ],
+              "ordered_keys_sha256": "814b4a8fc12bdd217a36e31bce500cba88c4626e9b8c1a4a3475ef36570ac1fd",
+              "features_sha256": "b0817a0e91bab59ec1da773c8d9282fcd1b7d0cc602be30df811a25bb0509e87",
+              "target_sha256": "64900af60f8dee82c9363d9564cd3a9ff55185ee2b0ac402d239bc7bc119c6b8",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "1297a43a358f8417b3dc89d741cd51763bf0711142de45263a9776444c7150f8",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "b6e26d3b7be94fc83c68df5210620f2c746cdb1a3449bd8354bd4f5be0a1570a",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-A-3-fusion-refit",
+          "source_sha256": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 478,
+              "groups": [
+                "K001",
+                "K003",
+                "K004",
+                "KA04",
+                "KA16",
+                "KI04"
+              ],
+              "ordered_keys_sha256": "186e7159a90e22ee7961b5181873e6b04db716ff556df86c24124924ef3c346e",
+              "features_sha256": "d12f48bb67aba3bbc461349d32955eda1f2aa652fd9d52a482e97599ba690f59",
+              "target_sha256": "7799d4ca5234337435558802a0296b614bba778f11cac178b7561c34c0be0881",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 155,
+              "groups": [
+                "K002",
+                "KA15"
+              ],
+              "ordered_keys_sha256": "82da04be360e36083914ffe4dc878504119ba61ab0865dd6e44d1d2788766b2b",
+              "features_sha256": "ead6ea8f4ca9aa56b0908f1c1be4bfe53cba85c6a22ab24c37d2d4bf1d0bf92c",
+              "target_sha256": "e30649aa89c3dbe0c3ea15c7c9a984fac5ab5d10dbe62af5dbadc0e00fb74273",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 319,
+              "groups": [
+                "K005",
+                "K006",
+                "KI14",
+                "KI16"
+              ],
+              "ordered_keys_sha256": "f4f7c8f3d983a69e2bbb5b961110cc34cc90ba5fbad4eb8be370f0d58a6b2eda",
+              "features_sha256": "698bd7141a786cff0636be63a527d78544ef85c6d3a09d88356c0d6b668f995c",
+              "target_sha256": "d67c660831ba48211102f7864279f9a42180ebce1d3bcd5d631b163cd94f3f1c",
+              "feature_columns": [
+                "phase_current_1_centered_rms",
+                "phase_current_1_kurtosis",
+                "phase_current_1_crest_factor",
+                "phase_current_1_band_0_1000_fraction",
+                "phase_current_1_band_1000_5000_fraction",
+                "phase_current_1_band_5000_20000_fraction",
+                "phase_current_2_centered_rms",
+                "phase_current_2_kurtosis",
+                "phase_current_2_crest_factor",
+                "phase_current_2_band_0_1000_fraction",
+                "phase_current_2_band_1000_5000_fraction",
+                "phase_current_2_band_5000_20000_fraction",
+                "vibration_1_centered_rms",
+                "vibration_1_kurtosis",
+                "vibration_1_crest_factor",
+                "vibration_1_band_0_1000_fraction",
+                "vibration_1_band_1000_5000_fraction",
+                "vibration_1_band_5000_20000_fraction",
+                "nominal_rpm",
+                "nominal_torque_nm",
+                "nominal_force_n"
+              ],
+              "target_column": "label",
+              "key_columns": [
+                "bearing_id",
+                "source_member"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "db47a87c40edb2a5af9e6995b92c787e957977c95c7c98382143dd79b5a7b562",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "55441c54afe7b460701e27477a26263631d06e3e52d1787563572bb0fd95b4aa",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-B-2",
+        "historical_selected_model": "ridge",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-2-initial",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 4115,
+              "groups": [
+                "Bearing1_1",
+                "Bearing2_1",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "2f257df12bea65fdd139a2e8b9eba7292c742075aafbcc640c9acb247e3af55f",
+              "features_sha256": "9236e180f801c366705181fffd6857af4ed3158973defc11842e3d14b26b392f",
+              "target_sha256": "e4ddf9731232fcbb3828a4c31a7e783145abff8a501b7eb11f37d9f58a0b55dd",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 836,
+              "groups": [
+                "Bearing1_2"
+              ],
+              "ordered_keys_sha256": "be6d1792c4aa6aff2474a01c706df29fb0a7b0ab1c9dee00455796cc60b201eb",
+              "features_sha256": "a2a393fab6834f6a9411af84fc358c6c3b6910991cf621192f86155e4f394e40",
+              "target_sha256": "0fd6bdd9f08c9cb805c0bc6bfca70737c8c56b1323a40a09501dfd3e8d7c6e96",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 762,
+              "groups": [
+                "Bearing2_2"
+              ],
+              "ordered_keys_sha256": "06b17a6c50856c37aa23c8e2fabb2cf334b3f79289a7ed64e7afe6ad61894df2",
+              "features_sha256": "970c089564fe6de7abc0848d392569b5c8bcb024d430993ac15d47a55ae14322",
+              "target_sha256": "d743ffe2535d76bb76921474e09c7bc8ec19554101ac7eeb481b26b9154830ef",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "8b01de115a0efcf89ff499c18de665bbf9c2c83f499b8968b94f12c33b75231d",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "6fc597a7d9cacb7f9fd094aeaab381d8db174596f4e65b42e7f3cc18e2bda0d2",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-2-refit",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.pipeline.Pipeline",
+          "roles": {
+            "fit": {
+              "rows": 4877,
+              "groups": [
+                "Bearing1_1",
+                "Bearing2_1",
+                "Bearing2_2",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "1907d6325cfd2f964ce23d6dd547850eee00494449181bd591b06b5b5565abf3",
+              "features_sha256": "795fdfbbd233f576f786ea05740c9d196adca1e35480f2dd8172c7c00e9d94bd",
+              "target_sha256": "b6e638832c9dcfcf421b5455f9c0d53b1104c6b4df2b123ce626a92f117ad062",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 836,
+              "groups": [
+                "Bearing1_2"
+              ],
+              "ordered_keys_sha256": "be6d1792c4aa6aff2474a01c706df29fb0a7b0ab1c9dee00455796cc60b201eb",
+              "features_sha256": "a2a393fab6834f6a9411af84fc358c6c3b6910991cf621192f86155e4f394e40",
+              "target_sha256": "0fd6bdd9f08c9cb805c0bc6bfca70737c8c56b1323a40a09501dfd3e8d7c6e96",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "472f3996d8f81d8cc2cc1ed5334bb24d7b62bb93635776f81ac2e309302797cd",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "3aa87fd55cd14fa4c4ab61f4fdf88e2f7a4cfe6f9fdec6df5de48daabc33a8c4",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-B-4",
+        "historical_selected_model": "random_forest",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-4-initial",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestRegressor",
+          "roles": {
+            "fit": {
+              "rows": 4115,
+              "groups": [
+                "Bearing1_1",
+                "Bearing2_1",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "2f257df12bea65fdd139a2e8b9eba7292c742075aafbcc640c9acb247e3af55f",
+              "features_sha256": "9236e180f801c366705181fffd6857af4ed3158973defc11842e3d14b26b392f",
+              "target_sha256": "e4ddf9731232fcbb3828a4c31a7e783145abff8a501b7eb11f37d9f58a0b55dd",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 762,
+              "groups": [
+                "Bearing2_2"
+              ],
+              "ordered_keys_sha256": "06b17a6c50856c37aa23c8e2fabb2cf334b3f79289a7ed64e7afe6ad61894df2",
+              "features_sha256": "970c089564fe6de7abc0848d392569b5c8bcb024d430993ac15d47a55ae14322",
+              "target_sha256": "d743ffe2535d76bb76921474e09c7bc8ec19554101ac7eeb481b26b9154830ef",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 836,
+              "groups": [
+                "Bearing1_2"
+              ],
+              "ordered_keys_sha256": "be6d1792c4aa6aff2474a01c706df29fb0a7b0ab1c9dee00455796cc60b201eb",
+              "features_sha256": "a2a393fab6834f6a9411af84fc358c6c3b6910991cf621192f86155e4f394e40",
+              "target_sha256": "0fd6bdd9f08c9cb805c0bc6bfca70737c8c56b1323a40a09501dfd3e8d7c6e96",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "4eeb85b497d3fe61be465360d87854f4b2aee84aec9f304a997c3d0122d3eb58",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "6b5513d8972ce0a6a90a43465074a7fd8298ded3fda426476cf40e2120b95fe1",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-4-refit",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestRegressor",
+          "roles": {
+            "fit": {
+              "rows": 4951,
+              "groups": [
+                "Bearing1_1",
+                "Bearing1_2",
+                "Bearing2_1",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "8787b94754cf9738ffb674f5de2872b1c5d6147498e2b9ecc4ca9e4dc07cb957",
+              "features_sha256": "6685bbc437a7a3cf1aecbd1a32257742f6eadd16b6fdae4cdc6d40815fe0a4e7",
+              "target_sha256": "bfdf5d0e1e888a214d77751acd607ed6febc28fe10fb1e11b26f913100c5e238",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 762,
+              "groups": [
+                "Bearing2_2"
+              ],
+              "ordered_keys_sha256": "06b17a6c50856c37aa23c8e2fabb2cf334b3f79289a7ed64e7afe6ad61894df2",
+              "features_sha256": "970c089564fe6de7abc0848d392569b5c8bcb024d430993ac15d47a55ae14322",
+              "target_sha256": "d743ffe2535d76bb76921474e09c7bc8ec19554101ac7eeb481b26b9154830ef",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "60f7b5d0fdaeb22e0eb0e0f54bd5cafe10c51b3da368a7e9f7b276632dd9dfb2",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "e09e6debfc265f5fc9c50fa6d382fb36270bfb7b683dcee97cbe4f0f45c1b8c1",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      },
+      {
+        "run_id": "Motor-B-6",
+        "historical_selected_model": "random_forest",
+        "initial_fit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-6-initial",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestRegressor",
+          "roles": {
+            "fit": {
+              "rows": 4115,
+              "groups": [
+                "Bearing1_1",
+                "Bearing2_1",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "2f257df12bea65fdd139a2e8b9eba7292c742075aafbcc640c9acb247e3af55f",
+              "features_sha256": "9236e180f801c366705181fffd6857af4ed3158973defc11842e3d14b26b392f",
+              "target_sha256": "e4ddf9731232fcbb3828a4c31a7e783145abff8a501b7eb11f37d9f58a0b55dd",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 762,
+              "groups": [
+                "Bearing2_2"
+              ],
+              "ordered_keys_sha256": "06b17a6c50856c37aa23c8e2fabb2cf334b3f79289a7ed64e7afe6ad61894df2",
+              "features_sha256": "970c089564fe6de7abc0848d392569b5c8bcb024d430993ac15d47a55ae14322",
+              "target_sha256": "d743ffe2535d76bb76921474e09c7bc8ec19554101ac7eeb481b26b9154830ef",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "tuning": {
+              "rows": 836,
+              "groups": [
+                "Bearing1_2"
+              ],
+              "ordered_keys_sha256": "be6d1792c4aa6aff2474a01c706df29fb0a7b0ab1c9dee00455796cc60b201eb",
+              "features_sha256": "a2a393fab6834f6a9411af84fc358c6c3b6910991cf621192f86155e4f394e40",
+              "target_sha256": "0fd6bdd9f08c9cb805c0bc6bfca70737c8c56b1323a40a09501dfd3e8d7c6e96",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "4eeb85b497d3fe61be465360d87854f4b2aee84aec9f304a997c3d0122d3eb58",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "tuning_prediction_sha256": "6b5513d8972ce0a6a90a43465074a7fd8298ded3fda426476cf40e2120b95fe1",
+        "final_refit": {
+          "schema": "healthcar.fit-receipt.v1",
+          "run_id": "Motor-B-6-refit",
+          "source_sha256": "f35ab5bdaf39f18484bb3d1a432d0baa373d286a22fe533307c43c3af36d3a2d",
+          "estimator_class": "sklearn.ensemble._forest.RandomForestRegressor",
+          "roles": {
+            "fit": {
+              "rows": 4951,
+              "groups": [
+                "Bearing1_1",
+                "Bearing1_2",
+                "Bearing2_1",
+                "Bearing3_1"
+              ],
+              "ordered_keys_sha256": "8787b94754cf9738ffb674f5de2872b1c5d6147498e2b9ecc4ca9e4dc07cb957",
+              "features_sha256": "6685bbc437a7a3cf1aecbd1a32257742f6eadd16b6fdae4cdc6d40815fe0a4e7",
+              "target_sha256": "bfdf5d0e1e888a214d77751acd607ed6febc28fe10fb1e11b26f913100c5e238",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "calibration": {
+              "rows": 762,
+              "groups": [
+                "Bearing2_2"
+              ],
+              "ordered_keys_sha256": "06b17a6c50856c37aa23c8e2fabb2cf334b3f79289a7ed64e7afe6ad61894df2",
+              "features_sha256": "970c089564fe6de7abc0848d392569b5c8bcb024d430993ac15d47a55ae14322",
+              "target_sha256": "d743ffe2535d76bb76921474e09c7bc8ec19554101ac7eeb481b26b9154830ef",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            },
+            "test": {
+              "rows": 1602,
+              "groups": [
+                "Bearing3_2"
+              ],
+              "ordered_keys_sha256": "51b769c0d075f8e7c9bc91b6c2d1084e86fc80b0de06d1d2917006a43235e71d",
+              "features_sha256": "e581e405c6fe85991c2687fc46bb7f12e96e0f05367ec323b0b036f9f2ec146a",
+              "target_sha256": "7e228ce02be545cf9a4cc95af41b161c69255d127e5074c62b22d5c4cbfb17de",
+              "feature_columns": [
+                "horizontal_centered_rms",
+                "vertical_centered_rms",
+                "horizontal_kurtosis",
+                "vertical_kurtosis",
+                "horizontal_crest_factor",
+                "vertical_crest_factor",
+                "horizontal_log_rms_lag1",
+                "horizontal_log_rms_lag3",
+                "horizontal_log_rms_lag5",
+                "vertical_log_rms_lag1",
+                "vertical_log_rms_lag3",
+                "vertical_log_rms_lag5",
+                "horizontal_log_rms_slope50s",
+                "vertical_log_rms_slope50s",
+                "horizontal_log_rms_std6",
+                "vertical_log_rms_std6",
+                "rpm",
+                "force_n"
+              ],
+              "target_column": "target_log_rms",
+              "key_columns": [
+                "bearing_id",
+                "elapsed_s"
+              ],
+              "numeric_encoding": "little-endian float64, contiguous row-major"
+            }
+          },
+          "group_overlap": false,
+          "model_artifact_sha256": "60f7b5d0fdaeb22e0eb0e0f54bd5cafe10c51b3da368a7e9f7b276632dd9dfb2",
+          "actual_fit_invoked": true,
+          "historical_fit_attested": false,
+          "physical_identity_verified": false,
+          "scientific_acceptance": false,
+          "deployment_authorized": false
+        },
+        "calibration_prediction_sha256": "f7c9d642e7ade56c8b1ab429e54f14e5760cbf0f071a7ce28317287ccd0b0e22",
+        "calibration_rule_executed": false,
+        "actual_candidate_selection_executed": false,
+        "heldout_scoring_executed": false
+      }
+    ],
+    "baseline_skips": [
+      {
+        "run_id": "Motor-A-2-fusion",
+        "baseline": "majority",
+        "fit_invoked": false
+      },
+      {
+        "run_id": "Motor-B-1",
+        "baseline": "persistence",
+        "fit_invoked": false
+      },
+      {
+        "run_id": "Motor-B-3",
+        "baseline": "persistence",
+        "fit_invoked": false
+      },
+      {
+        "run_id": "Motor-B-5",
+        "baseline": "persistence",
+        "fit_invoked": false
+      }
+    ],
+    "historical_artifacts_replaced": false,
+    "artifacts_retained": false,
+    "scientific_acceptance": false
+  }
+}
