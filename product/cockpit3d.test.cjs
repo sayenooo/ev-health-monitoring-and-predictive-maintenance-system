@@ -1,0 +1,6 @@
+const test=require("node:test"),assert=require("node:assert/strict"),{scene}=require("./cockpit3d.js");
+test("xray geometry has all five systems and translucent body",()=>{const s=scene();assert.equal(new Set(s.filter(f=>f.key).map(f=>f.key)).size,5);assert.ok(s.some(f=>f.material==="body"&&f.opacity<1));assert.ok(s.every(f=>f.points.flat().every(Number.isFinite)))});
+test("exterior hides internal systems",()=>{const s=scene({mode:"exterior"});assert.ok(s.some(f=>f.material==="body"));assert.ok(s.every(f=>!f.key))});
+test("systems lifts selected component only",()=>{const x=scene({mode:"xray"}),s=scene({mode:"systems"});assert.ok(!s.some(f=>f.material==="body"));assert.ok(Math.abs(Math.max(...s.filter(f=>f.key==="battery_v").flatMap(f=>f.vertices.map(v=>v[2])))-Math.max(...x.filter(f=>f.key==="battery_v").flatMap(f=>f.vertices.map(v=>v[2])))-.9)<1e-9);});
+test("rotation changes projection and depth order",()=>{const a=scene({yaw:0}),b=scene({yaw:60});assert.notDeepEqual(a.map(f=>f.points),b.map(f=>f.points));assert.ok(b.every((f,i)=>i===0||b[i-1].depth<=f.depth))});
+test("invalid camera or unknown system rejected",()=>{for(const p of [{yaw:NaN},{zoom:2},{tilt:0},{mode:"fake"},{selected:"bad"}])assert.throws(()=>scene(p));assert.deepEqual(scene({mode:"top"}),[])});

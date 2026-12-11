@@ -5,9 +5,9 @@ on:
       version:
         description: Expected deployed release
         required: true
-        default: '2.1.0'
+        default: '2.2.0'
         type: choice
-        options: ['2.1.0', '2.0.0', '1.0.0', '1.0.0-rc1']
+        options: ['2.2.0', '2.1.0', '2.0.0', '1.0.0', '1.0.0-rc1']
       live:
         description: Create and delete one illustrative session
         type: boolean
