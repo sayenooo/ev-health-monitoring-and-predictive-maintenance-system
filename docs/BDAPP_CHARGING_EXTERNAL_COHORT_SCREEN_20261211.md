@@ -22,3 +22,8 @@ Scope: compatible **reported technical termination** after a 5/10/15 minute land
 None of these additional sources is admitted for scoring. Required: stable source-scoped physical charger/network identifiers, session linkage, explicit comparable technical end-code mapping, normal/competing outcomes and complete ascertainment, actual or documented receipt clocks, lawful access, and a frozen development/selection/calibration/test protocol. For measured prefix features additionally require as-of measurements and documented units. Do not replace the target with generic alarm occurrence, low energy, or sequence-level binary battery fault. Existing Korean and Autosun outreach drafts remain unsent.
 
 P0.8 PARTIAL; P0.9 PARTIAL. Acquisition and source screening complete only within the documented scope. No new model fit or external score.
+
+
+## SFU public session snapshot — executed
+
+[Audit receipt](../reports/sfu_public_sessions_20261211.json), run 48749088016 SUCCESS. Publisher Git blob and exact bytes verified at upstream revision 1d97623ffe53db86b75c218a8e0e185fb67f57d8. Aggregate findings: {"counts":{"rows":34944,"valid_positive_duration":34944},"stations":13,"ports":26,"overlaps":4,"eligible":{"5":30563,"10":29999,"15":29519}}. Public session snapshot lacks a verified technical termination target and measured prefix. Author repository matching uses station/port and strictly interior alarm timestamps, with first-match fallback for overlapping sessions; this is not causality or complete outcome ascertainment. Authorized access request drafted to corresponding author, not sent. Full Alarms.csv not acquired. P0.8/P0.9 remain PARTIAL.
