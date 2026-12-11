@@ -1,5 +1,5 @@
 """Research-only prefix feature builder. Never returns a probability or diagnosis."""
-from datetime import datetime, timedelta
+from datetime import datetime, timezone
 import math
 
 LANDMARKS_MINUTES = (5, 10, 15)
@@ -10,7 +10,9 @@ MIN_OBSERVATIONS = 3
 def _clock(value):
     if not isinstance(value, datetime) or value.utcoffset() is None:
         raise ValueError("offset-aware datetime required")
-    return value
+    # Compare physical instants: same-ZoneInfo subtraction uses wall time across
+    # DST transitions, and repeated local times can collapse dictionary keys.
+    return value.astimezone(timezone.utc)
 
 def build_prefix(session_id, start, issue, active_confirmed, readings):
     """Include only measured AND received samples known at a fixed landmark.
