@@ -1,0 +1,75 @@
+{
+  "run": 48731037688,
+  "job": 149800155225,
+  "revision": "abf6ae257105320d5a64eb76101db1fc56cba8df",
+  "source": "decoded completed workflow job log",
+  "result": {
+    "record": 23980122,
+    "bytes": 20779637,
+    "publisher_md5_verified": true,
+    "sha256": "10608cb216a5b560d233b76d918217f63ae28c85c491c01a3ba37a80388026e3",
+    "entries": 6849,
+    "extensions": {
+      ".py": 1,
+      ".csv": 6837,
+      ".txt": 1,
+      ".png": 3,
+      ".3": 1,
+      ".4": 1,
+      ".5": 1,
+      "": 4
+    },
+    "data_csv_members": 3407,
+    "label_csv_members": 3407,
+    "matching_snapshot_names": 3407,
+    "raw_outcome_values_opened": true,
+    "archive_member_crc_verified": false,
+    "physical_vehicle_identity_verified": false,
+    "full_bms_contract_verified": false,
+    "field_cohort_admitted": false,
+    "data_shape_counts": {
+      "50x14": 3407
+    },
+    "total_voltage_rows": 170350,
+    "voltage_min_mv": 3554,
+    "voltage_max_mv": 4202,
+    "label_length_counts": {
+      "14": 3407
+    },
+    "aggregate_label_codes": {
+      "0": 44802,
+      "1": 1659,
+      "2": 426,
+      "3": 503,
+      "4": 308
+    },
+    "snapshots_with_nonzero_label": 2236,
+    "readme_flags": {
+      "mentions_99_vehicles": true,
+      "mentions_3408_segments": true,
+      "mentions_confidentiality": true
+    },
+    "individual_outcomes_disclosed": false,
+    "selected_csv_members_streamed": 6814,
+    "released_data_columns": [
+      "V 1",
+      "V 2",
+      "V 3",
+      "V 4",
+      "V 5",
+      "V 6",
+      "V 7",
+      "V 8",
+      "V 9",
+      "V 10",
+      "V 11",
+      "V 12",
+      "V 13",
+      "V 14"
+    ],
+    "physical_vehicle_id_available_in_csv": false,
+    "calendar_time_available_in_csv": false,
+    "current_temperature_soc_available_in_csv": false,
+    "raw_data_retained": false
+  }
+}
