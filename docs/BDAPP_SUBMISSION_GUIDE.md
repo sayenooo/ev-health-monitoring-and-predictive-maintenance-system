@@ -4,6 +4,8 @@
 
 | Deliverable | Start here |
 |---|---|
+| Offline backup | [Verified defense kit ZIP](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48835824842/artifacts/16549978681) · [receipt and instructions](../reports/defense_offline_kit_receipt_20261212.md) |
+| Defense-day runbook | [Timed plan and fallback](BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md) |
 | Public demonstration | [HealthCar v3.9.0](https://healthcar-telemetry.onrender.com/) |
 | Five-component crosswalk | [Original and auxiliary research evidence](BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) |
 | Later research Q&A | [12 December evidence addendum](BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) (auxiliary only; original deck unchanged) |
