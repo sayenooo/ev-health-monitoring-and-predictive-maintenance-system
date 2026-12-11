@@ -1,0 +1,18 @@
+name: P0.7 McMaster thermal original archive
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_mcmaster_thermal_archive.py'
+      - '.github/workflows/p07-mcmaster-thermal-archive.yml'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_mcmaster_thermal_archive.py
