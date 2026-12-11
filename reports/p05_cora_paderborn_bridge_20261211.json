@@ -1,0 +1,178 @@
+{
+  "cora": {
+    "5": {
+      "crest_factor": {
+        "defect_mean": 5.57840116810115,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 5.363411789218152,
+        "healthy_repeats": 5
+      },
+      "pearson_kurtosis": {
+        "defect_mean": 4.1152516366792735,
+        "defect_repeats": 5,
+        "direction": -1,
+        "healthy_mean": 4.1980644127931726,
+        "healthy_repeats": 5
+      }
+    },
+    "15": {
+      "crest_factor": {
+        "defect_mean": 5.556459400384092,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 5.391021654918776,
+        "healthy_repeats": 5
+      },
+      "pearson_kurtosis": {
+        "defect_mean": 3.6377100677671095,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 3.511468921810402,
+        "healthy_repeats": 5
+      }
+    },
+    "50": {
+      "crest_factor": {
+        "defect_mean": 5.620007472320523,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 4.3620422536669725,
+        "healthy_repeats": 5
+      },
+      "pearson_kurtosis": {
+        "defect_mean": 3.880249406047568,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 3.54441936825029,
+        "healthy_repeats": 5
+      }
+    },
+    "60": {
+      "crest_factor": {
+        "defect_mean": 4.941942010703093,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 4.860309950503691,
+        "healthy_repeats": 5
+      },
+      "pearson_kurtosis": {
+        "defect_mean": 3.71850660657982,
+        "defect_repeats": 5,
+        "direction": 1,
+        "healthy_mean": 3.6482834076238673,
+        "healthy_repeats": 5
+      }
+    }
+  },
+  "cora_vibration_signals": 40,
+  "direction_counts": {
+    "crest_factor": {
+      "CORA": {
+        "decrease": 0,
+        "increase": 4,
+        "tie": 0
+      },
+      "Paderborn": {
+        "decrease": 4,
+        "increase": 0,
+        "tie": 0
+      }
+    },
+    "pearson_kurtosis": {
+      "CORA": {
+        "decrease": 1,
+        "increase": 3,
+        "tie": 0
+      },
+      "Paderborn": {
+        "decrease": 4,
+        "increase": 0,
+        "tie": 0
+      }
+    }
+  },
+  "independent_ev_validation": false,
+  "independent_physical_units_verified": false,
+  "input_sha256": {
+    "components/motor/results/full_ingestion/paderborn_features.csv.gz": "8d3ca3619b2213f3fc93654b713cd1e7e110ab555be948ec154ca27d7d0b37b6",
+    "reports/p05_cora_repeat_features_20261211.json": "dc7bbd26790bc09621ca82d55e98f058e9615094fb522ef6ef0588a9870345b1",
+    "reports/p05_cora_speed_robustness_20261211.json": "9434ce4b94a0929d57a6165cc88dca44a985e9154346f7ae60bcd9f8b7795d44"
+  },
+  "model_scored": false,
+  "model_trained": false,
+  "paderborn": {
+    "N09_M07_F10": {
+      "crest_factor": {
+        "defect_bearings": 6,
+        "defect_mean": 11.221446362804587,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 14.931175839875939
+      },
+      "pearson_kurtosis": {
+        "defect_bearings": 6,
+        "defect_mean": 12.079551158819484,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 22.396061794552782
+      }
+    },
+    "N15_M01_F10": {
+      "crest_factor": {
+        "defect_bearings": 6,
+        "defect_mean": 7.953759444274354,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 11.894895838526871
+      },
+      "pearson_kurtosis": {
+        "defect_bearings": 6,
+        "defect_mean": 5.255284175039048,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 11.784865307875549
+      }
+    },
+    "N15_M07_F04": {
+      "crest_factor": {
+        "defect_bearings": 6,
+        "defect_mean": 7.5394197516010495,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 12.139117440874578
+      },
+      "pearson_kurtosis": {
+        "defect_bearings": 6,
+        "defect_mean": 4.736041609646171,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 12.921852879518609
+      }
+    },
+    "N15_M07_F10": {
+      "crest_factor": {
+        "defect_bearings": 6,
+        "defect_mean": 7.870631285309678,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 11.353912086884938
+      },
+      "pearson_kurtosis": {
+        "defect_bearings": 6,
+        "defect_mean": 5.018298130635169,
+        "direction": -1,
+        "healthy_bearings": 6,
+        "healthy_mean": 11.433142314740449
+      }
+    }
+  },
+  "paderborn_bearings": 12,
+  "paderborn_records": 952,
+  "scope": "descriptive retained features; no regime pairing; no model score",
+  "workflow": {
+    "run_id": 48806389741,
+    "job_id": 150057788410,
+    "source_revision": "ae0311bff3c5566a44e6a491d2d8b4659cada1a6"
+  }
+}
