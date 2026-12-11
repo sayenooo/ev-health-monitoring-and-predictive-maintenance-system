@@ -4,7 +4,7 @@ from original_motor import metadata as motor, MotorUnavailable
 from original_inverter import metadata as inverter, InverterUnavailable
 from original_thermal import metadata as thermal, ThermalUnavailable
 from original_charging import metadata as charging, ChargingUnavailable
-VERSION="3.8.0"
+VERSION="3.9.0"
 # Each record describes a research task group, not a count of individual estimators.
 SPECS=(
  ("battery","Battery","NASA secondary laboratory-cell data","Iteration 15 · selected Ridge folds","SOH at +5/+10 cycles","/ml#battery-research","/api/ml/original","Laboratory cell only; no EV pack inference."),
@@ -33,6 +33,37 @@ def summarize(k,m):
         a=m["current"]["metrics"];s=m["session"];h=next(x for x in s["models"] if x["model"]==s["selected_model"]);base=next(x for x in s["models"] if x["model"]=="History 30d")
         return "archive_only",[metric("A · Current MAE",a["macro_trial_mae_a"],"A",a["persistence_macro_trial_mae_a"]),metric("B · Brier",h["brier"],"score",base["brier"]),metric("B · ROC AUC",h["auc"],"score")],s["test_sessions"],"Archived session-risk test sessions",m["source_archive_sha256"],"Archived A/B metrics from separate source domains"
     raise ValueError("Unknown component")
+def local_evidence(k, digest, root=None):
+    """Recorded local parity, separate from live server readiness."""
+    import json, math
+    from pathlib import Path
+    if k not in ("thermal", "charging"):
+        return None
+    root = Path(__file__).parent if root is None else Path(root)
+    try:
+        filename = {"thermal":"THERMAL_FULL_HELDOUT_20261211.json",
+                    "charging":"CHARGING_FULL_HELDOUT_20261211.json"}[k]
+        d = json.loads((root / filename).read_text(encoding="utf-8"))
+        if d["archive_sha256"] != digest or d["field_validated"] is not False:
+            return None
+        if k == "thermal":
+            n, delta = d["model_recomputed_rows"], d["model_max_abs_delta_c"]
+            if d["heldout_parity_verified"] is not True or d["reference_consistency_pass"] is not True or d["reference_count"] != 7629 or d["cross_reference_count"] != 7629 or n != 7629:
+                return None
+            scope, unit = "CUP2 +120 s; prepared archived features", "°C"
+        else:
+            n, delta = d["checked_rows"], d["max_abs_probability_delta"]
+            if d["pass_scoped"] is not True or d["reported_at_equals_end_assumed"] is not True or d["archive_rows"] != 155841 or n != 155841 or d["policy_mismatches"] != 0:
+                return None
+            scope, unit = "Charging B; previously seen posts; reported_at=end assumed", "probability"
+        if type(n) is not int or type(delta) not in (int,float) or not math.isfinite(delta) or not 0 <= delta <= 1e-9:
+            return None
+        return {"status":"recorded_local_parity", "rows":n, "max_abs_delta":delta, "unit":unit,
+                "scope":scope, "date":"2026-12-11", "server_inference_verified":False,
+                "field_validated":False, "receipt":filename}
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        return None
+
 def catalog(loaders=None):
     if loaders is None:loaders={"battery":battery,"motor":motor,"inverter":inverter,"thermal":thermal,"charging":charging}
     result=[]
@@ -47,6 +78,8 @@ def catalog(loaders=None):
             if not isinstance(digest,str) or not re.fullmatch(r"[0-9a-f]{64}",digest) or type(n) is not int or n<=0:raise ValueError("Reference identity")
             if any(type(x["value"]) not in (int,float) or not math.isfinite(x["value"]) or (x["baseline"] is not None and (type(x["baseline"]) not in (int,float) or not math.isfinite(x["baseline"]))) for x in metrics):raise ValueError("Metrics")
             item.update(status=status,metrics=metrics,evidence_count=n,evidence_unit=unit,reference_sha256=digest,reference_scope=scope)
+            proof=local_evidence(k,digest)
+            if proof is not None: item["local_verification"]=proof
         except (OriginalUnavailable,MotorUnavailable,InverterUnavailable,ThermalUnavailable,ChargingUnavailable,ValueError,KeyError,TypeError,StopIteration,IndexError,OverflowError):
             pass
         result.append(item)

@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+  "reference_count": 7629,
+  "cross_reference_count": 7629,
+  "cross_reference_max_abs_delta_c": 0,
+  "reference_consistency_pass": true,
+  "model_recomputed_rows": 0,
+  "heldout_parity_verified": false,
+  "field_validated": false
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "local sequential in-process, synthetic histories, SHA-pinned exports",
+  "load_with_tracing_s": 0.5531,
+  "retained_traced_python_mib": 15.152,
+  "peak_traced_python_mib": 24.822,
+  "thermal": {
+    "calls": 1000,
+    "p50_ms": 0.1942,
+    "p95_ms": 0.2934,
+    "max_ms": 0.7161
+  },
+  "charging": {
+    "calls": 1000,
+    "p50_ms": 0.0733,
+    "p95_ms": 0.1119,
+    "max_ms": 0.3703
+  },
+  "benchmark_process_peak_rss_kib": 162312,
+  "two_independent_idle_python_workers": {
+    "worker_rss_kib": [
+      113772,
+      113784
+    ],
+    "sum_rss_mib": 222.223,
+    "scope": "both models loaded in each worker; RSS sum may double count shared pages; no HTTP or Gunicorn"
+  },
+  "public_deployment_verified": false,
+  "field_validated": false
+}

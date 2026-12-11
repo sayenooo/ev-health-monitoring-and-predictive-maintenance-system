@@ -23,8 +23,18 @@ class CatalogTests(unittest.TestCase):
     def test_bad_metadata(self):
         m=catalog({k:lambda:{"field_validated":True} for k in ("battery","motor","inverter","thermal","charging")})
         self.assertEqual(m["counts"]["unavailable"],5)
+    def test_recorded_local_verification(self):
+        with patch.dict("os.environ",{},clear=True):
+            m={x["id"]:x for x in catalog()["components"]}
+        for k,n in (("thermal",7629),("charging",155841)):
+            self.assertEqual(m[k]["status"],"archive_only")
+            p=m[k]["local_verification"]
+            self.assertEqual(p["rows"],n)
+            self.assertFalse(p["server_inference_verified"])
+            self.assertFalse(p["field_validated"])
+            self.assertLessEqual(p["max_abs_delta"],1e-9)
     def test_api(self):
         status=[]
         b=b"".join(application({"PATH_INFO":"/api/models","REQUEST_METHOD":"GET"},lambda s,h:status.append(s)))
         self.assertEqual(status,["200 OK"])
-        self.assertEqual(json.loads(b)["product_version"],"3.8.0")
+        self.assertEqual(json.loads(b)["product_version"],"3.9.0")

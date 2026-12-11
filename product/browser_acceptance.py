@@ -11,6 +11,87 @@ from playwright.sync_api import sync_playwright, expect
 class ThreadedServer(ThreadingMixIn, WSGIServer):
     daemon_threads = True
 
+def verify_latest_workflow(browser, base, artifacts):
+    """Exercise v3.9 additions with real browser controls and synthetic CSVs."""
+    import json
+    ctx = browser.new_context(viewport={"width":1440,"height":900},accept_downloads=True,locale="en-US")
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.set_default_timeout(15000)
+    def go(path):
+        res=page.goto(base+path,wait_until="domcontentloaded")
+        assert res.status==200,(path,res.status)
+    def upload(csv):
+        page.locator("#upload").set_input_files({"name":"synthetic.csv","mimeType":"text/csv","buffer":csv.encode()})
+        expect(page.locator("#source")).to_contain_text("Uploaded CSV")
+        page.locator("#coolant_temp_c-max").fill("40")
+        page.locator("#analyze").click()
+        expect(page.locator("#rows")).to_have_text("3")
+        expect(page.locator("#save-report")).to_be_enabled()
+        page.locator("#save-report").click()
+    try:
+        go("/")
+        expect(page.locator("#hc-model-grid article")).to_have_count(5)
+        expect(page.locator("#hc-model-status")).to_contain_text("2 of 5")
+        page.locator("#garage-name").fill("RC synthetic fixture")
+        page.get_by_role("button",name="Add vehicle",exact=True).click()
+        upload("t_s,coolant_temp_c\\n0,38\\n10,42\\n20,44".replace("\\n","\n"))
+        expect(page.locator("#hc-reports")).to_have_text("1")
+        upload("t_s,coolant_temp_c\\n0,37\\n10,39\\n20,".replace("\\n","\n"))
+        expect(page.locator("#hc-reports")).to_have_text("2")
+        ids=page.evaluate("""() => {const s=JSON.parse(localStorage.getItem('healthcar.garage.v1'));return s.vehicles.find(v=>v.id===s.active).reports.map(r=>r.id)}""")
+        latest,reference=ids
+        go("/cockpit")
+        page.locator("#components").get_by_role("button",name="Thermal").click()
+        expect(page.locator("#component-research-status")).to_have_text("Archive only")
+        expect(page.locator("#component-research-proof")).to_contain_text("7,629")
+        page.locator("#components").get_by_role("button",name="Charging").click()
+        expect(page.locator("#component-research-proof")).to_contain_text("155,841")
+        page.locator("#components").get_by_role("button",name="Battery").click()
+        expect(page.locator("#component-research-proof")).to_be_hidden()
+        go("/alerts")
+        page.locator("#source-filter").select_option("illustrative")
+        expect(page.locator("#events article")).to_have_count(0)
+        page.locator("#source-filter").select_option("uploaded")
+        page.locator("#order").select_option("breaches")
+        expect(page.locator("#events article")).to_have_count(1)
+        page.locator("#events").get_by_role("link",name="Inspect exact saved report →").click()
+        expect(page.locator("#report-select")).to_have_value(reference)
+        expect(page.locator("#report-channels tr.report-highlight")).to_have_attribute("data-channel","coolant_temp_c")
+        page.locator("#report-select").select_option(latest)
+        expect(page.locator("#report-channels tr.report-highlight")).to_have_count(0)
+        page.locator("#compare-select").select_option(reference)
+        expect(page.locator("#compare-grid article")).to_have_count(5)
+        with page.expect_download() as exported:
+            page.locator("#compare-export").click()
+        d=json.loads(Path(exported.value.path()).read_text())
+        c=next(c for c in d["channels"] if c["key"]=="coolant_temp_c")
+        assert c["latest_delta"] is None and abs(c["breach_rate_delta_pp"]+200/3)<1e-8
+        assert c["identical_configured_limits"] is True and d["field_validated"] is False
+        page.screenshot(path=str(artifacts/"28-rc-report-comparison.png"),full_page=True)
+        go("/alerts")
+        page.get_by_role("button",name="Create review task").click()
+        go("/maintenance")
+        page.locator("#task-component").select_option("battery_v")
+        expect(page.locator("#tasks article")).to_have_count(0)
+        page.locator("#task-reset").click()
+        expect(page.locator("#tasks article")).to_have_count(1)
+        page.locator("#tasks article select").select_option("in_progress")
+        page.get_by_role("button",name="Save changes").click()
+        page.reload()
+        page.locator("#tasks details summary").click()
+        expect(page.locator("#tasks details li")).to_have_count(2)
+        expect(page.locator("#tasks details li").last).to_contain_text("Open → In progress")
+        page.screenshot(path=str(artifacts/"29-rc-maintenance-history.png"),full_page=True)
+        page.locator("#tasks").get_by_role("link",name="Inspect exact saved report →").click()
+        expect(page.locator("#report-select")).to_have_value(reference)
+        expect(page.locator("#report-channels tr.report-highlight")).to_have_attribute("data-channel","coolant_temp_c")
+        assert not errors,errors
+        print("V3.9 BROWSER WORKFLOW PASS: model readiness, exact report links, comparison export, task filters and persisted status history")
+    finally:
+        ctx.close()
+
 def run():
     artifacts = Path("product-browser-artifacts")
     artifacts.mkdir(exist_ok=True)
@@ -548,6 +629,7 @@ def run():
                     page.request.delete(url,headers={"Authorization":"Bearer "+session["write_key"]})
                 assert not errors,errors
                 ctx.close()
+                verify_latest_workflow(browser,base,artifacts)
                 browser.close()
                 print("PRODUCT BROWSER ACCEPTANCE PASS: thirteen routes, three widths, isolated garage/report/task, lab inference, archived replay, temporary stream, cloud disabled")
         finally:
