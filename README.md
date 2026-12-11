@@ -19,7 +19,7 @@ The product branch exposes a real HTTP research workspace with five-component mo
 |---|---|
 | Interactive offline dashboard | [Open source HTML](demo/bdapp/index.html) · [Download raw HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/main/demo/bdapp/index.html) |
 | Academic research report | [Final academic report candidate (English · 11 December)](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) |
-| Final defense presentation | [Historical PowerPoint (10 slides; update pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
+| Final defense presentation | [New locally exported defense candidate — evidence and checksum](docs/BDAPP_DEFENSE_CANDIDATE_20261211.md) · [Historical PowerPoint (binary replacement pending)](docs/HealthCar_BDAPP_RC1_Defense.pptx) · [Presentation outline](docs/BDAPP_DEFENSE_OUTLINE_20261201.md) |
 | Demonstration | [Demo guide](demo/bdapp/README.md) · [Local journal receipt viewer](demo/bdapp/journal.html) |
 | Reproduction | [Final one-command runner](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) |
 | Academic release status | [F16 delivery and acceptance matrix](docs/BDAPP_F16_ACADEMIC_RELEASE_20261210.md) |
