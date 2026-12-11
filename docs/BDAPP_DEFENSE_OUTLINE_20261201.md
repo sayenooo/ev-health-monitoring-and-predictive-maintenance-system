@@ -54,3 +54,8 @@ Use the [current 27-task ledger](BDAPP_P0_P3_STATUS_20261211.md) and [report Sec
 ## 11 December — external Battery evidence for slide 10 / questions
 
 If asked about external validation: "We checked 473 original Cao labels, one documented TUM defective vehicle recording, and 3,407 Li voltage snapshots. These are different observational units, not an independent fleet total. Physical nonoverlap, dated outcomes and compatible inputs have not yet been established, so we did not claim external validation or change the frozen model. Battery A v14 remains below the recall target on all three development profiles." See [decision matrix](P01_EXTERNAL_COHORT_DECISION_20261211.md) and [owner evidence requirements](P01_DATA_OWNER_ATTESTATION_TEMPLATE.md). This is a Q&A preparation note within the existing 600-second allocation; no new PPTX exported.
+
+
+## 11 December — latest scoped evidence reconciliation
+
+[Current evidence snapshot](../reports/current_evidence_snapshot_20261211.json) consolidates nine retained receipts: 50 isolated estimator fit calls across five domains (including two Platt calibrator fits); Autosun 31,449 transactions and 31,448 in the duplicate sensitivity arm; Korean 72,856 rows; SFU 34,944 public session rows. The new charging sources do not provide an admitted compatible technical-termination cohort. These are receipt-level provenance and source-feasibility results, not new held-out scores, full historical fit attestation or independent field acceptance. Frozen research metrics remain unchanged. No new presentation binary exported by this text edit.
