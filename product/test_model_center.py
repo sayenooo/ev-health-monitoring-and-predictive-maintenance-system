@@ -27,4 +27,4 @@ class CatalogTests(unittest.TestCase):
         status=[]
         b=b"".join(application({"PATH_INFO":"/api/models","REQUEST_METHOD":"GET"},lambda s,h:status.append(s)))
         self.assertEqual(status,["200 OK"])
-        self.assertEqual(json.loads(b)["product_version"],"2.2.0")
+        self.assertEqual(json.loads(b)["product_version"],"2.3.0")

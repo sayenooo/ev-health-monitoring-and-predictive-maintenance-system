@@ -24,7 +24,7 @@ def run():
         base = f"http://127.0.0.1:{server.server_port}"
         try:
             with sync_playwright() as pw:
-                browser = pw.chromium.launch()
+                browser = pw.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
                 ctx = browser.new_context(viewport={"width":1440,"height":900},accept_downloads=True)
                 page = ctx.new_page()
                 errors=[]
@@ -99,6 +99,10 @@ def run():
                 assert response.status==200
                 expect(page.locator("#vehicle-name")).to_have_text("Synthetic acceptance EV")
                 expect(page.locator("#source")).to_contain_text("Illustrative")
+                expect(page.locator("#render-status")).to_have_attribute("data-renderer","webgl")
+                expect(page.locator("#cockpit-gpu")).to_be_visible()
+                page.get_by_role("button",name="SVG",exact=True).click()
+                expect(page.locator("#render-status")).to_have_attribute("data-renderer","svg")
                 expect(page.locator("#cockpit-mesh polygon").first).to_be_visible()
                 page.get_by_role("button",name="Exterior",exact=True).click()
                 expect(page.locator("#view-modes button[data-mode=exterior]")).to_have_attribute("aria-pressed","true")
@@ -113,6 +117,11 @@ def run():
                 page.locator("#focus-view").click()
                 expect(page.locator("#cockpit-layout")).to_have_class("layout focus")
                 page.locator("#focus-view").click()
+                page.get_by_role("button",name="WebGL",exact=True).click()
+                expect(page.locator("#render-status")).to_have_attribute("data-renderer","webgl")
+                page.evaluate("document.getElementById('cockpit-gpu').getContext('webgl').getExtension('WEBGL_lose_context').loseContext()")
+                expect(page.locator("#render-status")).to_contain_text("SVG fallback")
+                expect(page.locator("#cockpit-mesh polygon").first).to_be_visible()
                 page.locator("#components").get_by_role("button",name="Thermal").click()
                 expect(page.locator("#value")).to_contain_text("°C")
                 expect(page.locator("#create-task")).to_be_enabled()

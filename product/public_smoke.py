@@ -22,10 +22,10 @@ def request(path,method="GET",payload=None,key=None,expected=200):
 def run(version,live=False):
     h=request("/api/health");assert h["status"]=="ok" and h["version"]==version,h
     routes=["/","/vehicle","/maintenance","/ml","/replay","/live","/account"]
-    if version in ("1.0.0","2.0.0","2.1.0","2.2.0"):routes.append("/guide")
-    if version in ("2.0.0","2.1.0","2.2.0"):routes.extend(["/models","/reports","/alerts","/fleet"])
+    if version in ("1.0.0","2.0.0","2.1.0","2.2.0","2.3.0"):routes.append("/guide")
+    if version in ("2.0.0","2.1.0","2.2.0","2.3.0"):routes.extend(["/models","/reports","/alerts","/fleet"])
     for p in routes:assert b'class="hc-shell"' in request(p),p
-    if version in ("2.1.0","2.2.0"):
+    if version in ("2.1.0","2.2.0","2.3.0"):
         assert b"HealthCar | Vehicle cockpit" in request("/cockpit")
         routes.append("/cockpit")
     a=request("/api/analyze","POST",{"csv":"t_s,battery_v,coolant_temp_c\n0,370,30\n10,380,\n20,390,35","thresholds":{"battery_v":{"max":375}}})
@@ -37,7 +37,7 @@ def run(version,live=False):
     assert pred["trained_model_inference"] is True and abs(pred["estimate_ah"]-1.76104613617)<1e-6
     replay=request("/api/replay");assert replay["summary"]["records"]==15 and replay["new_inference"] is False
     assert request("/api/cloud-config")=={"enabled":False}
-    if version in ("2.0.0","2.1.0","2.2.0"):
+    if version in ("2.0.0","2.1.0","2.2.0","2.3.0"):
         registry=request("/api/models")
         assert registry["product_version"]==version and registry["counts"]=={"historical_inference":2,"archive_only":3,"unavailable":0}
         request("/api/ml/inverter","POST",{"origin_id":0},expected=503)
@@ -61,4 +61,4 @@ def run(version,live=False):
         request(path+"/samples",key=s["read_key"],expected=404)
     print(json.dumps({"version":version,"routes":len(routes),"analysis":"PASS","model":"PASS","replay":"PASS","cloud_disabled":True,"live":"PASS" if live else "NOT_RUN"}))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--version",choices=["1.0.0-rc1","1.0.0","2.0.0","2.1.0","2.2.0"],required=True);p.add_argument("--live",action="store_true");args=p.parse_args();run(args.version,args.live)
+    p=argparse.ArgumentParser();p.add_argument("--version",choices=["1.0.0-rc1","1.0.0","2.0.0","2.1.0","2.2.0","2.3.0"],required=True);p.add_argument("--live",action="store_true");args=p.parse_args();run(args.version,args.live)
