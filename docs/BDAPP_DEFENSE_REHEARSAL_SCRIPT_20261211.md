@@ -51,7 +51,7 @@ If the network fails, stay on slide 9 and explain the same flow with the [offlin
 
 ## Slide 10 — Conclusion and future work (08:50–10:00)
 
-To conclude, HealthCar integrates ten component-level studies, transparent baseline comparisons and a reproducible evidence pipeline into a single research prototype. The engineering results show that we can replay source-separated outputs and expose them in a working interface. However, the full scientific acceptance gate is still open. For Battery A, the frozen candidate achieved recall values of 63.33, 62.50 and 66.67 percent, below the seventy-percent target. The independent passenger-EV sources we screened do not yet provide verified physical nonoverlap, compatible inputs and dated fault and control outcomes together. Charging B also needs a validated measured-prefix model and independent network testing. Thermal threshold crossing has no positive test cases in the evaluated data. Future work is to obtain those sources, freeze the evaluation protocol before scoring, and verify performance on physical vehicles. The main contribution is a transparent and reproducible research system that reports both successes and failures. Thank you.
+To conclude, HealthCar integrates ten component-level studies, transparent baseline comparisons and a reproducible evidence pipeline into a single research prototype. The engineering results show that we can replay source-separated outputs and expose them in a working interface. However, the full scientific acceptance gate is still open. For Battery A, the frozen candidate achieved recall values of 63.33, 62.50 and 66.67 percent, below the seventy-percent target. The independent passenger-EV sources we screened do not yet provide verified physical nonoverlap, compatible inputs and dated fault and control outcomes together. Charging B also needs a validated measured-prefix model and independent network testing. The original TUM inverter-coolant reference-crossing experiment has no positive complete test origins; later McMaster battery-pack results are separate auxiliary evidence, not an OEM threshold validation. Future work is to obtain those sources, freeze the evaluation protocol before scoring, and verify performance on physical vehicles. The main contribution is a transparent and reproducible research system that reports both successes and failures. Thank you.
 
 ## Likely Q&A — not actual midterm feedback
 
@@ -62,7 +62,7 @@ To conclude, HealthCar integrates ten component-level studies, transparent basel
 | Did Battery A achieve its target? | No. All three frozen v14 recalls are below 70%; no independent cohort has been admitted. |
 | Is the product ready for physical fault diagnosis? | No. It is a scoped research prototype. User-limit review is not a certified diagnostic decision. |
 | How is leakage controlled? | Use task-specific group or temporal separation and separate tuning/calibration/test stages. Physical identity and historical feature provenance still have documented limits. |
-| Is Charging B an in-session prediction? | The accepted comparison is at session start and concerns technical termination codes. The measured-prefix model and independent network evaluation are open. |
+| Is Charging B an in-session prediction? | The accepted comparison is at session start and concerns technical termination codes. An auxiliary Autosun prefix-label model was evaluated later, but the original measured-prefix technical-termination model and independent network evaluation are open. |
 | Why show the older 164.24-second run? | It is the exact published slide snapshot. Later 92.58-second exact-checkout and 102.44-second source-kit computational runs are separate revisions and timing scopes. |
 | Is the public site using all original models? | No. Some models support scoped historical inference; restricted Thermal/Charging models remain archive-only publicly. |
 | What did you personally contribute? | Organization of the project work is confirmed. Explain specific additional activities only if you can demonstrate your own understanding and work. |
@@ -78,3 +78,5 @@ To conclude, HealthCar integrates ten component-level studies, transparent basel
 - [ ] Confirm submission and Q&A timing with instructor.
 
 No completed rehearsal or instructor approval is asserted.
+
+For optional later-research Q&A, see the [12 December evidence addendum](BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md). This does not extend the planned presentation or replace frozen slide results.

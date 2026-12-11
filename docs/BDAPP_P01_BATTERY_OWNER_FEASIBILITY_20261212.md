@@ -22,3 +22,7 @@ Keep all files local to the custodian. Output only counts and fixed flags; do no
 1. Owner reviews source terms and the unfilled attestation; agrees with independent reviewer on target, horizon, physical identity namespace and control criteria. Do not send VINs or hashes of private identifiers. If identity mapping cannot be verified, stop.
 2. Custodian runs the local census, checks all blocker counts, reconciles the inventory against source records, and retains the private summary. No automatic admission, no upload of small counts; reviewer must authorize aggregate disclosure.
 3. Use F12 for independently reviewed eligibility and freeze all model/feature/calibration/threshold artifacts before opening evaluation outcomes. Existing F14 accepts only previously issued scores and adjudicated outcomes. No owner run or eligible frozen external scoring demonstrated. Any numerical result is distinct from independent acceptance.
+
+## Follow-up guard result
+
+[Run 48819036136](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48819036136), job 150102512392: 14 synthetic checks PASS, real_owner_data_read false, scientific_acceptance false. Research CI 48819036212 PASS; #258 merged at ea0dc9a. [Receipt](../reports/p01_battery_owner_inventory_integrity_20261212.json). No real owner evaluation or independent admission.
