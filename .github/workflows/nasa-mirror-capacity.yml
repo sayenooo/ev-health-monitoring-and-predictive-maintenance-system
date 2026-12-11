@@ -41,6 +41,7 @@ jobs:
                   print(cell,len(data),got,hashlib.sha256(data).hexdigest(),flush=True)
                   z.writestr(cell+".mat",data)
           PY
+      # Repeat after explicitly pinning both historical CSV byte representations.
       - name: Compare mirror MAT discharge records
         run: python scripts/audit_nasa_primary_capacity.py "$RUNNER_TEMP/nasa-mirror/mirror.zip" --origin revision_pinned_mirror --output "$RUNNER_TEMP/nasa-mirror-parity.json"
       - uses: actions/upload-artifact@v4
