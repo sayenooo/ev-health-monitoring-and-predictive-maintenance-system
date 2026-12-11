@@ -49,3 +49,10 @@ def test_verify_bytes(tmp_path):
     file.write_bytes(b"abd")
     with pytest.raises(ValueError):
         m.verify(file, expected)
+
+
+def test_real_publisher_download_url_field():
+    metadata = fake()
+    for item in metadata["files"]:
+        item["download_url"] = item.pop("downloadUrl")
+    assert len(m.select_files(metadata)) == 2
