@@ -36,7 +36,7 @@ The [full replay guide](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md) covers the five 
 
 | Find | Open |
 | --- | --- |
-| Frozen academic submission | [RC4 index](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Offline defense kit](reports/defense_offline_kit_receipt_20261212.md) · [Runbook](docs/BDAPP_DEFENSE_DAY_RUNBOOK_20261212.md) · [Research addendum and Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) |
+| Academic defense | [Submission and rehearsal guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Pinned RC4](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Guided demo](product/DEFENSE_DEMO.md) · [Research Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) |
 | Research design and implementation | [Documentation index](docs/README.md) · [Master Plan](plans/00_master_plan.pdf) · [Task registry](plans/capability_registry.csv) · [Result contract](docs/COMPONENT_RESULT_API.md) · [Component runner](docs/COMPONENT_RUNNER.md) |
 | Web application | [Run locally](product/README.md) · [Public demo](https://healthcar-telemetry.onrender.com/) · [Deployment verification](reports/defense_public_recheck_20261212.md) |
 | Project history | [Archive index, branch inventory and artifacts](docs/archive/README.md) |
