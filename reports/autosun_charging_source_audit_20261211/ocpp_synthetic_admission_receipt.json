@@ -1,0 +1,42 @@
+{
+  "status": "OCPP_SYNTHETIC_ADMISSION_GUARDS",
+  "passed": 22,
+  "checks": [
+    "disjoint_synthetic_groups",
+    "duplicate_session_across_captures",
+    "shared_post",
+    "shared_vehicle",
+    "shared_network",
+    "overlapping_intervals",
+    "same_network_different_objects",
+    "missing_mapping",
+    "received_prefix",
+    "late_sample_excluded",
+    "missing_receipt_blocks",
+    "impossible_receipt_blocks",
+    "future_sample_invariance",
+    "same_clock_conflict",
+    "identical_repeat_not_extra",
+    "initial_gap_rejected",
+    "missing_evidence_blocks",
+    "shared_identity_blocks",
+    "unknown_activity_blocks",
+    "bad_capture_blocks",
+    "late_prefix_blocks",
+    "structural_pass_not_authorization"
+  ],
+  "required_evidence": [
+    "academic_permission",
+    "source_provenance",
+    "physical_identity_mapping",
+    "network_provenance",
+    "receipt_clock_semantics",
+    "stop_code_mapping",
+    "complete_followup",
+    "active_state_evidence",
+    "sampling_and_control_selection"
+  ],
+  "real_payload_read": false,
+  "real_sessions_scored": 0,
+  "scientific_acceptance": false
+}
