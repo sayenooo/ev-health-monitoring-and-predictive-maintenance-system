@@ -1,7 +1,7 @@
 /* Original conceptual component meshes, not dimensions or construction of an OEM part. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.HealthCarComponentGeometry=factory()})(typeof globalThis!=="undefined"?globalThis:this,function(){
 const K={battery:"battery_v",motor:"motor_vibration_rms",inverter:"inverter_temp_c",thermal:"coolant_temp_c",charging:"charging_kw"};
-const palette={case:"#647e94",dark:"#263d51",metal:"#a8bfce",blue:"#4c9cc5",copper:"#bd9269",ceramic:"#c5d3de",hose:"#487a98"};
+const palette={case:"#77818c",dark:"#303943",metal:"#a9b1b8",blue:"#687e92",copper:"#a17e59",ceramic:"#c0c7ca",hose:"#516778"};
 const parts=[];
 function face(key,part,color,vertices){parts.push({key,part,color,material:"system",vertices})}
 function box(key,part,color,x,y,z,a,b,c){
