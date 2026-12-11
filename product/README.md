@@ -160,3 +160,7 @@ Sixth cockpit view integrates existing validated saved-report review groups, fil
 ## v3.8 candidate — source-separated vehicle overview
 
 Compact vehicle overview with available channel count, selected report deviation count, linked active tasks and local extrapolation availability. Context switches explicitly for no data, preview, historical point and temporary live stream. Historical point deviations count channels, not full-report records; live has no limit assessment. Separate model catalog readiness, no overall health or safety score. Quick navigation to relevant existing panels. Unit/browser tests; depends on v3.7 acceptance.
+
+## Cockpit alert review ordering candidate
+
+Three view-only orderings: review workflow (task status, then recorded measurement state), newest saved report, and selected report first. Existing filters and full queue export are preserved. Sorting is not fault severity or urgency. Preview and temporary live streams remain excluded. Ported narrowly from #160 onto current main; no model or source changes. Unit and browser regression required before release.
