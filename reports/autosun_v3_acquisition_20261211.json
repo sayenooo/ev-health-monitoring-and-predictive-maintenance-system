@@ -1,0 +1,126 @@
+{
+  "run": 48746748085,
+  "job": 149852191908,
+  "revision": "b68d9d6697945ccbcfbcbe99ba93b8c0054f7098",
+  "result": {
+    "source": "Mendeley c7gg94tmvz v3",
+    "doi": "10.17632/c7gg94tmvz.3",
+    "license": "CC BY 4.0 per publisher landing page",
+    "metadata_sha256": "509b56fe35ea340788cfad08d6a3d5884739f8780a11e6702ce097e619feb9b7",
+    "files": [
+      {
+        "name": "processed_data_longer_than_30.xlsx",
+        "publisher_file_id": "0bd6856e-41e5-45a4-ab75-e9f1273dff85",
+        "bytes": 103137520,
+        "sha256": "8d7c676bbf2042a4cc8124d12aa5652b6a335bc43e3d4d984e819a0078e08c70",
+        "publisher_sha256": "8d7c676bbf2042a4cc8124d12aa5652b6a335bc43e3d4d984e819a0078e08c70",
+        "publisher_checksum_verified": true,
+        "publisher_size_verified": true,
+        "zip_crc_pass": true,
+        "sheets": [
+          "Sheet1",
+          "Sheet2",
+          "Sheet3",
+          "Sheet4",
+          "Sheet5",
+          "Sheet6",
+          "Sheet7",
+          "Sheet8"
+        ],
+        "sheet_dimensions": [
+          {
+            "member": "xl/worksheets/sheet1.xml",
+            "dimension": "A1:P171497"
+          },
+          {
+            "member": "xl/worksheets/sheet2.xml",
+            "dimension": "A1:P125269"
+          },
+          {
+            "member": "xl/worksheets/sheet3.xml",
+            "dimension": "A1:P226775"
+          },
+          {
+            "member": "xl/worksheets/sheet4.xml",
+            "dimension": "A1:P236501"
+          },
+          {
+            "member": "xl/worksheets/sheet5.xml",
+            "dimension": "A1:P201636"
+          },
+          {
+            "member": "xl/worksheets/sheet6.xml",
+            "dimension": "A1:P86611"
+          },
+          {
+            "member": "xl/worksheets/sheet7.xml",
+            "dimension": "A1:P178149"
+          },
+          {
+            "member": "xl/worksheets/sheet8.xml",
+            "dimension": "A1:P155889"
+          }
+        ]
+      },
+      {
+        "name": "processed_data.xlsx",
+        "publisher_file_id": "662879c2-cd93-4fad-81c3-c2c1e5412c9e",
+        "bytes": 116643732,
+        "sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+        "publisher_sha256": "e4dff6c568a0031188e964ddf63abdcfaefff15f3f0406638b7dd7b180f01ff1",
+        "publisher_checksum_verified": true,
+        "publisher_size_verified": true,
+        "zip_crc_pass": true,
+        "sheets": [
+          "Sheet1",
+          "Sheet2",
+          "Sheet3",
+          "Sheet4",
+          "Sheet5",
+          "Sheet6",
+          "Sheet7",
+          "Sheet8"
+        ],
+        "sheet_dimensions": [
+          {
+            "member": "xl/worksheets/sheet1.xml",
+            "dimension": "A1:P195072"
+          },
+          {
+            "member": "xl/worksheets/sheet2.xml",
+            "dimension": "A1:P140019"
+          },
+          {
+            "member": "xl/worksheets/sheet3.xml",
+            "dimension": "A1:P259426"
+          },
+          {
+            "member": "xl/worksheets/sheet4.xml",
+            "dimension": "A1:P262997"
+          },
+          {
+            "member": "xl/worksheets/sheet5.xml",
+            "dimension": "A1:P222437"
+          },
+          {
+            "member": "xl/worksheets/sheet6.xml",
+            "dimension": "A1:P96157"
+          },
+          {
+            "member": "xl/worksheets/sheet7.xml",
+            "dimension": "A1:P204014"
+          },
+          {
+            "member": "xl/worksheets/sheet8.xml",
+            "dimension": "A1:P175886"
+          }
+        ]
+      }
+    ],
+    "raw_payload_retained": false,
+    "session_labels_audited": false,
+    "model_fitted": false,
+    "independent_cohort_admitted": false,
+    "scientific_acceptance": false
+  }
+}
