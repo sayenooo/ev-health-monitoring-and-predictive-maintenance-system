@@ -17,4 +17,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test product/garage.test.cjs product/cloud/client.test.cjs product/maintenance.test.cjs product/vehicle.test.cjs product/workspace.test.cjs product/reports.test.cjs product/alerts.test.cjs product/fleet.test.cjs product/cockpit3d.test.cjs product/cockpit_webgl.test.cjs product/cockpit_geometry.test.cjs product/cockpit_diagnostics.test.cjs product/system_check.test.cjs product/predictive.test.cjs
+      - run: node --test product/garage.test.cjs product/cloud/client.test.cjs product/maintenance.test.cjs product/vehicle.test.cjs product/workspace.test.cjs product/reports.test.cjs product/alerts.test.cjs product/fleet.test.cjs product/cockpit3d.test.cjs product/cockpit_webgl.test.cjs product/cockpit_geometry.test.cjs product/cockpit_diagnostics.test.cjs product/system_check.test.cjs product/predictive.test.cjs product/maintenance_assistant.test.cjs
