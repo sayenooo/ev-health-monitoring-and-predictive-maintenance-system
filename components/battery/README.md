@@ -31,3 +31,7 @@ python scripts/run_battery.py
 The full repository is required: six laboratory modules are shared from root `src/healthcar/`. Byte-identical component copies were removed during cleanup. Raw third-party inputs are fetched with fixed Git blob checks; large generated traces are not bundled.
 
 Use the separate pinned environment and verification commands in the [EV checkpoint guide](ev_validation/GITHUB_CHECKPOINT.md) for the current work. See [next research gates](../../plans/NEXT_RESEARCH_GATES.md).
+
+## 11 December 2026 — primary capacity provenance follow-up
+
+The [Battery B capacity audit](../../reports/battery_primary_capacity_audit_20261211/README.md) reproduced all 636 historical discharge capacities in order from four revision-pinned NASA MAT copies, to six decimal places. The official publisher ZIP returned HTTP 403, so mirror identity and capacity-field parity are verified, not original publisher archive identity or independent current integration. The original model, results, and laboratory-only scope are unchanged. CALCE primary workbook reconstruction is running on six publisher-linked archives; no parity result asserted yet. Battery A external cohort audit and cross-brand transfer results are separately documented in [targeted overlap recheck](../../reports/evbattery_targeted_recheck_20261211/README.md) and [conditional response study](../../reports/nc2023_shared_conditional_response_20261211/README.md). No additional independent field validation or model promotion.
