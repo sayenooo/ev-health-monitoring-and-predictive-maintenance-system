@@ -1,0 +1,380 @@
+{
+  "status": "EXTERNAL_DRIVE_ACQUISITION_SCREEN",
+  "sources": {
+    "pmsm_bench": {
+      "status": "ARCHIVE_VERIFIED",
+      "doi": "10.5281/zenodo.13974503",
+      "version": "v1.0.0",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "bytes": 1396328,
+      "md5": "e0acdb4a253217d2f8548f37bc67b783",
+      "sha256": "dd34ab27198c8a21de8ce7342cccbeed4f0d9dc7a31a5a0e4545e95f72036623",
+      "members": [
+        {
+          "path": "__MACOSX/._PMSM-inverter-fault-diagnosis-1.0.0",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/.DS_Store",
+          "bytes": 8196,
+          "crc32": "f83f07ef"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/._.DS_Store",
+          "bytes": 120,
+          "crc32": "38c0880b"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/README.md",
+          "bytes": 4525,
+          "crc32": "f43a4049"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/._README.md",
+          "bytes": 571,
+          "crc32": "3fff6cf9"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/code/dataAcq.ino",
+          "bytes": 1415,
+          "crc32": "57e11fd8"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/code/._dataAcq.ino",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/code/calibrage_thermistance.ino",
+          "bytes": 2585,
+          "crc32": "7e6f1a42"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/code/._calibrage_thermistance.ino",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/code/data_conversion_script_v4.py",
+          "bytes": 5299,
+          "crc32": "67c13cab"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/code/._data_conversion_script_v4.py",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/.DS_Store",
+          "bytes": 6148,
+          "crc32": "a4ba4b8b"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/._.DS_Store",
+          "bytes": 120,
+          "crc32": "38c0880b"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/dataset CSV.csv",
+          "bytes": 392143,
+          "crc32": "880a032e"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/._dataset CSV.csv",
+          "bytes": 268,
+          "crc32": "8ae43c7f"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/processed_data/converted_dataset.csv",
+          "bytes": 1726733,
+          "crc32": "c23d26cf"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/processed_data/._converted_dataset.csv",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/processed_data/converted_dataset-2.csv",
+          "bytes": 4155310,
+          "crc32": "563fec74"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/processed_data/._converted_dataset-2.csv",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/visualizations/.DS_Store",
+          "bytes": 6148,
+          "crc32": "df441f23"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/visualizations/._.DS_Store",
+          "bytes": 120,
+          "crc32": "38c0880b"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/visualizations/Distribution_of_Fault_Types.png",
+          "bytes": 58218,
+          "crc32": "a4fd32a9"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/visualizations/._Distribution_of_Fault_Types.png",
+          "bytes": 78118,
+          "crc32": "fc215f8c"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/visualizations/feature_box.png",
+          "bytes": 145626,
+          "crc32": "84e4e556"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/visualizations/._feature_box.png",
+          "bytes": 194882,
+          "crc32": "cd1ef680"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/SETPOINT60.txt",
+          "bytes": 29288,
+          "crc32": "0d4f45c7"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._SETPOINT60.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/SETPONT50.txt",
+          "bytes": 33356,
+          "crc32": "3d0161f1"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._SETPONT50.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/SETPOINT40.txt",
+          "bytes": 26335,
+          "crc32": "d797dd15"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._SETPOINT40.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/thermistor_calib_data.txt",
+          "bytes": 123148,
+          "crc32": "8e952150"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._thermistor_calib_data.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/temperature_data.txt",
+          "bytes": 37232,
+          "crc32": "6b2305d7"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._temperature_data.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/SETPOINT30.txt",
+          "bytes": 37232,
+          "crc32": "6b2305d7"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/thermistor_calib_data/._SETPOINT30.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/normal_operation/NORMAL_OP.txt",
+          "bytes": 249109,
+          "crc32": "cea3ec56"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/normal_operation/._NORMAL_OP.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB2_HIGH_SIDE_OC.txt",
+          "bytes": 40135,
+          "crc32": "95896ffb"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB2_HIGH_SIDE_OC.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB3_OVER_TEMP.txt",
+          "bytes": 59971,
+          "crc32": "a874534c"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB3_OVER_TEMP.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB1&2_OVER_TEMP.txt",
+          "bytes": 100629,
+          "crc32": "780aaa42"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB1&2_OVER_TEMP.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB2_HIGH_SIDE_SC.txt",
+          "bytes": 19777,
+          "crc32": "4bb4f027"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB2_HIGH_SIDE_SC.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB3_LOW_SIDE_OC.txt",
+          "bytes": 65075,
+          "crc32": "b869e670"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB3_LOW_SIDE_OC.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB1_LOW_SIDE_SC.txt",
+          "bytes": 23603,
+          "crc32": "c078c3a3"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB1_LOW_SIDE_SC.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB1_OVER_TEMP.txt",
+          "bytes": 49531,
+          "crc32": "0172b288"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB1_OVER_TEMP.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        },
+        {
+          "path": "PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/HB3_HIGH_SIDE_SC.txt",
+          "bytes": 23895,
+          "crc32": "aee6094a"
+        },
+        {
+          "path": "__MACOSX/PMSM-inverter-fault-diagnosis-1.0.0/raw_data/fault_scenarios/._HB3_HIGH_SIDE_SC.txt",
+          "bytes": 212,
+          "crc32": "83a4f398"
+        }
+      ],
+      "member_count": 55,
+      "source_domain": "bench_PMSM_MOSFET_inverter",
+      "raw_data_published": false,
+      "eligible_whole_EV_inverter": false
+    },
+    "cora_igbt": {
+      "status": "METADATA_VERIFIED",
+      "doi": "10.34810/data3204",
+      "version": "1.1",
+      "license": {
+        "name": "CC BY 4.0",
+        "uri": "http://creativecommons.org/licenses/by/4.0",
+        "iconUri": "https://licensebuttons.net/l/by/4.0/88x31.png"
+      },
+      "files": [
+        {
+          "name": "compute_Pce_from_Vce_Ic.m",
+          "file_id": 449962,
+          "size": 2875,
+          "checksum": {
+            "type": "MD5",
+            "value": "c26e4b83d06e4067523d79b4582be524"
+          },
+          "restricted": false
+        },
+        {
+          "name": "compute_Rth_jc_from_Tj_Tc_Pce.m",
+          "file_id": 449964,
+          "size": 3103,
+          "checksum": {
+            "type": "MD5",
+            "value": "13a77724bf364808ef355ce23f047a89"
+          },
+          "restricted": false
+        },
+        {
+          "name": "DUT1.mat",
+          "file_id": 449961,
+          "size": 118924316,
+          "checksum": {
+            "type": "MD5",
+            "value": "560033ed560ec6de17e9d19954173832"
+          },
+          "restricted": false
+        },
+        {
+          "name": "DUT2.mat",
+          "file_id": 449966,
+          "size": 98840161,
+          "checksum": {
+            "type": "MD5",
+            "value": "2e8011c8793682d8e36bf6e3c9194f7f"
+          },
+          "restricted": false
+        },
+        {
+          "name": "DUT3.mat",
+          "file_id": 449963,
+          "size": 83111305,
+          "checksum": {
+            "type": "MD5",
+            "value": "35765272d0ab3f0078e4ce375791212e"
+          },
+          "restricted": false
+        },
+        {
+          "name": "Readme.txt",
+          "file_id": 450091,
+          "size": 10036,
+          "checksum": {
+            "type": "MD5",
+            "value": "6f7b617d1eeaf53d1aaf790f014113f9"
+          },
+          "restricted": false
+        }
+      ],
+      "file_count": 6,
+      "bytes_total": 300891796,
+      "data_downloaded": false,
+      "source_domain": "accelerated_IGBT_module_aging",
+      "eligible_whole_EV_inverter": false
+    }
+  },
+  "models_trained": false,
+  "scientific_acceptance": false,
+  "workflow_run_id": 48718137142,
+  "job_id": 149757640049,
+  "executed_commit": "5dfc5d05df68edd1f67bbca21082d685f7897693",
+  "evidence_source": "actual hosted job stdout"
+}
