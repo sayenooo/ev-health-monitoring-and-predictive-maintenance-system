@@ -660,13 +660,23 @@ def run():
                 session=page.request.post(base+"/api/live/sessions",data={"kind":"external_unverified"}).json()
                 url=base+"/api/live/sessions/"+session["session_id"]
                 try:
-                    sent=page.request.post(url+"/samples",headers={"Authorization":"Bearer "+session["write_key"]},data={"t_s":0,"values":{"battery_v":370}})
-                    assert sent.status==201
+                    import io
+                    from live_sender import read_samples, send
+                    rows=read_samples(io.StringIO("t_s,battery_v,motor_vibration_rms,inverter_temp_c,coolant_temp_c,charging_kw\n0,369,1,41,29,31\n1,370,2,42,,32\n"))
+                    assert send(base,session["session_id"],session["write_key"],rows)==2
+                    received=page.request.get(url+"/samples",headers={"Authorization":"Bearer "+session["read_key"]})
+                    assert received.status==200
+                    snapshot=received.json()
+                    assert snapshot["samples"]==[dict(row,seq=i+1) for i,row in enumerate(rows)]
+                    assert snapshot["kind"]=="external_unverified" and snapshot["field_validated"] is False and snapshot["trained_model_inference"] is False
                     page.locator("#live-id").fill(session["session_id"])
                     page.locator("#live-key").fill(session["read_key"])
                     page.locator("#live-attach").click()
                     expect(page.locator("#source")).to_contain_text("External sender")
                     expect(page.locator("#value")).to_have_text("370 V")
+                    for component,value in (("Motor","2 m/s²"),("Inverter","42 °C"),("Charging","32 kW")):
+                        page.locator("#components").get_by_role("button",name=component).click()
+                        expect(page.locator("#value")).to_have_text(value)
                     page.locator("#components").get_by_role("button",name="Thermal").click()
                     expect(page.locator("#value")).to_have_text("—")
                     page.locator("#components").get_by_role("button",name="Battery").click()
