@@ -30,7 +30,7 @@ The diagram summarizes the research workflow, not a live vehicle deployment. Sou
 
 **[RC4 academic submission index](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md)** — pinned candidate with 1279 tests passed on each Python 3.11/3.12 lane, zero pytest warnings; verified post-merge CI. The [candidate original-archive source-kit replay](reports/defense_candidate_source_kit_replay_20261212.md) passed in 137.44 s parent wall time on the earlier exported checkout, not a complete RC4 Git checkout. The public application is a separate deployed v3.9.0 candidate.
 
-[12 December research addendum and defense Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) summarizes later auxiliary evidence without changing the frozen presentation or original acceptance gates.
+[12 December research addendum and defense Q&A](docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) summarizes later auxiliary evidence without changing the frozen presentation or original acceptance gates. [Five-component evidence crosswalk](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) separates original outcomes from later auxiliary experiments.
 
 [Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Repository audit](reports/defense_repository_audit_20261211/README.md) · [Historical research catalog](docs/BDAPP_HISTORICAL_RESEARCH_CATALOG_20261211.md) · [Final editable PowerPoint](docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Research report](docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md).
 
@@ -41,6 +41,8 @@ Latest exact-checkout original-archive replay: **92.58 s end-to-end**, on commit
 **HealthCar v3.9.0 · [Public web application](https://healthcar-telemetry.onrender.com/) · [Release candidate and verification ledger](product/RELEASE_CANDIDATE_20261211.md)**
 
 The product branch exposes a real HTTP research workspace with five-component model evidence, conceptual EV cockpit, temporary telemetry sessions, local garage, saved reports, review tasks and report comparison. The final scoped regression records 59/59 checks on synthetic local workflows. Render confirmed LIVE at `8244931`; [current deployment verification](reports/defense_public_deployment_20261211.md) passed all 13 public routes, stateless analysis/ML/replay and six cockpit markers with three orderings. Exact-tree local Chromium and [actual public guided browser acceptance](reports/defense_public_browser_20261211.md) passed at desktop/mobile widths; populated alert sorting, optional public live session and actual defense rehearsal remain open. Private Thermal/Charging models are not publicly deployed. No physical fault diagnosis, independent field validation or full scientific acceptance is claimed. Older product versions below are historical checkpoints, not current acceptance.
+
+**12 December public recheck:** [HTTP/API](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833687731) passed 13 routes; [actual public Chromium](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833687669) passed the six-step guided tour at 1440 and 390 px, observed startup 0.445/0.444 s, zero page errors. The earlier [five-second startup timeout](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833141877) remains recorded; root cause unconfirmed, no latency guarantee. Cloud, live-session and populated alert ordering were not tested. These runs are not an exact deployment-revision attestation.
 
 ## Verified final PowerPoint published — 11 December 2026
 

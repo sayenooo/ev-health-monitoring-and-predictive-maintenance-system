@@ -5,6 +5,7 @@
 | Deliverable | Start here |
 |---|---|
 | Public demonstration | [HealthCar v3.9.0](https://healthcar-telemetry.onrender.com/) |
+| Five-component crosswalk | [Original and auxiliary research evidence](BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) |
 | Later research Q&A | [12 December evidence addendum](BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) (auxiliary only; original deck unchanged) |
 | Rehearsal draft | [Ten-minute English script and practice Q&A](BDAPP_DEFENSE_REHEARSAL_SCRIPT_20261211.md) |
 | Final editable slides | [PowerPoint — 10 slides](HealthCar_BDAPP_Defense_Final_20261211.pptx), [publication receipt](../reports/defense_binary_publication_20261211.json) |
@@ -14,6 +15,7 @@
 | Literature review | [Consolidated PRISMA-style map](../reports/f08_prisma_literature_20261210/CONSOLIDATED_REVIEW_20261211.md) |
 | Reproduce | [Final runner guide](BDAPP_FINAL_RUN_GUIDE_20261210.md), [92.58 s exact-revision replay](../reports/plan_audit_replay_20261211/README.md), [102.44 s source-kit replay](../reports/defense_source_kit_replay_20261211/README.md) |
 | Public browser acceptance | [Desktop/mobile actual interaction receipt](../reports/defense_public_browser_20261211.md) |
+| Latest public browser recheck | [Actual public Chromium](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833687669) — 6/6 steps at desktop/mobile; previous [timeout](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833141877) retained |
 | Fresh public recheck | [12 December HTTP/API and CI receipt](../reports/defense_public_recheck_20261212.md) |
 | Product acceptance | [Current deployment and smoke receipt](../reports/defense_public_deployment_20261211.md) · [Earlier public and Chromium receipt](../reports/p27_defense_product_acceptance_20261211.json) |
 | Current academic candidate | [RC4 exact-revision submission index](BDAPP_RC4_SUBMISSION_INDEX_20261212.md) |
