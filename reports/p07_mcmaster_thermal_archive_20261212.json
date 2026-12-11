@@ -1,0 +1,154 @@
+{
+  "archive_file_members": 14,
+  "archive_uncompressed_bytes": 96562842,
+  "doi": "10.5683/SP3/THZTJC",
+  "files_verified": [
+    {
+      "bytes": 96371852,
+      "file_id": 885719,
+      "filename": "Drive Cycle Data.zip",
+      "md5": "0702c6bd6d53d69202d9a579b1b155a7",
+      "sha256": "74885cc1c90f0f8e49b15ad317b59037826418c5f32defaa8bb3527e44cb67e1"
+    },
+    {
+      "bytes": 7247,
+      "file_id": 885828,
+      "filename": "README.txt",
+      "line_count": 126,
+      "md5": "8560ed7afa1077a2d66a16fb1f5771bb",
+      "sha256": "08801fef726e437b58543d48ff50fe8c6491109b7c2e34b75a2135367f333a9f"
+    }
+  ],
+  "independent_field_validation": false,
+  "matlab_code_executed": false,
+  "members": [
+    {
+      "bytes": 27386051,
+      "crc32": "4477f1a5",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/Fanoffon_15C_Long_with_TEM_data.mat"
+    },
+    {
+      "bytes": 2016068,
+      "crc32": "9f6806f6",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/HWCUST_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 2236440,
+      "crc32": "79c2dd09",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/HWCUST_25C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 10621844,
+      "crc32": "a2546b35",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/HWFET_15C_ModuleBlocked_Long_with_TEM_data.mat"
+    },
+    {
+      "bytes": 3354386,
+      "crc32": "fda2da22",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/HWFET_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 3702250,
+      "crc32": "1c5eb04b",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/HWFET_25C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 5915866,
+      "crc32": "7547c24d",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/LA92_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 5803572,
+      "crc32": "1284f808",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/LA92_25C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 5117401,
+      "crc32": "8dd6d311",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/LA92_HighFan_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 7692228,
+      "crc32": "1343ae42",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/UDDS_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 8633395,
+      "crc32": "5a3f9844",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/UDDS_25C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 7897269,
+      "crc32": "dbd3e2eb",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/UDDS_Blocked_25C_with_TEM.mat"
+    },
+    {
+      "bytes": 2937399,
+      "crc32": "06d7ef6e",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/US06_15C_with_TEM_data.mat"
+    },
+    {
+      "bytes": 3248673,
+      "crc32": "10064ef9",
+      "extension": ".mat",
+      "hdf5_signature_at_start_or_512": false,
+      "matlab_v5_header": true,
+      "name": "Drive Cycle Data/US06_25C_with_TEM_data.mat"
+    }
+  ],
+  "oem_threshold_verified": false,
+  "original_thermal_target_validated": false,
+  "physical_fault_labels_verified": false,
+  "raw_data_published": false,
+  "signal_schema_verified": false,
+  "version": "1.0",
+  "zip_crc_pass": true,
+  "workflow": {
+    "run_id": 48812603876,
+    "job_id": 150079690851,
+    "source_revision": "c0e885b12812e44c680f2c8c7cb85f8c17a4970b",
+    "observed_at_utc": "2026-12-11T15:21:45.4430585Z"
+  },
+  "readme_doi": "10.5683/SP3/UYPYDJ",
+  "catalog_doi": "10.5683/SP3/THZTJC",
+  "doi_equivalence_verified": false
+}
