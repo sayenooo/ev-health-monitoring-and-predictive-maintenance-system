@@ -18,3 +18,7 @@ Read all nine .log blobs in /ocpp/ directories at pinned revision via GitHub fil
 [INL ChargeX MREC](https://inl.gov/chargex/mrec/): CX008 explicitly denotes a user pressing emergency stop; CX003 and CX018 describe derating, not necessarily termination; CX019 describes cable temperature causing charging cessation. Do not automatically map OCPP EmergencyStop to technical failure; existing synthetic candidate bucket is provisional and must be revised before actual use. Vendor error codes and StopTransaction reasons are distinct; no automatic equivalence to the HealthCar endpoint. ChargeX taxonomy is not an empirical dataset.
 
 No source admission, no real model evaluation, no P0.8/P0.9 closure. Prior Hivemind, Autosun and Jiaxing requests remain unsent drafts; a reply cannot be expected before outreach.
+
+### Outreach status correction
+
+Gmail search confirms the initial Caltrans academic inquiry was already sent on 10 December 2026. A new draft was created in this turn but NOT sent; do not send as a duplicate initial request. No Caltrans response was established. The initial sent request supersedes the earlier implication that Caltrans outreach had not happened.
