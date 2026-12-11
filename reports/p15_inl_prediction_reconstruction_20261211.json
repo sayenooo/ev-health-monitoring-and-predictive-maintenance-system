@@ -1,0 +1,85 @@
+{
+  "status": "PASS_SCOPED",
+  "scope": "independent reconstruction from committed historical capacity measurements and frozen half-local formula; reconstructed reference tables, not new primary PDF verification or new training",
+  "interval_year_days": 365,
+  "initial_365_25_day_check": "failed against retained interval endpoints; 365-day convention reproduces them",
+  "source_git_blobs": {
+    "components/battery/ev_validation/reference/capacity/final_capacity_measurements.csv": "83e230f240bb97ec82d3558fba48ae195c475273",
+    "components/battery/ev_validation/reference/capacity/historical_forecasts.csv": "b19cfd2b15be2e75729a010e834a0841e119bd35",
+    "components/battery/ev_validation/reference/capacity/historical_protocol.json": "7e63478697bf8adaf2e96c02f6b167ccfe71e8d9",
+    "components/battery/ev_validation/reference/capacity/historical_summary.json": "c70da8f6860ebcf6fb2b163c71a4fe4d365c6203",
+    "components/battery/ev_validation/reference/capacity/frozen_model.json": "0e49a5eda904223e1a216c79da6adeb4b10642a5"
+  },
+  "checks": 78,
+  "rows": [
+    {
+      "vehicle": "Ford Focus Electric",
+      "horizon_days": 304,
+      "prediction_ah": 66.11848739495797,
+      "observed_ah": 67,
+      "persistence_ah": 71.1,
+      "error_ah": 0.8815126050420332,
+      "baseline_error_ah": 4.099999999999994,
+      "error_pp": 1.1753501400560442,
+      "baseline_error_pp": 5.466666666666659,
+      "covered": true,
+      "width_pp": 13.208136067047828
+    },
+    {
+      "vehicle": "Chevrolet Spark",
+      "horizon_days": 406,
+      "prediction_ah": 46.554216867469876,
+      "observed_ah": 46.6,
+      "persistence_ah": 49,
+      "error_ah": 0.04578313253012567,
+      "baseline_error_ah": 2.3999999999999986,
+      "error_pp": 0.08804448563485706,
+      "baseline_error_pp": 4.615384615384612,
+      "covered": true,
+      "width_pp": 15.263978978780418
+    },
+    {
+      "vehicle": "Kia Soul EV",
+      "horizon_days": 216,
+      "prediction_ah": 78.736,
+      "observed_ah": 75.7,
+      "persistence_ah": 82.3,
+      "error_ah": 3.0360000000000014,
+      "baseline_error_ah": 6.599999999999994,
+      "error_pp": 4.048000000000002,
+      "baseline_error_pp": 8.799999999999992,
+      "covered": true,
+      "width_pp": 11.13349755405369
+    },
+    {
+      "vehicle": "Mercedes B-Class",
+      "horizon_days": 333,
+      "prediction_ah": 100.34838709677419,
+      "observed_ah": 105.6,
+      "persistence_ah": 109.3,
+      "error_ah": 5.251612903225805,
+      "baseline_error_ah": 3.700000000000003,
+      "error_pp": 5.646895594866457,
+      "baseline_error_pp": 3.978494623655917,
+      "covered": true,
+      "width_pp": 13.823781453360276
+    }
+  ],
+  "metrics": {
+    "mae_ah": 2.3037271601994913,
+    "persistence_mae_ah": 4.1999999999999975,
+    "rmse_ah": 3.06495899864093,
+    "persistence_rmse_ah": 4.467101968838407,
+    "macro_mae_pp": 2.73957255513934,
+    "persistence_macro_mae_pp": 5.715136476426795,
+    "coverage": 1,
+    "mean_full_width_pp": 13.357348513310553,
+    "max_full_width_pp": 15.263978978780418,
+    "per_vehicle_improved": 3,
+    "improvement_fraction": 0.4514935332858351,
+    "macro_improvement_fraction": 0.5206461706663968
+  },
+  "original_eight_vin_plan_complete": false,
+  "independent_field_validation": false,
+  "production_enabled": false
+}
