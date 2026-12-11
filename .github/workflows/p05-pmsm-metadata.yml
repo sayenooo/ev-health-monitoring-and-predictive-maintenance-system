@@ -1,0 +1,28 @@
+name: P0.5 PMSM publisher metadata probe
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_p05_pmsm_metadata.py'
+      - '.github/workflows/p05-pmsm-metadata.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_p05_pmsm_metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p05-pmsm-metadata-only
+          path: p05_pmsm_metadata_receipt.json
+          if-no-files-found: error
+          retention-days: 7
