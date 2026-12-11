@@ -65,5 +65,14 @@
   "manifest_is_third_party": true,
   "manifest_claims_not_independently_verified": true,
   "raw_current_integration_verified": false,
-  "scientific_acceptance": false
+  "scientific_acceptance": false,
+  "second_third_party_document": {
+    "url": "https://github.com/adityameenak/CellTwin/blob/7f8836785667541ec0128d911770781d4e7b4de1/docs/datasets/nasa.md",
+    "blob": "4a99b3bf07fc10bdc4d9f2a1af14caca69b545e4",
+    "claimed_download_date": "2026-11-29",
+    "outer_zip_bytes": 209708670,
+    "outer_zip_sha256": "82302a7db4fc1b34e0b6676326610438d43b816bdf11a69d1d012a464ef2f92e",
+    "matches_first_reported_outer_zip_hash": true,
+    "source_independence_not_adjudicated": true
+  }
 }
