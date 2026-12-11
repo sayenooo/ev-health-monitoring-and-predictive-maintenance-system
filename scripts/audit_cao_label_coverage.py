@@ -16,7 +16,7 @@ def norm(v):
     return s
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);p.add_argument("--samples",action="store_true");a=p.parse_args()
     with urllib.request.urlopen(f"https://zenodo.org/api/records/{RECORD}",timeout=45) as r:meta=json.load(r)
     entries={x["key"]:x for x in meta["files"]}
     expected=json.loads((Path(__file__).resolve().parents[1]/"reports/p01_cao_remote_inventory_20261211.json").read_text())["result"]["archives"]
@@ -41,10 +41,11 @@ def main():
             folders[brand].update(groups)
             if any(len(g)!=3 for g in groups.values()):raise ValueError("incomplete triplet")
             # Predefined label-blind sample selection: smallest complete triplet by compressed size.
-            if brand=="QAS":
+            if brand=="QAS" and a.samples:
                 ident,g=min(groups.items(),key=lambda x:(sum(i.compress_size for i in x[1].values()),int(x[0])))
                 if sum(i.file_size for i in g.values())>128*1024**2 or sum(i.compress_size for i in g.values())>60*1024**2:
-                    raise ValueError("sample size budget exceeded")
+                    samples.append(dict(archive=name,status="SKIPPED_BUDGET",compressed_bytes=sum(i.compress_size for i in g.values()),uncompressed_bytes=sum(i.file_size for i in g.values())))
+                    g={}
                 members=[]
                 for key,info in sorted(g.items()):
                     h=hashlib.sha256();n=0
@@ -52,7 +53,7 @@ def main():
                         while block:=f.read(1024*1024):h.update(block);n+=len(block)
                     if n!=info.file_size:raise ValueError("member size mismatch")
                     members.append(dict(file=key,bytes=n,sha256=h.hexdigest(),zip_crc_verified=True))
-                samples.append(dict(archive=name,members=members,selection="minimum total compressed triplet size; no labels used"))
+                if members:samples.append(dict(archive=name,status="VERIFIED",members=members,selection="minimum total compressed triplet size; no labels used"))
             sheets=[x for x in z.infolist() if PurePosixPath(x.filename).name.lower()=="labels.xls"]
             if sheets:
                 if len(sheets)!=1 or brand in labels or sheets[0].file_size>1024**2:raise ValueError("unexpected label sheet")
@@ -92,7 +93,7 @@ def main():
         counts=Counter(m.values())
         summary[brand]=dict(folders=len(ids),labelled=len(m),label0=counts[0],label1=counts[1],missing_labels=len(ids-set(m)),orphan_labels=len(set(m)-ids),label_member_sha256=h,workbook_sheets=sheet_inventory,label_sheet_index=0,header_rows_skipped=skipped_header,blank_rows=blank_rows)
         if set(m)!=ids:raise ValueError("label-folder mismatch")
-    d=dict(record=RECORD,aggregate_label_inventory=summary,blinded_samples=samples,range_bytes_retrieved=total,
+    d=dict(record=RECORD,aggregate_label_inventory=summary,sample_acquisition_requested=a.samples,blinded_samples=samples,range_bytes_retrieved=total,
       individual_outcomes_processed_in_runner=True,individual_outcomes_disclosed=False,labels_used_for_selection=False,
       raw_members_retained=False,whole_archive_md5_verified=False,pickle_deserialized=False,
       outcome_dates_verified=False,physical_identity_adjudicated=False,field_cohort_admitted=False,model_scored=False)
