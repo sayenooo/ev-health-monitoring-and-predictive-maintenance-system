@@ -1,0 +1,12 @@
+# P0.5 — new traction-motor and PMSM source screen, 12 December 2026 KST
+
+Metadata only; no new model performance or independent admission.
+
+| Source | Evidence and limitation |
+|---|---|
+| Zhu et al., Engineering Research Express 8 (2026), 195403, https://doi.org/10.1088/2631-8695/aeaac5 | Publisher issue abstract reports end-of-line NVH inspection on 1000 NEV drive motors, motor-disjoint splits. Strong candidate for an owner-authorized production-line Motor A transfer; not in-service EV faults or Motor B longitudinal degradation. Raw access and rights not verified. No published author metrics claimed as ours. |
+| Jung et al., Mendeley Data V1, https://doi.org/10.17632/rgn5brrgrn.1 | KAIST laboratory measured vibration and three-phase current, 1/1.5/3 kW PMSM, seeded coil/interturn shorts, same operating speed/load, 120 s acquisitions at 25.6/100 kHz respectively, CC BY 4.0 as shown on publisher record. Physical units and recording IDs require verification, capacity is not an identity proof. Different target from bearing condition; auxiliary stator-fault transfer only. |
+| ESTOGU v2, https://doi.org/10.5281/zenodo.18222578 | Publisher search index reports measured vibration/current/voltage under grid/inverter-fed setups and seeded faults. Full landing page could not be opened in this screen. Metadata acquisition required; not yet admitted. |
+| Simulink PMSM v2, https://doi.org/10.5281/zenodo.23367145 | Simulation, not physical evidence. Exclude from independent validation. |
+
+Next: publisher metadata-only probe, no payload transfer. Verify license, exact version, file inventory, sizes/checksums and access. Metadata is not independent confirmation of physical unit identity. Do not tune exposed CORA/Paderborn or pool seeded stator labels with bearing outcomes. For any later auxiliary analysis predeclare held-out physical unit roles, channel/sampling constraints, separate fault taxonomy and baseline; no random windows. For Zhu request authorized raw NVH or owner-side evaluation, operating context and independently documented fault/inspection criteria, disjointness and permissions. No request sent by this increment. P0.5 WAITING_ACCESS. Frozen RC4 unaffected.
