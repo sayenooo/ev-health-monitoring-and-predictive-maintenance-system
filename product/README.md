@@ -153,3 +153,7 @@ Sixth cockpit view integrates existing validated saved-report review groups, fil
 ## v3.8 candidate — source-separated vehicle overview
 
 Compact vehicle overview with available channel count, selected report deviation count, linked active tasks and local extrapolation availability. Context switches explicitly for no data, preview, historical point and temporary live stream. Historical point deviations count channels, not full-report records; live has no limit assessment. Separate model catalog readiness, no overall health or safety score. Quick navigation to relevant existing panels. Unit/browser tests; depends on v3.7 acceptance.
+
+## Cockpit alert workflow ordering
+
+The saved-report Alert Center supports three orderings: review workflow (unassigned, open, in-progress, then closed; latest recorded breach, missing latest, then earlier deviation within each task state), newest saved report, and selected report first. Existing component, state, task and report-scope filters still apply. Sorting does not change the underlying data or full queue export, and is not physical fault severity or urgency. Synthetic previews and live streams remain excluded. Added deterministic ordering and filter/nonmutation assertions in `cockpit_alerts.test.cjs`; CI and browser acceptance required before deployment.
