@@ -32,3 +32,8 @@ No repeated inventory run is necessary absent new evidence. No eligible independ
 - Delaware dissertation https://udspace.udel.edu/items/54c70d5d-3dd7-439f-91c7-b90261d17d08 reports 380 cross-checked ISC cases among >10000 EVs. Previously contacted research group; no original data or substantive reply confirmed.
 
 Current conversation attachments only include inverter and older GitHub artifact entries, not a newly identifiable battery cohort. Mailbox check returned AVILOO automatic acknowledgement only. TUM and Li drafts remain unsent. No new independent cohort or model score. P0.1 remains PARTIAL; prioritize owner permission and evidence instead of repeat inventories.
+
+
+## Outreach status update — 11 December 2026
+
+Both TUM and Li research inquiries are now confirmed SENT in Gmail. The TUM inquiry was already sent; no duplicate was transmitted. The Li inquiry was sent after explicit user authorization. Requests cover original pre-diagnosis BMS measurements, independent physical asset linkage and dated adjudicated outcomes, and lawful research access. Sending requests does not establish permission, data acquisition, or cohort admission. P0.1 remains PARTIAL.
