@@ -1,0 +1,1125 @@
+{
+  "archive_sha256": "74885cc1c90f0f8e49b15ad317b59037826418c5f32defaa8bb3527e44cb67e1",
+  "doi": "10.5683/SP3/THZTJC",
+  "equal_run_mean_mae_c": {
+    "endpoint": {
+      "linear_trend": 0.9584478405148115,
+      "persistence": 1.103247773041759,
+      "ridge_delta": 0.647829728692028
+    },
+    "peak": {
+      "linear_trend": 0.8928012622511009,
+      "persistence": 1.068645559310292,
+      "ridge_delta": 0.6158334072903163
+    }
+  },
+  "folds": [
+    {
+      "runs": [
+        {
+          "candidate_origins": 1101,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.9945503394238924,
+                "rmse_c": 1.316767955630199
+              },
+              "persistence": {
+                "mae_c": 0.8365122754394088,
+                "rmse_c": 1.1907148872621345
+              },
+              "ridge_delta": {
+                "mae_c": 0.5645740223639054,
+                "rmse_c": 0.7607257780958958
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.5603995327511041,
+                "rmse_c": 1.0081410407640825
+              },
+              "persistence": {
+                "mae_c": 0.5295185986485461,
+                "rmse_c": 1.0188950034686937
+              },
+              "ridge_delta": {
+                "mae_c": 0.4062695975927804,
+                "rmse_c": 0.6394981668252526
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 927,
+                "fn": 2,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0.8333333333333334,
+                "tn": 915,
+                "tp": 10
+              },
+              "persistence": {
+                "at_risk": 927,
+                "fn": 12,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0,
+                "tn": 915,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 927,
+                "fn": 7,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0.4166666666666667,
+                "tn": 915,
+                "tp": 5
+              }
+            }
+          },
+          "origins": 1101,
+          "run": "Drive Cycle Data/Fanoffon_15C_Long_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "Fanoffon",
+      "train_families": [
+        "HWCUST",
+        "HWFET",
+        "LA92",
+        "UDDS",
+        "US06"
+      ],
+      "train_origins": 2531,
+      "training_only_reference_c": 36
+    },
+    {
+      "runs": [
+        {
+          "candidate_origins": 58,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.9827586206896551,
+                "rmse_c": 1.3454905527673566
+              },
+              "persistence": {
+                "mae_c": 2.6724137931034484,
+                "rmse_c": 2.794699416321227
+              },
+              "ridge_delta": {
+                "mae_c": 0.7012013564294244,
+                "rmse_c": 0.9280376379575476
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.9827586206896551,
+                "rmse_c": 1.3454905527673566
+              },
+              "persistence": {
+                "mae_c": 2.6724137931034484,
+                "rmse_c": 2.794699416321227
+              },
+              "ridge_delta": {
+                "mae_c": 0.7114502000341619,
+                "rmse_c": 0.9469860605745669
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 58,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 58,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 58,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 58,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 58,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 58,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 58,
+          "run": "Drive Cycle Data/HWCUST_15C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 66,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.196969696969697,
+                "rmse_c": 1.5423319612806703
+              },
+              "persistence": {
+                "mae_c": 2.378787878787879,
+                "rmse_c": 2.5015146926563827
+              },
+              "ridge_delta": {
+                "mae_c": 0.9657062036326578,
+                "rmse_c": 1.2510123164560079
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.196969696969697,
+                "rmse_c": 1.5423319612806703
+              },
+              "persistence": {
+                "mae_c": 2.378787878787879,
+                "rmse_c": 2.5015146926563827
+              },
+              "ridge_delta": {
+                "mae_c": 0.9567084585401522,
+                "rmse_c": 1.2466397819935988
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 64,
+                "fn": 1,
+                "fp": 2,
+                "fpr": 0.038461538461538464,
+                "positive": 12,
+                "recall": 0.9166666666666666,
+                "tn": 50,
+                "tp": 11
+              },
+              "persistence": {
+                "at_risk": 64,
+                "fn": 12,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0,
+                "tn": 52,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 64,
+                "fn": 7,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0.4166666666666667,
+                "tn": 52,
+                "tp": 5
+              }
+            }
+          },
+          "origins": 66,
+          "run": "Drive Cycle Data/HWCUST_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "HWCUST",
+      "train_families": [
+        "Fanoffon",
+        "HWFET",
+        "LA92",
+        "UDDS",
+        "US06"
+      ],
+      "train_origins": 3508,
+      "training_only_reference_c": 37
+    },
+    {
+      "runs": [
+        {
+          "candidate_origins": 406,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.071428533845634,
+                "rmse_c": 1.349146644552625
+              },
+              "persistence": {
+                "mae_c": 0.958128078817734,
+                "rmse_c": 1.3121260616578356
+              },
+              "ridge_delta": {
+                "mae_c": 0.8267577598896839,
+                "rmse_c": 1.0193230409107845
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.7389161434088228,
+                "rmse_c": 1.1163802970878554
+              },
+              "persistence": {
+                "mae_c": 0.7980295566502463,
+                "rmse_c": 1.2496304571809278
+              },
+              "ridge_delta": {
+                "mae_c": 0.5257347074189066,
+                "rmse_c": 0.7971591671878602
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 406,
+                "fn": 0,
+                "fp": 10,
+                "fpr": 0.024630541871921183,
+                "positive": 0,
+                "recall": null,
+                "tn": 396,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 406,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 406,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 406,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 406,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 406,
+          "run": "Drive Cycle Data/HWFET_15C_ModuleBlocked_Long_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 110,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.018181818181818,
+                "rmse_c": 1.243163121016122
+              },
+              "persistence": {
+                "mae_c": 1.309090909090909,
+                "rmse_c": 1.6787441193290353
+              },
+              "ridge_delta": {
+                "mae_c": 0.5975567478923628,
+                "rmse_c": 0.7649919331779436
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.018181818181818,
+                "rmse_c": 1.243163121016122
+              },
+              "persistence": {
+                "mae_c": 1.309090909090909,
+                "rmse_c": 1.6787441193290353
+              },
+              "ridge_delta": {
+                "mae_c": 0.6027118544742843,
+                "rmse_c": 0.7735085022848432
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 110,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 110,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 110,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 110,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 110,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 110,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 110,
+          "run": "Drive Cycle Data/HWFET_15C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 132,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.8863636363636364,
+                "rmse_c": 1.1514154661795957
+              },
+              "persistence": {
+                "mae_c": 0.9924242424242424,
+                "rmse_c": 1.3455876265060036
+              },
+              "ridge_delta": {
+                "mae_c": 0.6024526860803737,
+                "rmse_c": 0.7231595906729023
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.8863636363636364,
+                "rmse_c": 1.1514154661795957
+              },
+              "persistence": {
+                "mae_c": 0.9924242424242424,
+                "rmse_c": 1.3455876265060036
+              },
+              "ridge_delta": {
+                "mae_c": 0.5948244338526799,
+                "rmse_c": 0.7190380571404709
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 132,
+                "fn": 0,
+                "fp": 9,
+                "fpr": 0.06818181818181818,
+                "positive": 0,
+                "recall": null,
+                "tn": 123,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 132,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 132,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 132,
+                "fn": 0,
+                "fp": 2,
+                "fpr": 0.015151515151515152,
+                "positive": 0,
+                "recall": null,
+                "tn": 130,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 132,
+          "run": "Drive Cycle Data/HWFET_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "HWFET",
+      "train_families": [
+        "Fanoffon",
+        "HWCUST",
+        "LA92",
+        "UDDS",
+        "US06"
+      ],
+      "train_origins": 2984,
+      "training_only_reference_c": 38
+    },
+    {
+      "runs": [
+        {
+          "candidate_origins": 208,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.0336538461538463,
+                "rmse_c": 1.3174129660349192
+              },
+              "persistence": {
+                "mae_c": 0.8413461538461539,
+                "rmse_c": 1.14564392373896
+              },
+              "ridge_delta": {
+                "mae_c": 0.5420631820006288,
+                "rmse_c": 0.7185732305298427
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.0144230769230769,
+                "rmse_c": 1.299038105676658
+              },
+              "persistence": {
+                "mae_c": 0.8509615384615384,
+                "rmse_c": 1.1498327637597499
+              },
+              "ridge_delta": {
+                "mae_c": 0.5387421023772279,
+                "rmse_c": 0.7053785238525695
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 208,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 208,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 208,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 208,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 208,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 208,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 208,
+          "run": "Drive Cycle Data/LA92_15C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 214,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.9299065420560748,
+                "rmse_c": 1.2436755895178682
+              },
+              "persistence": {
+                "mae_c": 0.6214953271028038,
+                "rmse_c": 0.9042991813254032
+              },
+              "ridge_delta": {
+                "mae_c": 0.49425621954068544,
+                "rmse_c": 0.6428320186395888
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.883177570093458,
+                "rmse_c": 1.1661102366895462
+              },
+              "persistence": {
+                "mae_c": 0.6214953271028038,
+                "rmse_c": 0.9042991813254032
+              },
+              "ridge_delta": {
+                "mae_c": 0.49152761453841626,
+                "rmse_c": 0.6263886780894867
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 214,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 214,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 214,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 214,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 214,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 214,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 214,
+          "run": "Drive Cycle Data/LA92_25C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 184,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.0869565217391304,
+                "rmse_c": 1.4180513267217767
+              },
+              "persistence": {
+                "mae_c": 0.6956521739130435,
+                "rmse_c": 0.9945503681476412
+              },
+              "ridge_delta": {
+                "mae_c": 0.7504277654723338,
+                "rmse_c": 0.9388035164563994
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.065217391304348,
+                "rmse_c": 1.3633398887195787
+              },
+              "persistence": {
+                "mae_c": 0.6956521739130435,
+                "rmse_c": 0.9945503681476412
+              },
+              "ridge_delta": {
+                "mae_c": 0.683075553601902,
+                "rmse_c": 0.8541374017399023
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 184,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 184,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 184,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 184,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 184,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 184,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 184,
+          "run": "Drive Cycle Data/LA92_HighFan_15C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "LA92",
+      "train_families": [
+        "Fanoffon",
+        "HWCUST",
+        "HWFET",
+        "UDDS",
+        "US06"
+      ],
+      "train_origins": 3026,
+      "training_only_reference_c": 38
+    },
+    {
+      "runs": [
+        {
+          "candidate_origins": 298,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.5637582868537647,
+                "rmse_c": 0.908571954926797
+              },
+              "persistence": {
+                "mae_c": 0.3221476510067114,
+                "rmse_c": 0.5850485689163177
+              },
+              "ridge_delta": {
+                "mae_c": 0.5137078065459509,
+                "rmse_c": 0.5754856911538164
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.5637582868537647,
+                "rmse_c": 0.908571954926797
+              },
+              "persistence": {
+                "mae_c": 0.3221476510067114,
+                "rmse_c": 0.5850485689163177
+              },
+              "ridge_delta": {
+                "mae_c": 0.5224150617218801,
+                "rmse_c": 0.5798987791811296
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 298,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 298,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 298,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 298,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 298,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 298,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 298,
+          "run": "Drive Cycle Data/UDDS_15C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 371,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.5067385444743935,
+                "rmse_c": 0.8749277983302994
+              },
+              "persistence": {
+                "mae_c": 0.2587601078167116,
+                "rmse_c": 0.5086846840791568
+              },
+              "ridge_delta": {
+                "mae_c": 0.4201070867023184,
+                "rmse_c": 0.4836560384858079
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.4420485175202156,
+                "rmse_c": 0.8076454080357875
+              },
+              "persistence": {
+                "mae_c": 0.23180592991913745,
+                "rmse_c": 0.48146228296631655
+              },
+              "ridge_delta": {
+                "mae_c": 0.44910382005221294,
+                "rmse_c": 0.49267787553532816
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 371,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 371,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 371,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 371,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 371,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 371,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 371,
+          "run": "Drive Cycle Data/UDDS_25C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 303,
+          "gap_count": 1,
+          "gap_excluded_origins": 18,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 0.6842103121581634,
+                "rmse_c": 0.9964847551329592
+              },
+              "persistence": {
+                "mae_c": 0.4245614035087719,
+                "rmse_c": 0.688247162716949
+              },
+              "ridge_delta": {
+                "mae_c": 0.429232688985574,
+                "rmse_c": 0.5241858251123038
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 0.6842103121581634,
+                "rmse_c": 0.9964847551329592
+              },
+              "persistence": {
+                "mae_c": 0.4245614035087719,
+                "rmse_c": 0.688247162716949
+              },
+              "ridge_delta": {
+                "mae_c": 0.4641627425347155,
+                "rmse_c": 0.5496041872245456
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 285,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 285,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 285,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 285,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 285,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 285,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 285,
+          "run": "Drive Cycle Data/UDDS_Blocked_25C_with_TEM.mat"
+        }
+      ],
+      "test_family": "UDDS",
+      "train_families": [
+        "Fanoffon",
+        "HWCUST",
+        "HWFET",
+        "LA92",
+        "US06"
+      ],
+      "train_origins": 2678,
+      "training_only_reference_c": 39
+    },
+    {
+      "runs": [
+        {
+          "candidate_origins": 90,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.4444444444444444,
+                "rmse_c": 1.6599866130651644
+              },
+              "persistence": {
+                "mae_c": 1.8222222222222222,
+                "rmse_c": 2.1908902300206643
+              },
+              "ridge_delta": {
+                "mae_c": 0.9651339379334991,
+                "rmse_c": 1.205580838925881
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.4444444444444444,
+                "rmse_c": 1.6599866130651644
+              },
+              "persistence": {
+                "mae_c": 1.8222222222222222,
+                "rmse_c": 2.1908902300206643
+              },
+              "ridge_delta": {
+                "mae_c": 0.9749814367768386,
+                "rmse_c": 1.2242439910789937
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 90,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 90,
+                "tp": 0
+              },
+              "persistence": {
+                "at_risk": 90,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 90,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 90,
+                "fn": 0,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 0,
+                "recall": null,
+                "tn": 90,
+                "tp": 0
+              }
+            }
+          },
+          "origins": 90,
+          "run": "Drive Cycle Data/US06_15C_with_TEM_data.mat"
+        },
+        {
+          "candidate_origins": 109,
+          "gap_count": 0,
+          "gap_excluded_origins": 0,
+          "metrics": {
+            "endpoint": {
+              "linear_trend": {
+                "mae_c": 1.018348623853211,
+                "rmse_c": 1.3713985361499146
+              },
+              "persistence": {
+                "mae_c": 1.311926605504587,
+                "rmse_c": 1.6727716932129975
+              },
+              "ridge_delta": {
+                "mae_c": 0.6964387382189938,
+                "rmse_c": 0.9021387977601867
+              }
+            },
+            "peak": {
+              "linear_trend": {
+                "mae_c": 1.018348623853211,
+                "rmse_c": 1.3713985361499146
+              },
+              "persistence": {
+                "mae_c": 1.311926605504587,
+                "rmse_c": 1.6727716932129975
+              },
+              "ridge_delta": {
+                "mae_c": 0.6999601185482704,
+                "rmse_c": 0.8984801446053483
+              }
+            },
+            "reference_crossing": {
+              "linear_trend": {
+                "at_risk": 58,
+                "fn": 3,
+                "fp": 9,
+                "fpr": 0.1956521739130435,
+                "positive": 12,
+                "recall": 0.75,
+                "tn": 37,
+                "tp": 9
+              },
+              "persistence": {
+                "at_risk": 58,
+                "fn": 12,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0,
+                "tn": 46,
+                "tp": 0
+              },
+              "ridge_delta": {
+                "at_risk": 58,
+                "fn": 3,
+                "fp": 0,
+                "fpr": 0,
+                "positive": 12,
+                "recall": 0.75,
+                "tn": 46,
+                "tp": 9
+              }
+            }
+          },
+          "origins": 109,
+          "run": "Drive Cycle Data/US06_25C_with_TEM_data.mat"
+        }
+      ],
+      "test_family": "US06",
+      "train_families": [
+        "Fanoffon",
+        "HWCUST",
+        "HWFET",
+        "LA92",
+        "UDDS"
+      ],
+      "train_origins": 3433,
+      "training_only_reference_c": 37
+    }
+  ],
+  "gap_excluded_origins": 18,
+  "history_s": 60,
+  "horizon_s": 120,
+  "independent_physical_units_verified": false,
+  "model_promoted": false,
+  "oem_threshold_verified": false,
+  "origin_stride_s": 10,
+  "original_thermal_target_validated": false,
+  "physical_fault_onset_verified": false,
+  "scope": "same-pack auxiliary drive-family holdout",
+  "synthetic_guards_passed": true,
+  "total_test_origins": 3632,
+  "workflow": {
+    "run_id": 48813865436,
+    "job_id": 150084168812,
+    "source_revision": "eae183a35d9eeb90d83ab1ba3de1fb529853b6fb",
+    "observed_at_utc": "2026-12-11T15:28:31.5921109Z"
+  },
+  "audit": {
+    "heldout_runs": 14,
+    "heldout_families": 6,
+    "gap_excluded_origins": 18,
+    "positive_runs": 3,
+    "pooled_descriptive_crossing": {
+      "persistence": {
+        "tp": 0,
+        "tn": 3369,
+        "fp": 0,
+        "fn": 36,
+        "at_risk": 3405,
+        "positive": 36,
+        "recall": 0,
+        "fpr": 0
+      },
+      "linear_trend": {
+        "tp": 30,
+        "tn": 3339,
+        "fp": 30,
+        "fn": 6,
+        "at_risk": 3405,
+        "positive": 36,
+        "recall": 0.8333333333333334,
+        "fpr": 0.008904719501335707
+      },
+      "ridge_delta": {
+        "tp": 19,
+        "tn": 3367,
+        "fp": 2,
+        "fn": 17,
+        "at_risk": 3405,
+        "positive": 36,
+        "recall": 0.5277777777777778,
+        "fpr": 0.0005936479667557139
+      }
+    }
+  },
+  "disposition": "AUXILIARY_SAME_PACK_NO_PROMOTION"
+}

@@ -1,0 +1,11 @@
+# McMaster auxiliary thermal forecast — executed evidence (12 December 2026 KST)
+
+[Source experiment run 48813865436](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48813865436), job 150084168812, exact source revision `eae183a35d9eeb90d83ab1ba3de1fb529853b6fb`, [PR #241](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/241). Forecast workflow PASS; research CI status assessed separately. [Full receipt](../reports/p07_mcmaster_thermal_forecast_20261212.json). All 14 runs across six filename-family groups held out once; 3,632 complete origins; 18 excluded for clock gaps. Synthetic prefix and gap guards passed. Two fixed ridge delta fits per fold (12 fits). Only measured cell-temperature features; 60s history, 120s horizon, 10s stride. No external vehicle or independent pack test.
+
+| Model | Equal-run endpoint MAE (C) | Equal-run future peak MAE (C) | Pooled descriptive crossing recall | Pooled descriptive FPR | TP / FP / FN / TN |
+|---|---:|---:|---:|---:|---|
+| persistence | 1.103248 | 1.068646 | 0.000% | 0.0000% | 0 / 0 / 36 / 3369 |
+| linear_trend | 0.958448 | 0.892801 | 83.333% | 0.8905% | 30 / 30 / 6 / 3339 |
+| ridge_delta | 0.647830 | 0.615833 | 52.778% | 0.0594% | 19 / 2 / 17 / 3367 |
+
+Ridge reduces equal-run endpoint MAE by 41.280% and peak MAE by 42.373% versus persistence, and improves both versus linear trend. It does not beat persistence on every run. For crossing, 3,405 at-risk origins, 36 positive windows concentrated in three records (12 each Fanoffon, HWCUST 25C, US06 25C). Linear trend finds 30/36 with 30 false positives; ridge finds 19/36 with two false positives. All positive windows overlap in time; not 36 independent fault events. Fold-specific training reference levels 36–39 C are empirical quantiles of pack maxima, NOT OEM or validated fault thresholds. Pooled crossing counts combine distinct references, only descriptive. Peak forecasts constrained to current for ridge/trend, actual future excludes current. No post-test threshold tuning or model promotion. No adjudicated fault onset, receipt clocks, independent pack identity or CUPRA inverter inlet equivalence. Keep P0.7 PARTIAL. Do not use for safety recommendations.
