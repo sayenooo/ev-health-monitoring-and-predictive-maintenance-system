@@ -42,3 +42,13 @@ node --test product/*.test.cjs product/test_*.cjs product/cloud/client.test.cjs
 [Automated browser acceptance](../.github/workflows/healthcar-product-browser.yml) · [Scoped deployment ledger](RELEASE_CANDIDATE_20261211.md) · [Defense walkthrough](DEFENSE_DEMO.md) · [Version history](HISTORY.md)
 
 Use representative non-sensitive inputs for demos. Independent field validation remains open.
+
+## External temporary sender (research only)
+
+Start an external API session on the Live page. Set the returned write key in the `HEALTHCAR_WRITE_KEY` environment variable (never commit or put it in command arguments). Use a non-sensitive CSV with increasing elapsed `t_s` and supported measurement channels; empty readings mean unavailable. From the repository root:
+
+```bash
+python product/live_sender.py --base http://127.0.0.1:8000 --session SESSION_ID --csv sample.csv
+```
+
+Use HTTPS for a remote origin. The sender prevalidates up to 600 rows, paces accepted writes at four per second, and retries only a confirmed API rate rejection (at most two retries). No redirects. On an uncertain transport failure or unexpected acknowledgment it stops, without automatically resending or advancing to another sample. Inspect the receiving session before deciding whether to resume; this is not exactly-once delivery. Never use private telemetry in the public demo. No OBD or physical identity validation is implied.
