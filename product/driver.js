@@ -13,6 +13,8 @@ let active=null,raw=null,source=null,selected=null,sequence=0,controller=null,bu
 let reportId=null;
 let replay=null,replayTimer=null,replayRequest=null;
 const replayLines=sample.split("\n"), replayWindow=120;
+const replayBaseDelay=2000;
+let replaySpeed=1;
 // Deterministic illustrative sensor source, not real EV telemetry or ML inference.
 function simulatedRow(index){const i=index-1,phase=i%16,k=phase<=8?phase:16-phase;return [i*10,379-k*.3,.12+k*.005,43+k,31+k*1.5,0].map(v=>Number(v.toFixed(4))).join(",")}
 function replayCsv(index){const first=Math.max(1,index-replayWindow+1);return [replayLines[0],...Array.from({length:index-first+1},(_,i)=>simulatedRow(first+i))].join("\n")}
@@ -218,21 +220,36 @@ function renderReplay(){
  if(!replay)return;
  const labels={playing:"Live simulation · receiving",paused:"Simulation · paused",stopped:"Simulation · stopped",error:"Simulation · interrupted"};
  $("replay-status").textContent=labels[replay.state];
- $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · 2 s between analysis requests · accelerated synthetic time · not real EV telemetry";
+ const delaySeconds=replayBaseDelay/replaySpeed/1000;
+ $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · "+delaySeconds+" s between analyses · simulated data, not real EV telemetry";
  $("replay-pause").textContent=replay.state==="paused"?"Resume":"Pause";
  $("replay-pause").disabled=!replayRunning();
+ $("replay-restart").disabled=busy;
  $("replay-stop").disabled=!replayRunning();
 }
-window.addEventListener("pagehide",()=>{clearTimeout(replayTimer);replayRequest?.abort()});
-function clearReplay(){clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;replay=null;renderReplay()}
+function cancelReplayStep(){
+ clearTimeout(replayTimer);
+ replayTimer=null;
+ replayRequest?.abort();
+ replayRequest=null;
+}
+window.addEventListener("pagehide",cancelReplayStep);
+function clearReplay(){cancelReplayStep();replay=null;renderReplay()}
+function queueReplayStep(session){
+ clearTimeout(replayTimer);
+ replayTimer=setTimeout(()=>{
+  replayTimer=null;
+  replayStep(session);
+ },replayBaseDelay/replaySpeed);
+}
 function finishReplay(state){
- clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;
+ cancelReplayStep();
  if(!replay)return;replay.state=state;
  if(active&&replay.index){reportId=newReportId();raw=replayCsv(replay.index);fields()}
  render();
 }
 async function replayStep(session){
- if(replay!==session||session.state!=="playing")return;
+ if(replay!==session||session.state!=="playing"||replayRequest)return;
  const index=session.index+1,ctrl=new AbortController();replayRequest=ctrl;
  const deadline=setTimeout(()=>ctrl.abort("timeout"),8000);
  try{
@@ -242,19 +259,25 @@ async function replayStep(session){
   if(replay!==session||session.state!=="playing"||ctrl.signal.aborted)return;
   if(next.rows!==Math.min(index,replayWindow))throw Error("Unexpected sample replay response.");
   active=next;source="sample";session.index=index;session.receivedAt=Date.now();render();
-  replayTimer=setTimeout(()=>replayStep(session),2000);
+  queueReplayStep(session);
  }catch(e){if(replay===session&&session.state==="playing"&&(!ctrl.signal.aborted||ctrl.signal.reason==="timeout")){$("error").textContent="Simulation interrupted. Displayed readings are the last successfully analyzed sample, not current telemetry."; $("error").hidden=false;finishReplay("error")}}
  finally{clearTimeout(deadline);if(replayRequest===ctrl)replayRequest=null}
 }
 function startSimulation(){
- if(busy||replayRunning())return;
+ if(busy)return;
  clearReplay();sequence++;controller?.abort();active=null;source=null;raw=null;selected=null;reportId=null;fields();$("error").hidden=true;$("progress").textContent="";$("csv").value="";
  replay={state:"playing",index:0,receivedAt:null};render();replayStep(replay);
 }
 $("replay-start").addEventListener("click",startSimulation);
+$("replay-restart").addEventListener("click",startSimulation);
+$("replay-speed").addEventListener("change",event=>{
+ replaySpeed=Number(event.target.value);
+ if(replay?.state==="playing"&&replayTimer!==null)queueReplayStep(replay);
+ renderReplay();
+});
 $("replay-pause").addEventListener("click",()=>{
  if(!replayRunning())return;
- if(replay.state==="playing"){replay.state="paused";clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;render()}
+ if(replay.state==="playing"){replay.state="paused";cancelReplayStep();render()}
  else{replay.state="playing";render();replayStep(replay)}
 });
 $("replay-stop").addEventListener("click",()=>{if(replayRunning())finishReplay("stopped")});
