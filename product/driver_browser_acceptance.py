@@ -52,6 +52,8 @@ def run():
                 expect(page.locator("#forecast-output")).to_contain_text("61 °C")
                 expect(page.locator("#forecast-output")).to_contain_text("+18 °C")
                 expect(page.locator("#forecast-output svg")).to_have_count(1)
+                expect(page.locator("#forecast-output svg text")).to_have_count(5)
+                expect(page.locator("#forecast-output")).to_contain_text("Neither line is future telemetry")
                 expect(page.locator("#forecast-source")).to_contain_text("not real EV telemetry")
                 expect(page.locator("#maintenance-queue .review-item")).to_have_count(1)
                 expect(page.locator("#maintenance-queue")).to_contain_text("Thermal")
