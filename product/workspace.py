@@ -3,7 +3,7 @@ from html import escape
 import re
 NAV = (
     ("Main", (("/driver", "Driver mode", "EV"), ("/", "Overview", "01"), ("/#garage", "My vehicles", "02"), ("/#ingestion", "Check vehicle", "03"), ("/maintenance", "Maintenance", "06"), ("/reports", "Reports", "07"))),
-    ("Vehicle tools", (("/alerts", "Review alerts", "08"), ("/cockpit", "Vehicle cockpit", "EV"), ("/vehicle", "Component explorer", "04"), ("/fleet", "Fleet inventory", "09"), ("/live", "Live telemetry", "05"))),
+    ("Vehicle tools", (("/alerts", "Review alerts", "08"), ("/cockpit", "Engineer mode", "EV"), ("/vehicle", "Component explorer", "04"), ("/fleet", "Fleet inventory", "09"), ("/live", "Live telemetry", "05"))),
     ("Research", (("/models", "Model center", "10"), ("/ml", "Research inference", "11"), ("/replay", "Research replay", "12"), ("/#research", "Evidence", "13"))),
     ("Settings & help", (("/account", "Account & storage", "14"), ("/guide", "Quick start", "15"))),
 )
@@ -24,7 +24,7 @@ def render_workspace(path,route):
         else:
             opened = ' open' if any(href == route for href, _, _ in items) else ''
             groups.append(f'<details class="hc-nav-group hc-nav-more"{opened}><summary>{escape(group)}</summary><div>{"".join(links)}</div></details>')
-    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">healthcar<span>.</span></a><div class="hc-brand-sub">RESEARCH MODE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.9<br>Not safety-certified</div></aside>'
+    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">healthcar<span>.</span></a><div class="hc-brand-sub">ENGINEER MODE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.9<br>Not safety-certified</div></aside>'
     header='<header class="hc-context"><div><span class="hc-kicker">HealthCar / '+escape(SCOPES[route])+'</span></div><div class="hc-context-right"><span id="hc-active-context" aria-live="polite">Local garage: checking…</span><a href="/#garage">Switch vehicle</a></div></header>'
     if "<main>" not in page or "</main>" not in page: raise ValueError("Invalid page template")
     page=page.replace("</head>",'<link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/studio.css"></head>',1)
