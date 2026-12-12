@@ -211,6 +211,7 @@ def run():
                 expect(page.locator("#overview-research")).to_contain_text("5 research models. None run on these vehicle measurements.")
                 expect(page.locator("#advanced-visual")).not_to_have_attribute("open","")
                 expect(page.locator("#rotation")).to_be_hidden()
+                expect(page.locator("#review-tools [data-view=alerts]")).to_be_hidden()
                 expect(page.locator("#tour-start")).to_have_class("primary")
                 snap("27-vehicle-overview")
                 page.locator("#advanced-visual summary").click()
@@ -263,6 +264,7 @@ def run():
                 expect(page.locator("#component-construction")).to_contain_text("radiator fin")
                 expect(page.locator("#motion-status")).to_have_attribute("data-state","idle")
                 snap("16-component-inspection")
+                page.locator("#review-tools").evaluate("(el) => el.open = true")
                 page.locator("#cockpit-nav [data-view=alerts]").click()
                 expect(page.locator("#cockpit-alert-panel")).to_be_visible()
                 page.locator("#cockpit-alert-channel").select_option("coolant_temp_c")
@@ -302,6 +304,7 @@ def run():
                     expect(page.locator("#component-construction")).to_contain_text(part)
                     expect(page.locator("#motion-status")).to_have_attribute("data-state","idle")
                     snap("component-"+name.lower())
+                page.locator("#review-tools").evaluate("(el) => el.open = true")
                 page.locator("#cockpit-nav button[data-view=maintenance]").click()
                 expect(page.locator("#cockpit-layout")).to_be_hidden()
                 expect(page.locator("#assistant-queue article[data-channel=coolant_temp_c]")).to_be_visible()
@@ -554,6 +557,8 @@ def run():
                     expect(page.locator("#components button")).to_have_count(5)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,"/cockpit")
                     for view in ("check","prediction","maintenance","alerts","data","vehicle"):
+                        if view in ("maintenance","alerts"):
+                            page.locator("#review-tools").evaluate("(el) => el.open = true")
                         page.locator(f"#cockpit-nav button[data-view={view}]").click()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,view)
                     if width==390:
@@ -646,6 +651,7 @@ def run():
                 page.unroute("**/api/analyze")
                 expect(page.locator("#source")).to_have_text("No measurements")
                 expect(page.locator("#quick-preview")).to_be_enabled()
+                page.locator("#review-tools").evaluate("(el) => el.open = true")
                 page.locator("#cockpit-nav button[data-view=maintenance]").click()
                 expect(page.locator("#assistant-export")).to_be_disabled()
                 page.evaluate("""localStorage.setItem('healthcar.garage.v1','invalid');window.dispatchEvent(new StorageEvent('storage',{key:'healthcar.garage.v1'}))""")
