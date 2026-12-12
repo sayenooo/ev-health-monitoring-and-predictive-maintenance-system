@@ -21,7 +21,7 @@ HealthCar integrates component-specific EV research into a reproducible evidence
 | Research scope | Engineering verification | Product |
 | :---: | :---: | :---: |
 | **5 domains · 10 A/B studies** | **5 original archives · 18 streams · 22 journals** | **Public cockpit · ML workspace** |
-| [Component evidence](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) | [Exact-checkout replay](reports/source_archive_replay_20261212.md) | [Public verification](reports/defense_final_public_readiness_20261212.md) |
+| [Component evidence](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) | [Exact-checkout replay](reports/source_archive_replay_20261212.md) | [Earlier RC4 public verification](reports/defense_final_public_readiness_20261212.md) |
 
 ## Explore HealthCar
 
@@ -52,7 +52,7 @@ The hosted research workspace is deployed from [release/healthcar-studio-2026121
 
 *Actual Chromium screenshots of the extracted RC4 offline viewer, not mockups or live vehicle telemetry. [Screenshot provenance](docs/portfolio/README.md).*
 
-[Local RC4 guided demo](product/DEFENSE_DEMO.md) · [Verified screenshot gallery and offline kit](reports/defense_extracted_kit_acceptance_20261212.md)
+[Current public BDAPP walkthrough](product/DEFENSE_DEMO.md) · [Verified screenshot gallery and offline kit](reports/defense_extracted_kit_acceptance_20261212.md)
 
 ## Architecture
 
@@ -84,7 +84,7 @@ All ten studies were conducted. Negative results remain visible: a trained model
 - Group/time-based evaluation, distinct calibration roles and baseline comparisons.
 - Reproducible archive replay, isolated event journals and explicit unavailable states.
 - Python research suite: **1,399 tests passed** on the final #325 candidate; [verification history](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/pull/325).
-- Browser-tested public cockpit and extracted offline RC4 kit; physical-EV validation remains open.
+- Earlier release browser verification and extracted offline RC4 kit; the new public Cockpit and linked workspace are separately deployed. Physical-EV validation remains open.
 
 ### Run locally
 
@@ -131,7 +131,7 @@ tests/        Automated research checks
 | Academic defense | [Submission guide](docs/BDAPP_SUBMISSION_GUIDE.md) · [Pinned RC4](docs/BDAPP_RC4_SUBMISSION_INDEX_20261212.md) · [Frozen research Q&A](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_DEFENSE_RESEARCH_ADDENDUM_20261212.md) · [Technical viva practice](docs/BDAPP_DEFENSE_TECHNICAL_VIVA_20261212.md) |
 | Research design | [Documentation index](docs/README.md) · [Master plan](plans/00_master_plan.pdf) · [Task registry](plans/capability_registry.csv) |
 | Evidence | [Current readiness](docs/BDAPP_FINAL_READINESS_SNAPSHOT_20261212.md) · [Evidence index](reports/README.md) · [Open scientific work](docs/BDAPP_P0_P3_STATUS_20261211.md) |
-| Application & history | [Public verification](reports/defense_final_public_readiness_20261212.md) · [Verified offline kit](reports/defense_extracted_kit_acceptance_20261212.md) · [Archive index](docs/archive/README.md) |
+| Application & history | [Earlier RC4 public verification](reports/defense_final_public_readiness_20261212.md) · [Verified offline kit](reports/defense_extracted_kit_acceptance_20261212.md) · [Archive index](docs/archive/README.md) |
 
 > **Research scope:** HealthCar is not a certified vehicle diagnostic system. Laboratory data, road telemetry and charging sessions remain separate evidence domains. Full G5/G6, independent physical-EV and production acceptance remain open. The academic RC4, research replay and public deployment are separately versioned.
 
