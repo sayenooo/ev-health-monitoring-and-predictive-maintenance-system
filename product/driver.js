@@ -11,6 +11,12 @@ const sample="t_s,"+systems.map(x=>x.key).join(",")+"\n"+Array.from({length:9},(
 const sampleLimits={battery_v:{min:350,max:410},motor_vibration_rms:{max:.3},inverter_temp_c:{max:65},coolant_temp_c:{max:40},charging_kw:{max:120}};
 let active=null,raw=null,source=null,selected=null,sequence=0,controller=null,busy=false;
 let reportId=null;
+let replay=null,replayTimer=null,replayRequest=null;
+const replayLines=sample.split("\n"), replayWindow=120;
+// Deterministic illustrative sensor source, not real EV telemetry or ML inference.
+function simulatedRow(index){const i=index-1,phase=i%16,k=phase<=8?phase:16-phase;return [i*10,379-k*.3,.12+k*.005,43+k,31+k*1.5,0].map(v=>Number(v.toFixed(4))).join(",")}
+function replayCsv(index){const first=Math.max(1,index-replayWindow+1);return [replayLines[0],...Array.from({length:index-first+1},(_,i)=>simulatedRow(first+i))].join("\n")}
+const replayRunning=()=>replay?.state==="playing"||replay?.state==="paused";
 const HISTORY_KEY="healthcar.driver.reviews.v1", HISTORY_LIMIT=100;
 let historyAvailable=true;
 function readHistory(){
@@ -60,8 +66,14 @@ function render(){
  $("data-result").hidden=!active||busy;
  $("data-demo").hidden=!!active;
  $("analyze").className=active?"secondary":"primary";
- $("demo").disabled=busy;
- $("data-demo").disabled=busy;
+ $("demo").disabled=busy||replayRunning();
+ $("replay-start").disabled=busy||replayRunning();
+ $("replay-start").hidden=replayRunning();
+ $("demo").hidden=replayRunning();
+ $("data-demo").disabled=busy||replayRunning();
+ $("analyze").disabled=$("analyze").disabled||replayRunning();
+ $("apply").disabled=$("apply").disabled||replayRunning();
+ renderReplay();
  $("report-context-source").textContent=$("source").textContent;
 }
 function reviewExplanation(c,s){
@@ -88,6 +100,7 @@ function renderDetail(){
 function renderForecast(){
  const s=systems.find(x=>x.key===$("forecast-system").value);
  const root=$("forecast-output");root.replaceChildren();
+ drawMeasurementHistory(s,active?.channels[s.key]);
  $("forecast-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No measurements loaded";
  const c=active?.channels[s.key],t=c?.trend;
  const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&Number.isFinite(t.slope_per_min)&&t.persistence===c.latest;
@@ -137,9 +150,9 @@ function renderMaintenance(){
   info.append(el("p",reviewExplanation(c,s),"muted"));
   const actions=el("div",undefined,"review-actions"),inspect=el("button","View readings","secondary"),mark=el("button",done?"Reviewed":"Mark reviewed","primary");
   if(done)info.append(el("p","Review recorded in this browser. The original deviation remains in the report.","muted"));
-  inspect.type="button";mark.type="button";mark.disabled=done||!reportId||busy;
+  inspect.type="button";mark.type="button";mark.disabled=done||!reportId||busy||replayRunning();
   inspect.addEventListener("click",()=>document.querySelector('[data-key="'+s.key+'"]')?.click());
-  mark.addEventListener("click",()=>{if(!active||!reportId||busy||reviews.some(x=>x.report===reportId&&x.key===s.key))return;
+  mark.addEventListener("click",()=>{if(!active||!reportId||busy||replayRunning()||reviews.some(x=>x.report===reportId&&x.key===s.key))return;
    const entry={report:reportId,key:s.key,source,breaches:c.breach_count,at:new Date().toISOString()};
    if(saveHistory([entry,...reviews].slice(0,HISTORY_LIMIT)))renderMaintenance();
   });
@@ -166,6 +179,7 @@ function validResult(d){
  }return d
 }
 async function run(csv,limits,kind){
+ clearReplay();
  const id=++sequence;controller?.abort();controller=new AbortController();busy=true;active=null;source=null;raw=null;selected=null;reportId=null;fields();$("error").hidden=true;$("progress").textContent="Analyzing measurements…";render();
  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({csv,thresholds:limits}),signal:controller.signal});
  if(!res.ok)throw Error("Could not analyze the file. Check the supported CSV headers, numeric values and limits.");
@@ -182,5 +196,67 @@ $("analyze").addEventListener("click",async()=>{const f=$("csv").files[0];if(!f|
 $("limits").addEventListener("submit",e=>{e.preventDefault();if(!active||!raw||busy)return;const rules={};for(const s of systems){if(!active.channels[s.key])continue;let rule={};for(const type of ["min","max"]){const x=e.target.elements.namedItem(s.key+"_"+type);if(x&&x.value!=="")rule[type]=Number(x.value)}if(Object.keys(rule).length)rules[s.key]=rule}run(raw,rules,source)});
 $("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{openView("input");$("csv").focus({preventScroll:true})}});
 $("close-detail").addEventListener("click",()=>{const key=selected;selected=null;openView("vehicle");render();document.querySelector('[data-key="'+key+'"]')?.focus()});
-$("reset").addEventListener("click",()=>{sequence++;controller?.abort();busy=false;active=null;source=null;raw=null;selected=null;reportId=null;$("csv").value="";$("error").hidden=true;$("progress").textContent="";fields();render()});
+$("reset").addEventListener("click",()=>{clearReplay();sequence++;controller?.abort();busy=false;active=null;source=null;raw=null;selected=null;reportId=null;$("csv").value="";$("error").hidden=true;$("progress").textContent="";fields();render()});
+
+function drawMeasurementHistory(s,c){
+ const root=$("measurement-history");root.replaceChildren();
+ if(!Array.isArray(c?.series))return;
+ const series=c.series.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&(p[1]===null||Number.isFinite(p[1]))).slice(-120),observed=series.filter(p=>p[1]!==null);
+ if(!observed.length)return;
+ root.append(el("h3","Recorded measurements"),el("p","Observed points only · "+s.unit+" · elapsed measurement time. No future values.","muted"));
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 520 190");svg.setAttribute("role","img");svg.setAttribute("aria-label",s.name+" recorded measurement history, "+observed.length+" available points");svg.setAttribute("class","forecast-chart");
+ const tag=(n,a,t)=>{const e=document.createElementNS(ns,n);for(const [k,v] of Object.entries(a))e.setAttribute(k,String(v));if(t!==undefined)e.textContent=t;svg.append(e);return e};
+ const lo=Math.min(...observed.map(p=>p[1])),hi=Math.max(...observed.map(p=>p[1])),span=Math.max(hi-lo,Math.abs(hi)*.02,.001),bottom=lo-(span-(hi-lo))/2,t0=series[0][0],t1=series.at(-1)[0],x=t=>90+390*(t-t0)/Math.max(1,t1-t0),y=v=>140-105*(v-bottom)/span;
+ for(const fraction of [0,.5,1]){const v=bottom+span*fraction,yy=y(v);tag("line",{x1:90,x2:480,y1:yy,y2:yy,stroke:"#e5e9e3"});tag("text",{x:80,y:yy+4,"text-anchor":"end","font-size":11,fill:"#5c6660"},value(v,s.unit))}
+ let path="",connected=false;for(const [t,v] of series){if(v===null){connected=false;continue}path+=(connected?"L":"M")+x(t)+" "+y(v)+" ";connected=true}
+ tag("path",{d:path,fill:"none",stroke:"#386b48","stroke-width":2.5});for(const [t,v] of observed)tag("circle",{cx:x(t),cy:y(v),r:2.5,fill:"#386b48"});
+ tag("text",{x:90,y:174,"font-size":11,fill:"#5c6660"},t0+" s");if(t1!==t0)tag("text",{x:480,y:174,"text-anchor":"end","font-size":11,fill:"#5c6660"},t1+" s");
+ root.append(svg);
+}
+function renderReplay(){
+ $("replay-bar").hidden=!replay;
+ if(!replay)return;
+ const labels={playing:"Live simulation · receiving",paused:"Simulation · paused",stopped:"Simulation · stopped",error:"Simulation · interrupted"};
+ $("replay-status").textContent=labels[replay.state];
+ $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · 2 s between analysis requests · accelerated synthetic time · not real EV telemetry";
+ $("replay-pause").textContent=replay.state==="paused"?"Resume":"Pause";
+ $("replay-pause").disabled=!replayRunning();
+ $("replay-stop").disabled=!replayRunning();
+}
+window.addEventListener("pagehide",()=>{clearTimeout(replayTimer);replayRequest?.abort()});
+function clearReplay(){clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;replay=null;renderReplay()}
+function finishReplay(state){
+ clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;
+ if(!replay)return;replay.state=state;
+ if(active&&replay.index){reportId=newReportId();raw=replayCsv(replay.index);fields()}
+ render();
+}
+async function replayStep(session){
+ if(replay!==session||session.state!=="playing")return;
+ const index=session.index+1,ctrl=new AbortController();replayRequest=ctrl;
+ const deadline=setTimeout(()=>ctrl.abort("timeout"),8000);
+ try{
+  const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({csv:replayCsv(index),thresholds:sampleLimits}),signal:ctrl.signal});
+  if(!res.ok)throw Error("Sample replay analysis failed.");
+  const next=validResult(await res.json());
+  if(replay!==session||session.state!=="playing"||ctrl.signal.aborted)return;
+  if(next.rows!==Math.min(index,replayWindow))throw Error("Unexpected sample replay response.");
+  active=next;source="sample";session.index=index;session.receivedAt=Date.now();render();
+  replayTimer=setTimeout(()=>replayStep(session),2000);
+ }catch(e){if(replay===session&&session.state==="playing"&&(!ctrl.signal.aborted||ctrl.signal.reason==="timeout")){$("error").textContent="Simulation interrupted. Displayed readings are the last successfully analyzed sample, not current telemetry."; $("error").hidden=false;finishReplay("error")}}
+ finally{clearTimeout(deadline);if(replayRequest===ctrl)replayRequest=null}
+}
+function startSimulation(){
+ if(busy||replayRunning())return;
+ clearReplay();sequence++;controller?.abort();active=null;source=null;raw=null;selected=null;reportId=null;fields();$("error").hidden=true;$("progress").textContent="";$("csv").value="";
+ replay={state:"playing",index:0,receivedAt:null};render();replayStep(replay);
+}
+$("replay-start").addEventListener("click",startSimulation);
+$("replay-pause").addEventListener("click",()=>{
+ if(!replayRunning())return;
+ if(replay.state==="playing"){replay.state="paused";clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;render()}
+ else{replay.state="playing";render();replayStep(replay)}
+});
+$("replay-stop").addEventListener("click",()=>{if(replayRunning())finishReplay("stopped")});
 render();
+if(new URLSearchParams(location.search).get("autoplay")!=="0"&&currentView!=="input")startSimulation();
