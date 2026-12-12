@@ -96,3 +96,13 @@ body[data-driver-view=overview] .vehicle-shortcuts{display:none}
 .studio-driver .file-label input::file-selector-button{font:inherit;border:1px solid var(--line);background:#f4f7f1;color:var(--ink);padding:9px 12px;border-radius:7px;margin-right:9px;cursor:pointer}
 @media(max-width:560px){.top nav{justify-content:flex-start;flex-wrap:wrap}.top nav a{min-height:40px;padding:7px 10px}.studio-driver .reading{white-space:normal;overflow-wrap:anywhere}.studio-driver .review-actions button{flex:1;white-space:normal}.studio-driver .report-context{gap:8px}.studio-driver .file-label{width:100%}}
 @media(prefers-reduced-motion:reduce){.studio-driver *, .studio-driver *::before,.studio-driver *::after{scroll-behavior:auto!important}}
+
+/* Defense clarity: distinguish actual current navigation from hover. */
+.studio-driver .top nav a:not([aria-current]):hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.studio-driver .top nav a[aria-current=location]{background:#eff1ee}
+body[data-driver-view=vehicle] .studio,body[data-driver-view=vehicle] #detail{max-width:980px}
+.studio-driver .file-label{position:relative;cursor:pointer}
+.studio-driver .accessible-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.studio-driver .file-label:focus-within .file-trigger{outline:3px solid #578846;outline-offset:3px}
+.studio-driver .file-label:has(input:disabled){opacity:.55;cursor:not-allowed}
+.studio-driver .file-hint{font-size:11px;color:var(--muted);font-weight:400}
