@@ -11,7 +11,7 @@ const sample="t_s,"+systems.map(x=>x.key).join(",")+"\n"+Array.from({length:9},(
 const sampleLimits={battery_v:{min:350,max:410},motor_vibration_rms:{max:.3},inverter_temp_c:{max:65},coolant_temp_c:{max:40},charging_kw:{max:120}};
 let active=null,raw=null,source=null,selected=null,sequence=0,controller=null,busy=false;
 let reportId=null;
-let replay=null,replayTimer=null,replayRequest=null;
+let replay=null,replayTimer=null,replayRequest=null,replaySpeed=1;
 const replayLines=sample.split("\n"), replayWindow=120;
 // Deterministic illustrative sensor source, not real EV telemetry or ML inference.
 function simulatedRow(index){const i=index-1,phase=i%16,k=phase<=8?phase:16-phase;return [i*10,379-k*.3,.12+k*.005,43+k,31+k*1.5,0].map(v=>Number(v.toFixed(4))).join(",")}
@@ -218,7 +218,10 @@ function renderReplay(){
  if(!replay)return;
  const labels={playing:"Live simulation · receiving",paused:"Simulation · paused",stopped:"Simulation · stopped",error:"Simulation · interrupted"};
  $("replay-status").textContent=labels[replay.state];
- $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · 2 s between analysis requests · accelerated synthetic time · not real EV telemetry";
+ $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · "+replaySpeed+"× speed · not real EV telemetry";
+ const seconds=Math.max(0,replay.index-1)*10;
+ $("replay-clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ $("replay-speed").value=String(replaySpeed);
  $("replay-pause").textContent=replay.state==="paused"?"Resume":"Pause";
  $("replay-pause").disabled=!replayRunning();
  $("replay-stop").disabled=!replayRunning();
@@ -242,16 +245,19 @@ async function replayStep(session){
   if(replay!==session||session.state!=="playing"||ctrl.signal.aborted)return;
   if(next.rows!==Math.min(index,replayWindow))throw Error("Unexpected sample replay response.");
   active=next;source="sample";session.index=index;session.receivedAt=Date.now();render();
-  replayTimer=setTimeout(()=>replayStep(session),2000);
+  scheduleReplay(session);
  }catch(e){if(replay===session&&session.state==="playing"&&(!ctrl.signal.aborted||ctrl.signal.reason==="timeout")){$("error").textContent="Simulation interrupted. Displayed readings are the last successfully analyzed sample, not current telemetry."; $("error").hidden=false;finishReplay("error")}}
  finally{clearTimeout(deadline);if(replayRequest===ctrl)replayRequest=null}
 }
-function startSimulation(){
- if(busy||replayRunning())return;
+function scheduleReplay(session){clearTimeout(replayTimer);replayTimer=setTimeout(()=>{replayTimer=null;replayStep(session)},2000/replaySpeed)}
+function startSimulation(restart=false){
+ if(busy||(!restart&&replayRunning()))return;
  clearReplay();sequence++;controller?.abort();active=null;source=null;raw=null;selected=null;reportId=null;fields();$("error").hidden=true;$("progress").textContent="";$("csv").value="";
  replay={state:"playing",index:0,receivedAt:null};render();replayStep(replay);
 }
-$("replay-start").addEventListener("click",startSimulation);
+$("replay-start").addEventListener("click",()=>startSimulation());
+$("replay-restart").addEventListener("click",()=>startSimulation(true));
+$("replay-speed").addEventListener("change",()=>{const next=Number($("replay-speed").value);if(![1,2,4].includes(next))return;replaySpeed=next;if(replay?.state==="playing"&&!replayRequest)scheduleReplay(replay);renderReplay()});
 $("replay-pause").addEventListener("click",()=>{
  if(!replayRunning())return;
  if(replay.state==="playing"){replay.state="paused";clearTimeout(replayTimer);replayRequest?.abort();replayRequest=null;render()}
