@@ -68,3 +68,17 @@ footer{padding-top:22px}
 
 /* Driver review workflow, separate from diagnostic or repair status. */
 .review-item{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding:18px 0}.review-item strong{font-size:16px}.review-item p{font-size:13px;margin-top:6px}.review-guidance{max-width:650px}.review-actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}.history-head{border-top:1px solid var(--line);padding-top:16px;margin-top:12px}.history-head h3{font-size:17px;margin:0}.review-history-row{display:grid;grid-template-columns:1fr 1.2fr 1.3fr 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;align-items:center}#history-status{font-size:12px;margin-top:10px}.top nav{gap:12px}@media(max-width:1100px){.top nav{gap:1px}.top nav a{padding:7px 8px}}@media(max-width:560px){.top nav{flex-wrap:wrap;gap:2px}.top nav a{font-size:12px;padding:6px 7px}.review-item{align-items:flex-start;flex-direction:column}.review-actions{width:100%;flex-shrink:1}.review-history-row{grid-template-columns:1fr 1fr}.history-head{gap:10px}.history-head .secondary{padding:9px 11px}}
+
+/* Focused screens retain the same report without a network reload. */
+.driver-screen-hidden{display:none!important}
+body[data-driver-view=vehicle] .studio{grid-template-columns:1fr;max-width:920px;margin:auto}
+body[data-driver-view=vehicle] .studio-left{display:none}
+body[data-driver-view=vehicle] #detail{max-width:920px;margin:20px auto 0}
+body[data-driver-view]:not([data-driver-view=overview]):not([data-driver-view=vehicle]) .wrap{max-width:980px;padding-top:32px}
+body[data-driver-view]:not([data-driver-view=overview]) .data{margin-top:12px}
+.report-context{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;color:var(--muted)}
+.report-context[hidden]{display:none}
+.vehicle-shortcuts{display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;font-size:13px}
+body[data-driver-view=overview] .vehicle-shortcuts{display:none}
+#data-demo{margin:8px 0 12px}
+.top nav a:focus-visible{outline-offset:2px}

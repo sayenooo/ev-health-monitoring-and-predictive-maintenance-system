@@ -19,3 +19,7 @@ The driver queue is derived exclusively from the current report's recorded user-
 ## Unified Studio design system
 
 A self-hosted /studio.css defines typography, white and neutral-green surfaces, semantic review accents, control radius and common branding for Driver Mode, the research cockpit and all twelve public workspace pages. Driver Mode remains the simple entry; Research Mode retains grouped navigation and scientific controls. The cockpit defaults to the same light appearance, with an optional matched dark theme. Anchor navigation indicates the selected Driver section. No API behavior or frozen research assets are changed. Local-only private research servers and the archived academic kit are intentionally out of scope. Visual acceptance is pending CI and screenshot review.
+
+## Focused Driver navigation
+
+Five hash-addressable screens instead of a long stacked page. Overview keeps the approved studio hero and status panel; Vehicle shares the report panel and opens individual system details. Predictions, Maintenance and Data show only their own content. Navigation/back/forward changes the view without fetching a new report; in-memory analysis is not persisted on reload, while explicitly saved review history retains its previous behavior. Research Mode remains a separate full workspace. Data retains explicit sample and upload actions. Source and limitations remain visible. Browser tests cover focused views, report continuity and review workflow. Pending acceptance.
