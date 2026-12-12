@@ -267,6 +267,8 @@ def run():
                 page.locator("#review-tools").evaluate("(el) => el.open = true")
                 page.locator("#cockpit-nav [data-view=alerts]").click()
                 expect(page.locator("#cockpit-alert-panel")).to_be_visible()
+                expect(page.locator("#review-tools [data-view=alerts]")).to_be_hidden()
+                expect(page.locator("#cockpit-alert-export")).to_be_enabled()
                 page.locator("#cockpit-alert-channel").select_option("coolant_temp_c")
                 expect(page.locator("#cockpit-alert-list article")).to_have_count(1)
                 expect(page.locator("#cockpit-alert-list article")).to_contain_text("Last displayed deviation")
