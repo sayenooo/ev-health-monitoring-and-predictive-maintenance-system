@@ -82,3 +82,17 @@ body[data-driver-view]:not([data-driver-view=overview]) .data{margin-top:12px}
 body[data-driver-view=overview] .vehicle-shortcuts{display:none}
 #data-demo{margin:8px 0 12px}
 .top nav a:focus-visible{outline-offset:2px}
+
+/* Focused-screen polish: preserve the approved overview composition and palette. */
+.top nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;white-space:nowrap}
+.top nav a:hover{background:#f4f7f1;text-decoration:none}
+.studio-driver :is(.primary,.secondary){min-height:44px}
+.studio-driver select:focus-visible{outline:3px solid #578846;outline-offset:3px}
+.studio-driver #progress:empty{display:none}
+.studio-driver .report-context{margin-bottom:16px;padding:12px 0;line-height:1.5}
+.studio-driver .forecast-empty{padding:24px 0;line-height:1.6;max-width:60ch}
+.studio-driver .metric span{display:block;margin-bottom:4px}
+.studio-driver .review-actions button{white-space:nowrap}
+.studio-driver .file-label input::file-selector-button{font:inherit;border:1px solid var(--line);background:#f4f7f1;color:var(--ink);padding:9px 12px;border-radius:7px;margin-right:9px;cursor:pointer}
+@media(max-width:560px){.top nav{justify-content:flex-start;flex-wrap:wrap}.top nav a{min-height:40px;padding:7px 10px}.studio-driver .reading{white-space:normal;overflow-wrap:anywhere}.studio-driver .review-actions button{flex:1;white-space:normal}.studio-driver .report-context{gap:8px}.studio-driver .file-label{width:100%}}
+@media(prefers-reduced-motion:reduce){.studio-driver *, .studio-driver *::before,.studio-driver *::after{scroll-behavior:auto!important}}
