@@ -63,10 +63,11 @@ function renderDetail(){
  $("detail").hidden=!s;if(!s)return;
  const c=active?.channels[s.key];$("detail-name").textContent=s.name+" · "+s.measurement;
  const root=$("detail-content");root.replaceChildren(el("p",labels[state(c)]||"Unavailable","muted"));
- if(!c){root.append(el("p","No readings for this system in the current report."));return}
+ if(!c){root.append(el("p","No readings for this system in the current report."));const link=el("a","Add measurements →","secondary");link.href="#input";root.append(link);return}
  const metrics=el("div",undefined,"detail-grid");
  for(const [k,v] of [["Latest",value(c.latest,s.unit)],["Recorded deviations",String(c.breach_count)],["Available samples",c.available+"/"+active.rows],["Minimum",value(c.min,s.unit)],["Maximum",value(c.max,s.unit)],["Review limits",Object.keys(c.thresholds).length?[c.thresholds.min!==undefined?"Min "+c.thresholds.min:null,c.thresholds.max!==undefined?"Max "+c.thresholds.max:null].filter(Boolean).join(" / "):"Not configured"]]){let m=el("div",undefined,"metric");m.append(el("span",k),el("b",v));metrics.append(m)}
  root.append(metrics);
+ if(!Object.keys(c.thresholds).length){const note=el("p","Review limits are not configured. Use documented limits for your measurements.","muted");const link=el("a","Configure review limits →","secondary");link.href="#input";link.addEventListener("click",()=>{$("limits").closest("details").open=true});root.append(note,link)}
  if(c.latest===null)root.append(el("p","Latest value is missing. Earlier readings do not establish current state."));
  if(c.breach_count>0){root.append(el("p","Most recent recorded deviation: "+value(c.recent_breaches.at(-1)?.value,s.unit)+". This is a review flag, not a confirmed fault."))}
  if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();openView("predictions");$("forecast-system").focus({preventScroll:true})});root.append(link)}
@@ -134,6 +135,7 @@ function renderMaintenance(){
   const item=el("article",undefined,"review-item");const info=el("div");
   info.append(el("strong",s.name+" · Review readings"),el("p",c.breach_count+" recorded deviation"+(c.breach_count===1?"":"s")+" from configured limits.","muted"),el("p",c.latest===null?"Latest reading missing. Obtain the measurement and review earlier deviations.":source==="sample"?"Inspect the illustrative readings and sample boundary.":"Check the reading, units and documented limits; consult qualified service for vehicle warnings or concerns.","review-guidance"));
   const actions=el("div",undefined,"review-actions"),inspect=el("button","View readings","secondary"),mark=el("button",done?"Reviewed":"Mark reviewed","primary");
+  if(done)info.append(el("p","Review recorded in this browser. The original deviation remains in the report.","muted"));
   inspect.type="button";mark.type="button";mark.disabled=done||!reportId||busy;
   inspect.addEventListener("click",()=>document.querySelector('[data-key="'+s.key+'"]')?.click());
   mark.addEventListener("click",()=>{if(!active||!reportId||busy||reviews.some(x=>x.report===reportId&&x.key===s.key))return;
