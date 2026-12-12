@@ -7,10 +7,10 @@
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](requirements.txt)
 [![Research CI](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/workflows/research-ci.yml/badge.svg?branch=main)](.github/workflows/research-ci.yml)
-[![Demo](https://img.shields.io/badge/Render-Public%20demo-46E3B7?style=flat-square&logo=render&logoColor=black)](https://healthcar-telemetry.onrender.com/cockpit)
+[![Demo](https://img.shields.io/badge/Render-Public%20demo-46E3B7?style=flat-square&logo=render&logoColor=black)](https://healthcar-iot-cockpit.onrender.com/v3/)
 [![Scope](https://img.shields.io/badge/Scope-Research%20prototype-475569?style=flat-square)](docs/BDAPP_P0_SCIENTIFIC_ACCEPTANCE_20261211.md)
 
-[**Live cockpit**](https://healthcar-telemetry.onrender.com/cockpit) · [Research report](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [Presentation](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Offline kit](reports/defense_extracted_kit_acceptance_20261212.md) · [Reproduce](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md)
+[**Live cockpit**](https://healthcar-iot-cockpit.onrender.com/v3/) · [**Run ML experiments**](https://healthcar-studio.onrender.com/ml) · [Research report](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/BDAPP_FINAL_RESEARCH_REPORT_20261201.md) · [Presentation](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/blob/255e71f1c5a6f496adb387e33d8495c25c266bb7/docs/HealthCar_BDAPP_Defense_Final_20261211.pptx) · [Offline kit](reports/defense_extracted_kit_acceptance_20261212.md) · [Reproduce](docs/BDAPP_FINAL_RUN_GUIDE_20261210.md)
 
 </div>
 
@@ -20,12 +20,29 @@ HealthCar integrates component-specific EV research into a reproducible evidence
 
 | Research scope | Engineering verification | Product |
 | :---: | :---: | :---: |
-| **5 domains · 10 A/B studies** | **5 original archives · 18 streams · 22 journals** | **13 public routes · 6-step guided demo** |
+| **5 domains · 10 A/B studies** | **5 original archives · 18 streams · 22 journals** | **Public cockpit · ML workspace** |
 | [Component evidence](docs/BDAPP_FIVE_COMPONENT_DEFENSE_STATUS_20261212.md) | [Exact-checkout replay](reports/source_archive_replay_20261212.md) | [Public verification](reports/defense_final_public_readiness_20261212.md) |
 
 ## Explore HealthCar
 
-**Public cockpit:** load explicitly illustrative measurements, inspect component views and explore review flags, historical model examples and retained outputs. The offline research dashboard is a separate evidence viewer, verified with Chromium without external HTTP requests.
+[![Open HealthCar](https://img.shields.io/badge/OPEN%20LIVE%20COCKPIT-0F766E?style=for-the-badge&logo=render&logoColor=white)](https://healthcar-iot-cockpit.onrender.com/v3/)
+[![Run ML experiments](https://img.shields.io/badge/RUN%20ML%20EXPERIMENTS-334155?style=for-the-badge&logo=python&logoColor=white)](https://healthcar-studio.onrender.com/ml)
+
+| Public experience | Explore |
+| --- | --- |
+| Unified HealthCar 3.0 cockpit | [Vehicle overview](https://healthcar-iot-cockpit.onrender.com/v3/) · [Digital twin](https://healthcar-iot-cockpit.onrender.com/v3/#twin) |
+| Driver & advisory workflow | [Driver mode](https://healthcar-iot-cockpit.onrender.com/v3/drive/) · [AI assistant](https://healthcar-iot-cockpit.onrender.com/v3/#assistant) |
+| Trained-model experiments | [ML workspace](https://healthcar-studio.onrender.com/ml) · [Battery inference and baseline](https://healthcar-studio.onrender.com/driver) |
+| Research evidence | [Model registry](https://healthcar-studio.onrender.com/models) · [Research library](https://healthcar-iot-cockpit.onrender.com/v3/#research) |
+
+No registration or installation is required. Free hosting may need to wake up. The cockpit uses explicitly synthetic telemetry; trained-model experiments use compatible historical inputs where available. Archived-only studies are not presented as live model inference.
+
+**One HealthCar ecosystem, two academic repositories:**
+
+- **HealthCar — EV predictive maintenance (this repository):** BDAPP research, datasets, ten A/B studies, scientific evaluation and inference workspace.
+- [HealthCar-IOT](https://github.com/sayenooo/HealthCar-IOT): IoT ingestion, agentic advisory workflows, original cockpit and recorded MQTT demonstration.
+
+The hosted research workspace is deployed from [release/healthcar-studio-20261212](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/tree/release/healthcar-studio-20261212). The original cockpit is hosted separately from the IoT repository. The frozen academic RC4 offline dashboard below remains a separate verified evidence viewer, not a screenshot of the hosted cockpit.
 
 <img src="docs/portfolio/desktop-overview.png" alt="Actual RC4 offline research dashboard screenshot" width="100%"/>
 
@@ -35,7 +52,7 @@ HealthCar integrates component-specific EV research into a reproducible evidence
 
 *Actual Chromium screenshots of the extracted RC4 offline viewer, not mockups or live vehicle telemetry. [Screenshot provenance](docs/portfolio/README.md).*
 
-[Open guided demo](product/DEFENSE_DEMO.md) · [Verified screenshot gallery and offline kit](reports/defense_extracted_kit_acceptance_20261212.md)
+[Local RC4 guided demo](product/DEFENSE_DEMO.md) · [Verified screenshot gallery and offline kit](reports/defense_extracted_kit_acceptance_20261212.md)
 
 ## Architecture
 
