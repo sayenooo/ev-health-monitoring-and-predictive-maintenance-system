@@ -42,7 +42,7 @@ function render(){
  $("headline").textContent=!active?"Ready for a check":flagged?"Review needed":missing?"Measurements incomplete":configured<5?"Measurements received":"No recorded deviations";
  $("summary").textContent=!active?"Load a sample or your own measurement file to get started.":flagged?flagged+" system"+(flagged===1?" has":"s have")+" recorded deviations from the configured review limits.":missing?missing+" system"+(missing===1?" has":"s have")+" no latest measurement. No overall assessment is possible.":configured<5?"Measurements are available, but some or all review limits are not configured.":"Recorded readings stayed within the configured limits. This is not a safety clearance.";
  $("headline").dataset.review=String(flagged>0);
- $("next-action").textContent=flagged?"Review readings →":"Manage data ↓";
+ $("next-action").textContent=flagged?"Review readings →":!active?"Get started →":missing?"Add measurements →":configured<5?"Set review limits →":"Manage data →";
  $("action-title").textContent=!active?"Get your first report":flagged?"Review the highlighted systems":missing?"Complete the missing readings":configured<5?"Set documented review limits":"Keep monitoring";
  $("action-text").textContent=!active?"Try the sample drive or load a non-sensitive measurement file.":flagged?(source==="sample"?"This sample contains a deliberately simulated deviation. Open the highlighted system to see what changed.":"Check the recorded deviation against your vehicle documentation. If you have a vehicle warning or concern, consult qualified service."):missing?"Obtain the missing measurements before drawing conclusions.":configured<5?"Use limits from your vehicle documentation or measurement protocol; do not guess safety thresholds.":"No recorded user-limit deviations in this report. Continue to follow your vehicle's own warnings and maintenance guidance.";
  $("systems").replaceChildren(...rows.map(({s,c})=>{
@@ -77,7 +77,7 @@ function renderForecast(){
  $("forecast-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No measurements loaded";
  const c=active?.channels[s.key],t=c?.trend;
  const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&t.persistence===c.latest;
- if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));return}
+ if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";root.append(link)}return}
  const delta=t.estimate-c.latest;
  const stats=el("div",undefined,"forecast-stats");
  for(const [label,v] of [["Last recorded",value(c.latest,s.unit)],["Estimated +2 min",value(t.estimate,s.unit)],["Estimated change",(delta>0?"+":"")+value(delta,s.unit)]]){
@@ -127,7 +127,7 @@ function renderMaintenance(){
  queue.replaceChildren();history.replaceChildren();
  $("maintenance-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No current report";
  const flagged=systems.filter(s=>active?.channels[s.key]?.breach_count>0);
- if(!flagged.length)queue.append(el("p",active?"No recorded deviations to review in this report. Missing data or unset limits are not an all-clear.":"Load a report to see its review items.","forecast-empty"));
+ if(!flagged.length){queue.append(el("p",active?"No recorded deviations to review in this report. Missing data or unset limits are not an all-clear.":"Load a report to see its review items.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";queue.append(link)}}
  for(const s of flagged){
   const c=active.channels[s.key],done=reviews.some(x=>x.report===reportId&&x.key===s.key);
   const item=el("article",undefined,"review-item");const info=el("div");
