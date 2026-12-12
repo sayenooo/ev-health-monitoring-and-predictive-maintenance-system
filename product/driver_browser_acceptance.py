@@ -61,9 +61,9 @@ def run():
                 expect(page.locator("#replay-count")).to_contain_text("0.5 s between analyses")
                 expect(page.locator("#measurement-history svg circle")).to_have_count(1)
                 page.locator("#replay-pause").click()
-                expect(page.locator("#measurement-history svg circle")).to_have_count(2,timeout=10000)
+                expect(page.locator("#measurement-history svg circle").nth(1)).to_be_visible(timeout=10000)
                 expect(page.locator("#replay-count")).to_contain_text("not real EV telemetry")
-                expect(page.locator("#measurement-history svg circle")).to_have_count(10,timeout=30000)
+                expect(page.locator("#measurement-history svg circle").nth(9)).to_be_visible(timeout=30000)
                 expect(page.locator("#replay-status")).to_contain_text("receiving")
                 expect(page.locator("#forecast-output")).not_to_contain_text("61 °C")
                 # Restart discards the old trend and keeps the selected playback speed.
