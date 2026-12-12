@@ -42,11 +42,11 @@ function render(){
  $("headline").textContent=!active?"Ready for a check":flagged?"Review needed":missing?"Measurements incomplete":configured<5?"Measurements received":"No recorded deviations";
  $("summary").textContent=!active?"Load a sample or your own measurement file to get started.":flagged?flagged+" system"+(flagged===1?" has":"s have")+" recorded deviations from the configured review limits.":missing?missing+" system"+(missing===1?" has":"s have")+" no latest measurement. No overall assessment is possible.":configured<5?"Measurements are available, but some or all review limits are not configured.":"Recorded readings stayed within the configured limits. This is not a safety clearance.";
  $("headline").dataset.review=String(flagged>0);
- $("next-action").textContent=flagged?"Review readings →":"Manage data ↓";
+ $("next-action").textContent=flagged?"Review readings →":!active?"Get started →":missing?"Add measurements →":configured<5?"Set review limits →":"Manage data →";
  $("action-title").textContent=!active?"Get your first report":flagged?"Review the highlighted systems":missing?"Complete the missing readings":configured<5?"Set documented review limits":"Keep monitoring";
  $("action-text").textContent=!active?"Try the sample drive or load a non-sensitive measurement file.":flagged?(source==="sample"?"This sample contains a deliberately simulated deviation. Open the highlighted system to see what changed.":"Check the recorded deviation against your vehicle documentation. If you have a vehicle warning or concern, consult qualified service."):missing?"Obtain the missing measurements before drawing conclusions.":configured<5?"Use limits from your vehicle documentation or measurement protocol; do not guess safety thresholds.":"No recorded user-limit deviations in this report. Continue to follow your vehicle's own warnings and maintenance guidance.";
  $("systems").replaceChildren(...rows.map(({s,c})=>{
-  const b=el("button",undefined,"system");b.type="button";b.dataset.key=s.key;b.setAttribute("aria-expanded",String(selected===s.key));b.setAttribute("aria-controls","detail");b.addEventListener("click",()=>{selected=s.key;render();$("detail").scrollIntoView({behavior:"smooth",block:"nearest"});$("close-detail").focus({preventScroll:true})});
+  const b=el("button",undefined,"system");b.type="button";b.dataset.key=s.key;b.setAttribute("aria-expanded",String(selected===s.key));b.setAttribute("aria-controls","detail");b.addEventListener("click",()=>{selected=s.key;openView("vehicle");render();$("detail").scrollIntoView({behavior:"smooth",block:"nearest"});$("close-detail").focus({preventScroll:true})});
   const icon=el("span",undefined,"sysicon");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",s.icon);svg.append(p);icon.append(svg);const st=el("span",labels[state(c)]||"Unavailable","state");st.dataset.state=state(c);b.append(icon,el("strong",s.name),el("span",value(c?.latest,s.unit),"reading"),st);return b
  }));
  renderDetail();
@@ -55,6 +55,8 @@ function render(){
  $("apply").disabled=!active||busy;
  $("analyze").disabled=busy||!$("csv").files.length;
  $("demo").disabled=busy;
+ $("data-demo").disabled=busy;
+ $("report-context-source").textContent=$("source").textContent;
 }
 function renderDetail(){
  const s=systems.find(x=>x.key===selected);
@@ -67,7 +69,7 @@ function renderDetail(){
  root.append(metrics);
  if(c.latest===null)root.append(el("p","Latest value is missing. Earlier readings do not establish current state."));
  if(c.breach_count>0){root.append(el("p","Most recent recorded deviation: "+value(c.recent_breaches.at(-1)?.value,s.unit)+". This is a review flag, not a confirmed fault."))}
- if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();$("predictions").scrollIntoView({block:"start"});$("forecast-system").focus({preventScroll:true})});root.append(link)}
+ if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();openView("predictions");$("forecast-system").focus({preventScroll:true})});root.append(link)}
 }
 function renderForecast(){
  const s=systems.find(x=>x.key===$("forecast-system").value);
@@ -75,7 +77,7 @@ function renderForecast(){
  $("forecast-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No measurements loaded";
  const c=active?.channels[s.key],t=c?.trend;
  const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&t.persistence===c.latest;
- if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));return}
+ if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";root.append(link)}return}
  const delta=t.estimate-c.latest;
  const stats=el("div",undefined,"forecast-stats");
  for(const [label,v] of [["Last recorded",value(c.latest,s.unit)],["Estimated +2 min",value(t.estimate,s.unit)],["Estimated change",(delta>0?"+":"")+value(delta,s.unit)]]){
@@ -97,9 +99,27 @@ function renderForecast(){
  root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Dotted green: extrapolation · gray: unchanged-reading baseline.","muted"));
 }
 $("forecast-system").addEventListener("change",renderForecast);
+const driverViews=new Set(["overview","vehicle","predictions","driver-maintenance","input"]);
+let currentView="overview";
 function syncDriverNavigation(){
- const links=[...document.querySelectorAll(".top nav a")],hash=location.hash||"#overview";
- for(const link of links){if(link.getAttribute("href")===hash)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")}
+ const requested=location.hash.slice(1);
+ currentView=driverViews.has(requested)?requested:"overview";
+ document.body.dataset.driverView=currentView;
+ for(const link of document.querySelectorAll(".top nav a")){
+  if(link.getAttribute("href")==="#"+currentView)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+ }
+ for(const section of document.querySelectorAll("[data-driver-screen]")){
+  const visible=section.dataset.driverScreen.split(" ").includes(currentView);
+  section.classList.toggle("driver-screen-hidden",!visible);
+ }
+ $("report-context").hidden=currentView==="overview"||currentView==="vehicle";
+ $("report-context-source").textContent=$("source").textContent;
+ window.scrollTo(0,0);
+}
+function openView(view){
+ if(!driverViews.has(view))return;
+ if(location.hash!=="#"+view)location.hash=view;
+ syncDriverNavigation();
 }
 window.addEventListener("hashchange",syncDriverNavigation);syncDriverNavigation();
 function renderMaintenance(){
@@ -107,7 +127,7 @@ function renderMaintenance(){
  queue.replaceChildren();history.replaceChildren();
  $("maintenance-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No current report";
  const flagged=systems.filter(s=>active?.channels[s.key]?.breach_count>0);
- if(!flagged.length)queue.append(el("p",active?"No recorded deviations to review in this report. Missing data or unset limits are not an all-clear.":"Load a report to see its review items.","forecast-empty"));
+ if(!flagged.length){queue.append(el("p",active?"No recorded deviations to review in this report. Missing data or unset limits are not an all-clear.":"Load a report to see its review items.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";queue.append(link)}}
  for(const s of flagged){
   const c=active.channels[s.key],done=reviews.some(x=>x.report===reportId&&x.key===s.key);
   const item=el("article",undefined,"review-item");const info=el("div");
@@ -149,11 +169,13 @@ async function run(csv,limits,kind){
  }catch(e){if(id!==sequence)return;$("error").textContent=e.name==="AbortError"?"Analysis canceled.":e.message;$("error").hidden=false;$("progress").textContent=""}
  finally{if(id===sequence){busy=false;render()}}
 }
-$("demo").addEventListener("click",()=>{$("csv").value="";run(sample,sampleLimits,"sample")});
+function loadSample(){ $("csv").value="";openView("overview");run(sample,sampleLimits,"sample") }
+$("demo").addEventListener("click",loadSample);
+$("data-demo").addEventListener("click",loadSample);
 $("csv").addEventListener("change",render);
 $("analyze").addEventListener("click",async()=>{const f=$("csv").files[0];if(!f||busy)return;if(f.size>1_000_000){$("error").textContent="Choose a CSV smaller than 1 MB."; $("error").hidden=false;return}const id=++sequence;busy=true;render();try{const csv=await f.text();if(id===sequence)await run(csv,{},"upload")}catch(e){if(id===sequence){$("error").textContent="Could not read the selected file.";$("error").hidden=false}}finally{if(id===sequence){busy=false;render()}}});
 $("limits").addEventListener("submit",e=>{e.preventDefault();if(!active||!raw||busy)return;const rules={};for(const s of systems){if(!active.channels[s.key])continue;let rule={};for(const type of ["min","max"]){const x=e.target.elements.namedItem(s.key+"_"+type);if(x&&x.value!=="")rule[type]=Number(x.value)}if(Object.keys(rule).length)rules[s.key]=rule}run(raw,rules,source)});
-$("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{$("input").scrollIntoView({behavior:"smooth",block:"start"});$("csv").focus({preventScroll:true})}});
-$("close-detail").addEventListener("click",()=>{const key=selected;selected=null;render();document.querySelector('[data-key="'+key+'"]')?.focus()});
+$("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{openView("input");$("csv").focus({preventScroll:true})}});
+$("close-detail").addEventListener("click",()=>{const key=selected;selected=null;openView("vehicle");render();document.querySelector('[data-key="'+key+'"]')?.focus()});
 $("reset").addEventListener("click",()=>{sequence++;controller?.abort();busy=false;active=null;source=null;raw=null;selected=null;reportId=null;$("csv").value="";$("error").hidden=true;$("progress").textContent="";fields();render()});
 render();
