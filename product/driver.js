@@ -58,9 +58,18 @@ function render(){
  $("analyze").disabled=busy||!file||file.size===0||file.size>1_000_000;
  $("file-feedback").textContent=!file?"Choose a CSV with recorded measurements.":file.size===0?"This file is empty. Choose another CSV.":file.size>1_000_000?"This file exceeds 1 MB. Choose a smaller CSV.":busy?"Processing your selected file…":"File selected · "+Math.max(1,Math.ceil(file.size/1024))+" KB · ready to analyze.";
  $("data-result").hidden=!active||busy;
+ $("data-demo").hidden=!!active;
+ $("analyze").className=active?"secondary":"primary";
  $("demo").disabled=busy;
  $("data-demo").disabled=busy;
  $("report-context-source").textContent=$("source").textContent;
+}
+function reviewExplanation(c,s){
+ const v=c.recent_breaches.at(-1)?.value;
+ if(!Number.isFinite(v))return "A recorded reading crossed a configured review limit.";
+ const r=c.thresholds;
+ const relation=Number.isFinite(r.max)&&v>r.max?"above the configured maximum of "+value(r.max,s.unit):Number.isFinite(r.min)&&v<r.min?"below the configured minimum of "+value(r.min,s.unit):"outside the configured limits";
+ return "Most recent deviation: "+value(v,s.unit)+" — "+relation+". "+(source==="sample"?"This is a limit configured for the illustrative sample, not a manufacturer or safety threshold.":"This is a user-defined review limit, not a certified safety threshold.");
 }
 function renderDetail(){
  const s=systems.find(x=>x.key===selected);
@@ -73,7 +82,7 @@ function renderDetail(){
  root.append(metrics);
  if(!Object.keys(c.thresholds).length){const note=el("p","Review limits are not configured. Use documented limits for your measurements.","muted");const link=el("a","Configure review limits →","secondary");link.href="#input";link.addEventListener("click",()=>{$("limits").closest("details").open=true});root.append(note,link)}
  if(c.latest===null)root.append(el("p","Latest value is missing. Earlier readings do not establish current state."));
- if(c.breach_count>0){root.append(el("p","Most recent recorded deviation: "+value(c.recent_breaches.at(-1)?.value,s.unit)+". This is a review flag, not a confirmed fault."))}
+ if(c.breach_count>0){root.append(el("p",reviewExplanation(c,s)+" This is a review flag, not a confirmed fault."))}
  if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();openView("predictions");$("forecast-system").focus({preventScroll:true})});root.append(link)}
 }
 function renderForecast(){
@@ -81,28 +90,15 @@ function renderForecast(){
  const root=$("forecast-output");root.replaceChildren();
  $("forecast-source").textContent=source==="sample"?"Illustrative sample · not real EV telemetry":source==="upload"?"Uploaded CSV · current report":"No measurements loaded";
  const c=active?.channels[s.key],t=c?.trend;
- const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&t.persistence===c.latest;
- if(!usable){root.append(el("p",active?"Projection unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";root.append(link)}return}
- const delta=t.estimate-c.latest;
+ const usable=Number.isFinite(c?.latest)&&t?.method==="Unvalidated local linear trend"&&t.horizon_s===120&&t.confidence_interval===null&&Number.isFinite(t.estimate)&&Number.isFinite(t.slope_per_min)&&t.persistence===c.latest;
+ if(!usable){root.append(el("p",active?"Trend unavailable. A recent contiguous, regularly sampled history and latest reading are required.":"Load a sample drive or CSV to see available projections.","forecast-empty"));if(!active){const link=el("a","Choose measurement data →","secondary");link.href="#input";root.append(link)}return}
+ const direction=t.slope_per_min>0?"Rising":t.slope_per_min<0?"Falling":"Flat";
  const stats=el("div",undefined,"forecast-stats");
- for(const [label,v] of [["Last recorded",value(c.latest,s.unit)],["Estimated +2 min",value(t.estimate,s.unit)],["Estimated change",(delta>0?"+":"")+value(delta,s.unit)]]){
+ for(const [label,v] of [["Last recorded",value(c.latest,s.unit)],["Recent fitted direction",direction],["Available readings",String(c.available)]]){
   const m=el("div",undefined,"metric");m.append(el("span",label),el("b",v));stats.append(m)
  }
- root.append(stats);
- const ns="http://www.w3.org/2000/svg";
- const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 520 190");svg.setAttribute("role","img");svg.setAttribute("aria-label","Last recorded "+value(c.latest,s.unit)+"; estimated in two minutes "+value(t.estimate,s.unit)+"; dotted line is an extrapolation, not observations.");
- svg.setAttribute("class","forecast-chart");
- const tag=(name,attrs,txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;svg.append(e);return e};
- const lo=Math.min(c.latest,t.estimate),hi=Math.max(c.latest,t.estimate);
- const scale=Math.max(hi-lo,Math.abs(hi)*.05,1e-6);
- const bottom=lo-(scale-(hi-lo))/2;
- const y=v=>140-100*(v-bottom)/scale;
- for(const fraction of [0,.5,1]){const tick=bottom+fraction*scale,yy=y(tick);tag("line",{x1:86,x2:474,y1:yy,y2:yy,stroke:"#e5e9e3"});tag("text",{x:76,y:yy+4,"text-anchor":"end",fill:"#5c6660","font-size":11},value(tick,s.unit))}
- tag("line",{x1:100,x2:450,y1:y(c.latest),y2:y(c.latest),stroke:"#a3ada4","stroke-dasharray":"4 5"});
- tag("line",{x1:100,x2:450,y1:y(c.latest),y2:y(t.estimate),stroke:"#386b48","stroke-width":2.8,"stroke-dasharray":"6 5"});
- tag("circle",{cx:100,cy:y(c.latest),r:5,fill:"#24452e"});tag("circle",{cx:450,cy:y(t.estimate),r:5,fill:"#fff",stroke:"#386b48","stroke-width":2});
- tag("text",{x:100,y:174,"text-anchor":"middle",fill:"#5c6660","font-size":12},"Last reading");tag("text",{x:450,y:174,"text-anchor":"middle",fill:"#5c6660","font-size":12},"+2 minutes");
- root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Green dashed line: estimated change · gray dashed line: unchanged-reading baseline. Neither line is future telemetry.","muted"));
+ root.append(stats,el("p","No validated numerical forecast for this report.","forecast-direction"),el("p","Direction describes an unvalidated fit to recent measurements (at most 12 points). It does not predict a future temperature, fault or safety condition.","muted"));
+ if(source==="sample")root.append(el("p","Illustrative sample only; this is not a trained ML model.","muted"));
 }
 $("forecast-system").addEventListener("change",renderForecast);
 const driverViews=new Set(["overview","vehicle","predictions","driver-maintenance","input"]);
@@ -127,7 +123,7 @@ function openView(view){
  if(location.hash!=="#"+view)location.hash=view;
  syncDriverNavigation();
 }
-window.addEventListener("hashchange",syncDriverNavigation);syncDriverNavigation();
+window.addEventListener("hashchange",()=>{const requested=location.hash.slice(1);if((driverViews.has(requested)?requested:"overview")!==currentView)syncDriverNavigation()});syncDriverNavigation();
 function renderMaintenance(){
  const queue=$("maintenance-queue"),history=$("maintenance-history");
  queue.replaceChildren();history.replaceChildren();
@@ -137,7 +133,8 @@ function renderMaintenance(){
  for(const s of flagged){
   const c=active.channels[s.key],done=reviews.some(x=>x.report===reportId&&x.key===s.key);
   const item=el("article",undefined,"review-item");const info=el("div");
-  info.append(el("strong",s.name+" · Review readings"),el("p",c.breach_count+" recorded deviation"+(c.breach_count===1?"":"s")+" from configured limits.","muted"),el("p",c.latest===null?"Latest reading missing. Obtain the measurement and review earlier deviations.":source==="sample"?"Inspect the illustrative readings and sample boundary.":"Check the reading, units and documented limits; consult qualified service for vehicle warnings or concerns.","review-guidance"));
+  info.append(el("strong",s.name+" · Review readings"),el("p",c.breach_count+" recorded deviation"+(c.breach_count===1?"":"s")+" from configured limits.","muted"),el("p",c.latest===null?"Latest reading missing. Obtain the measurement and review earlier deviations.":source==="sample"?"Review the sample readings; the configured limit is illustrative.":"Check the reading, units and documented limits; consult qualified service for vehicle warnings or concerns.","review-guidance"));
+  info.append(el("p",reviewExplanation(c,s),"muted"));
   const actions=el("div",undefined,"review-actions"),inspect=el("button","View readings","secondary"),mark=el("button",done?"Reviewed":"Mark reviewed","primary");
   if(done)info.append(el("p","Review recorded in this browser. The original deviation remains in the report.","muted"));
   inspect.type="button";mark.type="button";mark.disabled=done||!reportId||busy;
@@ -151,7 +148,7 @@ function renderMaintenance(){
  if(!reviews.length)history.append(el("p","No recorded review actions yet.","forecast-empty"));
  for(const entry of reviews){
   const s=systems.find(s=>s.key===entry.key),row=el("div",undefined,"review-history-row");
-  row.append(el("strong",s.name),el("span",entry.source==="sample"?"Illustrative sample":"Uploaded measurements","muted"),el("span",entry.breaches+" deviations · Reviewed"),el("time",new Date(entry.at).toLocaleString(),"muted"));history.append(row);
+  row.append(el("strong",s.name),el("span",entry.source==="sample"?"Illustrative sample":"Uploaded measurements","muted"),el("span",entry.breaches+" deviations · Reviewed"),el("time",new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Asia/Seoul"}).format(new Date(entry.at))+" KST","muted"));history.append(row);
  }
  $("clear-history").disabled=!reviews.length;
  if(!historyAvailable&&(!$("history-status").textContent))$("history-status").textContent="Saved review history could not be loaded.";
