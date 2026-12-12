@@ -38,6 +38,32 @@ function el(tag,text,cls){const node=document.createElement(tag);if(text!==undef
 function state(c){if(!c)return "not_recorded";if(c.breach_count>0)return "review";if(c.latest===null)return "unavailable";return c.state}
 const labels={not_recorded:"Not measured",unavailable:"Latest missing",review:"Review readings",within_user_limits:"Within review limits",not_configured:"No limit set"};
 const value=(x,u)=>Number.isFinite(x)?Number(x.toFixed(2)).toString()+" "+u:"—";
+const systemCards=systems.map(s=>{
+ const button=el("button",undefined,"system");
+ button.type="button";
+ button.dataset.key=s.key;
+ button.setAttribute("aria-controls","detail");
+ button.addEventListener("click",()=>{
+  selected=s.key;
+  openView("vehicle");
+  render();
+  $("detail").scrollIntoView({block:"nearest"});
+  $("close-detail").focus({preventScroll:true});
+ });
+ const icon=el("span",undefined,"sysicon");
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 24 24");
+ svg.setAttribute("aria-hidden","true");
+ const path=document.createElementNS(svg.namespaceURI,"path");
+ path.setAttribute("d",s.icon);
+ svg.append(path);
+ icon.append(svg);
+ const reading=el("span",undefined,"reading"),status=el("span",undefined,"state");
+ button.append(icon,el("strong",s.name),reading,status);
+ return {button,reading,status};
+});
+$("systems").append(...systemCards.map(card=>card.button));
+
 function render(){
  const rows=systems.map(s=>({s,c:active?.channels[s.key]}));
  const available=rows.filter(x=>Number.isFinite(x.c?.latest)).length;
@@ -53,10 +79,13 @@ function render(){
  $("next-action").textContent=flagged?"Review readings →":!active?"Get started →":missing?"Add measurements →":configured<5?"Set review limits →":"Manage data →";
  $("action-title").textContent=!active?"Get your first report":flagged?"Review the highlighted systems":missing?"Complete the missing readings":configured<5?"Set documented review limits":"Keep monitoring";
  $("action-text").textContent=!active?"Try the sample drive or load a non-sensitive measurement file.":flagged?(source==="sample"?"This sample contains a deliberately simulated deviation. Open the highlighted system to see what changed.":"Check the recorded deviation against your vehicle documentation. If you have a vehicle warning or concern, consult qualified service."):missing?"Obtain the missing measurements before drawing conclusions.":configured<5?"Use limits from your vehicle documentation or measurement protocol; do not guess safety thresholds.":"No recorded user-limit deviations in this report. Continue to follow your vehicle's own warnings and maintenance guidance.";
- $("systems").replaceChildren(...rows.map(({s,c})=>{
-  const b=el("button",undefined,"system");b.type="button";b.dataset.key=s.key;b.setAttribute("aria-expanded",String(selected===s.key));b.setAttribute("aria-controls","detail");b.addEventListener("click",()=>{selected=s.key;openView("vehicle");render();$("detail").scrollIntoView({behavior:"smooth",block:"nearest"});$("close-detail").focus({preventScroll:true})});
-  const icon=el("span",undefined,"sysicon");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",s.icon);svg.append(p);icon.append(svg);const st=el("span",labels[state(c)]||"Unavailable","state");st.dataset.state=state(c);b.append(icon,el("strong",s.name),el("span",value(c?.latest,s.unit),"reading"),st);return b
- }));
+ rows.forEach(({s,c},index)=>{
+  const {button,reading,status}=systemCards[index],key=state(c);
+  button.setAttribute("aria-expanded",String(selected===s.key));
+  reading.textContent=value(c?.latest,s.unit);
+  status.dataset.state=key;
+  status.textContent=labels[key]||"Unavailable";
+ });
  renderDetail();
  renderForecast();
  renderMaintenance();
@@ -64,16 +93,15 @@ function render(){
  const file=$("csv").files[0];
  $("csv").disabled=busy;
  $("analyze").disabled=busy||!file||file.size===0||file.size>1_000_000;
- $("file-feedback").textContent=!file?"Choose a CSV with recorded measurements.":file.size===0?"This file is empty. Choose another CSV.":file.size>1_000_000?"This file exceeds 1 MB. Choose a smaller CSV.":busy?"Processing your selected file…":"File selected · "+Math.max(1,Math.ceil(file.size/1024))+" KB · ready to analyze.";
+ $("file-feedback").textContent=!file?"Choose a CSV with recorded measurements.":file.size===0?"This file is empty. Choose another CSV.":file.size>1_000_000?"This file exceeds 1 MB. Choose a smaller CSV.":busy?"Processing your selected file…":"File selected · "+Math.max(1,Math.ceil(file.size/1024))+" KB · ready to analyze."+(replayRunning()?" Analyzing will end the simulation.":"");
  $("data-result").hidden=!active||busy;
- $("data-demo").hidden=!!active;
+ $("data-demo").hidden=!!active&&!replayRunning();
  $("analyze").className=active?"secondary":"primary";
  $("demo").disabled=busy||replayRunning();
  $("replay-start").disabled=busy||replayRunning();
  $("replay-start").hidden=replayRunning();
  $("demo").hidden=replayRunning();
- $("data-demo").disabled=busy||replayRunning();
- $("analyze").disabled=$("analyze").disabled||replayRunning();
+ $("data-demo").disabled=busy;
  $("apply").disabled=$("apply").disabled||replayRunning();
  renderReplay();
  $("report-context-source").textContent=$("source").textContent;
@@ -196,7 +224,22 @@ $("download-sample").addEventListener("click",()=>{const url=URL.createObjectURL
 $("csv").addEventListener("change",()=>{if(!busy)$("error").hidden=true;render()});
 $("analyze").addEventListener("click",async()=>{const f=$("csv").files[0];if(!f||busy)return;if(f.size>1_000_000){$("error").textContent="Choose a CSV smaller than 1 MB."; $("error").hidden=false;return}const id=++sequence;busy=true;render();try{const csv=await f.text();if(id===sequence)await run(csv,{},"upload")}catch(e){if(id===sequence){$("error").textContent="Could not read the selected file.";$("error").hidden=false}}finally{if(id===sequence){busy=false;render()}}});
 $("limits").addEventListener("submit",e=>{e.preventDefault();if(!active||!raw||busy)return;const rules={};for(const s of systems){if(!active.channels[s.key])continue;let rule={};for(const type of ["min","max"]){const x=e.target.elements.namedItem(s.key+"_"+type);if(x&&x.value!=="")rule[type]=Number(x.value)}if(Object.keys(rule).length)rules[s.key]=rule}run(raw,rules,source)});
-$("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{openView("input");$("csv").focus({preventScroll:true})}});
+$("next-action").addEventListener("click",()=>{
+ const flagged=systems.findIndex(s=>active?.channels[s.key]?.breach_count>0);
+ if(flagged>=0){
+  systemCards[flagged].button.click();
+  return;
+ }
+ openView("input");
+ const channels=systems.map(s=>active?.channels[s.key]);
+ const unset=channels.findIndex(c=>c&&Object.keys(c.thresholds).length===0);
+ if(unset>=0&&channels.every(c=>Number.isFinite(c?.latest))){
+  $("limits").closest("details").open=true;
+  $("limits").elements.namedItem(systems[unset].key+"_min")?.focus();
+ }else{
+  $("csv").focus({preventScroll:true});
+ }
+});
 $("close-detail").addEventListener("click",()=>{const key=selected;selected=null;openView("vehicle");render();document.querySelector('[data-key="'+key+'"]')?.focus()});
 $("reset").addEventListener("click",()=>{clearReplay();sequence++;controller?.abort();busy=false;active=null;source=null;raw=null;selected=null;reportId=null;$("csv").value="";$("error").hidden=true;$("progress").textContent="";fields();render()});
 
@@ -219,9 +262,10 @@ function renderReplay(){
  $("replay-bar").hidden=!replay;
  if(!replay)return;
  const labels={playing:"Live simulation · receiving",paused:"Simulation · paused",stopped:"Simulation · stopped",error:"Simulation · interrupted"};
- $("replay-status").textContent=labels[replay.state];
+ const status=$("replay-status");
+ if(status.textContent!==labels[replay.state])status.textContent=labels[replay.state];
  const delaySeconds=replayBaseDelay/replaySpeed/1000;
- $("replay-count").textContent=replay.index+" readings received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · "+delaySeconds+" s between analyses · simulated data, not real EV telemetry";
+ $("replay-count").textContent=replay.index+(replay.index===1?" reading":" readings")+" received · latest "+(replay.index?new Date(replay.receivedAt).toLocaleTimeString("en-GB",{timeZone:"Asia/Seoul",hour12:false})+" KST":"awaiting data")+" · "+delaySeconds+" s between analyses · simulated data, not real EV telemetry";
  $("replay-pause").textContent=replay.state==="paused"?"Resume":"Pause";
  $("replay-pause").disabled=!replayRunning();
  $("replay-restart").disabled=busy;
@@ -234,6 +278,9 @@ function cancelReplayStep(){
  replayRequest=null;
 }
 window.addEventListener("pagehide",cancelReplayStep);
+window.addEventListener("pageshow",event=>{
+ if(event.persisted&&replay?.state==="playing")replayStep(replay);
+});
 function clearReplay(){cancelReplayStep();replay=null;renderReplay()}
 function queueReplayStep(session){
  clearTimeout(replayTimer);
