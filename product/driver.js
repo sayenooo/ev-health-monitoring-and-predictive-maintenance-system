@@ -97,6 +97,11 @@ function renderForecast(){
  root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Dotted green: extrapolation · gray: unchanged-reading baseline.","muted"));
 }
 $("forecast-system").addEventListener("change",renderForecast);
+function syncDriverNavigation(){
+ const links=[...document.querySelectorAll(".top nav a")],hash=location.hash||"#overview";
+ for(const link of links){if(link.getAttribute("href")===hash)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current")}
+}
+window.addEventListener("hashchange",syncDriverNavigation);syncDriverNavigation();
 function renderMaintenance(){
  const queue=$("maintenance-queue"),history=$("maintenance-history");
  queue.replaceChildren();history.replaceChildren();

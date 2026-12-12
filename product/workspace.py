@@ -1,5 +1,6 @@
 """Shared server-rendered application shell, preserving module-specific forms/scripts."""
 from html import escape
+import re
 NAV = (
     ("Main", (("/driver", "Driver mode", "EV"), ("/", "Overview", "01"), ("/#garage", "My vehicles", "02"), ("/#ingestion", "Check vehicle", "03"), ("/maintenance", "Maintenance", "06"), ("/reports", "Reports", "07"))),
     ("Vehicle tools", (("/alerts", "Review alerts", "08"), ("/cockpit", "Vehicle cockpit", "EV"), ("/vehicle", "Component explorer", "04"), ("/fleet", "Fleet inventory", "09"), ("/live", "Live telemetry", "05"))),
@@ -23,10 +24,11 @@ def render_workspace(path,route):
         else:
             opened = ' open' if any(href == route for href, _, _ in items) else ''
             groups.append(f'<details class="hc-nav-group hc-nav-more"{opened}><summary>{escape(group)}</summary><div>{"".join(links)}</div></details>')
-    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/"><svg class="hc-brand-mark" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14 Q9 10 15 10 Q23 2 31 9 L42 13 M34 15h5" stroke-linecap="round"/></svg><span>HealthCar</span></a><div class="hc-brand-sub">VEHICLE INTELLIGENCE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.9<br>Not safety-certified</div></aside>'
+    shell='<div class="hc-shell"><aside class="hc-sidebar"><a class="hc-brand" href="/">healthcar<span>.</span></a><div class="hc-brand-sub">RESEARCH MODE</div><button type="button" id="hc-nav-toggle" aria-expanded="false" aria-controls="hc-navigation">Menu</button><nav id="hc-navigation" aria-label="Workspace navigation">'+''.join(groups)+'</nav><div class="hc-side-footer">Research prototype · v3.9<br>Not safety-certified</div></aside>'
     header='<header class="hc-context"><div><span class="hc-kicker">HealthCar / '+escape(SCOPES[route])+'</span></div><div class="hc-context-right"><span id="hc-active-context" aria-live="polite">Local garage: checking…</span><a href="/#garage">Switch vehicle</a></div></header>'
     if "<main>" not in page or "</main>" not in page: raise ValueError("Invalid page template")
-    page=page.replace("</head>",'<link rel="stylesheet" href="/workspace.css"></head>',1)
+    page=page.replace("</head>",'<link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/studio.css"></head>',1)
+    page=re.sub(r'<body\b([^>]*)>',lambda m: '<body'+(re.sub(r'class="([^"]*)"',r'class="\1 studio-workspace"',m.group(1),count=1) if 'class="' in m.group(1) else m.group(1)+' class="studio-workspace"')+'>',page,count=1)
     page=page.replace("<main>",shell+'<main>'+header,1).replace("</main>","</main></div>",1)
     # Garage script is already included on local vehicle pages.
     scripts='' if 'src="/garage.js"' in page else '<script src="/garage.js"></script>'

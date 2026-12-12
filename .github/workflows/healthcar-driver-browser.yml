@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'product/driver*'
+      - 'product/studio.css'
+      - 'product/workspace*'
+      - 'product/cockpit.html'
       - 'product/app.py'
       - '.github/workflows/healthcar-driver-browser.yml'
 permissions:

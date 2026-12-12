@@ -1,0 +1,55 @@
+/* Shared HealthCar Studio design system: self-hosted, no remote assets. */
+:root{
+ --studio-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --studio-bg:#fff;--studio-soft:#f4f7f1;--studio-ink:#14251e;--studio-muted:#5c6660;--studio-line:#e2e6e2;--studio-accent:#183c28;--studio-link:#365e3e;--studio-lime:#d9efb6;--studio-ok:#365e3e;--studio-warning:#88531c;--studio-control-radius:7px;--studio-panel-radius:12px;
+}
+@media screen{
+ body.studio-workspace,body.studio-workspace.hc-operations-home,body.studio-workspace.hc-operations-module{
+ color-scheme:light;--hc-bg:var(--studio-bg);--hc-panel:#fff;--hc-text:var(--studio-ink);--hc-muted:var(--studio-muted);--hc-border:var(--studio-line);--hc-blue:var(--studio-link);--bg:var(--studio-bg);--panel:#fff;--line:var(--studio-line);--muted:var(--studio-muted);--accent:var(--studio-link);--fg:var(--studio-ink);--warn:var(--studio-warning);--ok:var(--studio-ok);font-family:var(--studio-font);font-size:15px}
+ body.studio-workspace .hc-shell>main{max-width:1370px}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-sidebar{background:var(--studio-bg);color:var(--studio-ink);border-color:var(--studio-line)!important;padding:28px 14px!important}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-brand{font:750 27px/1.1 var(--studio-font);letter-spacing:-1.7px;color:var(--studio-ink);gap:0}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-brand span{color:var(--studio-link)}
+ body.studio-workspace .hc-brand-sub{display:inline-block;align-self:flex-start;background:var(--studio-lime);color:var(--studio-accent)!important;border-radius:30px;padding:5px 9px;font-size:9px;letter-spacing:.8px;font-weight:750;margin:12px 10px 24px}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a{color:var(--studio-muted);border-left:0;padding:10px;border-radius:var(--studio-control-radius)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a[aria-current=page],body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-sidebar .hc-nav-group a:hover{background:var(--studio-soft);color:var(--studio-ink);font-weight:650}
+ body.studio-workspace .hc-nav-group>span,body.studio-workspace .hc-nav-more summary,body.studio-workspace .hc-side-footer{color:var(--studio-muted)!important}
+ body.studio-workspace .hc-nav-more,body.studio-workspace .hc-side-footer,body.studio-workspace .hc-context{border-color:var(--studio-line)!important}
+ body.studio-workspace #hc-nav-toggle{background:#fff;color:var(--studio-ink);border:1px solid var(--studio-line)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) main h1{font:720 clamp(28px,3.2vw,44px)/1.12 var(--studio-font);letter-spacing:-.045em;color:var(--studio-ink)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) main h2{font:650 21px/1.3 var(--studio-font);letter-spacing:-.025em;color:var(--studio-ink)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) main a{color:var(--studio-link)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) :is(.hc-action,main button.primary,.guide-link,.account-local-link){background:var(--studio-accent);border-color:var(--studio-accent);color:#fff;border-radius:var(--studio-control-radius)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) main :is(button,select,input,.hc-secondary){border-radius:var(--studio-control-radius)}
+ body.studio-workspace:is(.hc-operations-home,.hc-operations-module) main :is(.panel,.stat,.task,.report-panel,.fleet-card,.model-card,.kpi,.comparison-tile,.guide-panel,.account-panel,.hc-data-panel,.hc-kpis article){border-color:var(--studio-line)!important;border-radius:var(--studio-panel-radius);box-shadow:none}
+ body.studio-workspace.hc-operations-home .hc-vehicle-hero{background:var(--studio-soft);color:var(--studio-ink);border:1px solid var(--studio-line);border-radius:var(--studio-panel-radius)}
+ body.studio-workspace.hc-operations-home .hc-vehicle-hero :is(#hc-vehicle-name,.hc-hero-next h2){color:var(--studio-ink)}
+ body.studio-workspace.hc-operations-home .hc-vehicle-hero :is(#hc-report-context,.hc-vehicle-label,.hc-hero-next p,.hc-next-eyebrow){color:var(--studio-muted)}
+ body.studio-workspace.hc-operations-home .hc-hero-next{border-color:var(--studio-line)}
+ body.studio-workspace.hc-operations-home .hc-vehicle-hero :is(.hc-secondary,.hc-hero-next button){background:#fff!important;color:var(--studio-ink)!important;border-color:var(--studio-line)!important}
+ body.studio-workspace.hc-operations-home .hc-hero-next .hc-action{background:var(--studio-accent);color:#fff;border-color:var(--studio-accent)}
+ body.studio-workspace .hc-view-switch{background:var(--studio-soft)}
+ body.studio-workspace .hc-view-switch a[aria-current=page]{color:var(--studio-ink)}
+ body.studio-workspace :is(.hc-kpi-icon,.hc-measurement-icon,.hc-operation-icon){color:var(--studio-link)}
+ body.studio-workspace :is(.hc-state-chip[data-state=review],.review,.error){color:var(--studio-warning)}
+ body.studio-workspace :is(.hc-state-chip[data-state=within_user_limits],.within_user_limits){color:var(--studio-ok)}
+ body.studio-workspace :is(a,button,select,input):focus-visible{outline:2px solid var(--studio-link);outline-offset:3px}
+ body.studio-driver{font-family:var(--studio-font)}
+ body.studio-driver .brand{color:var(--studio-ink)}
+ body.studio-driver .mode,body.studio-cockpit .studio-mode-label{background:var(--studio-lime);color:var(--studio-accent)}
+ body.studio-driver .primary{background:var(--studio-accent);border-radius:var(--studio-control-radius)}
+ body.studio-driver .status-panel{border-color:var(--studio-line)}
+ body.studio-driver .top nav a[aria-current=location]{background:#eff1ee;color:var(--studio-ink);font-weight:650}
+ :root[data-theme=light]:has(body.studio-cockpit){color-scheme:light;--bg:var(--studio-bg);--surface:#fff;--panel:var(--studio-soft);--line:var(--studio-line);--fg:var(--studio-ink);--muted:var(--studio-muted);--blue:var(--studio-link);--accent:#e5efdc;--amber:var(--studio-warning);--stage-top:#f6f8f3;--stage-floor:#e4eae1;--stage-grid:rgba(54,94,62,.09)}
+ :root[data-theme=dark]:has(body.studio-cockpit){--bg:#141d19;--surface:#1b2821;--panel:#22322a;--line:#3c4b42;--fg:#eff4ec;--muted:#b1bfb4;--blue:#cbed9b;--accent:#334a36;--amber:#e7b66b}
+ body.studio-cockpit{font-family:var(--studio-font);font-size:15px}
+ body.studio-cockpit .screen{max-width:1370px}
+ body.studio-cockpit .brand{font:750 27px/1.1 var(--studio-font);letter-spacing:-1.7px;color:var(--fg)}
+ body.studio-cockpit .brand span{color:var(--blue)}
+ body.studio-cockpit .studio-mode-label{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:750;letter-spacing:.8px;margin-top:6px}
+ body.studio-cockpit :is(button,select,.top-actions a,.actions a,.source,.dock a,.cockpit-nav button,.component-tabs button){border-radius:var(--studio-control-radius)}
+ body.studio-cockpit :is(.stage,.detail,.check-panel,.data-bar,.overview-panel,.diagnostic-card,.kpi,.chart,.check-row,.check-counts div,.overview-counts article){border-radius:var(--studio-panel-radius)!important}
+ html[data-theme=light] body.studio-cockpit .primary{background:var(--studio-accent);color:#fff}
+ body.studio-cockpit .top-actions a[href="/driver"]{background:var(--studio-lime);color:var(--studio-accent);border-color:transparent;font-weight:700}
+ @media(max-width:760px){body.studio-workspace:is(.hc-operations-home,.hc-operations-module) .hc-sidebar{padding:14px 15px!important}body.studio-workspace .hc-brand-sub{display:none}}
+}
