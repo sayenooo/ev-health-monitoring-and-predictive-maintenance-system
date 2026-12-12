@@ -53,7 +53,11 @@ function render(){
  renderForecast();
  renderMaintenance();
  $("apply").disabled=!active||busy;
- $("analyze").disabled=busy||!$("csv").files.length;
+ const file=$("csv").files[0];
+ $("csv").disabled=busy;
+ $("analyze").disabled=busy||!file||file.size===0||file.size>1_000_000;
+ $("file-feedback").textContent=!file?"Choose a CSV with recorded measurements.":file.size===0?"This file is empty. Choose another CSV.":file.size>1_000_000?"This file exceeds 1 MB. Choose a smaller CSV.":busy?"Processing your selected file…":"File selected · "+Math.max(1,Math.ceil(file.size/1024))+" KB · ready to analyze.";
+ $("data-result").hidden=!active||busy;
  $("demo").disabled=busy;
  $("data-demo").disabled=busy;
  $("report-context-source").textContent=$("source").textContent;
@@ -175,7 +179,8 @@ async function run(csv,limits,kind){
 function loadSample(){ $("csv").value="";openView("overview");run(sample,sampleLimits,"sample") }
 $("demo").addEventListener("click",loadSample);
 $("data-demo").addEventListener("click",loadSample);
-$("csv").addEventListener("change",render);
+$("download-sample").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([sample+"\n"],{type:"text/csv;charset=utf-8"}));const link=el("a");link.href=url;link.download="healthcar-illustrative-example.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("csv").addEventListener("change",()=>{if(!busy)$("error").hidden=true;render()});
 $("analyze").addEventListener("click",async()=>{const f=$("csv").files[0];if(!f||busy)return;if(f.size>1_000_000){$("error").textContent="Choose a CSV smaller than 1 MB."; $("error").hidden=false;return}const id=++sequence;busy=true;render();try{const csv=await f.text();if(id===sequence)await run(csv,{},"upload")}catch(e){if(id===sequence){$("error").textContent="Could not read the selected file.";$("error").hidden=false}}finally{if(id===sequence){busy=false;render()}}});
 $("limits").addEventListener("submit",e=>{e.preventDefault();if(!active||!raw||busy)return;const rules={};for(const s of systems){if(!active.channels[s.key])continue;let rule={};for(const type of ["min","max"]){const x=e.target.elements.namedItem(s.key+"_"+type);if(x&&x.value!=="")rule[type]=Number(x.value)}if(Object.keys(rule).length)rules[s.key]=rule}run(raw,rules,source)});
 $("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{openView("input");$("csv").focus({preventScroll:true})}});
