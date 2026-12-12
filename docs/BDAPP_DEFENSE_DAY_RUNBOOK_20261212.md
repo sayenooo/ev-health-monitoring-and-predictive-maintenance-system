@@ -5,7 +5,7 @@ Defense 17 December 2026. Ten slides, 600 seconds planned including the demo; in
 ## Before entering the room
 
 - Download the PPTX and the standalone [offline dashboard HTML](https://raw.githubusercontent.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/255e71f1c5a6f496adb387e33d8495c25c266bb7/demo/bdapp/index.html). Save the latter as index.html; open it in a browser and verify the bundled views without internet. If local links to other files are required, retain the corresponding repository tree. The journal viewer is optional and needs its own HTML and real receipt.
-- Open the public cockpit https://healthcar-telemetry.onrender.com/cockpit in a fresh browser window. Test once before presenting, finish the demo, verify "No measurements." Do not connect an actual car or import personal telemetry.
+- Open [HealthCar 3.0 Cockpit](https://healthcar-iot-cockpit.onrender.com/v3/), [Driver Mode](https://healthcar-studio.onrender.com/driver) and [ML Workspace](https://healthcar-studio.onrender.com/ml) in separate tabs. Rehearse the NASA historical Battery example in From data to prediction and check availability before presenting. Do not connect a physical vehicle or import personal telemetry.
 - Have the offline dashboard and deck open locally; test projector scaling, screen switching, and stopwatch.
 - Confirm actual midterm questions and personal work; do not substitute suggested Q&A for evidence. Organization of project work is the only confirmed individual contribution so far.
 
@@ -21,7 +21,7 @@ Defense 17 December 2026. Ten slides, 600 seconds planned including the demo; in
 | 3:55–4:55 | 6 Data/experiments | Group/time split, source boundaries |
 | 4:55–5:55 | 7 Monitoring | Motor F1; failed battery recall and utility gates |
 | 5:55–7:10 | 8 Prediction | Thermal, INL, charging comparisons; limits |
-| 7:10–8:50 | 9 Verification + demo | Historical replay 164.24 s, then synthetic tour |
+| 7:10–8:50 | 9 Verification + demo | Historical replay 164.24 s, then public Cockpit and historical model example |
 | 8:50–10:00 | 10 Conclusion | Reproducible integration; independent testing still open |
 
 ## Slide 9: live demonstration and bounded fallback
@@ -29,12 +29,12 @@ Defense 17 December 2026. Ten slides, 600 seconds planned including the demo; in
 | Clock | Interaction | Spoken cue (English) |
 |---|---|---|
 | 7:10–7:35 | Show slide 9 | "The archived verification reproduced eighteen source streams and twenty-two histories. This next demonstration uses illustrative simulated measurements." |
-| 7:35–7:55 | Open cockpit; Guided demo | "The data source is explicitly labeled. This is not a connected vehicle." |
-| 7:55–8:15 | Next: thermal, system check, timeline | "We inspect the component, the configured limit and the retained deviation." |
-| 8:15–8:35 | Next: prediction, maintenance; Finish | "The research prediction comes from its own dataset; the simulated car does not receive a certified diagnosis. No maintenance records are saved." |
+| 7:35–7:50 | Open Cockpit; Vehicle overview and Digital Twin | "This source is synthetic telemetry, not a connected vehicle." |
+| 7:50–8:15 | Switch to BDAPP Driver Mode; run the 5- or 10-cycle historical Battery example | "This model uses past capacity measurements from a held-out NASA laboratory cell, not synthetic voltage." |
+| 8:15–8:35 | Compare Ridge and persistence MAE; show Model Center | "The models are compared against baselines; archived-only outputs and unavailable models are labeled." |
 | 8:35–8:50 | Return to slide | "The public interface and archived replay are separate verified workflows." |
 
-If the demo remains preparing for about five seconds during the presentation, use the remaining time on the pre-opened offline dashboard instead of repeatedly clicking. This is a presentation time budget, not a server SLA. Offline fallback: select Thermal / Prediction, show 120-second comparison (34.1% gain with coverage limitation), select archived output / unavailable state, show explicitly synthetic warning example, return to slide. Say "I am showing the offline research evidence viewer because the public connection is slow." If even that is unavailable, stay on slide 9 and describe the pipeline. Do not claim a live interaction occurred. The [public browser recheck](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833687669) passed all six steps at both viewport widths; earlier [timeout](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833141877) is retained, root cause unconfirmed.
+If a public page or inference endpoint remains unavailable for about five seconds during the presentation, use the remaining time on the pre-opened offline dashboard instead of repeatedly clicking. This is a presentation time budget, not a server SLA. Offline fallback: select Thermal / Prediction, show 120-second comparison (34.1% gain with coverage limitation), select archived output / unavailable state, show explicitly synthetic warning example, return to slide. Say "I am showing the offline research evidence viewer because the public connection is slow." If even that is unavailable, stay on slide 9 and describe the pipeline. Do not claim a live interaction occurred. The earlier RC4 [public browser recheck](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833687669) passed all six steps at both viewport widths; earlier [timeout](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/actions/runs/48833141877) is retained, root cause unconfirmed. These receipts do not attest the new public Cockpit or its linked workspace.
 
 ## Challenge questions — concise practice answers
 
