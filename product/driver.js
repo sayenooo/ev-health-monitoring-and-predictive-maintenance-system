@@ -123,7 +123,7 @@ function openView(view){
  if(location.hash!=="#"+view)location.hash=view;
  syncDriverNavigation();
 }
-window.addEventListener("hashchange",syncDriverNavigation);syncDriverNavigation();
+window.addEventListener("hashchange",()=>{const requested=location.hash.slice(1);if((driverViews.has(requested)?requested:"overview")!==currentView)syncDriverNavigation()});syncDriverNavigation();
 function renderMaintenance(){
  const queue=$("maintenance-queue"),history=$("maintenance-history");
  queue.replaceChildren();history.replaceChildren();
@@ -148,7 +148,7 @@ function renderMaintenance(){
  if(!reviews.length)history.append(el("p","No recorded review actions yet.","forecast-empty"));
  for(const entry of reviews){
   const s=systems.find(s=>s.key===entry.key),row=el("div",undefined,"review-history-row");
-  row.append(el("strong",s.name),el("span",entry.source==="sample"?"Illustrative sample":"Uploaded measurements","muted"),el("span",entry.breaches+" deviations · Reviewed"),el("time",new Date(entry.at).toLocaleString(),"muted"));history.append(row);
+  row.append(el("strong",s.name),el("span",entry.source==="sample"?"Illustrative sample":"Uploaded measurements","muted"),el("span",entry.breaches+" deviations · Reviewed"),el("time",new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Asia/Seoul"}).format(new Date(entry.at))+" KST","muted"));history.append(row);
  }
  $("clear-history").disabled=!reviews.length;
  if(!historyAvailable&&(!$("history-status").textContent))$("history-status").textContent="Saved review history could not be loaded.";
