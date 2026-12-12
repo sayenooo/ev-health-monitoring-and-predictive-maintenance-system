@@ -68,6 +68,7 @@ def run():
                 expect(page.locator("#maintenance-history .review-history-row")).to_have_count(1)
                 expect(page.locator("#maintenance-queue")).to_contain_text("The original deviation remains in the report")
                 expect(page.locator("#maintenance-history")).to_contain_text("Illustrative sample")
+                expect(page.locator("#maintenance-history time").first).to_contain_text("KST")
                 expect(page.locator("#review")).to_have_text("1")
                 page.locator("#driver-maintenance").scroll_into_view_if_needed()
                 page.screenshot(path=str(out/f"driver-maintenance-{width}.png"),full_page=False)
@@ -157,7 +158,7 @@ def run():
                 expect(page.locator("#error")).to_be_hidden()
                 assert not errors,errors
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                page.get_by_role("link",name="Research mode",exact=True).click()
+                page.get_by_role("link",name="Engineer mode",exact=True).click()
                 expect(page).to_have_url(base+"/cockpit")
                 page.get_by_role("link",name="Driver mode",exact=True).click()
                 expect(page).to_have_url(base+"/driver")
