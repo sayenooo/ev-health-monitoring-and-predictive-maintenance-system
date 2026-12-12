@@ -93,11 +93,27 @@ def run():
                 expect(page.locator("#detail")).to_be_hidden()
                 page.locator('.top nav a[href="#input"]').click()
                 expect(page.locator("#input")).to_be_visible()
+                with page.expect_download() as download_info:
+                    page.locator("#download-sample").click()
+                download=download_info.value
+                assert download.suggested_filename=="healthcar-illustrative-example.csv"
+                example=Path(download.path()).read_text()
+                assert example.startswith("t_s,battery_v,motor_vibration_rms,")
+                assert len(example.splitlines())==10
+                page.locator("#csv").set_input_files({"name":"empty.csv","mimeType":"text/csv","buffer":b""})
+                expect(page.locator("#analyze")).to_be_disabled()
+                expect(page.locator("#file-feedback")).to_contain_text("empty")
+                page.locator("#csv").set_input_files({"name":"large.csv","mimeType":"text/csv","buffer":b"x"*1000001})
+                expect(page.locator("#analyze")).to_be_disabled()
+                expect(page.locator("#file-feedback")).to_contain_text("exceeds 1 MB")
                 page.locator("#csv").set_input_files({"name":"partial.csv","mimeType":"text/csv","buffer":b"t_s,battery_v\n0,370\n10,380"})
                 page.locator("#analyze").click()
                 expect(page.locator("#headline")).to_have_text("Measurements incomplete")
                 expect(page.locator("#source")).to_contain_text("Uploaded CSV")
                 expect(page.locator("#available")).to_have_text("1/5")
+                expect(page.locator("#data-result")).to_be_visible()
+                page.locator("#data-result").get_by_role("link",name="View report →").click()
+                expect(page.locator("#overview")).to_be_visible()
                 expect(page.locator("#next-action")).to_have_text("Add measurements →")
                 expect(page.locator("#forecast-output")).to_contain_text("Projection unavailable")
                 expect(page.locator("#forecast-output svg")).to_have_count(0)
