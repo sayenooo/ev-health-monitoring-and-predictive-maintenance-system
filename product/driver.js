@@ -53,7 +53,11 @@ function render(){
  renderForecast();
  renderMaintenance();
  $("apply").disabled=!active||busy;
- $("analyze").disabled=busy||!$("csv").files.length;
+ const file=$("csv").files[0];
+ $("csv").disabled=busy;
+ $("analyze").disabled=busy||!file||file.size===0||file.size>1_000_000;
+ $("file-feedback").textContent=!file?"Choose a CSV with recorded measurements.":file.size===0?"This file is empty. Choose another CSV.":file.size>1_000_000?"This file exceeds 1 MB. Choose a smaller CSV.":busy?"Processing your selected file…":"File selected · "+Math.max(1,Math.ceil(file.size/1024))+" KB · ready to analyze.";
+ $("data-result").hidden=!active||busy;
  $("demo").disabled=busy;
  $("data-demo").disabled=busy;
  $("report-context-source").textContent=$("source").textContent;
@@ -63,10 +67,11 @@ function renderDetail(){
  $("detail").hidden=!s;if(!s)return;
  const c=active?.channels[s.key];$("detail-name").textContent=s.name+" · "+s.measurement;
  const root=$("detail-content");root.replaceChildren(el("p",labels[state(c)]||"Unavailable","muted"));
- if(!c){root.append(el("p","No readings for this system in the current report."));return}
+ if(!c){root.append(el("p","No readings for this system in the current report."));const link=el("a","Add measurements →","secondary");link.href="#input";root.append(link);return}
  const metrics=el("div",undefined,"detail-grid");
  for(const [k,v] of [["Latest",value(c.latest,s.unit)],["Recorded deviations",String(c.breach_count)],["Available samples",c.available+"/"+active.rows],["Minimum",value(c.min,s.unit)],["Maximum",value(c.max,s.unit)],["Review limits",Object.keys(c.thresholds).length?[c.thresholds.min!==undefined?"Min "+c.thresholds.min:null,c.thresholds.max!==undefined?"Max "+c.thresholds.max:null].filter(Boolean).join(" / "):"Not configured"]]){let m=el("div",undefined,"metric");m.append(el("span",k),el("b",v));metrics.append(m)}
  root.append(metrics);
+ if(!Object.keys(c.thresholds).length){const note=el("p","Review limits are not configured. Use documented limits for your measurements.","muted");const link=el("a","Configure review limits →","secondary");link.href="#input";link.addEventListener("click",()=>{$("limits").closest("details").open=true});root.append(note,link)}
  if(c.latest===null)root.append(el("p","Latest value is missing. Earlier readings do not establish current state."));
  if(c.breach_count>0){root.append(el("p","Most recent recorded deviation: "+value(c.recent_breaches.at(-1)?.value,s.unit)+". This is a review flag, not a confirmed fault."))}
  if(c.trend&&Number.isFinite(c.trend.estimate)){const link=el("button","View measurement trend →","secondary");link.type="button";link.addEventListener("click",()=>{$("forecast-system").value=s.key;renderForecast();openView("predictions");$("forecast-system").focus({preventScroll:true})});root.append(link)}
@@ -134,6 +139,7 @@ function renderMaintenance(){
   const item=el("article",undefined,"review-item");const info=el("div");
   info.append(el("strong",s.name+" · Review readings"),el("p",c.breach_count+" recorded deviation"+(c.breach_count===1?"":"s")+" from configured limits.","muted"),el("p",c.latest===null?"Latest reading missing. Obtain the measurement and review earlier deviations.":source==="sample"?"Inspect the illustrative readings and sample boundary.":"Check the reading, units and documented limits; consult qualified service for vehicle warnings or concerns.","review-guidance"));
   const actions=el("div",undefined,"review-actions"),inspect=el("button","View readings","secondary"),mark=el("button",done?"Reviewed":"Mark reviewed","primary");
+  if(done)info.append(el("p","Review recorded in this browser. The original deviation remains in the report.","muted"));
   inspect.type="button";mark.type="button";mark.disabled=done||!reportId||busy;
   inspect.addEventListener("click",()=>document.querySelector('[data-key="'+s.key+'"]')?.click());
   mark.addEventListener("click",()=>{if(!active||!reportId||busy||reviews.some(x=>x.report===reportId&&x.key===s.key))return;
@@ -173,7 +179,8 @@ async function run(csv,limits,kind){
 function loadSample(){ $("csv").value="";openView("overview");run(sample,sampleLimits,"sample") }
 $("demo").addEventListener("click",loadSample);
 $("data-demo").addEventListener("click",loadSample);
-$("csv").addEventListener("change",render);
+$("download-sample").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([sample+"\n"],{type:"text/csv;charset=utf-8"}));const link=el("a");link.href=url;link.download="healthcar-illustrative-example.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("csv").addEventListener("change",()=>{if(!busy)$("error").hidden=true;render()});
 $("analyze").addEventListener("click",async()=>{const f=$("csv").files[0];if(!f||busy)return;if(f.size>1_000_000){$("error").textContent="Choose a CSV smaller than 1 MB."; $("error").hidden=false;return}const id=++sequence;busy=true;render();try{const csv=await f.text();if(id===sequence)await run(csv,{},"upload")}catch(e){if(id===sequence){$("error").textContent="Could not read the selected file.";$("error").hidden=false}}finally{if(id===sequence){busy=false;render()}}});
 $("limits").addEventListener("submit",e=>{e.preventDefault();if(!active||!raw||busy)return;const rules={};for(const s of systems){if(!active.channels[s.key])continue;let rule={};for(const type of ["min","max"]){const x=e.target.elements.namedItem(s.key+"_"+type);if(x&&x.value!=="")rule[type]=Number(x.value)}if(Object.keys(rule).length)rules[s.key]=rule}run(raw,rules,source)});
 $("next-action").addEventListener("click",()=>{const flagged=systems.find(s=>active?.channels[s.key]?.breach_count>0);if(flagged){document.querySelector('[data-key="'+flagged.key+'"]')?.click()}else{openView("input");$("csv").focus({preventScroll:true})}});
