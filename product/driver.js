@@ -85,18 +85,19 @@ function renderForecast(){
  }
  root.append(stats);
  const ns="http://www.w3.org/2000/svg";
- const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 520 148");svg.setAttribute("role","img");svg.setAttribute("aria-label","Last recorded "+value(c.latest,s.unit)+"; estimated in two minutes "+value(t.estimate,s.unit)+"; dotted line is an extrapolation, not observations.");
+ const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 520 190");svg.setAttribute("role","img");svg.setAttribute("aria-label","Last recorded "+value(c.latest,s.unit)+"; estimated in two minutes "+value(t.estimate,s.unit)+"; dotted line is an extrapolation, not observations.");
  svg.setAttribute("class","forecast-chart");
  const tag=(name,attrs,txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;svg.append(e);return e};
  const lo=Math.min(c.latest,t.estimate),hi=Math.max(c.latest,t.estimate);
  const scale=Math.max(hi-lo,Math.abs(hi)*.05,1e-6);
- const y=v=>108-68*(v-lo)/scale;
- for(const yy of [30,68,108])tag("line",{x1:46,x2:474,y1:yy,y2:yy,stroke:"#e5e9e3"});
- tag("line",{x1:60,x2:460,y1:y(c.latest),y2:y(c.latest),stroke:"#a3ada4","stroke-dasharray":"4 5"});
- tag("line",{x1:60,x2:460,y1:y(c.latest),y2:y(t.estimate),stroke:"#386b48","stroke-width":2.8,"stroke-dasharray":"6 5"});
- tag("circle",{cx:60,cy:y(c.latest),r:5,fill:"#24452e"});tag("circle",{cx:460,cy:y(t.estimate),r:5,fill:"#fff",stroke:"#386b48","stroke-width":2});
- tag("text",{x:60,y:135,"text-anchor":"middle",fill:"#5c6660","font-size":12},"Last reading");tag("text",{x:460,y:135,"text-anchor":"middle",fill:"#5c6660","font-size":12},"+2 minutes");
- root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Dotted green: extrapolation · gray: unchanged-reading baseline.","muted"));
+ const bottom=lo-(scale-(hi-lo))/2;
+ const y=v=>140-100*(v-bottom)/scale;
+ for(const fraction of [0,.5,1]){const tick=bottom+fraction*scale,yy=y(tick);tag("line",{x1:86,x2:474,y1:yy,y2:yy,stroke:"#e5e9e3"});tag("text",{x:76,y:yy+4,"text-anchor":"end",fill:"#5c6660","font-size":11},value(tick,s.unit))}
+ tag("line",{x1:100,x2:450,y1:y(c.latest),y2:y(c.latest),stroke:"#a3ada4","stroke-dasharray":"4 5"});
+ tag("line",{x1:100,x2:450,y1:y(c.latest),y2:y(t.estimate),stroke:"#386b48","stroke-width":2.8,"stroke-dasharray":"6 5"});
+ tag("circle",{cx:100,cy:y(c.latest),r:5,fill:"#24452e"});tag("circle",{cx:450,cy:y(t.estimate),r:5,fill:"#fff",stroke:"#386b48","stroke-width":2});
+ tag("text",{x:100,y:174,"text-anchor":"middle",fill:"#5c6660","font-size":12},"Last reading");tag("text",{x:450,y:174,"text-anchor":"middle",fill:"#5c6660","font-size":12},"+2 minutes");
+ root.append(svg,el("p",delta>0?"The local trend points upward.":delta<0?"The local trend points downward.":"The local trend is flat.","forecast-direction"),el("p","Green dashed line: estimated change · gray dashed line: unchanged-reading baseline. Neither line is future telemetry.","muted"));
 }
 $("forecast-system").addEventListener("change",renderForecast);
 const driverViews=new Set(["overview","vehicle","predictions","driver-maintenance","input"]);
