@@ -1,6 +1,10 @@
 # HealthCar web application
 
-The v3.9.0 research workspace lets you explore five EV component domains, analyze a CSV, review saved reports and inspect archived experiments. [Open the public demo](https://healthcar-telemetry.onrender.com/) · [Verification for the public deployment](../reports/defense_public_recheck_20261212.md)
+The v3.9.0 research workspace lets you explore five EV component domains, analyze a CSV, review saved reports and inspect archived experiments. [Open HealthCar 3.0 Cockpit](https://healthcar-iot-cockpit.onrender.com/v3/) · [BDAPP ML workspace](https://healthcar-studio.onrender.com/ml) · [Model Center](https://healthcar-studio.onrender.com/models) · [Historical verification of the earlier deployment](../reports/defense_public_recheck_20261212.md)
+
+## Current public deployment
+
+The companion [HealthCar-IOT](https://github.com/sayenooo/HealthCar-IOT) repository hosts the unified Cockpit with synthetic telemetry and read-only shared advisories. This repository separately hosts the research workspace at `healthcar-studio.onrender.com`, including [Driver Mode and historical Battery inference](https://healthcar-studio.onrender.com/driver). The two applications are linked, not a shared live inference pipeline. Public model execution is source-specific; unavailable and archived-only models remain explicitly distinguished. See the [current defense walkthrough](DEFENSE_DEMO.md).
 
 ## Run locally
 
@@ -11,7 +15,7 @@ cd product
 python -c "from wsgiref.simple_server import make_server; from app import application; make_server('127.0.0.1', 8000, application).serve_forever()"
 ```
 
-Open [Driver Mode](http://127.0.0.1:8000/driver) for the new simple vehicle interface. The [Driver Mode guide](DRIVER_MODE.md) describes its scope. Switch to the research cockpit when technical details are needed; the cockpit and shared engineering navigation provide a return link. These are candidate local routes, not a claim about the current public deployment.
+Open [Driver Mode](http://127.0.0.1:8000/driver) for the new simple vehicle interface. The [Driver Mode guide](DRIVER_MODE.md) describes its scope. Switch to the research cockpit when technical details are needed; the cockpit and shared engineering navigation provide a return link. These local routes describe the BDAPP workspace; the original HealthCar 3.0 Cockpit is separately hosted.
 
 Open [the local guide](http://127.0.0.1:8000/guide) to load a labeled sample, or open [the local cockpit](http://127.0.0.1:8000/cockpit) and start its six-step tour. To check the local service, use a second terminal at the repository root:
 
