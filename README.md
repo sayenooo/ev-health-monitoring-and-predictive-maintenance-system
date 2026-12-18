@@ -4,7 +4,11 @@
 
 ### AI-powered EV Health Monitoring & Predictive Maintenance
 
-A research prototype combining machine learning, vehicle diagnostics and IoT.
+A research prototype for monitoring battery, motor, inverter, thermal management and charging using machine learning and IoT.
+
+**Key result:** 10 A/B studies across five EV subsystems; coolant-temperature forecasting reduced MAE by **17.2–34.1%** against study baselines at 30–120 s on four CUPRA Born vehicles.
+
+**Try it:** open Cockpit V3 below; no installation required. The cockpit uses simulated telemetry, and independent physical-EV validation remains open.
 
 [![Launch HealthCar Cockpit](https://img.shields.io/badge/LAUNCH%20HEALTHCAR%20COCKPIT-0F766E?style=for-the-badge&logo=render&logoColor=white)](https://healthcar-iot-cockpit.onrender.com/v3/)
 
@@ -24,7 +28,7 @@ A research prototype combining machine learning, vehicle diagnostics and IoT.
 
 No installation is required. Free hosting may take a moment to start.
 
-## About HealthCar
+## Research scope
 
 HealthCar investigates health monitoring and predictive maintenance across five electric vehicle subsystems: battery, motor, inverter, thermal management and charging. Its research framework includes ten component-specific studies covering monitoring and forecasting, with baseline comparisons, source-aware evaluation and explicit reporting of limitations.
 
